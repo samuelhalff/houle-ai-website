@@ -4485,28 +4485,8 @@
       "date": "2026-10-07",
       "references": [
         {
-          "labelKey": "Documentation on Apertus, a multilingual open source model developed in Switzerland",
-          "url": "https://actu.epfl.ch/news/apertus-un-modele-de-langage-multilingue-ouvert-et/"
-        },
-        {
-          "labelKey": "Apertus: multilingual example to promote digital sovereignty",
-          "url": "https://www.01net.com/actualites/avec-apertus-la-suisse-lance-un-modele-ia-souverain-open-source-et-transparent.html"
-        },
-        {
-          "labelKey": "Open source AI model hosting platform in Switzerland - Infomaniak",
-          "url": "https://news.infomaniak.com/meilleures-ia-opensource/"
-        },
-        {
-          "labelKey": "Legality regarding AI systems in Switzerland - FADP",
-          "url": "https://www.edoeb.admin.ch/fr/ia-et-protection-des-donnees"
-        },
-        {
           "labelKey": "Apertus: a Swiss multilingual model for open source AI",
           "url": "https://www.swisscom.ch/fr/about/news/2025/09/02-apertus.html"
-        },
-        {
-          "labelKey": "Technical guide to deploying a local AI model",
-          "url": "https://wp.unil.ch/iaunil/modele-ia-local-pour-les-donnees-privees-sensibles-et-liees-au-secret-de-fonction/"
         }
       ],
       "category": "private-llm-rag",
@@ -4999,14 +4979,6 @@
       "author": "houle.ai",
       "date": "2026-10-29",
       "references": [
-        {
-          "labelKey": "Federal Act on Data Protection (FADP), art. 5 – Fedlex",
-          "url": "https://www.fedlex.admin.ch/eli/cc/2022/491/en#art_5"
-        },
-        {
-          "labelKey": "Insurance Supervision Act (ISA), art. 45 – Fedlex",
-          "url": "https://www.fedlex.admin.ch/eli/cc/2005/734/fr#art_45"
-        },
         {
           "labelKey": "FINMA guidance 08/2024: governance and risk management when using AI",
           "url": "https://www.finma.ch/en/news/2024/12/20241218-mm-finma-am-08-24/"

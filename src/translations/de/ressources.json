@@ -4488,28 +4488,8 @@
       "date": "2026-10-07",
       "references": [
         {
-          "labelKey": "Dokumentation zu Apertus, einem mehrsprachigen Open-Source-Modell aus der Schweiz",
-          "url": "https://actu.epfl.ch/news/apertus-un-modele-de-langage-multilingue-ouvert-et/"
-        },
-        {
-          "labelKey": "Apertus: mehrsprachiges Beispiel für digitale Souveränität",
-          "url": "https://www.01net.com/actualites/avec-apertus-la-suisse-lance-un-modele-ia-souverain-open-source-et-transparent.html"
-        },
-        {
-          "labelKey": "Open-Source-KI-Modell-Hosting-Plattform in der Schweiz – Infomaniak",
-          "url": "https://news.infomaniak.com/meilleures-ia-opensource/"
-        },
-        {
-          "labelKey": "Rechtliches zu KI-Systemen in der Schweiz – DSG",
-          "url": "https://www.edoeb.admin.ch/fr/ia-et-protection-des-donnees"
-        },
-        {
           "labelKey": "Apertus: ein mehrsprachiges Schweizer Modell für Open-Source-KI",
           "url": "https://www.swisscom.ch/fr/about/news/2025/09/02-apertus.html"
-        },
-        {
-          "labelKey": "Technischer Leitfaden zur lokalen Bereitstellung eines KI-Modells",
-          "url": "https://wp.unil.ch/iaunil/modele-ia-local-pour-les-donnees-privees-sensibles-et-liees-au-secret-de-fonction/"
         }
       ],
       "category": "private-llm-rag",
@@ -5006,14 +4986,6 @@
       "author": "houle.ai",
       "date": "2026-10-29",
       "references": [
-        {
-          "labelKey": "Bundesgesetz über den Datenschutz (DSG), Art. 5 – Fedlex",
-          "url": "https://www.fedlex.admin.ch/eli/cc/2022/491/de#art_5"
-        },
-        {
-          "labelKey": "Versicherungsaufsichtsgesetz (VAG), Art. 45 – Fedlex",
-          "url": "https://www.fedlex.admin.ch/eli/cc/2005/734/de#art_45"
-        },
         {
           "labelKey": "FINMA-Aufsichtsmitteilung 08/2024: Governance und Risikomanagement beim Einsatz von KI",
           "url": "https://www.finma.ch/de/news/2024/12/20241218-mm-finma-am-08-24/"

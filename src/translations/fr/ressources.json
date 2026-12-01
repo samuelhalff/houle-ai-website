@@ -4486,28 +4486,8 @@
       "date": "2026-10-07",
       "references": [
         {
-          "labelKey": "Documentation sur Apertus, un modèle open source multilingue développé en Suisse",
-          "url": "https://actu.epfl.ch/news/apertus-un-modele-de-langage-multilingue-ouvert-et/"
-        },
-        {
-          "labelKey": "Apertus: exemple multilingue pour favoriser souveraineté numérique",
-          "url": "https://www.01net.com/actualites/avec-apertus-la-suisse-lance-un-modele-ia-souverain-open-source-et-transparent.html"
-        },
-        {
-          "labelKey": "Plateforme d'hébergement de modèles AI open source en Suisse - Infomaniak",
-          "url": "https://news.infomaniak.com/meilleures-ia-opensource/"
-        },
-        {
-          "labelKey": "Légalité concernant les systèmes IA en Suisse - LPD",
-          "url": "https://www.edoeb.admin.ch/fr/ia-et-protection-des-donnees"
-        },
-        {
           "labelKey": "Apertus: un modèle multilingue suisse pour l'IA open source",
           "url": "https://www.swisscom.ch/fr/about/news/2025/09/02-apertus.html"
-        },
-        {
-          "labelKey": "Guide technique pour déployer un modèle IA localement",
-          "url": "https://wp.unil.ch/iaunil/modele-ia-local-pour-les-donnees-privees-sensibles-et-liees-au-secret-de-fonction/"
         }
       ],
       "category": "private-llm-rag",
@@ -5011,14 +4991,6 @@
       "author": "houle.ai",
       "date": "2026-10-29",
       "references": [
-        {
-          "labelKey": "Loi fédérale sur la protection des données (LPD), art. 5 – Fedlex",
-          "url": "https://www.fedlex.admin.ch/eli/cc/2022/491/fr#art_5"
-        },
-        {
-          "labelKey": "Loi sur la surveillance des assurances (LSA), art. 45 – Fedlex",
-          "url": "https://www.fedlex.admin.ch/eli/cc/2005/734/fr#art_45"
-        },
         {
           "labelKey": "Communication FINMA sur la surveillance 08/2024 : gouvernance et gestion des risques liés à l'IA",
           "url": "https://www.finma.ch/fr/news/2024/12/20241218-mm-finma-am-08-24/"

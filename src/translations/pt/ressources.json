@@ -4496,28 +4496,8 @@
       "date": "2026-10-07",
       "references": [
         {
-          "labelKey": "Documentação sobre o Apertus, um modelo open source multilíngue desenvolvido na Suíça",
-          "url": "https://actu.epfl.ch/news/apertus-un-modele-de-langage-multilingue-ouvert-et/"
-        },
-        {
-          "labelKey": "Apertus: exemplo multilíngue para promover soberania digital",
-          "url": "https://www.01net.com/actualites/avec-apertus-la-suisse-lance-un-modele-ia-souverain-open-source-et-transparent.html"
-        },
-        {
-          "labelKey": "Plataforma de hospedagem de modelos de IA open source na Suíça - Infomaniak",
-          "url": "https://news.infomaniak.com/meilleures-ia-opensource/"
-        },
-        {
-          "labelKey": "Legalidade sobre sistemas de IA na Suíça - LPD",
-          "url": "https://www.edoeb.admin.ch/fr/ia-et-protection-des-donnees"
-        },
-        {
           "labelKey": "Apertus: um modelo multilíngue suíço para IA open source",
           "url": "https://www.swisscom.ch/fr/about/news/2025/09/02-apertus.html"
-        },
-        {
-          "labelKey": "Guia técnico para implantar um modelo de IA localmente",
-          "url": "https://wp.unil.ch/iaunil/modele-ia-local-pour-les-donnees-privees-sensibles-et-liees-au-secret-de-fonction/"
         }
       ],
       "category": "private-llm-rag",
@@ -5012,14 +4992,6 @@
       "author": "houle.ai",
       "date": "2026-10-29",
       "references": [
-        {
-          "labelKey": "Lei federal de proteção de dados (LPD), art. 5 – Fedlex",
-          "url": "https://www.fedlex.admin.ch/eli/cc/2022/491/fr#art_5"
-        },
-        {
-          "labelKey": "Lei de supervisão dos seguros (LSA), art. 45 – Fedlex",
-          "url": "https://www.fedlex.admin.ch/eli/cc/2005/734/fr#art_45"
-        },
         {
           "labelKey": "Comunicação FINMA 08/2024: governação e gestão de riscos na utilização da IA",
           "url": "https://www.finma.ch/en/news/2024/12/20241218-mm-finma-am-08-24/"
