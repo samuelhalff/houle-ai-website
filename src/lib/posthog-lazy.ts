@@ -17,8 +17,10 @@
  *   `ph-no-capture` (forms, chat transcripts) are blocked from replay and
  *   autocapture everywhere.
  * Calls made before the library is ready are queued, then replayed.
+ * Never on an internal device (?interne=1) or on localhost (isPostHogBlocked,
+ * consent-mode.ts): nothing loads and every call is dropped.
  */
-import { hasEffectiveConsent } from "@/src/lib/consent-mode";
+import { hasEffectiveConsent, isPostHogBlocked } from "@/src/lib/consent-mode";
 import { isReplayExcluded } from "@/src/lib/replay-policy";
 import { afterFirstInteraction } from "@/src/lib/after-interaction";
 
@@ -54,6 +56,7 @@ export function syncSessionRecording() {
   try {
     const want =
       hasEffectiveConsent() &&
+      !isPostHogBlocked() &&
       !isReplayExcluded(window.location.hostname, window.location.pathname);
     const started = instance.sessionRecordingStarted();
     if (want && !started) instance.startSessionRecording({ sampling: true, linked_flag: true });
@@ -74,7 +77,7 @@ function wipeIdentifiers() {
 }
 
 async function load() {
-  if (!TOKEN || !HOST || typeof window === "undefined") return;
+  if (!TOKEN || !HOST || typeof window === "undefined" || isPostHogBlocked()) return;
   const { default: posthog } = await import("posthog-js");
   posthog.init(TOKEN, {
     api_host: HOST,
@@ -99,6 +102,8 @@ async function load() {
     },
     // Pages with client data: no click/heatmap events at all (replay is off there too).
     before_send: <T extends { event?: string } | null>(event: T): T | null => {
+      // Internal device marked after init (client navigation, another tab): drop automatic events too.
+      if (isPostHogBlocked()) return null;
       if (event && CLICK_EVENTS.has(event.event || "") && isReplayExcluded(location.hostname, location.pathname)) return null;
       return event;
     },
@@ -134,7 +139,7 @@ async function load() {
 
 /** Starts PostHog on the first interaction, or 15 s after load for readers. */
 export function startPostHogAfterLoad() {
-  if (typeof window === "undefined" || loading) return;
+  if (typeof window === "undefined" || loading || isPostHogBlocked()) return;
   // Landing page and referrer as seen at hydration, before any navigation.
   landing = { url: window.location.href, referrer: document.referrer };
   loading = new Promise<void>((resolve) => {
@@ -151,7 +156,7 @@ export function startPostHogAfterLoad() {
 }
 
 function call(method: Call[0], args: unknown[]) {
-  if (typeof window === "undefined") return;
+  if (typeof window === "undefined" || isPostHogBlocked()) return;
   if (instance) {
     try {
       (instance[method] as (...a: unknown[]) => unknown)(...args);

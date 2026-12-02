@@ -2,7 +2,7 @@
 
 import posthog from "@/src/lib/posthog-lazy";
 import { getAttribution } from "@/src/lib/attribution";
-import { AI_SOURCE_KEY, gaClientIdFromCookies, readConsentChoice } from "@/src/lib/consent-mode";
+import { AI_SOURCE_KEY, gaClientIdFromCookies, isInternalTraffic, readConsentChoice } from "@/src/lib/consent-mode";
 
 /**
  * Safe GA4 event helper.
@@ -32,6 +32,8 @@ const posthogEvents = new Set([
 ]);
 
 export function trackEvent(name: string, params?: AnalyticsParams) {
+  // Internal device (?interne=1, see consent-mode.ts): nothing is sent.
+  if (isInternalTraffic()) return;
   if (name === "generate_lead") {
     params = { ...leadContext(), ...params };
     mirrorToGtm(name, params);
