@@ -21,6 +21,12 @@ import { toast, Toaster } from "sonner";
 import { getGaClientId, trackEvent } from "@/src/lib/analytics";
 import { currentPageUrl, getAttributionPayload } from "@/src/lib/attribution";
 import { flattenAttribution } from "@/src/lib/attribution-schema";
+import {
+  FOUND_VIA_DETAIL_MAX,
+  FOUND_VIA_LABELS_FR,
+  FOUND_VIA_WITH_DETAIL,
+  normalizeFoundVia,
+} from "@/src/lib/found-via";
 import React from "react";
 
 // We keep the types and defaults outside the component
@@ -33,6 +39,8 @@ const defaultValues = {
   consent: false,
   company: "",
   phone: "",
+  foundVia: "",
+  foundViaDetail: "",
 };
 
 // Build the schema from provided error messages (server-supplied)
@@ -47,6 +55,9 @@ const createFormSchema = (errors: {
     email: z.string().email({ message: errors.invalidEmail }),
     company: z.string().optional(),
     phone: z.string().optional(),
+    // Optional, never validated: it must not block a submission.
+    foundVia: z.string().optional(),
+    foundViaDetail: z.string().optional(),
     message: z
       .string()
       .min(1, { message: errors.required })
@@ -93,6 +104,15 @@ interface ContactFormProps {
       success: string;
       error: string;
     };
+    /** Optional « Comment nous avez-vous trouvés ? » select (src/lib/found-via.ts). */
+    foundVia?: {
+      label: string;
+      placeholder: string;
+      options: ReadonlyArray<{ label: string; value: string }>;
+      detailLabel: string;
+      detailPlaceholderAi: string;
+      detailPlaceholderOther: string;
+    };
   };
 }
 
@@ -122,12 +142,16 @@ const ContactForm: FC<ContactFormProps> = ({
     mode: "onTouched",
   });
 
+  const foundViaValue = form.watch("foundVia");
+
   // Handle form submission using async fetch API
   const onSubmit = async (data: FormValues) => {
     setSending(true);
     
     try {
       const gaClientId = getGaClientId();
+      const { foundVia: rawFoundVia, foundViaDetail: rawDetail, ...fields } = data;
+      const found = normalizeFoundVia(rawFoundVia, rawDetail);
       const response = await fetch(FORMSPARK_ACTION_URL, {
         method: "POST",
         headers: {
@@ -136,7 +160,10 @@ const ContactForm: FC<ContactFormProps> = ({
         },
         // First-party attribution: pathnames/origins only (lib/attribution).
         body: JSON.stringify({
-          ...data,
+          ...fields,
+          // French label for the notification email; detail only when given.
+          ...(found.foundVia ? { foundVia: FOUND_VIA_LABELS_FR[found.foundVia] } : {}),
+          ...(found.foundViaDetail ? { foundViaDetail: found.foundViaDetail } : {}),
           pageUrl: currentPageUrl(),
           ...flattenAttribution(getAttributionPayload()),
           ...(gaClientId ? { gaClientId } : {}),
@@ -152,6 +179,8 @@ const ContactForm: FC<ContactFormProps> = ({
         lead_name: "houle_contact_form",
         method: "contact_form",
         form_location: window.location.pathname,
+        // Select value only: the free-text detail never goes to analytics.
+        ...(found.foundVia ? { found_via: found.foundVia } : {}),
       });
       form.reset(defaultValues);
       toast.success(strings.toasts.success, {
@@ -308,6 +337,79 @@ const ContactForm: FC<ContactFormProps> = ({
                     </FormItem>
                   )}
                 />
+                {strings.foundVia ? (
+                  <div className="flex flex-col gap-3">
+                    <FormField
+                      control={form.control}
+                      name="foundVia"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel className="form-label">
+                            {strings.foundVia!.label}
+                          </FormLabel>
+                          <div className="relative">
+                            <FormControl>
+                              <select
+                                {...field}
+                                disabled={sending}
+                                className={`border-color-primary dark:bg-input/30 border-input border-opacity-20 dark:border-opacity-20 flex h-9 w-full appearance-none rounded-md border bg-transparent px-3 py-1 pr-9 text-base shadow-xs outline-none transition-[color,box-shadow] focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50 md:text-sm ${field.value ? "" : "text-muted-foreground"}`}
+                              >
+                                <option value="">{strings.foundVia!.placeholder}</option>
+                                {strings.foundVia!.options.map((option) => (
+                                  <option
+                                    key={option.value}
+                                    value={option.value}
+                                    className="text-foreground"
+                                  >
+                                    {option.label}
+                                  </option>
+                                ))}
+                              </select>
+                            </FormControl>
+                            <svg
+                              aria-hidden="true"
+                              viewBox="0 0 16 16"
+                              fill="none"
+                              stroke="currentColor"
+                              strokeWidth="1.5"
+                              className="pointer-events-none absolute right-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"
+                            >
+                              <path d="M4 6l4 4 4-4" strokeLinecap="round" strokeLinejoin="round" />
+                            </svg>
+                          </div>
+                        </FormItem>
+                      )}
+                    />
+                    {foundViaValue && FOUND_VIA_WITH_DETAIL.has(foundViaValue) ? (
+                      <FormField
+                        control={form.control}
+                        name="foundViaDetail"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel className="form-label">
+                              {strings.foundVia!.detailLabel}
+                            </FormLabel>
+                            <FormControl>
+                              <Input
+                                {...field}
+                                type="text"
+                                autoComplete="off"
+                                maxLength={FOUND_VIA_DETAIL_MAX}
+                                placeholder={
+                                  foundViaValue === "ai_assistant"
+                                    ? strings.foundVia!.detailPlaceholderAi
+                                    : strings.foundVia!.detailPlaceholderOther
+                                }
+                                disabled={sending}
+                                className={"border-color-primary"}
+                              />
+                            </FormControl>
+                          </FormItem>
+                        )}
+                      />
+                    ) : null}
+                  </div>
+                ) : null}
                 <FormField
                   control={form.control}
                   name="consent"

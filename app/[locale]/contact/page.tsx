@@ -67,6 +67,20 @@ const copy = {
       success: "Thanks! We'll reply soon.",
       error: "Something went wrong.",
     },
+    foundVia: {
+      label: "How did you find us? (optional)",
+      placeholder: "Choose",
+      options: [
+        { value: "google", label: "Google" },
+        { value: "ai_assistant", label: "ChatGPT / other AI assistant" },
+        { value: "linkedin", label: "LinkedIn" },
+        { value: "recommendation", label: "Recommendation" },
+        { value: "other", label: "Other" },
+      ],
+      detailLabel: "Tell us more (optional)",
+      detailPlaceholderAi: "For example, what you asked the AI",
+      detailPlaceholderOther: "For example, an event, an article, a partner",
+    },
   },
   fr: {
     title: "Contactez-nous",
@@ -111,6 +125,20 @@ const copy = {
     toasts: {
       success: "Merci ! Nous vous répondrons bientôt.",
       error: "Une erreur s'est produite.",
+    },
+    foundVia: {
+      label: "Comment nous avez-vous trouvés ? (optionnel)",
+      placeholder: "Choisir",
+      options: [
+        { value: "google", label: "Google" },
+        { value: "ai_assistant", label: "ChatGPT / autre assistant IA" },
+        { value: "linkedin", label: "LinkedIn" },
+        { value: "recommendation", label: "Recommandation" },
+        { value: "other", label: "Autre" },
+      ],
+      detailLabel: "Précisez (optionnel)",
+      detailPlaceholderAi: "Par exemple, ce que vous avez demandé à l'IA",
+      detailPlaceholderOther: "Par exemple, un événement, un article, un partenaire",
     },
   },
   de: {
@@ -158,6 +186,20 @@ const copy = {
       success: "Danke! Wir werden bald antworten.",
       error: "Etwas ist schief gelaufen.",
     },
+    foundVia: {
+      label: "Wie haben Sie uns gefunden? (optional)",
+      placeholder: "Auswählen",
+      options: [
+        { value: "google", label: "Google" },
+        { value: "ai_assistant", label: "ChatGPT / anderer KI-Assistent" },
+        { value: "linkedin", label: "LinkedIn" },
+        { value: "recommendation", label: "Empfehlung" },
+        { value: "other", label: "Andere" },
+      ],
+      detailLabel: "Genauer (optional)",
+      detailPlaceholderAi: "Zum Beispiel, was Sie die KI gefragt haben",
+      detailPlaceholderOther: "Zum Beispiel eine Veranstaltung, ein Artikel, ein Partner",
+    },
   },
   es: {
     title: "Contactar",
@@ -204,6 +246,20 @@ const copy = {
       success: "¡Gracias! Responderemos pronto.",
       error: "Algo salió mal.",
     },
+    foundVia: {
+      label: "¿Cómo nos encontró? (opcional)",
+      placeholder: "Elegir",
+      options: [
+        { value: "google", label: "Google" },
+        { value: "ai_assistant", label: "ChatGPT / otro asistente de IA" },
+        { value: "linkedin", label: "LinkedIn" },
+        { value: "recommendation", label: "Recomendación" },
+        { value: "other", label: "Otro" },
+      ],
+      detailLabel: "Precise (opcional)",
+      detailPlaceholderAi: "Por ejemplo, lo que le preguntó a la IA",
+      detailPlaceholderOther: "Por ejemplo, un evento, un artículo, un socio",
+    },
   },
   pt: {
     title: "Entre em contato",
@@ -249,6 +305,20 @@ const copy = {
     toasts: {
       success: "Obrigado! Responderemos em breve.",
       error: "Algo deu errado.",
+    },
+    foundVia: {
+      label: "Como nos encontrou? (opcional)",
+      placeholder: "Escolher",
+      options: [
+        { value: "google", label: "Google" },
+        { value: "ai_assistant", label: "ChatGPT / outro assistente de IA" },
+        { value: "linkedin", label: "LinkedIn" },
+        { value: "recommendation", label: "Recomendação" },
+        { value: "other", label: "Outro" },
+      ],
+      detailLabel: "Especifique (opcional)",
+      detailPlaceholderAi: "Por exemplo, o que perguntou à IA",
+      detailPlaceholderOther: "Por exemplo, um evento, um artigo, um parceiro",
     },
   },
 } as const;
