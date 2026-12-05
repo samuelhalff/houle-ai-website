@@ -1,6 +1,6 @@
 # houle.ai
 
-> houle is an independent Geneva AI consulting and integration firm that chooses the right model for each use case, including models hosted in Switzerland when confidentiality or data requirements call for it.
+> houle is an independent Geneva AI consulting and integration firm that chooses the right model for each use case, including models hosted in Switzerland when professional secrecy or data requirements call for it.
 
 houle is a brand of West Bay SA. Depending on the case, the model can come from Microsoft or OpenAI, Anthropic or Mistral, or be an open-source model (Llama, Mistral, Qwen, Gemma) hosted in Switzerland when data residency, professional or medical secrecy, cost or independence matter.
 
