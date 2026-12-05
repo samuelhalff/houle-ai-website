@@ -373,7 +373,7 @@ export function generateOrganizationStructuredData() {
     taxID: "CHE-107.892.984",
     alternateName: ["Houle", "houle"],
     description:
-      "houle is an independent Geneva AI consulting and integration firm that chooses the right model for each use case, including models hosted in Switzerland when confidentiality or data requirements call for it.",
+      "houle is an independent Geneva AI consulting and integration firm that chooses the right model for each use case, including models hosted in Switzerland when professional secrecy or data requirements call for it.",
     url: siteUrl,
     foundingDate: "2024-01-01",
     slogan: "The right AI model for each case, hosted in Switzerland when it matters",

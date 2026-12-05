@@ -294,7 +294,7 @@ export function buildOrganizationSchema() {
     image: "https://houle.ai/assets/logo.svg",
     email: "contact@houle.ai",
     description:
-      "houle is an independent Geneva AI consulting and integration firm that chooses the right model for each use case, including models hosted in Switzerland when confidentiality or data requirements call for it.",
+      "houle is an independent Geneva AI consulting and integration firm that chooses the right model for each use case, including models hosted in Switzerland when professional secrecy or data requirements call for it.",
     foundingDate: "2024",
     address: {
       "@type": "PostalAddress",
