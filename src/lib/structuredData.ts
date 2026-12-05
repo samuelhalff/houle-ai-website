@@ -294,7 +294,7 @@ export function buildOrganizationSchema() {
     image: "https://houle.ai/assets/logo.svg",
     email: "contact@houle.ai",
     description:
-      "Independent AI consulting and integration firm in Geneva. Vendor-neutral model selection (Microsoft, OpenAI, Anthropic, Mistral, open-source models such as Llama, Qwen and Gemma), open-source models hosted in Switzerland when data residency or professional secrecy matter, plus Microsoft 365 expertise and Office add-ins with AI.",
+      "houle is an independent Geneva AI consulting and integration firm that chooses the right model for each use case, including models hosted in Switzerland when confidentiality or data requirements call for it.",
     foundingDate: "2024",
     address: {
       "@type": "PostalAddress",

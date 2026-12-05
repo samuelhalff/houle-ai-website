@@ -373,7 +373,7 @@ export function generateOrganizationStructuredData() {
     taxID: "CHE-107.892.984",
     alternateName: ["Houle", "houle"],
     description:
-      "Independent AI consulting and integration firm in Geneva. Vendor-neutral model selection (Microsoft, OpenAI, Anthropic, Mistral, open-source models such as Llama, Qwen and Gemma), open-source models hosted in Switzerland when data residency or professional secrecy matter, plus Microsoft 365 expertise and Office add-ins with AI.",
+      "houle is an independent Geneva AI consulting and integration firm that chooses the right model for each use case, including models hosted in Switzerland when confidentiality or data requirements call for it.",
     url: siteUrl,
     foundingDate: "2024-01-01",
     slogan: "The right AI model for each case, hosted in Switzerland when it matters",

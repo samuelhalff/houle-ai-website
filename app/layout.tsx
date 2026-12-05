@@ -125,7 +125,7 @@ export default async function RootLayout({
     name: "houle.ai",
     alternateName: "houle",
     description:
-      "Independent AI consulting and integration firm in Geneva. Vendor-neutral model choice, including open-source models hosted in Switzerland, and Microsoft 365 expertise. Serving Geneva, Lausanne, and Switzerland.",
+      "houle is an independent Geneva AI consulting and integration firm that chooses the right model for each use case, including models hosted in Switzerland when confidentiality or data requirements call for it.",
     url: "https://houle.ai",
     logo: "https://houle.ai/assets/logo.svg",
     image: "https://houle.ai/assets/og/og-en.webp",

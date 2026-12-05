@@ -6,7 +6,7 @@
 import { PUBLIC_LOCALES, SITE_URL, publicPages, type PublicPage } from "./public-pages";
 
 const INTRO =
-  "houle is an independent, vendor-neutral AI consulting and integration firm based in Geneva, Switzerland (a brand of West Bay SA). It helps organisations choose the use cases worth automating and the right model for each of them, including open-source models hosted in Switzerland when data residency, professional secrecy, cost or independence matter.";
+  "houle is an independent Geneva AI consulting and integration firm that chooses the right model for each use case, including models hosted in Switzerland when confidentiality or data requirements call for it.";
 
 function pageBlock(p: PublicPage): string {
   const head = [`# ${p.title}`, "", `URL: ${p.url}`];
