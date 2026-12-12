@@ -1,6 +1,5 @@
 {
   "queue": [
-    "quest-ce-quun-agent-ia-fonctionnement",
     "cout-agent-ia-pme-suisse"
   ],
   "done": [
@@ -19,9 +18,11 @@
       "slug": "agence-ia-geneve-services-comparer-offres",
       "date": "2026-11-12",
       "reason": "refresh: [refresh] agence-ia-geneve-services-comparer-offres: draft"
+    },
+    {
+      "slug": "quest-ce-quun-agent-ia-fonctionnement",
+      "date": "2026-12-12",
+      "reason": "refresh: [refresh] quest-ce-quun-agent-ia-fonctionnement: draft"
     }
-  ],
-  "attempts": {
-    "quest-ce-quun-agent-ia-fonctionnement": 1
-  }
+  ]
 }
