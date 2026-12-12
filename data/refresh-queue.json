@@ -20,5 +20,8 @@
       "date": "2026-11-12",
       "reason": "refresh: [refresh] agence-ia-geneve-services-comparer-offres: draft"
     }
-  ]
+  ],
+  "attempts": {
+    "quest-ce-quun-agent-ia-fonctionnement": 1
+  }
 }
