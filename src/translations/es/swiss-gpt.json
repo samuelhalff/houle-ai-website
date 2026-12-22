@@ -2,94 +2,94 @@
     "Hero": {
         "Badge": "Plataforma de IA alojada en Suiza",
         "Title": "Swiss GPT: el chat de IA privado de su empresa",
-        "Description": "Swiss GPT es el espacio de IA de houle.ai para equipos: una plataforma alojada en Azure en Suiza, con GPT, Claude, Mistral y Llama en el mismo chat. Acceso con Microsoft Entra ID, registros de auditoría, y sus datos nunca se usan para entrenar modelos."
+        "Description": "Este es el chat interno de houle.ai en Ginebra, un servicio distinto de SwissGPT de AlpineAI. Estudiamos con su equipo el modelo, los permisos de acceso y las opciones de alojamiento en Suiza."
     },
     "Features": {
-        "Title": "IA empresarial sin concesiones",
-        "Description": "Los modelos de lenguaje más avanzados, con garantías suizas de confidencialidad.",
+        "Title": "¿A qué puede acceder el chat?",
+        "Description": "Para la primera prueba, elija un expediente ficticio y fuentes que el equipo pueda consultar.",
         "Models": {
-            "Title": "Últimos modelos de IA",
-            "Description": "Acceso a GPT-5, GPT-4.1, o3, Claude, Llama y Mistral. Modelos desplegados en la infraestructura de Azure en Switzerland North. Acceso inmediato a las nuevas versiones sin preocupaciones por la residencia de los datos."
+            "Title": "Selección del modelo",
+            "Description": "Compare respuestas a la misma pregunta. Compruebe las citas y mida el tiempo de corrección."
         },
         "Privacy": {
-            "Title": "Soberanía suiza de los datos",
-            "Description": "Todas las conversaciones y documentos permanecen en centros de datos suizos. Política de retención cero: sus datos nunca se usan para entrenar modelos. Pleno cumplimiento de la Ley federal suiza de protección de datos y del RGPD."
+            "Title": "Conservación de datos",
+            "Description": "Defina plazos de conservación para las conversaciones, los registros técnicos y las copias de seguridad."
         },
         "Search": {
             "Title": "Respuestas basadas en la web",
-            "Description": "Búsqueda web en tiempo real con Bing, manteniendo todas las consultas dentro de la infraestructura suiza. Obtenga información actual y fuentes citadas para verificar los datos. Configurable por usuario o por equipo."
+            "Description": "Una búsqueda externa puede transmitir términos a otro servicio. Limítela a consultas públicas sin datos de clientes."
         },
         "Enterprise": {
             "Title": "Plataforma de nivel empresarial",
-            "Description": "Inicio de sesión único con Microsoft Entra ID o su proveedor de identidad actual. Controles de administración para el acceso a los modelos, las cuotas de uso y los filtros de contenido. Registro de actividad y pistas de auditoría para el cumplimiento normativo."
+            "Description": "Pruebe con el equipo informático dos perfiles de acceso en la misma carpeta."
         }
     },
     "Benefits": {
-        "Title": "Pensada para sectores regulados",
+        "Title": "Ejemplos para probar con documentos ficticios",
         "Legal": {
             "Title": "Profesionales del derecho",
-            "Description": "Analice jurisprudencia, redacte contratos e investigue precedentes con ayuda de la IA. Confidencialidad del cliente garantizada por el alojamiento en Suiza. Sin riesgo de que la información sensible salga de la jurisdicción."
+            "Description": "Solicite una tabla de plazos del contrato. Compruebe cada fecha en la cláusula citada antes de anotarla en la agenda."
         },
         "Finance": {
             "Title": "Servicios financieros",
-            "Description": "Análisis de cumplimiento normativo, generación de informes y comunicaciones con clientes. Cumpla los requisitos de la FINMA con datos que nunca cruzan fronteras. Pistas de auditoría completas para la revisión regulatoria."
+            "Description": "Prepare una nota sobre diferencias entre dos presupuestos. Recalcule los importes en el archivo original."
         },
         "Healthcare": {
             "Title": "Proveedores de salud",
-            "Description": "Automatización administrativa y ayuda con la documentación, preservando la confidencialidad de los pacientes. Conforme con la normativa de privacidad médica. Entorno seguro para datos de salud sensibles."
+            "Description": "Simplifique una instrucción administrativa sin datos de pacientes. Pida al servicio responsable que la valide."
         },
         "Professional": {
             "Title": "Servicios profesionales",
-            "Description": "Consultores, contables y asesores que manejan información confidencial de clientes. Ventaja competitiva gracias a la IA sin comprometer la confianza. Calidad y discreción suizas."
+            "Description": "Para el cierre contable, contraste el inventario con la lista de documentos previstos. Verifique las diferencias antes de contactar con el cliente."
         }
     },
     "Technical": {
         "Title": "Infraestructura técnica",
         "Location": {
             "Title": "Ubicación del centro de datos en Suiza",
-            "Description": "Alojado en Azure Switzerland North (región de Zúrich). Todo el procesamiento, almacenamiento y las copias de seguridad permanecen dentro de las fronteras suizas. El tráfico de red nunca transita por jurisdicciones extranjeras."
+            "Description": "Para un despliegue en Suiza, verifique la ubicación del modelo, del almacenamiento y de las copias de seguridad, así como los servicios externos conectados."
         },
         "Security": {
             "Title": "Seguridad empresarial",
-            "Description": "Cifrado en reposo y en tránsito con claves gestionadas en Suiza. Autenticación multifactor obligatoria. Controles de acceso basados en roles y gestión de sesiones. Infraestructura certificada SOC 2 Type II."
+            "Description": "Defina perfiles, autenticación y retirada de permisos. Pruebe qué ocurre cuando alguien deja el equipo."
         },
         "Integration": {
             "Title": "Integración fluida",
-            "Description": "Acceso por API para integraciones personalizadas con sus sistemas internos. Conexión con SharePoint, OneDrive y los servicios de Azure. Compatibilidad con webhooks para la automatización de flujos de trabajo."
+            "Description": "Para conectar SharePoint, delimite las bibliotecas permitidas y pruebe las restricciones de acceso."
         },
         "Support": {
             "Title": "Soporte local",
-            "Description": "Equipo de soporte con sede en Ginebra, disponible en francés, alemán e inglés. Gestión de cuenta dedicada para clientes empresariales. Garantías de SLA con cobertura en horario laboral suizo."
+            "Description": "Acuerde quién puede consultar los registros ante un incidente y el plazo de respuesta previsto."
         }
     },
     "Comparison": {
-        "Title": "¿Por qué no el ChatGPT estándar?",
+        "Title": "Cinco comprobaciones antes del lanzamiento",
         "Items": [
             {
-                "Issue": "Los datos salen de Suiza",
-                "Solution": "Todo el procesamiento en centros de datos suizos"
+                "Issue": "Ubicación imprecisa",
+                "Solution": "Documentar dónde se trata cada dato"
             },
             {
-                "Issue": "Se usan para entrenar modelos",
-                "Solution": "Política de retención cero garantizada"
+                "Issue": "Reutilización incierta",
+                "Solution": "Revisar las cláusulas de entrenamiento"
             },
             {
-                "Issue": "Sin garantías de cumplimiento",
-                "Solution": "Cumplimiento de la normativa suiza y de la UE"
+                "Issue": "Respuesta sin fuente",
+                "Solution": "Consultar el original"
             },
             {
-                "Issue": "Plataforma de consumo",
-                "Solution": "Controles empresariales y registros de auditoría"
+                "Issue": "Carpeta demasiado accesible",
+                "Solution": "Probar un perfil sin acceso"
             },
             {
-                "Issue": "Sin integración SSO",
-                "Solution": "Compatibilidad con Microsoft Entra ID y SAML"
+                "Issue": "Cuenta activa tras la salida",
+                "Solution": "Comprobar la revocación de sesiones"
             }
         ]
     },
     "CTA": {
-        "Title": "Experimente IA con privacidad suiza",
-        "Description": "Contáctenos para descubrir cómo funciona la IA empresarial con soberanía completa de datos.",
+        "Title": "¿Qué tarea quiere probar?",
+        "Description": "Describa una tarea y el resultado deseado. Basta con un ejemplo ficticio para empezar.",
         "Demo": "Solicitar Demo",
         "Contact": "Empezar"
     },
@@ -112,27 +112,27 @@
         "Items": [
             {
                 "Question": "¿Qué modelos de IA están disponibles en Swiss GPT?",
-                "Answer": "La plataforma ofrece acceso a GPT-5, GPT-4.1, o3, Claude, Llama y Mistral, desplegados en la infraestructura de Azure en Switzerland North."
+                "Answer": "houle.ai trabaja con familias como GPT, Mistral y Llama. Para la prueba seleccionamos modelos disponibles en la región elegida y adecuados para sus documentos."
             },
             {
                 "Question": "¿Se usan los datos para entrenar los modelos de IA?",
-                "Answer": "No. Una política de retención cero garantiza que sus datos nunca se utilizan para el entrenamiento de los modelos."
+                "Answer": "Un modelo interno sin conexiones externas no envía documentos al proveedor. Para servicios externos revisamos las condiciones de entrenamiento y conservación antes de la prueba."
             },
             {
                 "Question": "¿Es Swiss GPT conforme con la LPD suiza y el RGPD?",
-                "Answer": "Sí. Todas las conversaciones y documentos permanecen en centros de datos suizos (Azure Switzerland North, región de Zúrich), en plena conformidad con la LPD suiza y el RGPD."
+                "Answer": "El alojamiento por sí solo no permite determinarlo. Revise los flujos de datos, contratos, permisos y plazos para su caso concreto."
             },
             {
                 "Question": "¿Cómo se autentican las empresas en la plataforma Swiss GPT?",
-                "Answer": "La plataforma ofrece inicio de sesión único con Microsoft Entra ID o su proveedor de identidad existente, con autenticación multifactor obligatoria."
+                "Answer": "Para acceder mediante Microsoft Entra ID, defina los grupos y las reglas con su equipo informático."
             },
             {
                 "Question": "¿Cuál es la diferencia entre Swiss GPT y el ChatGPT estándar?",
-                "Answer": "Con Swiss GPT, todo el procesamiento permanece en centros de datos suizos, los datos nunca se usan para entrenar modelos, y usted obtiene controles empresariales, registros de auditoría y soporte SSO."
+                "Answer": "Con houle.ai prueba un caso ficticio con sus permisos y el alojamiento elegido para el proyecto. Si ya usa ChatGPT, podemos comparar las respuestas y el tiempo de revisión con el mismo caso."
             },
             {
                 "Question": "¿Hay soporte disponible en español desde Suiza?",
-                "Answer": "El equipo de soporte está basado en Ginebra y disponible en francés, alemán e inglés, con gestión de cuenta dedicada para clientes empresariales."
+                "Answer": "El equipo de Ginebra ofrece asistencia en francés, alemán e inglés. El horario y los plazos dependen del acuerdo de soporte."
             }
         ]
     }

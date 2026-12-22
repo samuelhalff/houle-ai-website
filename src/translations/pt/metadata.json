@@ -51,8 +51,8 @@
         },
         "/products/swiss-gpt": {
             "title": "Swiss GPT: alternativa privada ao ChatGPT para empresas",
-            "description": "Swiss GPT da houle.ai: chat de IA para equipas numa plataforma alojada na Suíça. GPT, Claude, Mistral e Llama, acesso Entra ID, auditoria. Demo a pedido.",
-            "keywords": "gpt suíço, gpt empresarial suíça, plataforma gpt privada, ia conforme finma, soberania dados suíça"
+            "description": "Chat de IA da houle.ai para empresas. Teste um caso fictício e verifique fontes, permissões e opções de alojamento na Suíça.",
+            "keywords": "gpt suíço, gpt empresarial suíça, plataforma gpt privada, soberania dados suíça"
         },
         "/solutions": {
             "title": "Soluções de IA por caso de uso | Agentes IA suíços & add-ins",

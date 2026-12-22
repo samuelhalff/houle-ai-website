@@ -2,94 +2,94 @@
     "Hero": {
         "Badge": "Swiss-Hosted AI Platform",
         "Title": "Swiss GPT: private AI chat for your company",
-        "Description": "Swiss GPT is houle.ai's AI workspace for teams: a platform hosted on Azure in Switzerland, with GPT, Claude, Mistral and Llama in the same chat. Sign-in through Microsoft Entra ID, audit logs, and your data is never used to train models."
+        "Description": "This is the team chat offered by houle.ai in Geneva. It is separate from AlpineAI’s SwissGPT. We assess model choice, access rights and Swiss hosting options with your team."
     },
     "Features": {
-        "Title": "Enterprise AI Without Compromise",
-        "Description": "The most advanced language models, with Swiss privacy guarantees.",
+        "Title": "What can the chat access?",
+        "Description": "For the first test, choose a fictional case and sources the team is allowed to read.",
         "Models": {
-            "Title": "Latest AI Models",
-            "Description": "Access GPT-5, GPT-4.1, o3, Claude, Llama, and Mistral. Models deployed on Azure infrastructure in Switzerland North. Immediate access to new releases without data residency concerns."
+            "Title": "Model selection",
+            "Description": "Compare answers to the same question. Check citations and time the corrections."
         },
         "Privacy": {
-            "Title": "Swiss Data Sovereignty",
-            "Description": "All conversations and documents remain in Swiss data centers. Zero-retention policy: your data is never used for model training. Full compliance with Swiss Federal Data Protection Act and GDPR."
+            "Title": "Data retention",
+            "Description": "Set separate retention periods for conversations, technical logs and backups."
         },
         "Search": {
             "Title": "Web-Grounded Responses",
-            "Description": "Real-time web search integration with Bing, keeping all queries within Swiss infrastructure. Get current information and cited sources for fact-checking. Configurable per user or team."
+            "Description": "An external search may send terms to another service. Use it only for public questions without client data."
         },
         "Enterprise": {
             "Title": "Enterprise-Grade Platform",
-            "Description": "Single sign-on with Microsoft Entra ID or your existing identity provider. Admin controls for model access, usage quotas, and content filters. Activity logging and audit trails for compliance."
+            "Description": "Work with IT to test two different access profiles on the same folder."
         }
     },
     "Benefits": {
-        "Title": "Built for Regulated Industries",
+        "Title": "Examples to test on fictional documents",
         "Legal": {
             "Title": "Legal Professionals",
-            "Description": "Analyze case law, draft contracts, and research precedents with AI assistance. Client confidentiality guaranteed with Swiss hosting. No risk of sensitive information leaving jurisdiction."
+            "Description": "Ask for a table of contract deadlines. Check each date against the cited clause before adding it to your calendar."
         },
         "Finance": {
             "Title": "Financial Services",
-            "Description": "Regulatory compliance analysis, report generation, and client communications. Meet FINMA requirements with data that never crosses borders. Full audit trails for regulatory review."
+            "Description": "Draft a note on differences between two budgets. Recalculate amounts in the source file."
         },
         "Healthcare": {
             "Title": "Healthcare Providers",
-            "Description": "Administrative automation and documentation assistance while maintaining patient confidentiality. Compliant with medical privacy regulations. Secure environment for sensitive health data."
+            "Description": "Rewrite an administrative instruction in plain language without patient records. Ask the department to approve the text."
         },
         "Professional": {
             "Title": "Professional Services",
-            "Description": "Consultants, accountants, and advisors handling confidential client information. Competitive advantage through AI without compromising trust. Swiss quality and discretion."
+            "Description": "At year end, compare a document inventory with the closing checklist. Verify any gaps before contacting the client."
         }
     },
     "Technical": {
         "Title": "Technical Infrastructure",
         "Location": {
             "Title": "Swiss Data Center Location",
-            "Description": "Hosted in Azure Switzerland North (Zurich region). All processing, storage, and backups remain within Swiss borders. Network traffic never transits foreign jurisdictions."
+            "Description": "For a Swiss deployment, verify where the model runs, where files and backups reside and which external services are connected."
         },
         "Security": {
             "Title": "Enterprise Security",
-            "Description": "Encryption at rest and in transit with Swiss-managed keys. Multi-factor authentication enforced. Role-based access controls and session management. SOC 2 Type II certified infrastructure."
+            "Description": "Define roles, sign-in rules and how access is revoked. Test what happens when a team member leaves."
         },
         "Integration": {
             "Title": "Seamless Integration",
-            "Description": "API access for custom integrations with your internal systems. Connect to SharePoint, OneDrive, and Azure services. Webhook support for workflow automation."
+            "Description": "For a SharePoint connection, specify permitted libraries and test that restricted content stays inaccessible."
         },
         "Support": {
             "Title": "Local Support",
-            "Description": "Geneva-based support team available in French, German, and English. Dedicated account management for enterprise clients. SLA guarantees with Swiss business hours coverage."
+            "Description": "Agree who can inspect logs during an incident and the expected response time."
         }
     },
     "Comparison": {
-        "Title": "Why Not Standard ChatGPT?",
+        "Title": "Five checks before launch",
         "Items": [
             {
-                "Issue": "Data leaves Switzerland",
-                "Solution": "All processing in Swiss data centers"
+                "Issue": "Unclear location",
+                "Solution": "Record each processing location"
             },
             {
-                "Issue": "Used for model training",
-                "Solution": "Zero-retention policy guaranteed"
+                "Issue": "Unclear reuse",
+                "Solution": "Check the training terms"
             },
             {
-                "Issue": "No compliance guarantees",
-                "Solution": "Swiss and EU regulatory compliance"
+                "Issue": "Unsourced answer",
+                "Solution": "Check the original document"
             },
             {
-                "Issue": "Consumer-grade platform",
-                "Solution": "Enterprise controls and audit logs"
+                "Issue": "Folder shared too widely",
+                "Solution": "Test an unauthorised profile"
             },
             {
-                "Issue": "No SSO integration",
-                "Solution": "Microsoft Entra ID and SAML support"
+                "Issue": "Account active after departure",
+                "Solution": "Verify session revocation"
             }
         ]
     },
     "CTA": {
-        "Title": "Experience AI with Swiss Privacy",
-        "Description": "Contact us to discover how enterprise AI works with complete data sovereignty.",
+        "Title": "Which task would you like to test?",
+        "Description": "Describe a task and the result you expect. A fictional example is enough for the first call.",
         "Demo": "Request Demo",
         "Contact": "Get Started"
     },
@@ -112,27 +112,27 @@
         "Items": [
             {
                 "Question": "Which AI models are available in Swiss GPT?",
-                "Answer": "The platform provides access to GPT-5, GPT-4.1, o3, Claude, Llama and Mistral, deployed on Azure infrastructure in Switzerland North."
+                "Answer": "houle.ai works with model families including GPT, Mistral and Llama. For a pilot we select models available in your chosen region that suit your documents."
             },
             {
                 "Question": "Are data used to train the AI models?",
-                "Answer": "No. A zero-retention policy guarantees that your data are never used for model training."
+                "Answer": "A model running internally without external connections sends no documents to its publisher. For external services we review training and retention terms before the pilot."
             },
             {
                 "Question": "Is Swiss GPT compliant with Swiss nLPD and GDPR?",
-                "Answer": "Yes. All conversations and documents stay in Swiss data centres (Azure Switzerland North, Zurich region), in full compliance with Swiss nLPD and GDPR."
+                "Answer": "Hosting alone cannot establish this. Have the data flows, contracts, permissions and retention periods reviewed for your use case."
             },
             {
                 "Question": "How do companies authenticate on the Swiss GPT platform?",
-                "Answer": "The platform offers single sign-on with Microsoft Entra ID or your existing identity provider, with mandatory multi-factor authentication."
+                "Answer": "For Microsoft Entra ID sign-in, agree on allowed groups and authentication policies with IT."
             },
             {
                 "Question": "What is the difference between Swiss GPT and standard ChatGPT?",
-                "Answer": "With Swiss GPT, all processing stays within Swiss data centres, data are never used for model training, and you get enterprise controls, audit logs and SSO support."
+                "Answer": "With houle.ai you test a fictional case using your access rules and the hosting chosen for your project. If you already use ChatGPT, we can compare answers and review time on the same case."
             },
             {
                 "Question": "Is support available in French from Switzerland?",
-                "Answer": "Yes, the support team is based in Geneva and available in French, German and English, with dedicated account management for enterprise clients."
+                "Answer": "The Geneva team offers support in French, German and English. Hours and response times depend on the support agreement."
             }
         ]
     }

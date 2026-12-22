@@ -51,8 +51,8 @@
         },
         "/products/swiss-gpt": {
             "title": "Swiss GPT: private ChatGPT-Alternative für Firmen",
-            "description": "Swiss GPT von houle.ai: KI-Chat für Teams, Plattform in der Schweiz gehostet. GPT, Claude, Mistral und Llama, Entra-ID-Login, Audit-Logs. Demo auf Anfrage.",
-            "keywords": "swiss gpt, enterprise gpt schweiz, private gpt plattform, finma konforme ki, schweizer datensouveränität"
+            "description": "KI-Chat von houle.ai für Unternehmen. Testen Sie einen fiktiven Fall und prüfen Sie Quellen, Zugriffsrechte und Hostingoptionen in der Schweiz.",
+            "keywords": "swiss gpt, enterprise gpt schweiz, private gpt plattform, schweizer datensouveränität"
         },
         "/solutions": {
             "title": "KI-Lösungen nach Anwendungsfall | Schweizer KI-Agenten & Add-ins",

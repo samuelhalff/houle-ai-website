@@ -2,94 +2,94 @@
     "Hero": {
         "Badge": "In der Schweiz gehostete KI-Plattform",
         "Title": "Swiss GPT: der private KI-Chat für Ihr Unternehmen",
-        "Description": "Swiss GPT ist der KI-Arbeitsplatz von houle.ai für Teams: eine Plattform auf Azure in der Schweiz, mit GPT, Claude, Mistral und Llama im selben Chat. Anmeldung über Microsoft Entra ID, Audit-Logs, und Ihre Daten werden nie zum Training von Modellen verwendet."
+        "Description": "Hier geht es um den Teamchat von houle.ai in Genf. Er ist ein eigenständiges Angebot und von SwissGPT von AlpineAI zu unterscheiden. Wir prüfen mit Ihnen die Modellwahl, Zugriffsrechte und Hostingmöglichkeiten in der Schweiz."
     },
     "Features": {
-        "Title": "Unternehmens-KI ohne Kompromisse",
-        "Description": "Die fortschrittlichsten Sprachmodelle mit Schweizer Datenschutzgarantien.",
+        "Title": "Worauf darf der Chat zugreifen?",
+        "Description": "Wählen Sie für den ersten Test einen fiktiven Fall und Quellen, die das Team einsehen darf.",
         "Models": {
-            "Title": "Neueste KI-Modelle",
-            "Description": "Zugang zu GPT-5, GPT-4.1, o3, Claude, Llama und Mistral. Modelle auf Azure-Infrastruktur in Schweiz Nord bereitgestellt. Sofortiger Zugang zu neuen Versionen ohne Bedenken zur Datenresidenz."
+            "Title": "Modellwahl",
+            "Description": "Vergleichen Sie die Antworten auf dieselbe Frage. Prüfen Sie die Quellen und messen Sie den Korrekturaufwand."
         },
         "Privacy": {
-            "Title": "Schweizer Datensouveränität",
-            "Description": "Alle Gespräche und Dokumente bleiben in Schweizer Rechenzentren. Null-Aufbewahrungspolitik: Ihre Daten werden nie für Modelltraining verwendet. Volle Konformität mit Schweizer Datenschutzgesetz und DSGVO."
+            "Title": "Aufbewahrung",
+            "Description": "Legen Sie für Gespräche, Protokolle und Sicherungskopien jeweils eine Aufbewahrungsfrist fest."
         },
         "Search": {
             "Title": "Web-fundierte Antworten",
-            "Description": "Echtzeit-Websuche-Integration mit Bing, alle Anfragen bleiben in Schweizer Infrastruktur. Erhalten Sie aktuelle Informationen und zitierte Quellen zur Faktenprüfung. Pro Benutzer oder Team konfigurierbar."
+            "Description": "Eine externe Suche kann Begriffe an einen anderen Dienst übermitteln. Nutzen Sie sie nur für öffentliche Fragen ohne Kundendaten."
         },
         "Enterprise": {
             "Title": "Unternehmensplattform",
-            "Description": "Single Sign-On mit Microsoft Entra ID oder Ihrem bestehenden Identitätsanbieter. Admin-Kontrollen für Modellzugriff, Nutzungsquoten und Inhaltsfilter. Aktivitätsprotokollierung und Prüfpfade für Compliance."
+            "Description": "Prüfen Sie mit der IT die Rechte zweier Benutzerprofile für denselben Ordner."
         }
     },
     "Benefits": {
-        "Title": "Entwickelt für regulierte Branchen",
+        "Title": "Tests mit fiktiven Unterlagen",
         "Legal": {
             "Title": "Rechtsanwälte",
-            "Description": "Analysieren Sie Rechtsprechung, entwerfen Sie Verträge und recherchieren Sie Präzedenzfälle mit KI-Unterstützung. Mandantenvertraulichkeit garantiert mit Schweizer Hosting. Kein Risiko, dass sensible Informationen die Jurisdiktion verlassen."
+            "Description": "Lassen Sie Vertragsfristen tabellarisch erfassen. Prüfen Sie jedes Datum anhand der genannten Klausel, bevor Sie es in den Kalender übernehmen."
         },
         "Finance": {
             "Title": "Finanzdienstleistungen",
-            "Description": "Analyse regulatorischer Compliance, Berichtserstellung und Kundenkommunikation. Erfüllen Sie FINMA-Anforderungen mit Daten, die nie Grenzen überschreiten. Vollständige Prüfpfade für behördliche Überprüfung."
+            "Description": "Erstellen Sie einen Entwurf zu Budgetabweichungen. Rechnen Sie die Beträge in der Quelldatei nach."
         },
         "Healthcare": {
             "Title": "Gesundheitsdienstleister",
-            "Description": "Administrative Automatisierung und Dokumentationsunterstützung bei Wahrung der Patientenvertraulichkeit. Konform mit medizinischen Datenschutzvorschriften. Sichere Umgebung für sensible Gesundheitsdaten."
+            "Description": "Formulieren Sie eine Verwaltungsanweisung ohne Patientendaten verständlich um. Lassen Sie den Text von der Fachstelle prüfen."
         },
         "Professional": {
             "Title": "Professionelle Dienstleistungen",
-            "Description": "Berater, Buchhalter und Advisors, die vertrauliche Kundeninformationen verarbeiten. Wettbewerbsvorteil durch KI ohne Kompromisse beim Vertrauen. Schweizer Qualität und Diskretion."
+            "Description": "Vergleichen Sie beim Jahresabschluss die vorhandenen Belege mit der Checkliste. Prüfen Sie Lücken vor der Rückfrage beim Kunden."
         }
     },
     "Technical": {
         "Title": "Technische Infrastruktur",
         "Location": {
             "Title": "Schweizer Rechenzentrumsstandort",
-            "Description": "Gehostet in Azure Schweiz Nord (Zürich Region). Alle Verarbeitung, Speicherung und Backups bleiben innerhalb der Schweizer Grenzen. Netzwerkverkehr transitiert nie ausländische Jurisdiktionen."
+            "Description": "Prüfen Sie bei einem Schweizer Betrieb die Standorte von Modell, Speicher und Sicherungskopien sowie angebundene externe Dienste."
         },
         "Security": {
             "Title": "Unternehmenssicherheit",
-            "Description": "Verschlüsselung im Ruhezustand und während der Übertragung mit Schweiz-verwalteten Schlüsseln. Multi-Faktor-Authentifizierung erzwungen. Rollenbasierte Zugriffskontrollen und Session-Management. SOC 2 Type II zertifizierte Infrastruktur."
+            "Description": "Legen Sie Rollen, Anmeldung und Entzug der Zugriffsrechte fest. Testen Sie einen Personalaustritt."
         },
         "Integration": {
             "Title": "Nahtlose Integration",
-            "Description": "API-Zugang für benutzerdefinierte Integrationen mit Ihren internen Systemen. Verbindung zu SharePoint, OneDrive und Azure-Diensten. Webhook-Unterstützung für Workflow-Automatisierung."
+            "Description": "Legen Sie bei SharePoint die erlaubten Bibliotheken fest und testen Sie den Zugriff auf gesperrte Inhalte."
         },
         "Support": {
             "Title": "Lokaler Support",
-            "Description": "Genf-basiertes Support-Team verfügbar auf Französisch, Deutsch und Englisch. Dedizierte Account-Betreuung für Unternehmenskunden. SLA-Garantien mit Schweizer Geschäftszeiten-Abdeckung."
+            "Description": "Klären Sie, wer bei Störungen Protokolle einsehen darf und welche Reaktionszeit vereinbart wird."
         }
     },
     "Comparison": {
-        "Title": "Warum nicht Standard-ChatGPT?",
+        "Title": "Fünf Prüfungen vor dem Start",
         "Items": [
             {
-                "Issue": "Daten verlassen die Schweiz",
-                "Solution": "Alle Verarbeitung in Schweizer Rechenzentren"
+                "Issue": "Unklarer Standort",
+                "Solution": "Verarbeitungsorte dokumentieren"
             },
             {
-                "Issue": "Für Modelltraining verwendet",
-                "Solution": "Null-Aufbewahrungspolitik garantiert"
+                "Issue": "Unklare Weiterverwendung",
+                "Solution": "Regeln zum Modelltraining prüfen"
             },
             {
-                "Issue": "Keine Compliance-Garantien",
-                "Solution": "Schweizer und EU-regulatorische Compliance"
+                "Issue": "Antwort ohne Quelle",
+                "Solution": "Originaldokument prüfen"
             },
             {
-                "Issue": "Verbraucher-Plattform",
-                "Solution": "Unternehmenskontrollen und Audit-Logs"
+                "Issue": "Zu breite Freigabe",
+                "Solution": "Profil ohne Berechtigung testen"
             },
             {
-                "Issue": "Keine SSO-Integration",
-                "Solution": "Microsoft Entra ID und SAML-Unterstützung"
+                "Issue": "Konto nach Austritt aktiv",
+                "Solution": "Sitzungssperre prüfen"
             }
         ]
     },
     "CTA": {
-        "Title": "Erleben Sie KI mit Schweizer Datenschutz",
-        "Description": "Kontaktieren Sie uns, um zu erfahren, wie Unternehmens-KI mit vollständiger Datensouveränität funktioniert.",
+        "Title": "Was möchten Sie testen?",
+        "Description": "Beschreiben Sie die Aufgabe und das gewünschte Ergebnis. Ein fiktives Beispiel genügt für das erste Gespräch.",
         "Demo": "Demo Anfordern",
         "Contact": "Loslegen"
     },
@@ -112,27 +112,27 @@
         "Items": [
             {
                 "Question": "Welche KI-Modelle sind in Swiss GPT verfügbar?",
-                "Answer": "Die Plattform bietet Zugang zu GPT-5, GPT-4.1, o3, Claude, Llama und Mistral, die auf der Azure-Infrastruktur in Switzerland North betrieben werden."
+                "Answer": "houle.ai arbeitet unter anderem mit GPT, Mistral und Llama. Für den Pilotversuch wählen wir Modelle, die in der gewünschten Region verfügbar sind und zu Ihren Unterlagen passen."
             },
             {
                 "Question": "Werden Daten zum Training der KI-Modelle verwendet?",
-                "Answer": "Nein. Eine Zero-Retention-Policy garantiert, dass Ihre Daten niemals für das Modell-Training verwendet werden."
+                "Answer": "Bei einem intern betriebenen Modell ohne externe Verbindungen gehen keine Dokumente an den Anbieter. Bei externen Diensten prüfen wir vor dem Pilotversuch die Trainings- und Aufbewahrungsbedingungen."
             },
             {
                 "Question": "Ist Swiss GPT konform mit dem Schweizer DSG und der DSGVO?",
-                "Answer": "Ja. Alle Gespräche und Dokumente verbleiben in Schweizer Rechenzentren (Azure Switzerland North, Region Zürich), in vollständiger Konformität mit dem Schweizer DSG und der DSGVO."
+                "Answer": "Der Hostingort allein reicht zur Beurteilung nicht aus. Lassen Sie Datenflüsse, Verträge, Zugriffsrechte und Fristen für Ihren Einsatz prüfen."
             },
             {
                 "Question": "Wie authentifizieren sich Unternehmen auf der Swiss GPT-Plattform?",
-                "Answer": "Die Plattform bietet Single Sign-On mit Microsoft Entra ID oder Ihrem bestehenden Identitätsanbieter, mit obligatorischer Multi-Faktor-Authentifizierung."
+                "Answer": "Klären Sie für die Anmeldung über Microsoft Entra ID mit Ihrer IT die zugelassenen Gruppen und Anmelderegeln."
             },
             {
                 "Question": "Was ist der Unterschied zwischen Swiss GPT und dem Standard-ChatGPT?",
-                "Answer": "Bei Swiss GPT findet die gesamte Verarbeitung in Schweizer Rechenzentren statt, Daten werden nie für das Modell-Training genutzt, und Sie erhalten Unternehmenskontrollen, Prüfprotokolle und SSO-Unterstützung."
+                "Answer": "Bei houle.ai testen Sie einen fiktiven Fall mit Ihren Zugriffsregeln und dem gewählten Hosting. Nutzen Sie bereits ChatGPT, können wir Antworten und Prüfaufwand am selben Fall vergleichen."
             },
             {
                 "Question": "Ist Support auf Deutsch aus der Schweiz verfügbar?",
-                "Answer": "Ja, das Support-Team sitzt in Genf und ist auf Französisch, Deutsch und Englisch verfügbar, mit dediziertem Account-Management für Unternehmenskunden."
+                "Answer": "Das Genfer Team bietet Support auf Deutsch, Französisch und Englisch. Die Supportvereinbarung regelt Zeiten und Reaktionsfristen."
             }
         ]
     }
