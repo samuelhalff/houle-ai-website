@@ -72,6 +72,9 @@ function loadBlockedSlugs(root = ROOT) {
   if (fs.existsSync(red)) {
     Object.keys(JSON.parse(fs.readFileSync(red, "utf8"))).forEach((k) => blocked.add(k.slice(k.indexOf("/") + 1)));
   }
+  // Articles figés à la main : le rafraîchissement automatique réécrirait un lien éditorial voulu.
+  const frozen = path.join(root, "src", "data", "articles-no-refresh.json");
+  if (fs.existsSync(frozen)) Object.keys(JSON.parse(fs.readFileSync(frozen, "utf8"))).forEach((s) => blocked.add(s));
   return blocked;
 }
 
@@ -129,6 +132,12 @@ function claimNext({ queueFile = QUEUE_PATH, statusFile = STATUS_PATH, articles,
     }
     log(`Queue empty: auto-filling with ${stale}`);
     state.queue.push(stale);
+  }
+  // Un article figé déjà en file n'est jamais repris.
+  state.queue = state.queue.filter((s) => !blocked.has(s));
+  if (!state.queue.length) {
+    log("Nothing to do: queue holds only frozen or blocked articles.");
+    return { status: "nothing" };
   }
   const slug = state.queue[0];
   const attempt = (state.attempts[slug] || 0) + 1;

@@ -280,3 +280,18 @@ test("push that never succeeds exits non-zero after 3 bounded attempts", () => {
   assert.throws(() => fin(work, { JOB_OK: "true" }, { sleep: () => sleeps++ }), /push failed after 3 attempts/);
   assert.equal(sleeps, 2);
 });
+
+test("articles figés : exclus du choix automatique et retirés de la file", () => {
+  const { loadBlockedSlugs } = require("./refresh-next-article");
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "frozen-"));
+  fs.mkdirSync(path.join(root, "src", "data"), { recursive: true });
+  fs.writeFileSync(path.join(root, "src", "data", "articles-no-refresh.json"), JSON.stringify({ "a-fige": "motif" }));
+  const blocked = loadBlockedSlugs(root);
+  assert.ok(blocked.has("a-fige"));
+  const q = path.join(root, "queue.json");
+  fs.writeFileSync(q, JSON.stringify({ queue: ["a-fige"], attempts: {}, failed: [], done: [] }));
+  const out = claimNext({ queueFile: q, statusFile: path.join(root, "status.json"), articles: [{ slug: "a-fige", date: "2020-01-01" }], blocked, today: TODAY, log: quiet });
+  assert.equal(out.status, "nothing");
+  // le fichier réel fige bien l'article qui porte le lien vers l'étude
+  assert.ok(loadBlockedSlugs().has("allocation-taches-dynamique-teams-planner"));
+});
