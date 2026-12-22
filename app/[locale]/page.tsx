@@ -64,9 +64,9 @@ export default async function HomePage(
       headline:
         "The right AI model for each case.",
       subtext:
-        "An independent AI consulting and integration firm in Geneva. We pick the model that fits each case: Microsoft or OpenAI where it makes sense, Anthropic or Mistral, or open-source models hosted in Switzerland when confidentiality, cost or independence matter.",
+        "In Geneva, we help law firms, accounting firms and businesses use AI in Word and Outlook. We test a task with your team and decide which data the model can process and when to use Swiss hosting.",
       ctaPrimary:
-        "Get in touch",
+        "Discuss a project",
       ctaSecondary:
         "See our AI consulting",
       learnMore:
@@ -86,27 +86,27 @@ export default async function HomePage(
       productsEyebrow:
         "Products",
       productsTitle:
-        "Ready-to-use products",
+        "How teams use AI at work",
       productsDesc:
-        "Add-ins for Outlook and Word, AI agents and a private GPT platform, for teams that already work in Microsoft 365.",
+        "Start with a sample document and decide who checks the result before it leaves the team.",
       card1Label:
         "AI for Outlook",
       card1Title:
-        "Smarter email, instantly",
+        "Request missing documents",
       card1Body:
-        "Summarize threads, draft replies, and flag action items — directly inside Outlook, with your data staying private.",
+        "An accountant summarises an email thread, checks which invoices are missing and reviews the draft request before sending it.",
       card2Label:
         "AI for Word",
       card2Title:
-        "Write faster, say more",
+        "Review a contract clause",
       card2Body:
-        "Generate, improve, and review documents with AI built directly into Word. No copy-paste, no context switching.",
+        "A lawyer asks for a clearer version of a clause, then checks the deadlines and obligations against the original.",
       card3Label:
-        "Swiss GPT",
+        "houle.ai team chat",
       card3Title:
-        "Your private knowledge layer",
+        "Find an internal rule",
       card3Body:
-        "A GPT platform hosted in Switzerland, connected to your data, controlled by your team. Build internal assistants your way.",
+        "Before approving an expense, an employee asks who can sign and checks the cited policy and its effective date.",
       servicesEyebrow:
         "Consulting",
       servicesTitle:
@@ -138,7 +138,7 @@ export default async function HomePage(
       ctaTitle:
         "A use case in mind?",
       ctaBody:
-        "Let's talk about your data, your constraints and the model that fits.",
+        "Tell us which task takes time, how often it comes up and who reviews it. Please leave out client names and documents.",
     },
     fr: {
       eyebrow:
@@ -146,9 +146,9 @@ export default async function HomePage(
       headline:
         "Le bon modèle d'IA pour chaque cas.",
       subtext:
-        "Cabinet indépendant de conseil et d'intégration IA à Genève. Nous choisissons le modèle adapté à chaque cas : Microsoft ou OpenAI quand c'est pertinent, Anthropic ou Mistral, ou des modèles open source hébergés en Suisse quand la confidentialité, le coût ou l'indépendance comptent.",
+        "À Genève, nous aidons les avocats, les fiduciaires et les entreprises à utiliser l’IA dans Word et Outlook. Nous testons une tâche avec votre équipe et précisons quelles données le modèle peut traiter et quand choisir un hébergement en Suisse.",
       ctaPrimary:
-        "Nous contacter",
+        "Parler de mon projet",
       ctaSecondary:
         "Découvrir le conseil IA",
       learnMore:
@@ -168,27 +168,27 @@ export default async function HomePage(
       productsEyebrow:
         "Produits",
       productsTitle:
-        "Des produits prêts à l'emploi",
+        "Trois exemples pour vos équipes",
       productsDesc:
-        "Add-ins pour Outlook et Word, agents IA et plateforme GPT privée, pour les équipes qui travaillent déjà dans Microsoft 365.",
+        "Partez d’un exemple fictif et désignez la personne qui vérifiera le résultat avant de le partager.",
       card1Label:
         "IA pour Outlook",
       card1Title:
-        "Des emails plus intelligents",
+        "Relancer un client",
       card1Body:
-        "Résumez les fils de discussion, rédigez des réponses et identifiez les actions — directement dans Outlook, vos données restent privées.",
+        "Une fiduciaire résume les échanges, vérifie les factures encore manquantes et relit le projet de relance avant envoi.",
       card2Label:
         "IA pour Word",
       card2Title:
-        "Rédigez plus vite, dites plus",
+        "Relire une clause",
       card2Body:
-        "Générez, améliorez et relisez des documents avec une IA intégrée directement dans Word. Sans copier-coller, sans changer d'outil.",
+        "Une avocate demande une formulation plus claire, puis compare les délais et les obligations avec la clause d’origine.",
       card3Label:
-        "Swiss GPT",
+        "Chat interne de houle.ai",
       card3Title:
-        "Votre couche de connaissance privée",
+        "Retrouver une procédure",
       card3Body:
-        "Une plateforme GPT hébergée en Suisse, connectée à vos données, contrôlée par votre équipe. Créez vos assistants internes à votre façon.",
+        "Avant d’engager une dépense, un collaborateur demande qui peut la valider et vérifie la date de la procédure citée.",
       servicesEyebrow:
         "Conseil",
       servicesTitle:
@@ -220,7 +220,7 @@ export default async function HomePage(
       ctaTitle:
         "Un cas d'usage en tête ?",
       ctaBody:
-        "Parlons de vos données, de vos contraintes et du modèle qui convient.",
+        "Indiquez la tâche qui vous prend du temps, sa fréquence et qui la vérifie. Gardez les noms et les pièces de vos clients confidentiels.",
     },
     de: {
       eyebrow:
@@ -228,9 +228,9 @@ export default async function HomePage(
       headline:
         "Das richtige KI-Modell für jeden Fall.",
       subtext:
-        "Unabhängige KI-Beratung und Integration in Genf. Wir wählen das Modell, das zum Fall passt: Microsoft oder OpenAI, wo es sinnvoll ist, Anthropic oder Mistral, oder in der Schweiz gehostete Open-Source-Modelle, wenn Vertraulichkeit, Kosten oder Unabhängigkeit zählen.",
+        "Wir unterstützen Anwaltskanzleien, Treuhandfirmen und Unternehmen in der Schweiz beim Einsatz von KI in Word und Outlook. Unser Genfer Team prüft mit Ihnen an einem Beispiel, welche Daten das Modell verarbeiten darf und wann sich ein Hosting in der Schweiz empfiehlt.",
       ctaPrimary:
-        "Kontakt aufnehmen",
+        "Projekt besprechen",
       ctaSecondary:
         "Zur KI-Beratung",
       learnMore:
@@ -250,27 +250,27 @@ export default async function HomePage(
       productsEyebrow:
         "Produkte",
       productsTitle:
-        "Einsatzbereite Produkte",
+        "Drei Beispiele aus dem Arbeitsalltag",
       productsDesc:
-        "Add-ins für Outlook und Word, KI-Agenten und eine private GPT-Plattform für Teams, die bereits in Microsoft 365 arbeiten.",
+        "Testen Sie mit einem fiktiven Beispiel und legen Sie fest, wer das Ergebnis vor der Weitergabe prüft.",
       card1Label:
         "KI für Outlook",
       card1Title:
-        "Intelligentere E-Mails sofort",
+        "Fehlende Belege anfordern",
       card1Body:
-        "Fassen Sie Threads zusammen, verfassen Sie Antworten und markieren Sie Aktionspunkte — direkt in Outlook, Ihre Daten bleiben privat.",
+        "Eine Treuhänderin lässt den Mailverlauf zusammenfassen, prüft, welche Rechnungen fehlen, und liest die Anfrage vor dem Versand durch.",
       card2Label:
         "KI für Word",
       card2Title:
-        "Schneller schreiben, mehr sagen",
+        "Eine Klausel prüfen",
       card2Body:
-        "Generieren, verbessern und überprüfen Sie Dokumente mit KI direkt in Word. Kein Kopieren, kein Kontextwechsel.",
+        "Ein Anwalt lässt eine Klausel verständlicher formulieren und gleicht Fristen und Pflichten mit dem Original ab.",
       card3Label:
-        "Swiss GPT",
+        "Teamchat von houle.ai",
       card3Title:
-        "Ihre private Wissensebene",
+        "Interne Vorgaben finden",
       card3Body:
-        "Eine in der Schweiz gehostete GPT-Plattform, mit Ihren Daten verbunden, von Ihrem Team kontrolliert.",
+        "Vor einer Bestellung fragt eine Mitarbeiterin, wer sie freigeben darf, und prüft das Datum der angegebenen Richtlinie.",
       servicesEyebrow:
         "Beratung",
       servicesTitle:
@@ -302,7 +302,7 @@ export default async function HomePage(
       ctaTitle:
         "Einen Anwendungsfall im Kopf?",
       ctaBody:
-        "Sprechen wir über Ihre Daten, Ihre Vorgaben und das passende Modell.",
+        "Welche Aufgabe kostet Sie Zeit, wie oft fällt sie an und wer prüft das Ergebnis? Bitte keine Kundennamen oder Dokumente übermitteln.",
     },
     es: {
       eyebrow:
@@ -310,9 +310,9 @@ export default async function HomePage(
       headline:
         "El modelo de IA adecuado para cada caso.",
       subtext:
-        "Consultora independiente de IA e integración en Ginebra. Elegimos el modelo que encaja con cada caso: Microsoft u OpenAI cuando tiene sentido, Anthropic o Mistral, o modelos de código abierto alojados en Suiza cuando importan la confidencialidad, el coste o la independencia.",
+        "Desde Ginebra ayudamos a despachos de abogados, asesorías contables y empresas a usar la IA en Word y Outlook. Probamos una tarea con su equipo y definimos qué datos puede tratar el modelo y cuándo conviene alojarlo en Suiza.",
       ctaPrimary:
-        "Contactarnos",
+        "Consultar un proyecto",
       ctaSecondary:
         "Ver la consultoría de IA",
       learnMore:
@@ -332,27 +332,27 @@ export default async function HomePage(
       productsEyebrow:
         "Productos",
       productsTitle:
-        "Productos listos para usar",
+        "Tres ejemplos para su equipo",
       productsDesc:
-        "Complementos para Outlook y Word, agentes de IA y una plataforma GPT privada, para equipos que ya trabajan en Microsoft 365.",
+        "Pruebe con un ejemplo ficticio y decida quién revisará el resultado antes de compartirlo.",
       card1Label:
         "IA para Outlook",
       card1Title:
-        "Emails más inteligentes",
+        "Pedir documentos pendientes",
       card1Body:
-        "Resume hilos, redacta respuestas e identifica acciones — directamente en Outlook, con tus datos privados.",
+        "Un asesor resume el hilo, comprueba qué facturas faltan y revisa el borrador del mensaje antes de enviarlo.",
       card2Label:
         "IA para Word",
       card2Title:
-        "Escribe más rápido",
+        "Revisar una cláusula",
       card2Body:
-        "Genera, mejora y revisa documentos con IA dentro de Word. Sin copiar y pegar, sin cambiar de herramienta.",
+        "Una abogada pide una redacción más clara y contrasta los plazos y las obligaciones con la cláusula original.",
       card3Label:
-        "Swiss GPT",
+        "Chat interno de houle.ai",
       card3Title:
-        "Tu capa de conocimiento privado",
+        "Buscar un procedimiento",
       card3Body:
-        "Una plataforma GPT alojada en Suiza, conectada a tus datos, controlada por tu equipo.",
+        "Antes de realizar un gasto, un empleado consulta quién puede autorizarlo y verifica la fecha del procedimiento citado.",
       servicesEyebrow:
         "Consultoría",
       servicesTitle:
@@ -384,7 +384,7 @@ export default async function HomePage(
       ctaTitle:
         "¿Tienes un caso de uso en mente?",
       ctaBody:
-        "Hablemos de tus datos, tus restricciones y el modelo que conviene.",
+        "Indique qué tarea lleva tiempo, con qué frecuencia se repite y quién la revisa. Omita nombres y documentos de clientes.",
     },
     pt: {
       eyebrow:
@@ -392,9 +392,9 @@ export default async function HomePage(
       headline:
         "O modelo de IA certo para cada caso.",
       subtext:
-        "Consultoria independente de IA e integração em Genebra. Escolhemos o modelo adequado a cada caso: Microsoft ou OpenAI quando faz sentido, Anthropic ou Mistral, ou modelos de código aberto hospedados na Suíça quando a confidencialidade, o custo ou a independência contam.",
+        "A partir de Genebra, ajudamos escritórios de advocacia, gabinetes de contabilidade e empresas a usar IA no Word e no Outlook. Testamos uma tarefa com a sua equipa e definimos que dados o modelo pode tratar e quando optar por alojamento na Suíça.",
       ctaPrimary:
-        "Entre em contato",
+        "Falar do meu projeto",
       ctaSecondary:
         "Ver a consultoria de IA",
       learnMore:
@@ -414,27 +414,27 @@ export default async function HomePage(
       productsEyebrow:
         "Produtos",
       productsTitle:
-        "Produtos prontos para usar",
+        "Três exemplos para a sua equipa",
       productsDesc:
-        "Suplementos para Outlook e Word, agentes de IA e uma plataforma GPT privada, para equipes que já trabalham no Microsoft 365.",
+        "Comece com um exemplo fictício e defina quem vai rever o resultado antes de o partilhar.",
       card1Label:
         "IA para Outlook",
       card1Title:
-        "Emails mais inteligentes",
+        "Pedir documentos em falta",
       card1Body:
-        "Resuma threads, redija respostas e identifique ações — diretamente no Outlook, com seus dados privados.",
+        "O contabilista resume a troca de mensagens, confirma que faturas faltam e revê o pedido antes de o enviar.",
       card2Label:
         "IA para Word",
       card2Title:
-        "Escreva mais rápido",
+        "Rever uma cláusula",
       card2Body:
-        "Gere, melhore e revise documentos com IA dentro do Word. Sem copiar e colar, sem trocar de ferramenta.",
+        "Uma advogada pede uma redação mais clara e compara os prazos e as obrigações com a cláusula original.",
       card3Label:
-        "Swiss GPT",
+        "Chat interno da houle.ai",
       card3Title:
-        "Sua camada de conhecimento privado",
+        "Consultar um procedimento",
       card3Body:
-        "Uma plataforma GPT hospedada na Suíça, conectada aos seus dados, controlada pela sua equipe.",
+        "Antes de assumir uma despesa, um colaborador pergunta quem a pode aprovar e verifica a data do procedimento citado.",
       servicesEyebrow:
         "Consultoria",
       servicesTitle:
@@ -466,7 +466,7 @@ export default async function HomePage(
       ctaTitle:
         "Tem um caso de uso em mente?",
       ctaBody:
-        "Vamos falar dos seus dados, das suas restrições e do modelo que convém.",
+        "Indique a tarefa que demora mais tempo, a frequência e quem a verifica. Não envie nomes nem documentos de clientes.",
     },
   } as const;
 
