@@ -86,9 +86,9 @@ export default async function HomePage(
       productsEyebrow:
         "Products",
       productsTitle:
-        "How teams use AI at work",
+        "Three examples for your team",
       productsDesc:
-        "Start with a sample document and decide who checks the result before it leaves the team.",
+        "Start with a fictional example and decide who checks the result before it leaves the team.",
       card1Label:
         "AI for Outlook",
       card1Title:
@@ -174,7 +174,7 @@ export default async function HomePage(
       card1Label:
         "IA pour Outlook",
       card1Title:
-        "Relancer un client",
+        "Demander les pièces manquantes",
       card1Body:
         "Une fiduciaire résume les échanges, vérifie les factures encore manquantes et relit le projet de relance avant envoi.",
       card2Label:
@@ -228,7 +228,7 @@ export default async function HomePage(
       headline:
         "Das richtige KI-Modell für jeden Fall.",
       subtext:
-        "Wir unterstützen Anwaltskanzleien, Treuhandfirmen und Unternehmen in der Schweiz beim Einsatz von KI in Word und Outlook. Unser Genfer Team prüft mit Ihnen an einem Beispiel, welche Daten das Modell verarbeiten darf und wann sich ein Hosting in der Schweiz empfiehlt.",
+        "Unser Genfer Team unterstützt Anwaltskanzleien, Treuhandfirmen und Unternehmen beim Einsatz von KI in Word und Outlook. Wir prüfen mit Ihnen an einem Beispiel, welche Daten das Modell verarbeiten darf und wann sich ein Hosting in der Schweiz empfiehlt.",
       ctaPrimary:
         "Projekt besprechen",
       ctaSecondary:
@@ -270,7 +270,7 @@ export default async function HomePage(
       card3Title:
         "Interne Vorgaben finden",
       card3Body:
-        "Vor einer Bestellung fragt eine Mitarbeiterin, wer sie freigeben darf, und prüft das Datum der angegebenen Richtlinie.",
+        "Vor einer Ausgabe fragt eine Mitarbeiterin, wer sie freigeben darf, und prüft das Datum der angegebenen Richtlinie.",
       servicesEyebrow:
         "Beratung",
       servicesTitle:
@@ -392,7 +392,7 @@ export default async function HomePage(
       headline:
         "O modelo de IA certo para cada caso.",
       subtext:
-        "A partir de Genebra, ajudamos escritórios de advocacia, gabinetes de contabilidade e empresas a usar IA no Word e no Outlook. Testamos uma tarefa com a sua equipa e definimos que dados o modelo pode tratar e quando optar por alojamento na Suíça.",
+        "A partir de Genebra, ajudamos sociedades de advogados, gabinetes de contabilidade e empresas a usar IA no Word e no Outlook. Testamos uma tarefa com a sua equipa e definimos que dados o modelo pode tratar e quando optar por alojamento na Suíça.",
       ctaPrimary:
         "Falar do meu projeto",
       ctaSecondary:
