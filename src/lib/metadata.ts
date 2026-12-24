@@ -1,3 +1,4 @@
+import { SITE_LOGO, siteLogoImageObject } from "./site-logo";
 import { Metadata } from "next";
 import { ogImageFor } from "./public-pages";
 import { Locale, locales } from "./i18n";
@@ -377,13 +378,8 @@ export function generateOrganizationStructuredData() {
     url: siteUrl,
     foundingDate: "2024-01-01",
     slogan: "The right AI model for each case, hosted in Switzerland when it matters",
-    logo: {
-      "@type": "ImageObject",
-      url: `${siteUrl}/assets/logo.svg`,
-      width: "512",
-      height: "512",
-    },
-    image: `${siteUrl}/assets/logo.svg`,
+    logo: siteLogoImageObject(),
+    image: SITE_LOGO.url,
     contactPoint: {
       "@type": "ContactPoint",
       contactType: "customer service",

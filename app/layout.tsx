@@ -1,4 +1,5 @@
 // app/layout.tsx
+import { SITE_LOGO } from "@/src/lib/site-logo";
 import { Providers } from "@/src/components/providers";
 import { Metadata, Viewport } from "next";
 import {
@@ -127,7 +128,7 @@ export default async function RootLayout({
     description:
       "houle is an independent Geneva AI consulting and integration firm that chooses the right model for each use case, including models hosted in Switzerland when professional secrecy or data requirements call for it.",
     url: "https://houle.ai",
-    logo: "https://houle.ai/assets/logo.svg",
+    logo: SITE_LOGO.url,
     image: "https://houle.ai/assets/og/og-en.webp",
     email: "contact@houle.ai",
     address: {

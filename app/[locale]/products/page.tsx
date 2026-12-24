@@ -8,6 +8,7 @@ import StructuredData from "@/src/components/seo/StructuredData";
 import { buildBreadcrumbList } from "@/src/lib/structuredData";
 import PageHero from "@/src/components/site/page-hero";
 import Reveal from "@/src/components/motion/reveal";
+import { PRODUCTS } from "@/src/lib/catalogue";
 
 export const revalidate = false;
 
@@ -57,7 +58,9 @@ export default async function ProductsPage(props: { params: Promise<{ locale: st
     : locale === "pt" ? "Saiba mais"
     : "Learn more";
 
-  const products = [
+  // Card copy for the products that have one; the list itself, its order and
+  // the names come from the catalogue (src/lib/catalogue.ts).
+  const cards = [
     {
       href: `${localePrefix}/products/word-addin/`,
       eyebrow: "Word",
@@ -134,6 +137,18 @@ export default async function ProductsPage(props: { params: Promise<{ locale: st
         : "We build your site, then you change it yourself by texting ChatGPT or Claude from your phone. Every change is checked before it goes live.",
     },
   ];
+
+  const l = locale as Locale;
+  const products = PRODUCTS.map((entry) => {
+    const href = `${localePrefix}${entry.path}`;
+    const card = cards.find((c) => c.href === href);
+    return {
+      href,
+      eyebrow: card?.eyebrow ?? entry.title[l],
+      title: entry.title[l],
+      description: card?.description ?? entry.description[l],
+    };
+  });
 
   const breadcrumbJsonLd = buildBreadcrumbList([
     { name: pageTitle, item: `${baseUrl}${localePrefix}/products/` },

@@ -30,6 +30,7 @@ houle does not claim certifications or turnkey compliance. Hosting in Switzerlan
 - [Swiss GPT](https://houle.ai/en/products/swiss-gpt/)
 - [AI for Outlook](https://houle.ai/en/products/outlook-addin/)
 - [AI for Word](https://houle.ai/en/products/word-addin/)
+- [Chat-managed website](https://houle.ai/en/products/chat-website/): we build the site, then you change it by writing to ChatGPT or Claude; every change is checked before it goes live.
 - [Solutions by use case](https://houle.ai/en/solutions/)
 
 ## Cornerstone articles

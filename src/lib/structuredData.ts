@@ -4,6 +4,8 @@
  * All functions return POJOs ready to be stringified.
  */
 
+import { SITE_LOGO, siteLogoImageObject } from "./site-logo";
+
 export interface FAQEntry {
   question: string;
   answer: string;
@@ -285,13 +287,8 @@ export function buildOrganizationSchema() {
     taxID: "CHE-107.892.984",
     alternateName: ["Houle", "houle"],
     url: "https://houle.ai",
-    logo: {
-      "@type": "ImageObject",
-      url: "https://houle.ai/assets/logo.svg",
-      width: "512",
-      height: "512",
-    },
-    image: "https://houle.ai/assets/logo.svg",
+    logo: siteLogoImageObject(),
+    image: SITE_LOGO.url,
     email: "contact@houle.ai",
     description:
       "houle is an independent Geneva AI consulting and integration firm that chooses the right model for each use case, including models hosted in Switzerland when professional secrecy or data requirements call for it.",

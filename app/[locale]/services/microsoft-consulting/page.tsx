@@ -1,3 +1,4 @@
+import { SITE_LOGO } from "@/src/lib/site-logo";
 import { Metadata } from "next";
 import Link from "next/link";
 import TrackedLink from "@/src/components/ui/tracked-link";
@@ -90,7 +91,7 @@ const MicrosoftConsultingPage = async (props: { params: Promise<{ locale: string
     serviceType: "Consulting",
     url: `${baseUrl}/${params.locale}${localizePath("/services/microsoft-consulting/", params.locale as Locale)}/`,
     areaServed: ["Geneva", "Lausanne", "Zürich", "Switzerland"],
-    provider: { name: "houle.ai", url: baseUrl, logo: `${baseUrl}/assets/logo.svg` },
+    provider: { name: "houle.ai", url: baseUrl, logo: SITE_LOGO.url },
   });
 
   return (

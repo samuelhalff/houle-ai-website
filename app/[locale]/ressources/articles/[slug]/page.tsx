@@ -1,3 +1,4 @@
+import { siteLogoImageObject } from "@/src/lib/site-logo";
 import { notFound } from "next/navigation";
 import ReactMarkdown from "react-markdown";
 import type { Components } from "react-markdown";
@@ -135,12 +136,7 @@ export default async function ArticlePage(props: Params) {
       "@type": "Organization",
       "@id": `${baseUrl}/#organization`,
       name: "houle",
-      logo: {
-        "@type": "ImageObject",
-        url: `${baseUrl}/favicon.png`,
-        width: 512,
-        height: 512,
-      },
+      logo: siteLogoImageObject(),
       url: baseUrl,
     },
     ...(article.updated ? { dateModified: article.updated } : {}),

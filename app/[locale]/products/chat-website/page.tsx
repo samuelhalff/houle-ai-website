@@ -1,3 +1,4 @@
+import { SITE_LOGO } from "@/src/lib/site-logo";
 import { Metadata } from "next";
 import Link from "next/link";
 import { getTranslations, type Locale } from "@/src/lib/i18n";
@@ -74,7 +75,7 @@ const ChatWebsitePage = async (props: { params: Promise<{ locale: string }> }) =
       serviceType: "Website design and hosting",
       url: pageUrl,
       areaServed: ["Geneva", "Lausanne", "Switzerland"],
-      provider: { name: "houle.ai", url: baseUrl, logo: `${baseUrl}/assets/logo.svg` },
+      provider: { name: "houle.ai", url: baseUrl, logo: SITE_LOGO.url },
     }),
     offers: TIERS.map((tier) => ({
       "@type": "Offer",
