@@ -11,6 +11,7 @@
  * - structured data parses, logos and images it declares exist, and a PNG
  *   logo has the width/height it declares;
  * - the visible FAQ equals its FAQPage JSON-LD, at most one per page
+ * - no aggregateRating or review in any JSON-LD (no rating default)
  *   (scripts/lib/faq-html.mjs);
  * - the products hub and the menus/footer list every catalogue entry
  *   (src/lib/catalogue.ts).
@@ -180,6 +181,8 @@ async function main() {
         continue;
       }
       walkJson(data, (node) => {
+        // No verified reviews exist: a rating in JSON-LD would be invented.
+        if (node.aggregateRating || node.review) problem(url, "rating or review in JSON-LD");
         for (const key of ["logo", "image"]) {
           const value = node[key];
           const list = Array.isArray(value) ? value : [value];

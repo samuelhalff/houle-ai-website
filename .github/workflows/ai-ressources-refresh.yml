@@ -102,6 +102,7 @@ jobs:
           set -o pipefail
           {
             node scripts/validate-refreshed-article.js --slug="$REFRESH_SLUG" &&
+            node scripts/check-seo-scaffolding.js &&
             node scripts/validate-article-translations.js &&
             npm run lint:links
           } 2>&1 | tee .refresh-validate.log
