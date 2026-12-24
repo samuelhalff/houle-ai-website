@@ -9,13 +9,12 @@ import {
   buildBreadcrumbList,
   buildServiceSchema,
   buildOrganizationSchema,
-  buildFAQPage,
 } from "@/src/lib/structuredData";
 import PageHero from "@/src/components/site/page-hero";
 import SectionHeading from "@/src/components/site/section-heading";
 import Reveal from "@/src/components/motion/reveal";
 import { Button } from "@/src/components/ui/button";
-import FAQ from "@/src/components/FAQ";
+import PageFaq from "@/src/components/seo/PageFaq";
 
 export const runtime = "nodejs";
 export const revalidate = false;
@@ -110,9 +109,6 @@ const SolutionPage = async (props: {
     provider: { name: "houle.ai", url: baseUrl },
   });
 
-  const faqJsonLd = buildFAQPage(
-    solution.faq.map((f) => ({ question: f.q, answer: f.a })),
-  );
 
   return (
     <div>
@@ -121,7 +117,6 @@ const SolutionPage = async (props: {
         data={[
           breadcrumbJsonLd,
           serviceJsonLd,
-          faqJsonLd,
           buildOrganizationSchema(),
         ]}
       />
@@ -235,10 +230,9 @@ const SolutionPage = async (props: {
       </section>
 
       {/* FAQ */}
-      <FAQ
+      <PageFaq
+        nonce={nonce}
         title={labels.faqTitle}
-        lastUpdated={labels.lastUpdated}
-        lastUpdatedDate={labels.lastUpdatedDate}
         items={solution.faq.map((f) => ({ question: f.q, answer: f.a }))}
       />
 
@@ -280,8 +274,6 @@ function uiLabels(locale: Locale) {
         benefits: "Bénéfices",
         benefitsTitle: "Pourquoi les entreprises suisses l'adoptent",
         faqTitle: "Questions fréquentes",
-        lastUpdated: "Dernière mise à jour :",
-        lastUpdatedDate: "juillet 2026",
       };
     case "de":
       return {
@@ -295,8 +287,6 @@ function uiLabels(locale: Locale) {
         benefits: "Vorteile",
         benefitsTitle: "Warum Schweizer Unternehmen darauf setzen",
         faqTitle: "Häufig gestellte Fragen",
-        lastUpdated: "Zuletzt aktualisiert:",
-        lastUpdatedDate: "Juli 2026",
       };
     case "es":
       return {
@@ -310,8 +300,6 @@ function uiLabels(locale: Locale) {
         benefits: "Beneficios",
         benefitsTitle: "Por qué las empresas suizas lo adoptan",
         faqTitle: "Preguntas frecuentes",
-        lastUpdated: "Última actualización:",
-        lastUpdatedDate: "julio de 2026",
       };
     case "pt":
       return {
@@ -325,8 +313,6 @@ function uiLabels(locale: Locale) {
         benefits: "Benefícios",
         benefitsTitle: "Por que as empresas suíças adotam",
         faqTitle: "Perguntas frequentes",
-        lastUpdated: "Última atualização:",
-        lastUpdatedDate: "julho de 2026",
       };
     default:
       return {
@@ -340,8 +326,6 @@ function uiLabels(locale: Locale) {
         benefits: "Benefits",
         benefitsTitle: "Why Swiss businesses adopt it",
         faqTitle: "Frequently Asked Questions",
-        lastUpdated: "Last updated:",
-        lastUpdatedDate: "July 2026",
       };
   }
 }

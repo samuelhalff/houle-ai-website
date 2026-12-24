@@ -1,7 +1,7 @@
 import Link from "next/link";
 import TrackedLink from "@/src/components/ui/tracked-link";
 import StickyMobileCta from "@/src/components/StickyMobileCta";
-import FAQ from "@/src/components/FAQ";
+import PageFaq from "@/src/components/seo/PageFaq";
 import { getTranslations, type Locale } from "@/src/lib/i18n";
 import { getPageMetadata } from "@/src/lib/metadata";
 import { Metadata } from "next";
@@ -37,26 +37,6 @@ export default async function HomePage(
       question: faqT(`Question${i}`) as string,
       answer: faqT(`Answer${i}`) as string,
     }));
-  const faqLastUpdatedDate = new Intl.DateTimeFormat(locale, {
-    day: "2-digit",
-    month: "2-digit",
-    year: "numeric",
-    timeZone: "UTC",
-  }).format(new Date());
-
-  const faqJsonLd =
-    faqItems.length > 0
-      ? {
-          "@context": "https://schema.org",
-          "@type": "FAQPage",
-          mainEntity: faqItems.map((item) => ({
-            "@type": "Question",
-            name: item.question,
-            acceptedAnswer: { "@type": "Answer", text: item.answer },
-          })),
-        }
-      : null;
-
   const copy = {
     en: {
       eyebrow:
@@ -478,14 +458,6 @@ export default async function HomePage(
 
   return (
     <div className="w-full">
-      {faqJsonLd && (
-        <script
-          type="application/ld+json"
-          nonce={nonce}
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
-        />
-      )}
-
       {/* ── Hero ─────────────────────────────────────────────────────── */}
       <section className="abstract-background relative w-full bg-background px-5 pb-16 pt-6 sm:px-8 sm:pb-20 sm:pt-18 lg:pt-24">
         <div className="mx-auto w-full max-w-[1200px]">
@@ -748,19 +720,13 @@ export default async function HomePage(
       </section>
 
       {/* ── FAQ ──────────────────────────────────────────────────────── */}
-      {faqItems.length > 0 && (
-        <section className="px-5 pb-20 sm:px-8">
-          <div className="mx-auto w-full max-w-[1200px]">
-            <FAQ
-              title={faqT("Title") as string}
-              subtitle={faqT("Subtitle") as string}
-              lastUpdated={faqT("LastUpdated") as string}
-              lastUpdatedDate={faqLastUpdatedDate}
-              items={faqItems}
-            />
-          </div>
-        </section>
-      )}
+      <PageFaq
+        nonce={nonce}
+        columns
+        title={faqT("Title") as string}
+        subtitle={faqT("Subtitle") as string}
+        items={faqItems}
+      />
     </div>
   );
 }

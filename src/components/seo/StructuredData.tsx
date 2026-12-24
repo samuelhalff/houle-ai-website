@@ -18,8 +18,9 @@ const StructuredData: React.FC<StructuredDataProps> = ({ data, nonce }) => {
           key={i}
           type="application/ld+json"
           nonce={nonce}
-          // We intentionally stringify here (object is plain JSON)
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(obj) }}
+          // Plain JSON; "<" escaped so a text containing "</script>" cannot
+          // close the element (same value once parsed).
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(obj).replace(/</g, "\\u003c") }}
         />
       ))}
     </>

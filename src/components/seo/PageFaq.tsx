@@ -21,32 +21,66 @@ export function faqEntries(items: unknown): FAQEntry[] {
     .filter((e) => e.question && e.answer);
 }
 
+/** Visible open/closed marker (CSS only, works without JavaScript). */
+function Marker() {
+  return (
+    <span
+      aria-hidden="true"
+      className="mt-0.5 inline-flex size-6 flex-none items-center justify-center rounded-full border border-foreground/30 text-foreground transition-transform group-open:rotate-45"
+    >
+      <svg viewBox="0 0 16 16" className="size-3.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+        <path d="M3 8h10M8 3v10" />
+      </svg>
+    </span>
+  );
+}
+
+/**
+ * The only FAQ implementation of the site (home, solutions, products,
+ * services, contact, resources, articles): native <details>/<summary>, so
+ * every answer is in the server HTML and opens without JavaScript, and one
+ * FAQPage JSON-LD built from the same entries. Opens are tracked by
+ * EngagementTracker through `data-faq`. Guard: src/components/seo/PageFaq.test.tsx
+ * and scripts/check-built-site.mjs (built HTML).
+ */
 export default function PageFaq({
   title,
+  subtitle,
   items,
   nonce,
   className = "",
   compact = false,
+  columns = false,
 }: {
   title: string;
+  subtitle?: string;
   items: FAQEntry[];
   nonce?: string;
   className?: string;
   /** Article layout: narrower, no tinted band. */
   compact?: boolean;
+  /** Long lists (home): two columns from md up. */
+  columns?: boolean;
 }) {
   if (!items.length) return null;
   const list = (
-    <div className="space-y-3">
+    <div className={columns ? "gap-4 md:columns-2 [&>details]:mb-4 [&>details]:break-inside-avoid" : "space-y-3"}>
       {items.map((entry) => (
         <details data-faq key={entry.question} className="group rounded-2xl border bg-background p-5 shadow-sm">
-          <summary className="cursor-pointer list-none">
-            <h3 className="inline text-base font-semibold text-foreground">{entry.question}</h3>
+          <summary className="flex cursor-pointer list-none items-start justify-between gap-4 [&::-webkit-details-marker]:hidden">
+            <h3 className="text-base font-semibold text-foreground">{entry.question}</h3>
+            <Marker />
           </summary>
           <p className="mt-3 text-sm leading-7 text-muted-foreground">{entry.answer}</p>
         </details>
       ))}
     </div>
+  );
+  const heading = (cls: string) => (
+    <>
+      <h2 className={cls}>{title}</h2>
+      {subtitle ? <p className="-mt-4 mb-8 text-center text-base text-muted-foreground">{subtitle}</p> : null}
+    </>
   );
   return (
     <>
@@ -58,10 +92,8 @@ export default function PageFaq({
         </section>
       ) : (
         <section id="faq" className={`bg-surface-tint/40 px-5 py-16 sm:px-8 ${className}`}>
-          <div className="mx-auto max-w-[860px]">
-            <h2 className="mb-8 text-center text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
-              {title}
-            </h2>
+          <div className={`mx-auto ${columns ? "max-w-[1200px]" : "max-w-[860px]"}`}>
+            {heading("mb-8 text-center text-2xl font-semibold tracking-tight text-foreground sm:text-3xl")}
             {list}
           </div>
         </section>
