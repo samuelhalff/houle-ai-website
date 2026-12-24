@@ -49,6 +49,8 @@ const FIELD_CLASS = "border-muted-foreground/70 dark:border-muted-foreground/60"
 const CONTACT_EMAIL = "contact@houle.ai";
 
 interface ContactFormProps {
+  /** Locale resolved by the contact page (the root <html lang> can lag after client navigation). */
+  locale: string;
   showTitle?: boolean;
   showSubtitle?: boolean;
   strings: {
@@ -102,6 +104,7 @@ interface ContactFormProps {
 }
 
 const ContactForm: FC<ContactFormProps> = ({
+  locale,
   showTitle = true,
   showSubtitle = true,
   strings,
@@ -152,11 +155,11 @@ const ContactForm: FC<ContactFormProps> = ({
   // read after hydration, shown as an editable field, sent with the message.
   const [intent, setIntent] = React.useState<ReturnType<typeof intentContext>>(null);
   React.useEffect(() => {
-    const found = intentContext(document.documentElement.lang || "fr", window.location.search);
+    const found = intentContext(locale, window.location.search);
     if (!found) return;
     setIntent(found);
     form.setValue("context", found.value);
-  }, [form]);
+  }, [form, locale]);
 
   const onSubmit = async (data: FormValues) => {
     if (sending) return;

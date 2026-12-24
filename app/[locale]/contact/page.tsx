@@ -455,6 +455,7 @@ export default async function ContactPage(
           </p>
         </div>
         <ContactForm
+          locale={locale}
           showTitle={false}
           showSubtitle={false}
           strings={strings}

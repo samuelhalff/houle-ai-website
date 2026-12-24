@@ -272,3 +272,11 @@ test("the form uses the guarded submitter, one result region and waits for hydra
   assert.doesNotMatch(src, /from "sonner"|toast\./, "second notification region");
   assert.doesNotMatch(src, /form\.reset\([^)]*\);\s*\n\s*setStatus\("error"\)/);
 });
+
+test("the subject's language comes from the contact page's locale, not from <html lang>", () => {
+  const form = fs.readFileSync(path.join(process.cwd(), "src/components/ui/contact-form.tsx"), "utf8");
+  assert.doesNotMatch(form, /documentElement\.lang/, "the root layout's lang can lag after client navigation");
+  assert.match(form, /intentContext\(locale, window\.location\.search\)/);
+  const page = fs.readFileSync(path.join(process.cwd(), "app/[locale]/contact/page.tsx"), "utf8");
+  assert.match(page, /<ContactForm\s+locale=\{locale\}/);
+});
