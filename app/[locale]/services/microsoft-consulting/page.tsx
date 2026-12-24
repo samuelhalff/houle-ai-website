@@ -266,7 +266,7 @@ const MicrosoftConsultingPage = async (props: { params: Promise<{ locale: string
                         </svg>
                       </span>
                       <div>
-                        <h4 className="font-semibold text-foreground">{item.Title}</h4>
+                        <h3 className="font-semibold text-foreground">{item.Title}</h3>
                         <p className="mt-1 text-sm leading-6 text-muted-foreground">{item.Desc}</p>
                       </div>
                     </div>

@@ -10,6 +10,9 @@
   "By": "By",
   "Published": "Published on",
   "LastUpdated": "Updated on",
+  "References": "Sources",
+  "TableRegion": "Table, scrolls horizontally",
+  "CodeRegion": "Code example",
   "Articles": [
     {
       "slug": "gouvernance-donnees-m365-ia-privee-strategies-entreprise",

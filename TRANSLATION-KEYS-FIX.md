@@ -301,6 +301,18 @@ Top-level key `LastUpdated` in `src/translations/<locale>/ressources.json`, used
 | es | Actualizado el |
 | pt | Atualizado em |
 
+### Article references heading and scrollable regions (`References`, `TableRegion`, `CodeRegion` keys)
+
+Top-level keys in `src/translations/<locale>/ressources.json`, used by `app/[locale]/ressources/articles/[slug]/page.tsx`. `References` is the H2 above the source list (the heading rendered empty before, axe "empty-heading"). `TableRegion` and `CodeRegion` name the keyboard-focusable scroll regions that `src/lib/markdownA11y.js` puts around Markdown tables and code blocks.
+
+| Locale | References | TableRegion | CodeRegion |
+|--------|------------|-------------|------------|
+| en | Sources | Table, scrolls horizontally | Code example |
+| fr | Sources | Tableau, défilement horizontal | Exemple de code |
+| de | Quellen | Tabelle, horizontal scrollbar | Codebeispiel |
+| es | Fuentes | Tabla con desplazamiento horizontal | Ejemplo de código |
+| pt | Fontes | Tabela com rolagem horizontal | Exemplo de código |
+
 ### Page FAQ (`Faq` key) and article FAQ (`faq` field)
 
 `Faq` in `src/translations/<locale>/{ai-agents,word-addin,outlook-addin,swiss-gpt,ai-consulting,microsoft-consulting,contact}.json`, shape `{ "Title": "...", "Items": [ { "Question": "...", "Answer": "..." } ] }` (3 to 6 items). Rendered by `src/components/seo/PageFaq.tsx`, which outputs the visible block (H2 title, H3 questions) and the FAQPage JSON-LD from the same strings.

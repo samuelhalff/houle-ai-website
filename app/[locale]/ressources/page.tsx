@@ -209,7 +209,7 @@ export default async function RessourcesPage(
         </div>
       </div>
 
-      <main className="mx-auto max-w-[1200px] px-5 sm:px-8 pb-10">
+      <div className="mx-auto max-w-[1200px] px-5 pt-16 pb-10 sm:px-8">
 
       <section id="articles" className="mb-20 mt-16">
         <div className="flex items-center gap-4 mb-8">
@@ -285,7 +285,7 @@ export default async function RessourcesPage(
           (tRessources("Contact.ButtonText") as string) || "Contact Our Team"
         }
       />
-      </main>
+      </div>
     </div>
   );
 }

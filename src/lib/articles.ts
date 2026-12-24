@@ -49,6 +49,8 @@ export type RessourcesDictionary = {
   Minutes?: string;
   Words?: string;
   References?: string;
+  TableRegion?: string;
+  CodeRegion?: string;
   FAQ?: {
     Title?: string;
     Items?: Array<{ q: string; a: string }>;
