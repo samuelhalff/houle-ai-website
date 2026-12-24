@@ -50,11 +50,12 @@ export default function StickyMobileCta({
         show ? "opacity-100" : "pointer-events-none invisible opacity-0"
       }`}
     >
-      <TrackedLink cta={cta} href={href} prefetch={false} tabIndex={show ? 0 : -1}>
-        <Button size="lg" variant="brand" className="w-full rounded-full text-base shadow-lg">
+      {/* One interactive element: the tracked link styled as a button (as ContactCta). */}
+      <Button asChild size="lg" variant="brand" className="w-full rounded-full text-base shadow-lg">
+        <TrackedLink cta={cta} href={href} prefetch={false} tabIndex={show ? 0 : -1}>
           <span>{label}</span>
-        </Button>
-      </TrackedLink>
+        </TrackedLink>
+      </Button>
     </div>
   );
 }

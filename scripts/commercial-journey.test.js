@@ -29,13 +29,39 @@ const OFFER_PAGES = {
 };
 const ALL_PAGES = [...Object.keys(OFFER_PAGES), "app/[locale]/page.tsx", "app/[locale]/products/page.tsx", "app/[locale]/services/page.tsx"];
 const ctaTags = (src) => [...src.matchAll(/<ContactCta\b([^>]*)>/g)].map((m) => m[1]);
+const NESTED_BUTTON = /<(Link|TrackedLink|a)\b[^>]*>\s*(\{\/\*[\s\S]*?\*\/\}\s*)?<Button\b/;
+
+/** Local components a page renders (@/src/components/...), followed one level deep. */
+function importedComponents(file) {
+  const out = [];
+  for (const m of read(file).matchAll(/from\s+["']@\/(src\/components\/[^"']+)["']/g)) {
+    for (const ext of [".tsx", ".ts", "/index.tsx", "/index.ts"]) {
+      const candidate = m[1] + ext;
+      if (fs.existsSync(path.join(ROOT, candidate))) {
+        out.push(candidate);
+        break;
+      }
+    }
+  }
+  return out;
+}
 
 describe("contact actions", () => {
   for (const file of ALL_PAGES) {
     it(`${file}: no <button> inside a link, no raw contact link`, () => {
       const src = read(file);
-      assert.doesNotMatch(src, /<(Link|TrackedLink|a)\b[^>]*>\s*<Button\b/, "a <Button> nested in a link creates two interactive elements");
+      assert.doesNotMatch(src, NESTED_BUTTON, "a <Button> nested in a link creates two interactive elements");
       assert.doesNotMatch(src, /href=\{?[`"][^`"]*\/contact\//, "contact links go through ContactCta");
+    });
+  }
+
+  const components = [...new Set(ALL_PAGES.flatMap(importedComponents))];
+  it("the pages' own components are followed (sticky mobile CTA included)", () => {
+    assert.ok(components.includes("src/components/StickyMobileCta.tsx"), components.join(", "));
+  });
+  for (const file of components) {
+    it(`${file}: no <button> inside a link`, () => {
+      assert.doesNotMatch(read(file), NESTED_BUTTON, "a <Button> nested in a link creates two interactive elements");
     });
   }
 
