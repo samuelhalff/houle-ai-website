@@ -24,7 +24,11 @@ module.exports = {
         input: "oklch(var(--input) / <alpha-value>)",
         ring: "oklch(var(--ring) / <alpha-value>)",
         background: "oklch(var(--background) / <alpha-value>)",
-        foreground: "oklch(var(--foreground) / <alpha-value>)",
+        foreground: {
+          DEFAULT: "oklch(var(--foreground) / <alpha-value>)",
+          secondary: "oklch(var(--foreground-secondary) / <alpha-value>)",
+        },
+        field: "oklch(var(--field-border) / <alpha-value>)",
         primary: {
           DEFAULT: "oklch(var(--primary) / <alpha-value>)",
           foreground: "oklch(var(--primary-foreground) / <alpha-value>)",
@@ -63,6 +67,7 @@ module.exports = {
         brand: {
           DEFAULT: "oklch(var(--brand) / <alpha-value>)",
           hover: "oklch(var(--brand-hover) / <alpha-value>)",
+          foreground: "oklch(var(--brand-foreground) / <alpha-value>)",
           soft: "oklch(var(--brand-soft) / <alpha-value>)",
           onDark: "oklch(var(--brand-on-dark) / <alpha-value>)",
         },

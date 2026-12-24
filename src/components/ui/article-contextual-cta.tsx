@@ -35,13 +35,13 @@ const ArticleContextualCTA = ({
 
   return (
     <aside className="not-prose my-12 rounded-2xl border border-border bg-muted/40 px-6 py-8 text-center sm:px-10 sm:py-10">
-      <p className="text-xs font-medium uppercase tracking-wide text-foreground/60">
+      <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
         houle.ai
       </p>
       <h2 className="mt-2 text-xl font-semibold tracking-tight text-foreground sm:text-2xl">
         {title}
       </h2>
-      <p className="mx-auto mt-3 max-w-2xl text-sm leading-7 text-foreground/70">
+      <p className="mx-auto mt-3 max-w-2xl text-sm leading-7 text-foreground-secondary">
         {description}
       </p>
       <div className="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row">

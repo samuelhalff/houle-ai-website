@@ -243,7 +243,7 @@ export default function CookieConsent({ locale = "fr", labels }: Props) {
                 <button
                   type="button"
                   onClick={accept}
-                  className="inline-flex flex-1 items-center justify-center rounded-md bg-primary px-3 py-1.5 text-sm text-primary-foreground hover:opacity-90 sm:flex-none sm:py-2"
+                  className="inline-flex flex-1 items-center justify-center rounded-md bg-primary px-3 py-1.5 text-sm text-primary-foreground hover:bg-primary/90 sm:flex-none sm:py-2"
                 >
                   {fullLabel}
                 </button>

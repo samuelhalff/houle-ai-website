@@ -104,7 +104,7 @@ export default function Breadcrumbs({
               className="flex items-center gap-1 min-w-0 max-w-[12rem]"
             >
               {(showRoot || i > 0) && (
-                <span className="select-none text-muted-foreground/60">/</span>
+                <span className="select-none text-muted-foreground">/</span>
               )}
               {i === crumbs.length - 1 ? (
                 <span

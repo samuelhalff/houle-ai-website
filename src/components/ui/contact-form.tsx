@@ -352,7 +352,7 @@ const ContactForm: FC<ContactFormProps> = ({
                               <select
                                 {...field}
                                 disabled={sending}
-                                className={`border-color-primary dark:bg-input/30 border-input border-opacity-20 dark:border-opacity-20 flex h-9 w-full appearance-none rounded-md border bg-transparent px-3 py-1 pr-9 text-base shadow-xs outline-none transition-[color,box-shadow] focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50 md:text-sm ${field.value ? "" : "text-muted-foreground"}`}
+                                className={`border-color-primary dark:bg-input/30 border-field flex h-9 w-full appearance-none rounded-md border bg-transparent px-3 py-1 pr-9 text-base shadow-xs outline-none transition-[color,box-shadow] focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50 md:text-sm ${field.value ? "" : "text-muted-foreground"}`}
                               >
                                 <option value="">{strings.foundVia!.placeholder}</option>
                                 {strings.foundVia!.options.map((option) => (

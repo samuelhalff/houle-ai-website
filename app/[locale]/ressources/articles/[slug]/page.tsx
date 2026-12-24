@@ -200,7 +200,7 @@ export default async function ArticlePage(props: Params) {
         {article.title}
       </h1>
       {/* Feature image intentionally not displayed to keep layout compact */}
-      <p className="text-lg mb-8 leading-8 text-foreground/75">{article.description}</p>
+      <p className="text-lg mb-8 leading-8 text-foreground-secondary">{article.description}</p>
 
       <div className="text-sm mb-6 space-y-1 text-muted-foreground border-b border-border pb-6">
         <p>

@@ -139,7 +139,7 @@ const MicrosoftConsultingPage = async (props: { params: Promise<{ locale: string
         {/* Introduction */}
         <Reveal>
           <section className="mb-16 max-w-4xl">
-            <p className="text-lg leading-8 text-foreground/80">
+            <p className="text-lg leading-8 text-foreground-secondary">
               {tService("Presentation.Intro") as string}
             </p>
           </section>
@@ -152,7 +152,7 @@ const MicrosoftConsultingPage = async (props: { params: Promise<{ locale: string
               <h2 className="text-2xl font-semibold tracking-tight text-foreground">
                 {tService("Presentation.Why.Title") as string}
               </h2>
-              <p className="mt-3 text-sm leading-7 text-foreground/75">
+              <p className="mt-3 text-sm leading-7 text-foreground-secondary">
                 {tService("Presentation.Why.Text") as string}
               </p>
             </div>
@@ -177,7 +177,7 @@ const MicrosoftConsultingPage = async (props: { params: Promise<{ locale: string
             <h2 className="text-2xl font-semibold tracking-tight text-foreground mb-4">
               {tService("Presentation.Integration.Title") as string}
             </h2>
-            <p className="max-w-3xl text-sm leading-7 text-foreground/75">
+            <p className="max-w-3xl text-sm leading-7 text-foreground-secondary">
               {tService("Presentation.Integration.Text") as string}
             </p>
           </section>
@@ -189,7 +189,7 @@ const MicrosoftConsultingPage = async (props: { params: Promise<{ locale: string
             <h2 className="text-2xl font-semibold tracking-tight text-foreground mb-4">
               {tService("Presentation.Training.Title") as string}
             </h2>
-            <p className="max-w-3xl text-sm leading-7 text-foreground/75">
+            <p className="max-w-3xl text-sm leading-7 text-foreground-secondary">
               {tService("Presentation.Training.Text") as string}
             </p>
           </section>
@@ -202,7 +202,7 @@ const MicrosoftConsultingPage = async (props: { params: Promise<{ locale: string
               <h2 className="mb-4 text-2xl font-semibold tracking-tight text-foreground">
                 {tService("Presentation.Azure.Title") as string}
               </h2>
-              <p className="mb-8 max-w-3xl text-sm leading-7 text-foreground/75">
+              <p className="mb-8 max-w-3xl text-sm leading-7 text-foreground-secondary">
                 {tService("Presentation.Azure.Intro") as string}
               </p>
               <div className="grid gap-4 sm:grid-cols-2">
@@ -228,7 +228,7 @@ const MicrosoftConsultingPage = async (props: { params: Promise<{ locale: string
               <h2 className="mb-4 text-2xl font-semibold tracking-tight text-foreground">
                 {tService("Presentation.IntegrationFlows.Title") as string}
               </h2>
-              <p className="mb-8 max-w-3xl text-sm leading-7 text-foreground/75">
+              <p className="mb-8 max-w-3xl text-sm leading-7 text-foreground-secondary">
                 {tService("Presentation.IntegrationFlows.Intro") as string}
               </p>
               <div className="space-y-5">
@@ -286,7 +286,7 @@ const MicrosoftConsultingPage = async (props: { params: Promise<{ locale: string
               <h2 className="mb-4 text-2xl font-semibold tracking-tight text-foreground">
                 {tService("Presentation.RealCases.Title") as string}
               </h2>
-              <p className="mb-8 max-w-3xl text-sm leading-7 text-foreground/75">
+              <p className="mb-8 max-w-3xl text-sm leading-7 text-foreground-secondary">
                 {tService("Presentation.RealCases.Intro") as string}
               </p>
               <div className="grid gap-4 sm:grid-cols-2">
@@ -324,7 +324,7 @@ const MicrosoftConsultingPage = async (props: { params: Promise<{ locale: string
               <h2 className="mb-4 text-2xl font-semibold tracking-tight text-foreground">
                 {tService("Presentation.UseCases.Title") as string}
               </h2>
-              <p className="max-w-3xl text-sm leading-7 text-foreground/75">
+              <p className="max-w-3xl text-sm leading-7 text-foreground-secondary">
                 {tService("Presentation.UseCases.Text") as string}
               </p>
             </section>
@@ -337,7 +337,7 @@ const MicrosoftConsultingPage = async (props: { params: Promise<{ locale: string
         <Reveal>
           <div className="rounded-2xl border border-brand/15 bg-brand-soft px-8 py-10 text-center sm:px-12">
             <h2 className="text-2xl font-semibold tracking-tight text-foreground">{ctaTitle}</h2>
-            <p className="mx-auto mt-3 max-w-[48ch] text-sm leading-7 text-foreground/70">{ctaBody}</p>
+            <p className="mx-auto mt-3 max-w-[48ch] text-sm leading-7 text-foreground-secondary">{ctaBody}</p>
             <div className="mt-8 flex justify-center">
               <TrackedLink cta="service_bottom_contact_microsoft" href={`${localePrefix}/contact/`} prefetch={false}>
                 <Button size="lg" className="btn-main-cta rounded-full bg-foreground px-8 text-base text-background">

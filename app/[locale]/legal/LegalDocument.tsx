@@ -151,7 +151,7 @@ export async function LegalDocument({
       <div className="mb-12">
         <h1 className="text-4xl font-semibold tracking-tight mb-3">{doc.Title}</h1>
         <p className="text-base text-muted-foreground mb-2">{doc.Subtitle}</p>
-        <p className="text-xs text-muted-foreground/70">
+        <p className="text-xs text-muted-foreground">
           {lastUpdated.replace("{date}", formatDate(PRIVACY_LAST_UPDATED, locale))}
         </p>
         <Separator className="mt-8" />

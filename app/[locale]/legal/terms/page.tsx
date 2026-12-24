@@ -29,7 +29,7 @@ export default async function TermsPage(
       <div className="mb-12">
         <h1 className="text-4xl font-semibold tracking-tight mb-3">Terms of Service</h1>
         <p className="text-base text-muted-foreground mb-2">Our terms of service</p>
-        <p className="text-xs text-muted-foreground/70">
+        <p className="text-xs text-muted-foreground">
           Last updated: {formatDate(LEGAL_LAST_UPDATED, locale)}
         </p>
         <Separator className="mt-8" />

@@ -529,7 +529,7 @@ export default async function HomePage(
             <div className="mt-16 grid grid-cols-1 gap-8 border-t border-border/50 pt-10 sm:grid-cols-3 sm:gap-10">
               {t.facts.map((fact) => (
                 <div key={fact.label} className="flex flex-col gap-2">
-                  <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground/60">
+                  <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">
                     {fact.label}
                   </p>
                   <p className="text-[28px] font-semibold leading-none tracking-[-0.025em] text-foreground sm:text-[32px]">
@@ -561,7 +561,7 @@ export default async function HomePage(
         <div className="grid items-start gap-8 sm:grid-cols-[auto_repeat(3,1fr)] sm:items-center sm:gap-10">
           <p
             id="trust-title"
-            className="font-mono text-[10px] uppercase leading-5 tracking-[0.14em] text-muted-foreground/70 sm:max-w-[100px]"
+            className="font-mono text-[10px] uppercase leading-5 tracking-[0.14em] text-muted-foreground sm:max-w-[100px]"
           >
             {t.trustEyebrow}
           </p>
@@ -712,9 +712,9 @@ export default async function HomePage(
                 />
               </div>
               <div className="space-y-5 rounded-[24px] bg-surface-tint/45 p-6 shadow-sm">
-                <p className="text-sm leading-7 text-foreground/80">{t.whyP1}</p>
-                <p className="text-sm leading-7 text-foreground/80">{t.whyP2}</p>
-                <p className="text-sm leading-7 text-foreground/80">{t.whyP3}</p>
+                <p className="text-sm leading-7 text-foreground-secondary">{t.whyP1}</p>
+                <p className="text-sm leading-7 text-foreground-secondary">{t.whyP2}</p>
+                <p className="text-sm leading-7 text-foreground-secondary">{t.whyP3}</p>
               </div>
             </div>
           </Reveal>
@@ -729,7 +729,7 @@ export default async function HomePage(
               <h2 className="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
                 {t.ctaTitle}
               </h2>
-              <p className="mx-auto mt-4 max-w-[48ch] text-base text-foreground/70">
+              <p className="mx-auto mt-4 max-w-[48ch] text-base text-foreground-secondary">
                 {t.ctaBody}
               </p>
               <div className="mt-8 flex justify-center">
