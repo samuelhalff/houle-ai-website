@@ -118,6 +118,16 @@ export type ContactSubmitterDeps = {
   timeoutMs?: number;
 };
 
+/**
+ * Intent (?sujet=) is automatic attribution: reported to analytics only under
+ * effective consent and only while the visitor kept the prefilled subject
+ * (a cleared field drops it).
+ */
+export function leadIntent(data: ContactFormData, ctx: SubmissionContext): string | undefined {
+  if (!ctx.consented || !data.intent || !data.context?.trim()) return undefined;
+  return data.intent;
+}
+
 export function createContactSubmitter(deps: ContactSubmitterDeps) {
   let inFlight = false;
   return async function submit(data: ContactFormData): Promise<SubmitOutcome> {
@@ -125,7 +135,8 @@ export function createContactSubmitter(deps: ContactSubmitterDeps) {
     inFlight = true;
     const location = deps.formLocation();
     try {
-      const payload = buildContactPayload(data, deps.readContext());
+      const ctx = deps.readContext();
+      const payload = buildContactPayload(data, ctx);
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), deps.timeoutMs ?? CONTACT_SUBMIT_TIMEOUT_MS);
       let ok = false;
@@ -149,7 +160,7 @@ export function createContactSubmitter(deps: ContactSubmitterDeps) {
         form_location: location,
         // Select value only: the free-text detail never goes to analytics.
         ...(found.foundVia ? { found_via: found.foundVia } : {}),
-        ...(data.intent ? { intent: data.intent } : {}),
+        ...(leadIntent(data, ctx) ? { intent: data.intent } : {}),
       });
       return "success";
     } catch {

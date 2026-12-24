@@ -111,16 +111,11 @@ async function load() {
   });
   instance = posthog as unknown as PostHogLike;
   // Visitor navigated before PostHog arrived: keep the landing page, referrer
-  // and UTM parameters as a pageview of their own.
-  if (landing && landing.url !== window.location.href) {
-    const props: Props = { $current_url: landing.url, $referrer: landing.referrer };
-    try {
-      new URL(landing.url).searchParams.forEach((v, k) => {
-        if (/^utm_(source|medium|campaign|term|content)$/.test(k)) props[k] = v;
-      });
-    } catch {}
-    instance.capture("$pageview", props);
-  }
+  // and UTM parameters as a pageview of their own, unless they refused
+  // meanwhile (consent read again now).
+  const pending = landingPageview(landing, window.location.href, hasEffectiveConsent());
+  landing = null;
+  if (pending) instance.capture("$pageview", pending);
   for (const [method, args] of queue.splice(0)) {
     try {
       (instance[method] as (...a: unknown[]) => unknown)(...args);
@@ -137,11 +132,40 @@ async function load() {
   });
 }
 
+/**
+ * Pageview to replay for the landing page (URL, referrer, utm_*), or null:
+ * nothing after a refusal, nothing if the visitor is still on that page.
+ */
+export function landingPageview(
+  snapshot: { url: string; referrer: string } | null,
+  currentHref: string,
+  consented: boolean,
+): Props | null {
+  if (!snapshot || !consented || snapshot.url === currentHref) return null;
+  const props: Props = { $current_url: snapshot.url, $referrer: snapshot.referrer };
+  try {
+    new URL(snapshot.url).searchParams.forEach((v, k) => {
+      if (/^utm_(source|medium|campaign|term|content)$/.test(k)) props[k] = v;
+    });
+  } catch {}
+  return props;
+}
+
+/** Test hook: the landing snapshot still waiting for PostHog. */
+export function pendingLandingForTests() {
+  return landing;
+}
+
 /** Starts PostHog on the first interaction, or 15 s after load for readers. */
 export function startPostHogAfterLoad() {
   if (typeof window === "undefined" || loading || isPostHogBlocked()) return;
   // Landing page and referrer as seen at hydration, before any navigation.
-  landing = { url: window.location.href, referrer: document.referrer };
+  // Not kept at all after a refusal, and discarded if the visitor refuses
+  // before PostHog has loaded.
+  landing = hasEffectiveConsent() ? { url: window.location.href, referrer: document.referrer } : null;
+  window.addEventListener("cookie-consent-changed", () => {
+    if (!hasEffectiveConsent()) landing = null;
+  });
   loading = new Promise<void>((resolve) => {
     const go = () => {
       load()

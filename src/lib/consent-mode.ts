@@ -182,8 +182,89 @@ export function readStoredConsentValue(): StoredConsent | null {
   return pickStoredConsent(localValue, cookieValue, cookiesEnabled);
 }
 
+/**
+ * Choice made in this document, kept in memory (window.__consentChoice) so it
+ * holds even where the browser can store neither cookies nor localStorage:
+ * a « Refuser » that cannot be persisted must still stop measurement until
+ * the page is closed.
+ */
+type ConsentMemory = { __consentChoice?: ConsentChoice };
+
+export function rememberConsentChoice(choice: ConsentChoice | null) {
+  if (typeof window === "undefined") return;
+  try {
+    const w = window as unknown as ConsentMemory;
+    if (choice) w.__consentChoice = choice;
+    else delete w.__consentChoice;
+  } catch {}
+}
+
+function rememberedConsentChoice(): ConsentChoice | null {
+  if (typeof window === "undefined") return null;
+  try {
+    const value = (window as unknown as ConsentMemory).__consentChoice;
+    return value === "accepted" || value === "refused" ? value : null;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Current choice: a refusal made in this document always wins; otherwise the
+ * stored choice (which also reflects another tab), otherwise the choice made
+ * in this document, otherwise none (the default applies).
+ */
 export function readConsentChoice(): ConsentChoice | null {
-  return normaliseStoredConsent(readStoredConsentValue());
+  const remembered = rememberedConsentChoice();
+  if (remembered === "refused") return "refused";
+  return normaliseStoredConsent(readStoredConsentValue()) ?? remembered;
+}
+
+/**
+ * Records the visitor's choice: in memory first (always works), then the
+ * cookie (12 months, cookies policy) and the localStorage mirror.
+ */
+export function saveConsentChoice(value: StoredConsent) {
+  rememberConsentChoice(normaliseStoredConsent(value));
+  if (typeof window === "undefined") return;
+  const maxAge = 60 * 60 * 24 * 365;
+  try {
+    document.cookie = `${CONSENT_KEY}=${value}; Path=/; Max-Age=${maxAge}; SameSite=Lax`;
+  } catch {}
+  try {
+    window.localStorage.setItem(CONSENT_KEY, value);
+  } catch {
+    // localStorage blocked (private browsing): cookie and memory remain.
+  }
+}
+
+/**
+ * « Refuser »: forgets the AI-assistant referral (window.__aiSource, the
+ * ai_source session entry and the GA/GTM parameters set by the bootstrap).
+ */
+export function forgetAiSource() {
+  if (typeof window === "undefined") return;
+  const w = window as unknown as {
+    __aiSource?: string;
+    gtag?: (...args: unknown[]) => void;
+    gtmDataLayer?: unknown[];
+  };
+  let had = false;
+  try {
+    had = Boolean(w.__aiSource);
+    delete w.__aiSource;
+  } catch {}
+  try {
+    window.sessionStorage.removeItem(AI_SOURCE_KEY);
+  } catch {}
+  if (!had) return;
+  try {
+    if (typeof w.gtag === "function") {
+      w.gtag("set", "user_properties", { ai_source: null });
+      w.gtag("set", { ai_source: null });
+    }
+    if (Array.isArray(w.gtmDataLayer)) w.gtmDataLayer.push({ ai_source: undefined });
+  } catch {}
 }
 
 /** Sends a Consent Mode update for all four v2 keys. Never throws. */
@@ -340,16 +421,20 @@ export function buildConsentBootstrap(measurementId: string, gtmId?: string): st
     "if(ok(k)){c=k;}else if(!ok(c)){c=(!ce&&ok(l))?l:null;}",
     `if(c==='accepted'){both('consent','update',${JSON.stringify(granted)});}`,
     `else if(c==='minimal'||c==='declined'){both('consent','update',${JSON.stringify(denied)});}`,
-    // Client-side consent (same rule as hasEffectiveConsent) only decides
-    // whether ai_source may be kept in sessionStorage.
+    // Client-side consent (same rule as hasEffectiveConsent) decides whether
+    // the AI-assistant referral is detected and kept at all.
     `var okc=c==='accepted'||(c===null&&${JSON.stringify(defaultGrantedClientSide())});`,
     // AI assistant referrer (fixed label only) as event param + user property.
     `var A=${JSON.stringify(AI_SOURCES)};`,
     "function mh(h){h=(h||'').toLowerCase().replace(/^www\\./,'');if(!h)return null;for(var i=0;i<A.length;i++){if(h===A[i][0]||h.slice(-A[i][0].length-1)==='.'+A[i][0])return A[i][1];}return null;}",
-    `var ai=null;try{ai=window.sessionStorage.getItem(${JSON.stringify(AI_SOURCE_KEY)});}catch(e){}`,
+    // Detected and kept only under effective consent; after a refusal any
+    // leftover session entry is removed.
+    "var ai=null;",
+    `if(okc){try{ai=window.sessionStorage.getItem(${JSON.stringify(AI_SOURCE_KEY)});}catch(e){}`,
     "if(!ai){var rh='';try{rh=new URL(document.referrer).hostname;}catch(e){}ai=mh(rh);",
     "if(!ai){var us='';try{us=(new URLSearchParams(location.search).get('utm_source')||'').toLowerCase();}catch(e){}ai=mh(us);if(!ai){for(var j=0;j<A.length;j++){if(A[j][1]===us){ai=us;break;}}}}",
-    `if(ai&&okc){try{window.sessionStorage.setItem(${JSON.stringify(AI_SOURCE_KEY)},ai);}catch(e){}}}`,
+    `if(ai){try{window.sessionStorage.setItem(${JSON.stringify(AI_SOURCE_KEY)},ai);}catch(e){}}}`,
+    `}else{try{window.sessionStorage.removeItem(${JSON.stringify(AI_SOURCE_KEY)});}catch(e){}}`,
     "if(ai){window.__aiSource=ai;gtag('set','user_properties',{ai_source:ai});gtag('set',{ai_source:ai});g.push({ai_source:ai});}",
     "gtag('js',new Date());",
     `gtag('config',${id},{page_location:location.href,page_referrer:document.referrer});`,

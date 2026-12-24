@@ -2,7 +2,7 @@
 
 import posthog from "@/src/lib/posthog-lazy";
 import { getAttribution } from "@/src/lib/attribution";
-import { AI_SOURCE_KEY, gaClientIdFromCookies, isInternalTraffic, readConsentChoice } from "@/src/lib/consent-mode";
+import { AI_SOURCE_KEY, gaClientIdFromCookies, hasEffectiveConsent, isInternalTraffic, readConsentChoice } from "@/src/lib/consent-mode";
 
 /**
  * Safe GA4 event helper.
@@ -54,10 +54,12 @@ export function trackEvent(name: string, params?: AnalyticsParams) {
  * kept for the session (src/lib/attribution.ts) and the AI assistant that
  * sent the visitor (ai_source, set by the consent bootstrap). Prefixed names,
  * GA4 reserves source/medium/campaign for its own campaign handling.
+ * Empty after « Refuser »: consent is read again when the event is built.
  */
 export function leadContext(): AnalyticsParams {
   const out: AnalyticsParams = {};
   try {
+    if (!hasEffectiveConsent()) return out;
     const utm = getAttribution()?.utm;
     if (utm) {
       if (utm.source) out.lead_utm_source = utm.source;

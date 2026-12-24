@@ -13,8 +13,10 @@
  * the visitor submits the contact form, with a notice next to the button,
  * and only if consent still holds at that moment (src/lib/contact-submit.ts).
  *
- * Dependency-free so it can be unit tested with `node --test`.
+ * Dependency-free (apart from consent-mode.ts) so it can be unit tested
+ * with `node --test`.
  */
+import { forgetAiSource } from "./consent-mode";
 
 export type AttributionUtm = {
   source: string;
@@ -157,7 +159,10 @@ function persist(consented: boolean) {
   }
 }
 
-/** Forgets everything: memory and the session copy. */
+/**
+ * Forgets everything: memory, the session copy and the AI-assistant referral
+ * kept by the consent bootstrap (window.__aiSource, ai_source session entry).
+ */
 export function clearAttribution() {
   current = null;
   if (typeof window === "undefined") return;
@@ -166,6 +171,7 @@ export function clearAttribution() {
   } catch {
     // Storage blocked: nothing stored.
   }
+  forgetAiSource();
 }
 
 /**

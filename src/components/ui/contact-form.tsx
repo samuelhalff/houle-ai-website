@@ -167,11 +167,14 @@ const ContactForm: FC<ContactFormProps> = ({
     const outcome = await submit({
       ...fields,
       ...(context ? { context } : {}),
-      ...(intent ? { intent: intent.intent } : {}),
+      // Subject cleared by the visitor: the intent goes with it.
+      ...(intent && context ? { intent: intent.intent } : {}),
     });
     setSending(false);
     if (outcome === "success") {
       form.reset(defaultValues);
+      // « Send another » starts clean: no subject, no intent from the first message.
+      setIntent(null);
       setStatus("success");
     } else if (outcome === "error") {
       // The input stays in the form for a retry.
