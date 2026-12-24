@@ -48,7 +48,13 @@
         "Eyebrow": "Casos de utilização",
         "Title": "Agentes para processos concretos",
         "Description": "Cada agente foi concebido para um processo de negócio específico. Descubra os casos de utilização mais procurados pelas empresas de serviços suíças.",
-        "AllLink": "Ver todas as soluções"
+        "AllLink": "Ver todas as soluções",
+        "Groups": {
+          "finance": "Finanças e administração",
+          "documents": "Documentos, contratos e conformidade",
+          "customers": "Clientes e vendas",
+          "internal": "Equipas internas e investigação"
+        }
     },
     "CTA": {
         "Title": "Coloque um agente de IA a trabalhar",

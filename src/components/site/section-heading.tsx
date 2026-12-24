@@ -60,6 +60,9 @@ export default function SectionHeading({
         <TitleTag
           className={cn(
             "text-3xl font-semibold tracking-[-0.035em] text-foreground sm:text-4xl lg:text-[2.85rem] lg:leading-[1.05]",
+            // A width-constrained centred title must sit on the same axis as
+            // the eyebrow and description.
+            isCentered ? "mx-auto" : "",
             titleClassName,
           )}
         >

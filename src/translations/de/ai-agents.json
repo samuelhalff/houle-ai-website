@@ -48,7 +48,13 @@
         "Eyebrow": "Anwendungsfälle",
         "Title": "Agenten für konkrete Prozesse",
         "Description": "Jeder Agent ist für einen bestimmten Geschäftsprozess konzipiert. Entdecken Sie die von Schweizer Dienstleistungsunternehmen am häufigsten nachgefragten Anwendungsfälle.",
-        "AllLink": "Alle Lösungen ansehen"
+        "AllLink": "Alle Lösungen ansehen",
+        "Groups": {
+          "finance": "Finanzen und Administration",
+          "documents": "Dokumente, Verträge und Compliance",
+          "customers": "Kunden und Vertrieb",
+          "internal": "Interne Teams und Recherche"
+        }
     },
     "CTA": {
         "Title": "Setzen Sie einen KI-Agenten ein",

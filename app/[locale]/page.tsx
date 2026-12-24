@@ -75,14 +75,10 @@ export default async function HomePage(
         { label: "Models", value: "Vendor-neutral", sub: "Microsoft, OpenAI, Anthropic, Mistral or open source (Llama, Mistral, Qwen, Gemma): the choice follows the case, not a vendor contract." },
         { label: "Hosting", value: "In Switzerland", sub: "When your data requires it, the model runs on your own infrastructure or in a Swiss cloud. Data and inference stay in the country." },
         { label: "Method", value: "Human control", sub: "Your teams set the rules and validate what matters. Every decision leaves a trace." },
+        { label: "Team", value: "Geneva & Lausanne", sub: "A local consulting team guiding you from concept to production." },
       ],
       trustEyebrow:
         "Built for Swiss teams",
-      trust: [
-        { title: "No imposed model", description: "The recommendation starts from your data, your constraints and your budget." },
-        { title: "Swiss hosting when needed", description: "Open-source models on your infrastructure or in a Swiss cloud, when professional or medical secrecy calls for it." },
-        { title: "Geneva & Lausanne", description: "A local consulting team guiding you from concept to production." },
-      ],
       productsEyebrow:
         "Products",
       productsTitle:
@@ -157,14 +153,10 @@ export default async function HomePage(
         { label: "Modèles", value: "Indépendant", sub: "Microsoft, OpenAI, Anthropic, Mistral ou open source (Llama, Mistral, Qwen, Gemma) : le choix suit le cas, pas un contrat éditeur." },
         { label: "Hébergement", value: "En Suisse", sub: "Quand vos données l'exigent, le modèle tourne sur votre infrastructure ou dans un cloud suisse. Données et inférence restent dans le pays." },
         { label: "Méthode", value: "Contrôle humain", sub: "Vos équipes fixent les règles et valident ce qui compte. Chaque décision laisse une trace." },
+        { label: "Équipe", value: "Genève & Lausanne", sub: "Une équipe de conseil locale, du concept jusqu'à la production." },
       ],
       trustEyebrow:
         "Pensé pour les équipes suisses",
-      trust: [
-        { title: "Aucun modèle imposé", description: "La recommandation part de vos données, de vos contraintes et de votre budget." },
-        { title: "Hébergement suisse si nécessaire", description: "Des modèles open source sur votre infrastructure ou dans un cloud suisse, quand le secret professionnel ou médical l'impose." },
-        { title: "Genève & Lausanne", description: "Une équipe de conseil locale, du concept jusqu'à la production." },
-      ],
       productsEyebrow:
         "Produits",
       productsTitle:
@@ -239,14 +231,10 @@ export default async function HomePage(
         { label: "Modelle", value: "Herstellerneutral", sub: "Microsoft, OpenAI, Anthropic, Mistral oder Open Source (Llama, Mistral, Qwen, Gemma): Die Wahl folgt dem Fall, nicht einem Herstellervertrag." },
         { label: "Hosting", value: "In der Schweiz", sub: "Wenn Ihre Daten es verlangen, läuft das Modell auf Ihrer Infrastruktur oder in einer Schweizer Cloud. Daten und Inferenz bleiben im Land." },
         { label: "Methode", value: "Menschliche Kontrolle", sub: "Ihre Teams legen die Regeln fest und prüfen, was zählt. Jede Entscheidung hinterlässt eine Spur." },
+        { label: "Team", value: "Genf & Lausanne", sub: "Ein lokales Beratungsteam vom Konzept bis zur Produktion." },
       ],
       trustEyebrow:
         "Für Schweizer Teams gebaut",
-      trust: [
-        { title: "Kein vorgegebenes Modell", description: "Die Empfehlung geht von Ihren Daten, Ihren Vorgaben und Ihrem Budget aus." },
-        { title: "Schweizer Hosting bei Bedarf", description: "Open-Source-Modelle auf Ihrer Infrastruktur oder in einer Schweizer Cloud, wenn Berufs- oder Arztgeheimnis es verlangen." },
-        { title: "Genf & Lausanne", description: "Ein lokales Beratungsteam vom Konzept bis zur Produktion." },
-      ],
       productsEyebrow:
         "Produkte",
       productsTitle:
@@ -321,14 +309,10 @@ export default async function HomePage(
         { label: "Modelos", value: "Independiente", sub: "Microsoft, OpenAI, Anthropic, Mistral o código abierto (Llama, Mistral, Qwen, Gemma): la elección sigue al caso, no a un contrato con un proveedor." },
         { label: "Alojamiento", value: "En Suiza", sub: "Cuando tus datos lo exigen, el modelo funciona en tu infraestructura o en una nube suiza. Los datos y la inferencia se quedan en el país." },
         { label: "Método", value: "Control humano", sub: "Tus equipos fijan las reglas y validan lo que importa. Cada decisión deja rastro." },
+        { label: "Equipo", value: "Ginebra y Lausana", sub: "Un equipo de consultoría local, del concepto a la producción." },
       ],
       trustEyebrow:
         "Diseñado para equipos suizos",
-      trust: [
-        { title: "Ningún modelo impuesto", description: "La recomendación parte de tus datos, tus restricciones y tu presupuesto." },
-        { title: "Alojamiento suizo si hace falta", description: "Modelos de código abierto en tu infraestructura o en una nube suiza, cuando el secreto profesional o médico lo exige." },
-        { title: "Ginebra y Lausana", description: "Un equipo de consultoría local, del concepto a la producción." },
-      ],
       productsEyebrow:
         "Productos",
       productsTitle:
@@ -403,14 +387,10 @@ export default async function HomePage(
         { label: "Modelos", value: "Independente", sub: "Microsoft, OpenAI, Anthropic, Mistral ou código aberto (Llama, Mistral, Qwen, Gemma): a escolha segue o caso, não um contrato com um fornecedor." },
         { label: "Hospedagem", value: "Na Suíça", sub: "Quando os seus dados exigem, o modelo roda na sua infraestrutura ou numa nuvem suíça. Dados e inferência ficam no país." },
         { label: "Método", value: "Controle humano", sub: "As suas equipes definem as regras e validam o que importa. Cada decisão deixa um registro." },
+        { label: "Equipe", value: "Genebra e Lausanne", sub: "Uma equipe de consultoria local, do conceito à produção." },
       ],
       trustEyebrow:
         "Feito para equipes suíças",
-      trust: [
-        { title: "Nenhum modelo imposto", description: "A recomendação parte dos seus dados, das suas restrições e do seu orçamento." },
-        { title: "Hospedagem suíça quando necessário", description: "Modelos de código aberto na sua infraestrutura ou numa nuvem suíça, quando o sigilo profissional ou médico o exige." },
-        { title: "Genebra e Lausanne", description: "Uma equipe de consultoria local, do conceito à produção." },
-      ],
       productsEyebrow:
         "Produtos",
       productsTitle:
@@ -524,23 +504,6 @@ export default async function HomePage(
                 {heroRest}
               </p>
             )}
-
-            {/* Facts band */}
-            <div className="mt-16 grid grid-cols-1 gap-8 border-t border-border/50 pt-10 sm:grid-cols-3 sm:gap-10">
-              {t.facts.map((fact) => (
-                <div key={fact.label} className="flex flex-col gap-2">
-                  <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">
-                    {fact.label}
-                  </p>
-                  <p className="text-[28px] font-semibold leading-none tracking-[-0.025em] text-foreground sm:text-[32px]">
-                    {fact.value}
-                  </p>
-                  <p className="text-[13.5px] leading-[1.55] text-muted-foreground">
-                    {fact.sub}
-                  </p>
-                </div>
-              ))}
-            </div>
           </Reveal>
         </div>
       </section>
@@ -552,27 +515,30 @@ export default async function HomePage(
         targetId="home-hero-cta"
       />
 
-      {/* ── Trust band ───────────────────────────────────────────────── */}
+      {/* ── Trust band (single strip: the facts that qualify the offer) ── */}
       <section
         id="trust"
-        className="mx-auto w-full max-w-[1200px] border-y border-border/50 px-5 py-8 sm:px-8 sm:py-10"
+        className="mx-auto w-full max-w-[1200px] px-5 sm:px-8"
         aria-labelledby="trust-title"
       >
-        <div className="grid items-start gap-8 sm:grid-cols-[auto_repeat(3,1fr)] sm:items-center sm:gap-10">
-          <p
+        <div className="border-y border-border/50 py-10 sm:py-12">
+          <h2
             id="trust-title"
-            className="font-mono text-[10px] uppercase leading-5 tracking-[0.14em] text-muted-foreground sm:max-w-[100px]"
+            className="font-mono text-[10px] font-normal uppercase leading-5 tracking-[0.14em] text-muted-foreground"
           >
             {t.trustEyebrow}
-          </p>
-          <ul className="col-span-3 grid grid-cols-1 gap-6 sm:grid-cols-3 sm:gap-8">
-            {t.trust.map((item) => (
-              <li key={item.title} className="flex flex-col gap-1.5">
-                <p className="text-[17px] font-semibold leading-tight tracking-[-0.02em] text-foreground">
-                  {item.title}
+          </h2>
+          <ul className="mt-6 grid grid-cols-1 gap-8 sm:grid-cols-2 sm:gap-10 lg:grid-cols-4">
+            {t.facts.map((fact) => (
+              <li key={fact.label} className="flex flex-col gap-2">
+                <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">
+                  {fact.label}
                 </p>
-                <p className="text-[13px] leading-[1.55] text-muted-foreground">
-                  {item.description}
+                <p className="text-[24px] font-semibold leading-tight tracking-[-0.025em] text-foreground sm:text-[28px]">
+                  {fact.value}
+                </p>
+                <p className="text-[13.5px] leading-[1.55] text-muted-foreground">
+                  {fact.sub}
                 </p>
               </li>
             ))}

@@ -196,3 +196,32 @@ for (const theme of [":root", ".dark"]) {
 }
 
 module.exports = { findTextOpacity, findPartialOpacity, contrast };
+
+// --- 5. Layout hierarchy (A9) ----------------------------------------------
+test("centred section headings centre their width-constrained title", () => {
+  const src = read(path.join(ROOT, "src/components/site/section-heading.tsx"));
+  const titleBlock = src.slice(src.indexOf("<TitleTag"), src.indexOf("</TitleTag>"));
+  assert.match(titleBlock, /isCentered \? "mx-auto"/, "a max-w title without mx-auto sits left of its centred eyebrow");
+});
+
+test("every AI-agent use case belongs to exactly one labelled group", () => {
+  const { groups } = JSON.parse(read(path.join(ROOT, "src/data/agent-use-case-groups.json")));
+  const listed = groups.flatMap((g) => g.slugs);
+  assert.equal(new Set(listed).size, listed.length, "a use case is listed in two groups");
+  for (const locale of ["fr", "en", "de", "es", "pt"]) {
+    const solutions = JSON.parse(read(path.join(ROOT, `src/translations/${locale}/solutions.json`)));
+    const agents = Object.entries(solutions)
+      .filter(([, s]) => s && typeof s === "object" && s.hero && s.product === "ai-agents")
+      .map(([slug]) => slug)
+      .sort();
+    assert.deepEqual([...listed].sort(), agents, `${locale}: groups must list every ai-agents solution`);
+    const labels = JSON.parse(read(path.join(ROOT, `src/translations/${locale}/ai-agents.json`))).UseCases?.Groups || {};
+    for (const g of groups) assert.ok(labels[g.id], `${locale}: UseCases.Groups.${g.id} missing`);
+  }
+});
+
+test("home page shows a single trust strip", () => {
+  const src = read(path.join(ROOT, "app/[locale]/page.tsx"));
+  assert.equal((src.match(/\bt\.facts\.map\(/g) || []).length, 1, "facts rendered twice");
+  assert.doesNotMatch(src, /\bt\.trust\.map\(/, "second trust strip repeats the facts");
+});
