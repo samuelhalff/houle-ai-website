@@ -1,7 +1,6 @@
 "use client";
 
 import * as React from "react";
-import { LazyMotion, domAnimation, m, useReducedMotion } from "framer-motion";
 import { cn } from "@/src/lib/utils";
 
 type RevealOrigin = "bottom" | "top" | "left" | "right";
@@ -13,24 +12,34 @@ type RevealProps = {
   duration?: number;
   distance?: number;
   once?: boolean;
+  /** Kept for API compatibility; reveal starts as soon as the block enters the viewport. */
   amount?: number;
   from?: RevealOrigin;
 };
 
-function getInitialOffset(from: RevealOrigin, distance: number) {
+function getInitialTransform(from: RevealOrigin, distance: number) {
   switch (from) {
     case "top":
-      return { x: 0, y: -distance };
+      return `translate3d(0, ${-distance}px, 0)`;
     case "left":
-      return { x: -distance, y: 0 };
+      return `translate3d(${-distance}px, 0, 0)`;
     case "right":
-      return { x: distance, y: 0 };
+      return `translate3d(${distance}px, 0, 0)`;
     case "bottom":
     default:
-      return { x: 0, y: distance };
+      return `translate3d(0, ${distance}px, 0)`;
   }
 }
 
+/**
+ * Scroll reveal without a motion library.
+ *
+ * The server HTML is always visible, and the element is never swapped after
+ * hydration (the former framer-motion version remounted every block into an
+ * opacity-0, blurred copy, which hid the hero and re-triggered LCP). Only a
+ * block that is still below the viewport when the page hydrates is hidden,
+ * then faded in when it scrolls into view. Reduced motion: nothing moves.
+ */
 export default function Reveal({
   children,
   className,
@@ -38,33 +47,51 @@ export default function Reveal({
   duration = 0.6,
   distance = 26,
   once = true,
-  amount = 0.22,
   from = "bottom",
 }: RevealProps) {
-  const shouldReduceMotion = useReducedMotion();
-  const [mounted, setMounted] = React.useState(false);
+  const ref = React.useRef<HTMLDivElement>(null);
+  const [state, setState] = React.useState<"static" | "hidden" | "shown">("static");
 
   React.useEffect(() => {
-    setMounted(true);
-  }, []);
+    const el = ref.current;
+    if (!el || typeof IntersectionObserver === "undefined") return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    // Visible (or already scrolled past) at hydration: never hide it.
+    if (el.getBoundingClientRect().top < window.innerHeight) return;
 
-  if (shouldReduceMotion || !mounted) {
-    return <div className={className}>{children}</div>;
-  }
+    setState("hidden");
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            setState("shown");
+            if (once) observer.disconnect();
+          } else if (!once) {
+            setState("hidden");
+          }
+        }
+      },
+      { rootMargin: "0px 0px -8% 0px" },
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [once]);
 
-  const { x, y } = getInitialOffset(from, distance);
+  const style: React.CSSProperties | undefined =
+    state === "static"
+      ? undefined
+      : {
+          opacity: state === "shown" ? 1 : 0,
+          transform: state === "shown" ? "none" : getInitialTransform(from, distance),
+          transition:
+            state === "shown"
+              ? `opacity ${duration}s cubic-bezier(0.22, 1, 0.36, 1) ${delay}s, transform ${duration}s cubic-bezier(0.22, 1, 0.36, 1) ${delay}s`
+              : "none",
+        };
 
   return (
-    <LazyMotion features={domAnimation}>
-      <m.div
-        className={cn(className)}
-        initial={{ opacity: 0, x, y, filter: "blur(10px)" }}
-        whileInView={{ opacity: 1, x: 0, y: 0, filter: "blur(0px)" }}
-        viewport={{ once, amount }}
-        transition={{ duration, delay, ease: [0.22, 1, 0.36, 1] }}
-      >
-        {children}
-      </m.div>
-    </LazyMotion>
+    <div ref={ref} className={cn(className)} style={style}>
+      {children}
+    </div>
   );
 }

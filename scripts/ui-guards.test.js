@@ -293,3 +293,24 @@ test("headings and body text never break inside a word without a hyphen", () => 
   assert.doesNotMatch(css, /word-break:\s*break-(?:all|word)/);
   assert.match(css, /@media \(max-width: 639px\)\s*\{\s*h1,\s*h2,\s*h3\s*\{[^}]*hyphens:\s*auto/);
 });
+
+// --- 7. Performance: one hero variant, content visible through hydration (A14)
+test("art-directed hero images never preload the desktop file on mobile", () => {
+  const src = read(path.join(ROOT, "src/components/media/ResponsiveImage.tsx"));
+  const artDirected = src.slice(src.indexOf("const common"));
+  assert.match(artDirected, /getImageProps/, "both <picture> sources must be optimised");
+  assert.doesNotMatch(artDirected, /<Image\b/, "next/image inside <picture> preloads its own src whatever the media query");
+  assert.doesNotMatch(artDirected, /getImageProps\(\{[^}]*\bpriority\b/, "priority would add an unscoped preload");
+  const preloads = artDirected.match(/<link[\s\S]*?\/>/g) || [];
+  assert.equal(preloads.length, 2);
+  for (const link of preloads) assert.match(link, /media=\{(?:MOBILE|DESKTOP)_MEDIA\}/, "each preload must be media-scoped");
+});
+
+test("scroll reveal keeps server-rendered content visible and ships no motion library", () => {
+  const src = read(path.join(ROOT, "src/components/motion/reveal.tsx"));
+  assert.doesNotMatch(src, /from "framer-motion"/);
+  assert.match(src, /useState<[^>]+>\("static"\)/, "first render must match the visible server HTML");
+  assert.match(src, /getBoundingClientRect\(\)\.top < window\.innerHeight\) return/, "content in view at hydration must never be hidden");
+  const importers = files.filter((f) => /from "framer-motion"/.test(read(f))).map(rel);
+  assert.deepEqual(importers, [], "framer-motion adds ~40 KB to every page that reveals content");
+});
