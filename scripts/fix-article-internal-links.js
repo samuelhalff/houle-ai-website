@@ -87,6 +87,8 @@ function fixLocaleLinks(text, locale) {
     if (/^ark fiduciaire$/i.test(label.trim()) && /^\/(?:fr|en|de|es|pt)\/?$/.test(p)) return label;
     if (NO_PAGE.test(p)) return label;
     if (NEEDS_PREFIX.test(p)) p = `/${locale}${p}`;
+    // The bare root redirects to /fr/: point to the home page of the article's language.
+    if (p === "/" || /^\/[#?]/.test(p)) p = `/${locale}/${p.slice(1)}`;
     if (!/^\/(?:fr|en|de|es|pt)(?:\/|$)/.test(p)) return whole;
     const [pathPart, hash = ""] = p.split(/(?=#)/);
     const last = pathPart.split("/").pop() || "";

@@ -297,7 +297,7 @@ const MicrosoftConsultingPage = async (props: { params: Promise<{ locale: string
                   return cases.map((item: any, index: number) => (
                     <Link
                       key={index}
-                      href={`${localePrefix}/ressources/articles/${item.Slug}`}
+                      href={`${localePrefix}/ressources/articles/${item.Slug}/`}
                       className="group flex flex-col rounded-2xl border bg-card p-5 shadow-sm transition-all duration-300 hover:border-brand/30 hover:shadow-md"
                     >
                       <h3 className="font-semibold text-foreground group-hover:text-brand transition-colors">
