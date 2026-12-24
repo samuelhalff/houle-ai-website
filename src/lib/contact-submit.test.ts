@@ -15,9 +15,15 @@ import {
   syncAttributionStorage,
 } from "./attribution.ts";
 import { hasEffectiveConsent } from "./consent-mode.ts";
+import fs from "node:fs";
+import path from "node:path";
 import {
   AUTOMATIC_FIELDS,
+  CONTACT_MESSAGE_MAX,
+  FORMSPARK_ACTION_URL,
   buildContactPayload,
+  createContactSchema,
+  createContactSubmitter,
   readSubmissionContext,
 } from "./contact-submit.ts";
 
@@ -153,4 +159,116 @@ test("accepted again after a refusal: attribution starts over from the current p
   const payload = intercept();
   assert.equal(payload.landingPage, "/fr/services/");
   assert.equal(payload.gaClientId, "123.456");
+});
+
+// ---------------------------------------------------------------------------
+// A6: dependable submission. Formspark is always mocked; any real network
+// call fails the test.
+// ---------------------------------------------------------------------------
+
+const ERRORS = { required: "req", invalidEmail: "mail", maxLength: "max", consent: "consent" };
+const schema = createContactSchema(ERRORS);
+const valid = { ...typed, consent: true };
+
+test("required fields reject spaces only; the limit counts the trimmed message", () => {
+  assert.equal(schema.safeParse({ ...valid, name: "   " }).success, false);
+  assert.equal(schema.safeParse({ ...valid, message: " \n\t " }).success, false);
+  assert.equal(schema.safeParse({ ...valid, email: "  " }).success, false);
+  assert.equal(schema.safeParse({ ...valid, consent: false }).success, false);
+  assert.equal(schema.safeParse({ ...valid, message: "a".repeat(CONTACT_MESSAGE_MAX - 1) }).success, true);
+  assert.equal(schema.safeParse({ ...valid, message: "a".repeat(CONTACT_MESSAGE_MAX) }).success, true);
+  const over = schema.safeParse({ ...valid, message: "a".repeat(CONTACT_MESSAGE_MAX + 1) });
+  assert.equal(over.success, false);
+  assert.equal(over.success ? "" : over.error.issues[0].message, "max");
+  const padded = schema.safeParse({ ...valid, name: "  Ada ", message: `  ${"a".repeat(CONTACT_MESSAGE_MAX)}  ` });
+  assert.equal(padded.success, true);
+  assert.equal(padded.success && padded.data.name, "Ada");
+  // Optional fields really are optional.
+  assert.equal(schema.safeParse({ name: "A", email: "a@b.ch", message: "m", consent: true }).success, true);
+});
+
+test("a detail typed for another « found via » choice is never sent", () => {
+  const ctx = { consented: false, attribution: null, pageUrl: "" };
+  const google = buildContactPayload({ ...valid, foundVia: "google", foundViaDetail: "old AI prompt" }, ctx);
+  assert.equal(google.foundVia, "Google");
+  assert.equal("foundViaDetail" in google, false);
+  const ai = buildContactPayload({ ...valid, foundVia: "ai_assistant", foundViaDetail: "  ChatGPT  " }, ctx);
+  assert.equal(ai.foundViaDetail, "ChatGPT");
+});
+
+type Call = { url: string; body: Record<string, unknown> };
+function harness(respond: (signal: AbortSignal) => Promise<Response>, timeoutMs = 50) {
+  const calls: Call[] = [];
+  const events: string[] = [];
+  const submit = createContactSubmitter({
+    fetchImpl: (async (url: string, init: RequestInit) => {
+      calls.push({ url, body: JSON.parse(String(init.body)) });
+      return respond(init.signal as AbortSignal);
+    }) as typeof fetch,
+    track: (name) => void events.push(name),
+    readContext: () => ({ consented: true, attribution: null, pageUrl: "https://houle.ai/fr/contact/" }),
+    formLocation: () => "/fr/contact/",
+    timeoutMs,
+  });
+  return { calls, events, submit };
+}
+const leads = (events: string[]) => events.filter((e) => e === "generate_lead").length;
+
+// Any accidental real request fails loudly.
+globalThis.fetch = (() => {
+  throw new Error("real network call in a test");
+}) as typeof fetch;
+
+test("confirmed success: one request to the mocked receiver, exactly one generate_lead", async () => {
+  const h = harness(async () => new Response("{}", { status: 200 }));
+  assert.equal(await h.submit(valid), "success");
+  assert.equal(h.calls.length, 1);
+  assert.equal(h.calls[0].url, FORMSPARK_ACTION_URL);
+  assert.equal(h.calls[0].body.message, "Bonjour");
+  assert.equal(leads(h.events), 1);
+});
+
+test("double click: the second submit is refused while the first is in flight", async () => {
+  let release!: () => void;
+  const h = harness(() => new Promise((resolve) => (release = () => resolve(new Response("{}", { status: 200 })))));
+  const first = h.submit(valid);
+  const second = await h.submit(valid);
+  assert.equal(second, "busy");
+  release();
+  assert.equal(await first, "success");
+  assert.equal(h.calls.length, 1);
+  assert.equal(leads(h.events), 1);
+});
+
+test("rejection, network failure and timeout: error, no lead, a new attempt is possible", async () => {
+  const rejected = harness(async () => new Response("bad", { status: 422 }));
+  assert.equal(await rejected.submit(valid), "error");
+  assert.equal(leads(rejected.events), 0);
+  assert.deepEqual(rejected.events, ["form_submit_error"]);
+
+  const offline = harness(async () => {
+    throw new TypeError("Failed to fetch");
+  });
+  assert.equal(await offline.submit(valid), "error");
+  assert.equal(leads(offline.events), 0);
+
+  const hanging = harness(
+    (signal) =>
+      new Promise((_, reject) => signal.addEventListener("abort", () => reject(new Error("aborted")))),
+    20,
+  );
+  assert.equal(await hanging.submit(valid), "error");
+  assert.equal(leads(hanging.events), 0);
+  // Not stuck in flight after a failure.
+  assert.notEqual(await hanging.submit(valid), "busy");
+});
+
+test("the form uses the guarded submitter, one result region and waits for hydration", () => {
+  const src = fs.readFileSync(path.join(process.cwd(), "src/components/ui/contact-form.tsx"), "utf8");
+  assert.match(src, /createContactSubmitter\(/);
+  assert.match(src, /readContext: readSubmissionContext/);
+  assert.match(src, /disabled=\{!hydrated \|\| sending\}/);
+  assert.doesNotMatch(src, /\bfetch\(\s*FORMSPARK|api\.formspark\.io|submit-form\.com/);
+  assert.doesNotMatch(src, /from "sonner"|toast\./, "second notification region");
+  assert.doesNotMatch(src, /form\.reset\([^)]*\);\s*\n\s*setStatus\("error"\)/);
 });

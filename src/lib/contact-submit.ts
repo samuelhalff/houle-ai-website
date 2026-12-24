@@ -9,6 +9,7 @@
 import { currentPageUrl, getAttributionPayload, type Attribution } from "./attribution";
 import { flattenAttribution } from "./attribution-schema";
 import { gaClientIdFromCookies, hasEffectiveConsent, readConsentChoice } from "./consent-mode";
+import { z } from "zod";
 import { FOUND_VIA_LABELS_FR, normalizeFoundVia } from "./found-via";
 
 export type ContactFormData = {
@@ -87,4 +88,98 @@ export function readSubmissionContext(): SubmissionContext {
     pageUrl: consented ? currentPageUrl() : "",
     gaClientId,
   };
+}
+
+// ---------------------------------------------------------------------------
+// Sending (A6): one request at a time, a timeout, success only on a 2xx from
+// Formspark, and exactly one generate_lead per confirmed success.
+// ---------------------------------------------------------------------------
+
+export const FORMSPARK_ACTION_URL = "https://api.formspark.io/87gnJVqRJ";
+export const CONTACT_MESSAGE_MAX = 500;
+export const CONTACT_SUBMIT_TIMEOUT_MS = 20000;
+
+/** success: Formspark confirmed; error: nothing confirmed, input kept; busy: a send is already running. */
+export type SubmitOutcome = "success" | "error" | "busy";
+
+type Track = (name: string, params: Record<string, string>) => void;
+
+export type ContactSubmitterDeps = {
+  fetchImpl: typeof fetch;
+  track: Track;
+  /** Read at send time (readSubmissionContext in the browser). */
+  readContext: () => SubmissionContext;
+  formLocation: () => string;
+  timeoutMs?: number;
+};
+
+export function createContactSubmitter(deps: ContactSubmitterDeps) {
+  let inFlight = false;
+  return async function submit(data: ContactFormData): Promise<SubmitOutcome> {
+    if (inFlight) return "busy";
+    inFlight = true;
+    const location = deps.formLocation();
+    try {
+      const payload = buildContactPayload(data, deps.readContext());
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), deps.timeoutMs ?? CONTACT_SUBMIT_TIMEOUT_MS);
+      let ok = false;
+      try {
+        const response = await deps.fetchImpl(FORMSPARK_ACTION_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify(payload),
+          signal: controller.signal,
+        });
+        ok = response.ok;
+      } finally {
+        clearTimeout(timer);
+      }
+      if (!ok) throw new Error("Formspark did not confirm the submission");
+      const found = normalizeFoundVia(data.foundVia, data.foundViaDetail);
+      deps.track("generate_lead", {
+        // Standard GA4 conversion; the site-specific name travels as a parameter.
+        lead_name: "houle_contact_form",
+        method: "contact_form",
+        form_location: location,
+        // Select value only: the free-text detail never goes to analytics.
+        ...(found.foundVia ? { found_via: found.foundVia } : {}),
+      });
+      return "success";
+    } catch {
+      deps.track("form_submit_error", { method: "contact_form", form_location: location });
+      return "error";
+    } finally {
+      inFlight = false;
+    }
+  };
+}
+
+export type ContactErrors = {
+  required: string;
+  invalidEmail: string;
+  maxLength: string;
+  consent: string;
+};
+
+/**
+ * Required: name, e-mail, message and the contact consent. Spaces alone never
+ * satisfy a required field; the message limit counts the trimmed text.
+ */
+export function createContactSchema(errors: ContactErrors) {
+  return z.object({
+    name: z.string().trim().min(1, { message: errors.required }),
+    email: z.string().trim().min(1, { message: errors.required }).email({ message: errors.invalidEmail }),
+    company: z.string().optional(),
+    phone: z.string().optional(),
+    // Optional, never validated: it must not block a submission.
+    foundVia: z.string().optional(),
+    foundViaDetail: z.string().optional(),
+    message: z
+      .string()
+      .trim()
+      .min(1, { message: errors.required })
+      .max(CONTACT_MESSAGE_MAX, { message: errors.maxLength }),
+    consent: z.boolean().refine((val) => val === true, { message: errors.consent }),
+  });
 }
