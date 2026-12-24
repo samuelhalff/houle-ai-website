@@ -18,12 +18,10 @@ import { Button } from "@/src/components/ui/button";
 import { Checkbox } from "@/src/components/ui/checkbox";
 import { Textarea } from "@/src/components/ui/textarea";
 import { toast, Toaster } from "sonner";
-import { getGaClientId, trackEvent } from "@/src/lib/analytics";
-import { currentPageUrl, getAttributionPayload } from "@/src/lib/attribution";
-import { flattenAttribution } from "@/src/lib/attribution-schema";
+import { trackEvent } from "@/src/lib/analytics";
+import { buildContactPayload, readSubmissionContext } from "@/src/lib/contact-submit";
 import {
   FOUND_VIA_DETAIL_MAX,
-  FOUND_VIA_LABELS_FR,
   FOUND_VIA_WITH_DETAIL,
   normalizeFoundVia,
 } from "@/src/lib/found-via";
@@ -149,25 +147,17 @@ const ContactForm: FC<ContactFormProps> = ({
     setSending(true);
     
     try {
-      const gaClientId = getGaClientId();
-      const { foundVia: rawFoundVia, foundViaDetail: rawDetail, ...fields } = data;
-      const found = normalizeFoundVia(rawFoundVia, rawDetail);
+      const found = normalizeFoundVia(data.foundVia, data.foundViaDetail);
+      // Consent is read now, not when the page loaded: a refusal made since
+      // (here or in another tab) removes every automatic field.
+      const payload = buildContactPayload(data, readSubmissionContext());
       const response = await fetch(FORMSPARK_ACTION_URL, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
           Accept: "application/json",
         },
-        // First-party attribution: pathnames/origins only (lib/attribution).
-        body: JSON.stringify({
-          ...fields,
-          // French label for the notification email; detail only when given.
-          ...(found.foundVia ? { foundVia: FOUND_VIA_LABELS_FR[found.foundVia] } : {}),
-          ...(found.foundViaDetail ? { foundViaDetail: found.foundViaDetail } : {}),
-          pageUrl: currentPageUrl(),
-          ...flattenAttribution(getAttributionPayload()),
-          ...(gaClientId ? { gaClientId } : {}),
-        }),
+        body: JSON.stringify(payload),
       });
 
       if (!response.ok) {

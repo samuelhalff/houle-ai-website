@@ -48,7 +48,7 @@ const copy = {
       submit: "Send",
       sending: "Sending...",
       attributionNotice:
-        "With your message we also send how you found our site (referring site, campaign, pages viewed during this visit). Details in our privacy policy.",
+        "Unless you refused cookies, with your message we also send how you found our site (referring site, campaign, pages viewed during this visit). Details in our privacy policy.",
     },
     placeholders: {
       name: "Your name",
@@ -107,7 +107,7 @@ const copy = {
       submit: "Envoyer",
       sending: "Envoi...",
       attributionNotice:
-        "Avec votre message, nous transmettons aussi la façon dont vous avez trouvé notre site (site d'origine, campagne, pages consultées pendant cette visite). Détails dans notre politique de confidentialité.",
+        "Sauf si vous avez refusé les cookies, nous transmettons aussi avec votre message la façon dont vous avez trouvé notre site (site d'origine, campagne, pages consultées pendant cette visite). Détails dans notre politique de confidentialité.",
     },
     placeholders: {
       name: "Votre nom",
@@ -167,7 +167,7 @@ const copy = {
       submit: "Senden",
       sending: "Wird gesendet...",
       attributionNotice:
-        "Mit Ihrer Nachricht übermitteln wir auch, wie Sie auf unsere Website gekommen sind (verweisende Website, Kampagne, während dieses Besuchs angesehene Seiten). Details in unserer Datenschutzerklärung.",
+        "Sofern Sie Cookies nicht abgelehnt haben, übermitteln wir mit Ihrer Nachricht auch, wie Sie auf unsere Website gekommen sind (verweisende Website, Kampagne, während dieses Besuchs angesehene Seiten). Details in unserer Datenschutzerklärung.",
     },
     placeholders: {
       name: "Ihr Name",
@@ -227,7 +227,7 @@ const copy = {
       submit: "Enviar",
       sending: "Enviando...",
       attributionNotice:
-        "Junto con su mensaje enviamos también cómo llegó a nuestro sitio (sitio de origen, campaña, páginas vistas durante esta visita). Más detalles en nuestra política de privacidad.",
+        "Salvo que haya rechazado las cookies, junto con su mensaje enviamos también cómo llegó a nuestro sitio (sitio de origen, campaña, páginas vistas durante esta visita). Más detalles en nuestra política de privacidad.",
     },
     placeholders: {
       name: "Tu nombre",
@@ -287,7 +287,7 @@ const copy = {
       submit: "Enviar",
       sending: "Enviando...",
       attributionNotice:
-        "Junto com sua mensagem, enviamos também como você chegou ao nosso site (site de origem, campanha, páginas vistas durante esta visita). Detalhes na nossa política de privacidade.",
+        "Salvo se tiver recusado os cookies, junto com a sua mensagem enviamos também como você chegou ao nosso site (site de origem, campanha, páginas vistas durante esta visita). Detalhes na nossa política de privacidade.",
     },
     placeholders: {
       name: "Seu nome",
