@@ -299,5 +299,115 @@
         ]
       }
     ]
+  },
+  "Terms": {
+    "MetaTitle": "Nutzungsbedingungen - houle.ai",
+    "MetaDescription": "Nutzungsbedingungen von houle.ai (West Bay SA): unsere Dienstleistungen, Gebühren, zulässige Nutzung, Haftung, Kündigung und anwendbares Recht (Schweizer Recht, Genf).",
+    "Title": "Nutzungsbedingungen",
+    "Subtitle": "Unsere Nutzungsbedingungen",
+    "Sections": [
+      {
+        "Title": "Einleitung",
+        "Blocks": [
+          { "type": "p", "text": "Willkommen bei houle.ai. Diese Nutzungsbedingungen regeln die Nutzung unserer Website und unserer in Microsoft-Tools integrierten KI-Dienste." },
+          { "type": "p", "text": "Indem Sie auf unsere Dienste zugreifen oder sie nutzen, erklären Sie sich mit diesen Bedingungen einverstanden. Wenn Sie mit einem Teil davon nicht einverstanden sind, dürfen Sie unsere Dienste nicht nutzen." }
+        ]
+      },
+      {
+        "Title": "Unsere Dienstleistungen",
+        "Blocks": [
+          { "type": "p", "text": "houle.ai (betrieben von der West Bay SA) bietet private KI-Dienste, die in Microsoft-Tools wie Outlook, Word und andere Microsoft-Anwendungen integriert sind." },
+          { "type": "p", "text": "Alle Dienstleistungen werden nach Schweizer Recht und den anwendbaren Datenschutzvorschriften erbracht." }
+        ]
+      },
+      {
+        "Title": "Pflichten der Nutzer",
+        "Blocks": [
+          { "type": "p", "text": "Nutzer müssen bei der Nutzung unserer Dienste alle anwendbaren Gesetze und Vorschriften einhalten." },
+          { "type": "p", "text": "Nutzer sind für die Vertraulichkeit ihrer Zugangsdaten und für alle Aktivitäten unter ihrem Konto verantwortlich." },
+          { "type": "p", "text": "Nutzer dürfen unsere Dienste nicht für rechtswidrige Zwecke oder auf eine Weise nutzen, die unseren Systemen oder anderen Nutzern schaden könnte." }
+        ]
+      },
+      {
+        "Title": "Datenschutz und Sicherheit",
+        "Blocks": [
+          { "type": "p", "text": "Wir behandeln alle Nutzerdaten streng vertraulich, gemäss dem Schweizer Datenschutzrecht und dem Bundesgesetz über den Datenschutz (DSG)." },
+          { "type": "p", "text": "Unsere Dienste sind auf eine private KI-Verarbeitung ausgelegt, damit Ihre Daten sicher und vertraulich bleiben." },
+          { "type": "p", "text": "Wir treffen angemessene technische und organisatorische Massnahmen, um Ihre Daten vor unbefugtem Zugriff, Änderung, Offenlegung oder Vernichtung zu schützen." }
+        ]
+      },
+      {
+        "Title": "Gebühren und Zahlungsbedingungen",
+        "Blocks": [
+          { "type": "p", "text": "Die Gebühren richten sich nach:" },
+          { "type": "ul", "items": ["dem gewählten Leistungsumfang und den Funktionen", "der Anzahl der Nutzer und dem Nutzungsvolumen", "der Laufzeit des Abonnements und der Verpflichtung", "den Bedingungen Ihres Dienstleistungsvertrags"] },
+          { "type": "p", "text": "Die Zahlungsbedingungen sind in der Regel in Ihrem Abonnementvertrag festgelegt. Alle Gebühren unterliegen der anwendbaren Schweizer Mehrwertsteuer." }
+        ]
+      },
+      {
+        "Title": "Zulässige Nutzung",
+        "Blocks": [
+          { "type": "p", "text": "Bei der Nutzung unserer Dienste verpflichten Sie sich, Folgendes zu unterlassen:" },
+          { "type": "ul", "items": ["gegen anwendbare Gesetze oder Vorschriften zu verstossen", "Rechte an geistigem Eigentum zu verletzen", "Schadcode oder schädliche Inhalte zu übermitteln", "zu versuchen, sich unbefugt Zugang zu unseren Systemen zu verschaffen", "den Dienst für Spam oder unerwünschte Mitteilungen zu nutzen", "unsere KI-Modelle zurückzuentwickeln oder zu versuchen, sie zu extrahieren"] }
+        ]
+      },
+      {
+        "Title": "Geistiges Eigentum",
+        "Blocks": [
+          { "type": "p", "text": "Der Dienst houle.ai, einschliesslich aller KI-Modelle, Software und Inhalte, gehört der West Bay SA und ist durch das Recht des geistigen Eigentums geschützt." },
+          { "type": "p", "text": "Sie behalten alle Rechte an Ihren Daten und Inhalten. Mit der Nutzung unseres Dienstes erteilen Sie uns eine beschränkte Lizenz, Ihre Daten ausschliesslich zur Erbringung der vereinbarten Leistungen zu verarbeiten." }
+        ]
+      },
+      {
+        "Title": "Haftungsbeschränkung",
+        "Blocks": [
+          { "type": "p", "text": "Unsere Haftung ist im grösstmöglichen nach Schweizer Recht zulässigen Umfang beschränkt. Wir verfügen über einen angemessenen Versicherungsschutz." },
+          { "type": "p", "text": "Wir haften nicht für:" },
+          { "type": "ul", "items": ["Folgeschäden, indirekte oder besondere Schäden", "entgangenen Gewinn oder entgangene Geschäftsmöglichkeiten", "Schäden aus einer missbräuchlichen Nutzung des Dienstes durch den Nutzer", "Ereignisse höherer Gewalt ausserhalb unserer zumutbaren Kontrolle"] },
+          { "type": "p", "text": "Unsere Gesamthaftung ist auf die Gebühren begrenzt, die in den 12 Monaten vor dem Anspruch für den Dienst bezahlt wurden." }
+        ]
+      },
+      {
+        "Title": "Verfügbarkeit des Dienstes",
+        "Blocks": [
+          { "type": "p", "text": "Wir bemühen uns um eine hohe Verfügbarkeit des Dienstes, können aber keinen unterbrechungsfreien Zugang garantieren." },
+          { "type": "p", "text": "Geplante Wartungen werden nach Möglichkeit im Voraus angekündigt. Für Unterbrechungen aufgrund von Umständen ausserhalb unserer Kontrolle haften wir nicht." }
+        ]
+      },
+      {
+        "Title": "Kündigung",
+        "Blocks": [
+          { "type": "p", "text": "Jede Partei kann den Dienstleistungsvertrag gemäss den Bedingungen Ihres Abonnements kündigen." },
+          { "type": "p", "text": "Wir können den Zugang sofort sperren oder beenden bei:" },
+          { "type": "ul", "items": ["wesentlicher Verletzung dieser Bedingungen", "Nichtzahlung der Gebühren", "Verstoss gegen die Regeln zur zulässigen Nutzung", "gesetzlichen Anforderungen"] },
+          { "type": "p", "text": "Nach einer Kündigung werden wir:" },
+          { "type": "ul", "items": ["die Erbringung des Dienstes einstellen", "Ihnen eine angemessene Frist für den Export Ihrer Daten einräumen", "Ihre Daten gemäss unserer Aufbewahrungsrichtlinie löschen"] }
+        ]
+      },
+      {
+        "Title": "Anwendbares Recht",
+        "Blocks": [
+          { "type": "p", "text": "Diese Bedingungen unterstehen Schweizer Recht. Streitigkeiten werden beigelegt durch:" },
+          { "type": "ol", "items": ["Verhandlungen der Parteien nach Treu und Glauben", "eine Mediation bei einer anerkannten Schweizer Mediationsstelle", "falls nötig, ein Verfahren vor den zuständigen Schweizer Gerichten"] },
+          { "type": "p", "text": "Gerichtsstand ist Genf, Schweiz." }
+        ]
+      },
+      {
+        "Title": "Änderungen dieser Bedingungen",
+        "Blocks": [
+          { "type": "p", "text": "Wir können diese Bedingungen von Zeit zu Zeit anpassen. Wesentliche Änderungen teilen wir mit über:" },
+          { "type": "ul", "items": ["eine E-Mail an registrierte Nutzer", "einen gut sichtbaren Hinweis auf unserer Website", "Mitteilungen im Dienst"] },
+          { "type": "p", "text": "Wer den Dienst nach einer Änderung weiter nutzt, akzeptiert die aktualisierten Bedingungen." }
+        ]
+      },
+      {
+        "Title": "Kontakt",
+        "Blocks": [
+          { "type": "p", "text": "Bei Fragen zu diesen Nutzungsbedingungen kontaktieren Sie uns:" },
+          { "type": "box", "heading": "houle.ai (West Bay SA)", "lines": ["E-Mail: contact@houle.ai", "Adresse: Chemin du Pré-Roset 19, 1294 Genthod, Schweiz"] },
+          { "type": "p", "text": "Wir setzen uns für ein hohes Niveau bei Service und Kundenzufriedenheit ein." }
+        ]
+      }
+    ]
   }
 }

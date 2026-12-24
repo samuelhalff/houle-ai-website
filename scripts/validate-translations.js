@@ -94,12 +94,14 @@ function validateTranslations() {
     { ns: "cookie", key: "Accept" },
     { ns: "cookie", key: "Decline" },
 
-    // Privacy and cookies policies (app/[locale]/legal/LegalDocument.tsx)
+    // Terms, privacy and cookies policies (app/[locale]/legal/LegalDocument.tsx)
     { ns: "legal", key: "LastUpdated" },
     { ns: "legal", key: "Privacy.Title" },
     { ns: "legal", key: "Privacy.Sections" },
     { ns: "legal", key: "Cookies.Title" },
     { ns: "legal", key: "Cookies.Sections" },
+    { ns: "legal", key: "Terms.Title" },
+    { ns: "legal", key: "Terms.Sections" },
   ];
   
   for (const locale of LOCALES) {

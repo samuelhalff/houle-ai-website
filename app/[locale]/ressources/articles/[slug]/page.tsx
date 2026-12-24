@@ -226,7 +226,7 @@ export default async function ArticlePage(props: Params) {
           idle={250}
           placeholder={<div className="h-[36px] w-64 rounded-md bg-muted/40" />}
         >
-          <ShareButtons url={articleUrl} title={article.title} />
+          <ShareButtons url={articleUrl} title={article.title} locale={locale} />
         </Defer>
       </div>
 
