@@ -94,6 +94,11 @@ jobs:
       - name: Unit tests (blocking)
         run: npm run test:unit
 
+      # Commercial facts registry, unsupported claims, contact journey,
+      # content revision dates, contrast tokens and accessibility guards.
+      - name: Content and UI guards (blocking)
+        run: npm run test:commercial && npm run test:claims && npm run test:journey && npm run test:revisions && npm run test:ui-guards && npm run validate:translations
+
       - name: Check malformed internal markdown links (blocking)
         run: node scripts/fix-article-internal-links.js --check
 
