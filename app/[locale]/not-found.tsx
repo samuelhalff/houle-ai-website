@@ -167,12 +167,9 @@ export default async function NotFoundPage() {
   ];
 
   return (
-    <main
-      id="main-content"
-      className="mx-auto max-w-[1200px] px-5 py-16 sm:px-8 md:py-24"
-    >
+    <div className="mx-auto max-w-[1200px] px-5 py-16 sm:px-8 md:py-24">
       <div className="mb-14 text-center">
-        <p className="mb-4 text-8xl font-black tracking-tight text-muted-foreground/15 md:text-9xl select-none">
+        <p aria-hidden="true" className="mb-4 text-8xl font-black tracking-tight text-border md:text-9xl select-none">
           404
         </p>
         <h1 className="mb-4 text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
@@ -232,6 +229,6 @@ export default async function NotFoundPage() {
           </div>
         </div>
       )}
-    </main>
+    </div>
   );
 }

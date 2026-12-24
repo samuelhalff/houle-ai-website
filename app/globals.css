@@ -12,6 +12,8 @@
     /* Pure white / near-black neutral base — clean tech canvas */
     --background: 1 0 0;
     --foreground: 0.145 0 0;
+    /* Opaque secondary text, replaces foreground at 70-80 % opacity (guard: scripts/ui-guards.test.js) */
+    --foreground-secondary: 0.33 0 0;
     --card: 0.975 0.005 250;
     --card-foreground: 0.145 0 0;
     --popover: 1 0 0;
@@ -28,12 +30,16 @@
     --destructive: 0.577 0.245 27.325;
     --border: 0.922 0 0;
     --input: 0.922 0 0;
+    /* Form-control boundary: >= 3:1 against background and card */
+    --field-border: 0.62 0 0;
     --ring: 0.52 0.19 250;
     --radius: 0.625rem;
     --breakpoint-xl: 1200px;
     /* Brand = vibrant AI blue — used for accents, underlines, CTA fills */
     --brand: 0.52 0.19 250;
     --brand-hover: 0.43 0.18 250;
+    /* Text on a brand fill */
+    --brand-foreground: 1 0 0;
     --brand-soft: 0.945 0.04 250;
     --brand-on-dark: 0.70 0.16 250;
     /* Surface tint: barely-perceptible cool surface for cards/footers */
@@ -43,6 +49,7 @@
   .dark {
     --background: 0.145 0 0;
     --foreground: 0.985 0 0;
+    --foreground-secondary: 0.84 0 0;
     --card: 0.205 0 0;
     --card-foreground: 0.985 0 0;
     --popover: 0.205 0 0;
@@ -58,9 +65,11 @@
     --destructive: 0.704 0.191 22.216;
     --border: 0.269 0 0; /* opaque: Tailwind appends its own alpha, so a token with "/ a" breaks border-border */
     --input: 0.32 0 0;
+    --field-border: 0.58 0 0;
     --ring: 0.70 0.16 250;
     --brand: 0.70 0.16 250;
     --brand-hover: 0.80 0.14 250;
+    --brand-foreground: 0.145 0 0;
     --brand-soft: 0.24 0.05 250;
     --brand-on-dark: 0.70 0.16 250;
     --surface-tint: 0.23 0.015 250;
@@ -218,7 +227,7 @@
   .btn-main-cta:hover,
   .btn-main-cta:focus-visible {
     transform: none;
-    color: #fff;
+    color: oklch(var(--brand-foreground));
   }
 
   .btn-main-cta:hover::after,
@@ -279,7 +288,6 @@
   /* Utility: allow long words to break without overflowing */
   .break-anywhere {
     overflow-wrap: anywhere;
-    word-break: break-word;
   }
 
   /* Utility: enable automatic hyphenation when lang is set */
@@ -361,7 +369,9 @@
     --tw-prose-captions: oklch(0.68 0 0);
   }
 
-  .prose a {
+  /* Editorial links only: :where() keeps specificity at zero so component
+     classes (buttons, cards) win, and .not-prose subtrees are excluded. */
+  .prose :where(a):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
     @apply text-foreground underline decoration-brand/40 underline-offset-4 transition-colors hover:text-brand hover:decoration-brand;
   }
 
@@ -395,17 +405,30 @@
   }
 }
 
-/* Target German pages only: apply safe breaks and hyphenation */
-[data-locale="de"] h1,
-[data-locale="de"] h2,
-[data-locale="de"] h3,
-[data-locale="de"] p,
-[data-locale="de"] .break-anywhere {
-  overflow-wrap: anywhere;
-  word-break: break-word;
+/* Long words never split without a hyphen. On small screens, headings (all
+   locales) and German body text use dictionary hyphenation (lang is set on the
+   layout wrapper); overflow-wrap: break-word only breaks a word that cannot fit
+   a line on its own. `anywhere` is reserved for .break-anywhere (URLs, IDs). */
+[data-locale="de"] p {
+  overflow-wrap: break-word;
   -webkit-hyphens: auto;
-  -ms-hyphens: auto;
   hyphens: auto;
+  hyphenate-limit-chars: 12 5 5;
+  -webkit-hyphenate-limit-before: 5;
+  -webkit-hyphenate-limit-after: 5;
+}
+
+@media (max-width: 639px) {
+  h1,
+  h2,
+  h3 {
+    -webkit-hyphens: auto;
+    hyphens: auto;
+    /* Only long words (compounds) are hyphenated; "outils" stays whole. */
+    hyphenate-limit-chars: 12 5 5;
+    -webkit-hyphenate-limit-before: 5;
+    -webkit-hyphenate-limit-after: 5;
+  }
 }
 
 /* FAQ summary marker removal */
@@ -417,18 +440,57 @@ summary.faq-summary::marker {
   content: "";
 }
 
+/* ── Floating controls dock ──────────────────────────────────────────
+   Cookie settings (left), sticky CTA (centre, mobile), WhatsApp (right) share
+   one bottom row; back-to-top stacks above WhatsApp. The footer reserves the
+   row's height so the end of every page can scroll clear of the controls.
+   Positions are guarded by scripts/ui-guards.test.js. */
 :root {
-  --floating-whatsapp-bottom: calc(env(safe-area-inset-bottom, 0px) + 1.5rem);
-  --floating-secondary-bottom: calc(var(--floating-whatsapp-bottom) + 3.5rem);
-  --floating-tertiary-bottom: calc(var(--floating-secondary-bottom) + 3.5rem);
+  --dock-bottom: calc(env(safe-area-inset-bottom, 0px) + 0.75rem);
+  --dock-row: 3rem; /* tallest control: WhatsApp, 48px */
+  --dock-inset-left: 0.75rem;
+  --dock-inset-right: 1rem;
+  --dock-cookie: 2.75rem;
+  --dock-gap: 0.5rem;
+  --dock-reserve: calc(var(--dock-bottom) + var(--dock-row) + 0.75rem);
 }
 
 @media (min-width: 640px) {
   :root {
-    --floating-whatsapp-bottom: calc(env(safe-area-inset-bottom, 0px) + 2rem);
-    --floating-secondary-bottom: calc(var(--floating-whatsapp-bottom) + 3.75rem);
-    --floating-tertiary-bottom: calc(var(--floating-secondary-bottom) + 3.75rem);
+    --dock-bottom: calc(env(safe-area-inset-bottom, 0px) + 1.25rem);
+    --dock-inset-left: 1.25rem;
+    --dock-inset-right: 1.25rem;
   }
+}
+
+.dock-left {
+  position: fixed;
+  left: var(--dock-inset-left);
+  bottom: calc(var(--dock-bottom) + (var(--dock-row) - var(--dock-cookie)) / 2);
+}
+
+.dock-right {
+  position: fixed;
+  right: var(--dock-inset-right);
+  bottom: var(--dock-bottom);
+}
+
+/* Between the cookie button and WhatsApp, vertically centred on the row. */
+.dock-center {
+  position: fixed;
+  left: calc(var(--dock-inset-left) + var(--dock-cookie) + var(--dock-gap));
+  right: calc(var(--dock-inset-right) + var(--dock-row) + var(--dock-gap));
+  bottom: calc(var(--dock-bottom) + (var(--dock-row) - 2.5rem) / 2);
+}
+
+.dock-above-right {
+  position: fixed;
+  right: var(--dock-inset-right);
+  bottom: calc(var(--dock-bottom) + var(--dock-row) + 0.75rem);
+}
+
+footer[role="contentinfo"] {
+  padding-bottom: var(--dock-reserve);
 }
 
 @keyframes whatsapp-float-entry {

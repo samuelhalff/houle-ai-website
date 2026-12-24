@@ -29,6 +29,8 @@ export async function generateMetadata(props: {
   return await generateMetadataForPage(locale as Locale, "/products/ai-agents");
 }
 
+import agentUseCaseGroups from "@/src/data/agent-use-case-groups.json";
+
 type Solution = {
   product: string;
   hero: { badge: string; title: string; description: string };
@@ -65,6 +67,24 @@ const AIAgentsPage = async (props: { params: Promise<{ locale: string }> }) => {
   const agentSolutions = Object.entries(solutions).filter(
     ([, s]) => s && typeof s === "object" && s.hero && s.product === "ai-agents",
   );
+  // Grouped by business problem instead of one long run of cards. A solution
+  // missing from the mapping still renders, in the last group.
+  const bySlug = new Map(agentSolutions);
+  const mapped = new Set(agentUseCaseGroups.groups.flatMap((g) => g.slugs));
+  const agentGroups = agentUseCaseGroups.groups
+    .map((group, index, all) => ({
+      id: group.id,
+      label: t(`UseCases.Groups.${group.id}`) as string,
+      items: [
+        ...group.slugs,
+        ...(index === all.length - 1
+          ? agentSolutions.map(([slug]) => slug).filter((slug) => !mapped.has(slug))
+          : []),
+      ]
+        .filter((slug) => bySlug.has(slug))
+        .map((slug) => [slug, bySlug.get(slug)!] as const),
+    }))
+    .filter((group) => group.items.length > 0);
 
   const breadcrumbJsonLd = buildBreadcrumbList([
     { name: productsLabel, item: `${baseUrl}${localePrefix}/products/` },
@@ -109,7 +129,7 @@ const AIAgentsPage = async (props: { params: Promise<{ locale: string }> }) => {
       {/* Answer-first paragraph */}
       <section className="mx-auto max-w-[1200px] px-5 py-12 sm:px-8">
         <Reveal>
-          <p className="max-w-[70ch] text-lg leading-8 text-foreground/80">
+          <p className="max-w-[70ch] text-lg leading-8 text-foreground-secondary">
             {t("Answer") as string}
           </p>
         </Reveal>
@@ -179,21 +199,34 @@ const AIAgentsPage = async (props: { params: Promise<{ locale: string }> }) => {
               align="center"
               className="mb-12"
             />
-            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {agentSolutions.map(([slug, s]) => (
-                <Link
-                  key={slug}
-                  href={`${localePrefix}/solutions/${slug}/`}
-                  prefetch={false}
-                  className="group rounded-2xl border bg-background p-6 shadow-sm transition-colors hover:border-brand/40"
-                >
-                  <h3 className="font-semibold text-foreground group-hover:text-brand-hover dark:group-hover:text-brand">
-                    {s.hero.title}
+            <div className="grid gap-x-10 gap-y-12 md:grid-cols-2">
+              {agentGroups.map((group) => (
+                <section key={group.id} aria-labelledby={`agent-group-${group.id}`}>
+                  <h3
+                    id={`agent-group-${group.id}`}
+                    className="border-b border-border pb-3 text-lg font-semibold tracking-tight text-foreground"
+                  >
+                    {group.label}
                   </h3>
-                  <p className="mt-2 text-sm leading-7 text-muted-foreground">
-                    {s.hero.description}
-                  </p>
-                </Link>
+                  <ul className="divide-y divide-border">
+                    {group.items.map(([slug, s]) => (
+                      <li key={slug}>
+                        <Link
+                          href={`${localePrefix}/solutions/${slug}/`}
+                          prefetch={false}
+                          className="group block py-4"
+                        >
+                          <span className="font-medium text-foreground underline decoration-border underline-offset-4 group-hover:text-brand-hover group-hover:decoration-brand dark:group-hover:text-brand">
+                            {s.hero.title}
+                          </span>
+                          <span className="mt-1 block text-sm leading-6 text-muted-foreground">
+                            {s.hero.description}
+                          </span>
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
               ))}
             </div>
             <div className="mt-10 text-center">
@@ -216,7 +249,7 @@ const AIAgentsPage = async (props: { params: Promise<{ locale: string }> }) => {
             <h2 className="text-2xl font-semibold tracking-tight text-foreground">
               {(t("CTA.Title") as string) || "Put an AI agent to work"}
             </h2>
-            <p className="mx-auto mt-4 max-w-[48ch] text-base text-foreground/70">
+            <p className="mx-auto mt-4 max-w-[48ch] text-base text-foreground-secondary">
               {(t("CTA.Description") as string) || ""}
             </p>
             <div className="mt-8 flex justify-center">

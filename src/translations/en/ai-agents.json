@@ -48,7 +48,13 @@
         "Eyebrow": "Use cases",
         "Title": "Agents for real-world processes",
         "Description": "Each agent is designed for a specific business process. Explore the use cases most in demand among Swiss professional services firms.",
-        "AllLink": "See all solutions"
+        "AllLink": "See all solutions",
+        "Groups": {
+          "finance": "Finance and administration",
+          "documents": "Documents, contracts and compliance",
+          "customers": "Customers and sales",
+          "internal": "Internal teams and research"
+        }
     },
     "CTA": {
         "Title": "Put an AI agent to work",

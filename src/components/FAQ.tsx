@@ -101,7 +101,7 @@ export default function FAQ({
                 </span>
               </button>
               {isOpen && (
-                <div className="mt-2 pb-2 text-[15px] text-foreground/80">
+                <div className="mt-2 pb-2 text-[15px] text-foreground-secondary">
                   {item.answer}
                 </div>
               )}

@@ -16,9 +16,11 @@ export default function BackToTop({ threshold = 600 }: { threshold?: number }) {
     <button
       type="button"
       aria-label="Back to top"
+      aria-hidden={!visible}
+      tabIndex={visible ? 0 : -1}
       onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-      className={`fixed right-4 bottom-4 z-30 rounded-full border bg-background/80 backdrop-blur px-3 py-2 shadow-md transition-all hover:shadow-lg active:scale-95 data-[state=open]:animate-in ${
-        visible ? "opacity-100" : "opacity-0 pointer-events-none"
+      className={`dock-above-right z-30 rounded-full border bg-background/80 backdrop-blur px-3 py-2 shadow-md transition-all hover:shadow-lg active:scale-95 data-[state=open]:animate-in ${
+        visible ? "opacity-100" : "invisible opacity-0 pointer-events-none"
       }`}
     >
       <svg

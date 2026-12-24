@@ -150,7 +150,7 @@ const OutlookAddinPage = async (props: { params: Promise<{ locale: string }> }) 
             <h2 className="text-2xl font-semibold tracking-tight text-foreground">
               {(t("CTA.Title") as string) || "Get started"}
             </h2>
-            <p className="mx-auto mt-4 max-w-[48ch] text-base text-foreground/70">
+            <p className="mx-auto mt-4 max-w-[48ch] text-base text-foreground-secondary">
               {(t("CTA.Description") as string) || ""}
             </p>
             <div className="mt-8 flex flex-wrap justify-center gap-3">

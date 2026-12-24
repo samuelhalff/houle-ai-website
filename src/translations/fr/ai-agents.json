@@ -48,7 +48,13 @@
         "Eyebrow": "Cas d'usage",
         "Title": "Des agents pour des processus concrets",
         "Description": "Chaque agent est conçu pour un processus métier précis. Découvrez les cas d'usage les plus demandés par les entreprises de services suisses.",
-        "AllLink": "Voir toutes les solutions"
+        "AllLink": "Voir toutes les solutions",
+        "Groups": {
+          "finance": "Finance et administration",
+          "documents": "Documents, contrats et conformité",
+          "customers": "Clients et ventes",
+          "internal": "Équipes internes et recherche"
+        }
     },
     "CTA": {
         "Title": "Mettez un agent IA au travail",

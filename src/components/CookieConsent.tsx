@@ -182,7 +182,7 @@ export default function CookieConsent({ locale = "fr", labels }: Props) {
               window.dispatchEvent(new CustomEvent("open-cookie-settings"));
             } catch {}
           }}
-          className="group fixed bottom-3 left-3 z-40 inline-flex size-11 items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background sm:bottom-5 sm:left-5"
+          className="dock-left group z-40 inline-flex size-11 items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
           data-cookie-manage="true"
           aria-label={labels.Manage}
         >
@@ -243,7 +243,7 @@ export default function CookieConsent({ locale = "fr", labels }: Props) {
                 <button
                   type="button"
                   onClick={accept}
-                  className="inline-flex flex-1 items-center justify-center rounded-md bg-primary px-3 py-1.5 text-sm text-primary-foreground hover:opacity-90 sm:flex-none sm:py-2"
+                  className="inline-flex flex-1 items-center justify-center rounded-md bg-primary px-3 py-1.5 text-sm text-primary-foreground hover:bg-primary/90 sm:flex-none sm:py-2"
                 >
                   {fullLabel}
                 </button>

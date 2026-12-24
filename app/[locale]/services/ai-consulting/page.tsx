@@ -147,7 +147,7 @@ const AIConsultingPage = async (props: { params: Promise<{ locale: string }> }) 
         {/* Introduction */}
         <Reveal>
           <section className="mb-16 max-w-4xl">
-            <p className="text-lg leading-8 text-foreground/80">
+            <p className="text-lg leading-8 text-foreground-secondary">
               {tService("Presentation.Intro") as string}
             </p>
           </section>
@@ -160,7 +160,7 @@ const AIConsultingPage = async (props: { params: Promise<{ locale: string }> }) 
               <h2 className="text-2xl font-semibold tracking-tight text-foreground mb-1">
                 {tService("Presentation.Why.Title") as string}
               </h2>
-              <p className="mt-3 text-sm leading-7 text-foreground/75">
+              <p className="mt-3 text-sm leading-7 text-foreground-secondary">
                 {tService("Presentation.Why.Text") as string}
               </p>
             </div>
@@ -185,7 +185,7 @@ const AIConsultingPage = async (props: { params: Promise<{ locale: string }> }) 
             <h2 className="text-2xl font-semibold tracking-tight text-foreground mb-4">
               {tService("Presentation.Approach.Title") as string}
             </h2>
-            <p className="max-w-3xl text-sm leading-7 text-foreground/75">
+            <p className="max-w-3xl text-sm leading-7 text-foreground-secondary">
               {tService("Presentation.Approach.Text") as string}
             </p>
             {(() => {
@@ -226,7 +226,7 @@ const AIConsultingPage = async (props: { params: Promise<{ locale: string }> }) 
             <h2 className="text-2xl font-semibold tracking-tight text-foreground mb-4">
               {tService("Presentation.Technologies.Title") as string}
             </h2>
-            <p className="max-w-3xl text-sm leading-7 text-foreground/75">
+            <p className="max-w-3xl text-sm leading-7 text-foreground-secondary">
               {tService("Presentation.Technologies.Text") as string}
             </p>
           </section>
@@ -254,7 +254,7 @@ const AIConsultingPage = async (props: { params: Promise<{ locale: string }> }) 
                         </svg>
                       </span>
                       <div>
-                        <h4 className="font-semibold text-foreground">{item.Title}</h4>
+                        <h3 className="font-semibold text-foreground">{item.Title}</h3>
                         <p className="mt-1 text-sm leading-6 text-muted-foreground">{item.Desc}</p>
                       </div>
                     </div>
@@ -272,7 +272,7 @@ const AIConsultingPage = async (props: { params: Promise<{ locale: string }> }) 
               <h2 className="mb-4 text-2xl font-semibold tracking-tight text-foreground">
                 {tService("Presentation.ModelsHosting.Title") as string}
               </h2>
-              <p className="mb-8 max-w-3xl text-sm leading-7 text-foreground/75">
+              <p className="mb-8 max-w-3xl text-sm leading-7 text-foreground-secondary">
                 {tService("Presentation.ModelsHosting.Intro") as string}
               </p>
               <div className="space-y-6">
@@ -300,7 +300,7 @@ const AIConsultingPage = async (props: { params: Promise<{ locale: string }> }) 
               <h2 className="mb-4 text-2xl font-semibold tracking-tight text-foreground">
                 {tService("Presentation.UseCases.Title") as string}
               </h2>
-              <p className="mb-8 max-w-3xl text-sm leading-7 text-foreground/75">
+              <p className="mb-8 max-w-3xl text-sm leading-7 text-foreground-secondary">
                 {tService("Presentation.UseCases.Intro") as string}
               </p>
               <div className="grid gap-4 sm:grid-cols-2">
@@ -342,7 +342,7 @@ const AIConsultingPage = async (props: { params: Promise<{ locale: string }> }) 
         <Reveal>
           <div className="rounded-2xl border border-brand/15 bg-brand-soft px-8 py-10 text-center sm:px-12">
             <h2 className="text-2xl font-semibold tracking-tight text-foreground">{ctaTitle}</h2>
-            <p className="mx-auto mt-3 max-w-[48ch] text-sm leading-7 text-foreground/70">{ctaBody}</p>
+            <p className="mx-auto mt-3 max-w-[48ch] text-sm leading-7 text-foreground-secondary">{ctaBody}</p>
             <div className="mt-8 flex justify-center">
               <ContactCta locale={params.locale} cta="service_bottom_contact_ai" intent="ai-consulting">
                 {ctaBtn}

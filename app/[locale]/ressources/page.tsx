@@ -145,7 +145,13 @@ export default async function RessourcesPage(
   const articlesCanonical = [...articlesFr]
     .sort((a, b) => (b.date || "").localeCompare(a.date || ""))
     .map((article) => articlesMap.get(article.slug) ?? article);
-  const articleGroups = buildResourceCategories(articlesCanonical);
+  // The first GRID_STEP articles are server-rendered as cards; the category
+  // directory lists the rest so every article stays a crawlable link without
+  // showing the same entries twice.
+  const GRID_STEP = 12;
+  const articleGroups = buildResourceCategories(
+    articlesCanonical.slice(GRID_STEP),
+  );
   // Cards only need these fields; never ship full article bodies to the client.
   const gridArticles = articlesCanonical.map(
     ({ slug, title, description, author, date, category }) => ({
@@ -209,7 +215,7 @@ export default async function RessourcesPage(
         </div>
       </div>
 
-      <main className="mx-auto max-w-[1200px] px-5 sm:px-8 pb-10">
+      <div className="mx-auto max-w-[1200px] px-5 pb-10 sm:px-8">
 
       <section id="articles" className="mb-20 mt-16">
         <div className="flex items-center gap-4 mb-8">
@@ -231,18 +237,24 @@ export default async function RessourcesPage(
             articles={gridArticles}
             locale={locale}
             labels={labels}
-            step={12}
+            step={GRID_STEP}
             loadMoreLabel={ressources.LoadMoreArticles || "Load more articles"}
             showAllLabel={ressources.ShowAllArticles || "Show all"}
           />
         </Suspense>
+        {articleGroups.length > 0 && (
         <nav
-          aria-label={`${ressources.ArticlesTitle || "Articles"} - all links`}
+          aria-label={ressources.ArticlesTitle || "Articles"}
           className="mt-10"
         >
-          <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+          {/* CSS columns: groups of uneven length never leave empty grid cells. */}
+          <div className="gap-8 sm:columns-2 lg:columns-3">
             {articleGroups.map((group) => (
-              <section key={group.id} aria-labelledby={`resource-category-${group.id}`}>
+              <section
+                key={group.id}
+                aria-labelledby={`resource-category-${group.id}`}
+                className="mb-8 break-inside-avoid"
+              >
                 <h3
                   id={`resource-category-${group.id}`}
                   className="mb-3 text-sm font-semibold uppercase tracking-[0.14em] text-muted-foreground"
@@ -268,6 +280,7 @@ export default async function RessourcesPage(
             ))}
           </div>
         </nav>
+        )}
       </section>
       <FAQSection faq={ressources.FAQ || {}} locale={locale} nonce={nonce} />
 
@@ -285,7 +298,7 @@ export default async function RessourcesPage(
           (tRessources("Contact.ButtonText") as string) || "Contact Our Team"
         }
       />
-      </main>
+      </div>
     </div>
   );
 }

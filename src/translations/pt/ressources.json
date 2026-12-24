@@ -10,6 +10,9 @@
   "By": "Por",
   "Published": "Publicado em",
   "LastUpdated": "Atualizado em",
+  "References": "Fontes",
+  "TableRegion": "Tabela com rolagem horizontal",
+  "CodeRegion": "Exemplo de código",
   "Articles": [
     {
       "slug": "gouvernance-donnees-m365-ia-privee-strategies-entreprise",

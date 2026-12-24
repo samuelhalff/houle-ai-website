@@ -156,7 +156,7 @@ const SolutionPage = async (props: {
       {/* Answer-first paragraph */}
       <section className="mx-auto max-w-[1200px] px-5 py-12 sm:px-8">
         <Reveal>
-          <p className="max-w-[70ch] text-lg leading-8 text-foreground/80">
+          <p className="max-w-[70ch] text-lg leading-8 text-foreground-secondary">
             {solution.answer}
           </p>
         </Reveal>
@@ -250,7 +250,7 @@ const SolutionPage = async (props: {
             <h2 className="text-2xl font-semibold tracking-tight text-foreground">
               {solution.cta.title}
             </h2>
-            <p className="mx-auto mt-4 max-w-[48ch] text-base text-foreground/70">
+            <p className="mx-auto mt-4 max-w-[48ch] text-base text-foreground-secondary">
               {solution.cta.description}
             </p>
             <div className="mt-8 flex justify-center">

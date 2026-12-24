@@ -99,7 +99,7 @@ const ChatWebsitePage = async (props: { params: Promise<{ locale: string }> }) =
       {/* Answer-first paragraph */}
       <section className="mx-auto max-w-[1200px] px-5 py-12 sm:px-8">
         <Reveal>
-          <p className="max-w-[70ch] text-lg leading-8 text-foreground/80">{s("Answer")}</p>
+          <p className="max-w-[70ch] text-lg leading-8 text-foreground-secondary">{s("Answer")}</p>
         </Reveal>
       </section>
 
@@ -168,7 +168,7 @@ const ChatWebsitePage = async (props: { params: Promise<{ locale: string }> }) =
               ))}
               <div className="rounded-2xl border border-brand/15 bg-brand-soft p-6">
                 <h3 className="font-semibold text-foreground">{s("Audience.Title")}</h3>
-                <p className="mt-2 text-sm leading-7 text-foreground/75">{s("Audience.Description")}</p>
+                <p className="mt-2 text-sm leading-7 text-foreground-secondary">{s("Audience.Description")}</p>
               </div>
             </div>
           </Reveal>
@@ -201,10 +201,10 @@ const ChatWebsitePage = async (props: { params: Promise<{ locale: string }> }) =
                 <p className="mt-2 text-2xl font-semibold tracking-tight text-brand-hover dark:text-brand">
                   {tier.setup}
                 </p>
-                <p className="mt-1 text-base font-medium text-foreground/80">{tier.monthly}</p>
+                <p className="mt-1 text-base font-medium text-foreground-secondary">{tier.monthly}</p>
                 <p className="mt-4 text-sm leading-7 text-muted-foreground">{tier.includes}</p>
                 {tier.alternative && (
-                  <p className="mt-3 text-sm leading-7 text-foreground/80">{tier.alternative}</p>
+                  <p className="mt-3 text-sm leading-7 text-foreground-secondary">{tier.alternative}</p>
                 )}
               </div>
             ))}
@@ -225,9 +225,9 @@ const ChatWebsitePage = async (props: { params: Promise<{ locale: string }> }) =
 
           <div className="mx-auto mt-8 max-w-[760px] space-y-3 text-center text-sm leading-7 text-muted-foreground">
             <p>{s("Pricing.MonthlyIncludes")}</p>
-            <p className="font-medium text-foreground/80">{s("Pricing.Preview")}</p>
+            <p className="font-medium text-foreground-secondary">{s("Pricing.Preview")}</p>
             <p>
-              <span className="font-medium text-foreground/80">{s("Pricing.Options.Title")}. </span>
+              <span className="font-medium text-foreground-secondary">{s("Pricing.Options.Title")}. </span>
               {s("Pricing.Options.Text")}
             </p>
             <p>{s("Pricing.Subscription")}</p>
@@ -259,7 +259,7 @@ const ChatWebsitePage = async (props: { params: Promise<{ locale: string }> }) =
         <Reveal>
           <div className="rounded-2xl border border-brand/15 bg-brand-soft px-8 py-12 text-center sm:px-12">
             <h2 className="text-2xl font-semibold tracking-tight text-foreground">{s("CTA.Title")}</h2>
-            <p className="mx-auto mt-4 max-w-[48ch] text-base text-foreground/70">{s("CTA.Description")}</p>
+            <p className="mx-auto mt-4 max-w-[48ch] text-base text-foreground-secondary">{s("CTA.Description")}</p>
             <div className="mt-8 flex justify-center">
               <ContactCta locale={params.locale} cta="product_bottom_contact_chat_website" intent="chat-website">
                 {s("CTA.Button")}

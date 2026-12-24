@@ -1,7 +1,8 @@
 import { notFound } from "next/navigation";
 import ReactMarkdown from "react-markdown";
-import type { Components } from "react-markdown";
+import type { Options as MarkdownOptions } from "react-markdown";
 import remarkGfm from "remark-gfm";
+import { rehypeArticleA11y } from "@/src/lib/markdownA11y";
 import ContactSection from "../components/ContactSection";
 import { getPageMetadata } from "@/src/lib/metadata";
 import { getTranslations, isValidLocale, type Locale } from "@/src/lib/i18n";
@@ -35,16 +36,6 @@ import {
 
 type Params = { params: Promise<{ slug: string; locale: string }> };
 
-const markdownComponents: Components = {
-  table({ node: _node, className, ...props }) {
-    return (
-      <div className="my-6 overflow-x-auto">
-        <table className={["w-full", className].filter(Boolean).join(" ")} {...props} />
-      </div>
-    );
-  },
-};
-
 export default async function ArticlePage(props: Params) {
   const params = await props.params;
   const nonce = await getCspNonce();
@@ -66,6 +57,17 @@ export default async function ArticlePage(props: Params) {
   }
   const article = localArticle ?? frArticle;
   if (!article) return notFound();
+
+  // Accessible names for task-list checkboxes, scrollable tables and code blocks.
+  const rehypePlugins: MarkdownOptions["rehypePlugins"] = [
+    [
+      rehypeArticleA11y,
+      {
+        tableLabel: ressources.TableRegion || "Table",
+        codeLabel: ressources.CodeRegion || "Code",
+      },
+    ],
+  ];
 
   const references: ArticleReference[] = Array.isArray(article.references)
     ? article.references
@@ -161,7 +163,7 @@ export default async function ArticlePage(props: Params) {
   } as const;
 
   return (
-    <main className="max-w-3xl mx-auto px-5 py-12 sm:px-6 mt-8">
+    <div className="max-w-3xl mx-auto px-5 py-12 sm:px-6 mt-8">
       <Defer rootMargin="300px" idle={200}>
         <ReadingProgress targetSelector="#article-content" />
       </Defer>
@@ -200,7 +202,7 @@ export default async function ArticlePage(props: Params) {
         {article.title}
       </h1>
       {/* Feature image intentionally not displayed to keep layout compact */}
-      <p className="text-lg mb-8 leading-8 text-foreground/75">{article.description}</p>
+      <p className="text-lg mb-8 leading-8 text-foreground-secondary">{article.description}</p>
 
       <div className="text-sm mb-6 space-y-1 text-muted-foreground border-b border-border pb-6">
         <p>
@@ -238,7 +240,7 @@ export default async function ArticlePage(props: Params) {
         id="article-content"
         className="prose prose-lg dark:prose-invert max-w-none"
       >
-        <ReactMarkdown remarkPlugins={[remarkGfm]} components={markdownComponents}>
+        <ReactMarkdown remarkPlugins={[remarkGfm]} rehypePlugins={rehypePlugins}>
           {articleFirstHalf}
         </ReactMarkdown>
 
@@ -277,7 +279,7 @@ export default async function ArticlePage(props: Params) {
           })()}
 
         {articleSecondHalf && (
-          <ReactMarkdown remarkPlugins={[remarkGfm]} components={markdownComponents}>
+          <ReactMarkdown remarkPlugins={[remarkGfm]} rehypePlugins={rehypePlugins}>
             {articleSecondHalf}
           </ReactMarkdown>
         )}
@@ -293,7 +295,7 @@ export default async function ArticlePage(props: Params) {
       {references.length > 0 && (
         <section className="mt-10">
           <h2 className="text-xl font-semibold mb-2">
-            {ressources.References}
+            {ressources.References || "Sources"}
           </h2>
           <ul className="list-disc pl-6">
             {references.map((ref) => {
@@ -351,7 +353,7 @@ export default async function ArticlePage(props: Params) {
           />
         );
       })()}
-    </main>
+    </div>
   );
 }
 

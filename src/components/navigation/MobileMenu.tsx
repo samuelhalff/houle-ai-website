@@ -186,7 +186,7 @@ const MobileMenu = ({
             <Button
               type="button"
               variant="ghost"
-              className="ml-2 p-2 text-primary transition-colors hover:text-primary/90"
+              className="ml-2 p-2 text-primary transition-colors hover:text-foreground"
               aria-label="Close menu"
             >
               <MobileMenuToggleIcon open className="scale-90" />
@@ -254,7 +254,7 @@ const MobileMenu = ({
                   onClick={handleLinkClick}
                   prefetch={false}
                   aria-current={isCurrent("/contact") ? "page" : undefined}
-                  className={`${rowBase} text-brand-hover hover:opacity-80 dark:text-brand`}
+                  className={`${rowBase} text-brand-hover hover:text-brand dark:text-brand dark:hover:text-brand-hover`}
                 >
                   {navData.labels.contact}
                 </TrackedLink>

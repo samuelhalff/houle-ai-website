@@ -54,7 +54,7 @@ const ContactSection = ({
       <div className="max-w-2xl mx-auto">
         <MessageCircleIcon className="w-10 h-10 text-brand mx-auto mb-5" />
         <h3 className="text-xl font-semibold tracking-tight text-foreground mb-3">{title}</h3>
-        <p className="mb-7 text-sm leading-7 text-foreground/70">{description}</p>
+        <p className="mb-7 text-sm leading-7 text-foreground-secondary">{description}</p>
         <div className="flex flex-col items-center justify-center gap-3 sm:flex-row">
           <TrackedLink
             href={`${localePrefix}/contact/`}

@@ -320,6 +320,29 @@ Top-level key `LastUpdated` in `src/translations/<locale>/ressources.json`, used
 | es | Actualizado el |
 | pt | Atualizado em |
 
+### Article references heading and scrollable regions (`References`, `TableRegion`, `CodeRegion` keys)
+
+Top-level keys in `src/translations/<locale>/ressources.json`, used by `app/[locale]/ressources/articles/[slug]/page.tsx`. `References` is the H2 above the source list (the heading rendered empty before, axe "empty-heading"). `TableRegion` and `CodeRegion` name the keyboard-focusable scroll regions that `src/lib/markdownA11y.js` puts around Markdown tables and code blocks.
+
+| Locale | References | TableRegion | CodeRegion |
+|--------|------------|-------------|------------|
+| en | Sources | Table, scrolls horizontally | Code example |
+| fr | Sources | Tableau, défilement horizontal | Exemple de code |
+| de | Quellen | Tabelle, horizontal scrollbar | Codebeispiel |
+| es | Fuentes | Tabla con desplazamiento horizontal | Ejemplo de código |
+| pt | Fontes | Tabela com rolagem horizontal | Exemplo de código |
+
+### AI-agent use-case groups (`UseCases.Groups.<id>` in `ai-agents.json`)
+
+Headings of the grouped use-case list on `app/[locale]/products/ai-agents/page.tsx`. The slugs of each group live in `src/data/agent-use-case-groups.json`; `scripts/ui-guards.test.js` checks that every `ai-agents` solution is in exactly one group and that each label exists in the five locales.
+
+| id | en | fr | de | es | pt |
+|----|----|----|----|----|----|
+| finance | Finance and administration | Finance et administration | Finanzen und Administration | Finanzas y administración | Finanças e administração |
+| documents | Documents, contracts and compliance | Documents, contrats et conformité | Dokumente, Verträge und Compliance | Documentos, contratos y cumplimiento | Documentos, contratos e conformidade |
+| customers | Customers and sales | Clients et ventes | Kunden und Vertrieb | Clientes y ventas | Clientes e vendas |
+| internal | Internal teams and research | Équipes internes et recherche | Interne Teams und Recherche | Equipos internos e investigación | Equipas internas e investigação |
+
 ### Page FAQ (`Faq` key) and article FAQ (`faq` field)
 
 `Faq` in `src/translations/<locale>/{ai-agents,word-addin,outlook-addin,swiss-gpt,ai-consulting,microsoft-consulting,contact}.json`, shape `{ "Title": "...", "Items": [ { "Question": "...", "Answer": "..." } ] }` (3 to 6 items). Rendered by `src/components/seo/PageFaq.tsx`, which outputs the visible block (H2 title, H3 questions) and the FAQPage JSON-LD from the same strings.
