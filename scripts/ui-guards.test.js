@@ -314,3 +314,11 @@ test("scroll reveal keeps server-rendered content visible and ships no motion li
   const importers = files.filter((f) => /from "framer-motion"/.test(read(f))).map(rel);
   assert.deepEqual(importers, [], "framer-motion adds ~40 KB to every page that reveals content");
 });
+
+test("mobile hyphenation is limited to long words", () => {
+  const css = read(path.join(ROOT, "app/globals.css"));
+  for (const block of css.match(/[^{}]*\{[^{}]*hyphens:\s*auto[^{}]*\}/g) || []) {
+    if (/\.hyphenate\b/.test(block)) continue;
+    assert.match(block, /hyphenate-limit-chars:\s*1\d/, `short words would be hyphenated: ${block.trim().slice(0, 60)}`);
+  }
+});

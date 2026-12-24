@@ -1,16 +1,18 @@
 #!/usr/bin/env node
-// Checks the prerendered HTML in .next/server/app after `npm run build`:
+// Checks the HTML served by a production build (pages are rendered per request
+// because of the CSP nonce, so they are fetched from a running server):
 // - exactly one <main> per page
 // - no empty headings
 // - every visible <input>/<select>/<textarea> has an accessible name
 // - every horizontally scrollable wrapper (overflow-x-auto) is focusable
 // - the AI-consulting hero preloads no image without a media query
-// Usage: node scripts/check-built-a11y.js [dir]   (exit 1 on failure)
+// Usage: node scripts/check-built-a11y.js http://127.0.0.1:3000 [maxPages]
+//        node scripts/check-built-a11y.js <dir-with-html-files>
+// The URL form reads /sitemap.xml and checks every listed page (exit 1 on failure).
 const fs = require("fs");
 const path = require("path");
 
 const ROOT = path.join(__dirname, "..");
-const dir = process.argv[2] || path.join(ROOT, ".next/server/app");
 
 function walk(d, out = []) {
   if (!fs.existsSync(d)) return out;
@@ -77,25 +79,49 @@ function checkHeroPreload(html) {
   return problems;
 }
 
-function main() {
-  const files = walk(dir);
-  if (files.length === 0) {
-    console.error(`check-built-a11y: no HTML under ${dir} (run npm run build first)`);
-    process.exit(1);
-  }
+function report(name, html) {
+  if (!/<html/i.test(html)) return 0;
+  const problems = checkHtml(html);
+  if (/services\/(ai|microsoft)-consulting\/?$|services[\\/](ai|microsoft)-consulting\.html$/.test(name)) problems.push(...checkHeroPreload(html));
+  if (!problems.length) return 0;
+  console.error(`✗ ${name}`);
+  for (const p of [...new Set(problems)].slice(0, 10)) console.error(`    ${p}`);
+  return 1;
+}
+
+async function main() {
+  const target = process.argv[2] || path.join(ROOT, ".next/server/app");
   let failures = 0;
-  for (const f of files) {
-    const html = fs.readFileSync(f, "utf8");
-    if (!/<html/i.test(html)) continue;
-    const problems = checkHtml(html);
-    if (/services[\\/](ai|microsoft)-consulting\.html$/.test(f)) problems.push(...checkHeroPreload(html));
-    if (problems.length) {
-      failures += 1;
-      console.error(`✗ ${path.relative(dir, f)}`);
-      for (const p of [...new Set(problems)].slice(0, 10)) console.error(`    ${p}`);
+  let count = 0;
+  if (/^https?:\/\//.test(target)) {
+    const base = target.replace(/\/$/, "");
+    const max = Number(process.argv[3]) || Infinity;
+    const sitemap = await (await fetch(`${base}/sitemap.xml`)).text();
+    const paths = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)]
+      .map((m) => new URL(m[1]).pathname)
+      .slice(0, max);
+    const queue = [...paths];
+    const worker = async () => {
+      while (queue.length) {
+        const p = queue.shift();
+        const res = await fetch(`${base}${p}`, { headers: { cookie: "cookieConsent=accepted" } });
+        if (!res.ok) continue;
+        count += 1;
+        failures += report(p, await res.text());
+      }
+    };
+    await Promise.all(Array.from({ length: 4 }, worker));
+  } else {
+    for (const f of walk(target)) {
+      count += 1;
+      failures += report(path.relative(target, f), fs.readFileSync(f, "utf8"));
     }
   }
-  console.log(`check-built-a11y: ${files.length} pages, ${failures} with problems`);
+  if (count === 0) {
+    console.error(`check-built-a11y: no page checked under ${target}`);
+    process.exit(1);
+  }
+  console.log(`check-built-a11y: ${count} pages, ${failures} with problems`);
   process.exit(failures ? 1 : 0);
 }
 

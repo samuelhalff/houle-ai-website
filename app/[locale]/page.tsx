@@ -518,10 +518,10 @@ export default async function HomePage(
       {/* ── Trust band (single strip: the facts that qualify the offer) ── */}
       <section
         id="trust"
-        className="mx-auto w-full max-w-[1200px] px-5 sm:px-8"
+        className="w-full px-5 sm:px-8"
         aria-labelledby="trust-title"
       >
-        <div className="border-y border-border/50 py-10 sm:py-12">
+        <div className="mx-auto w-full max-w-[1200px] border-y border-border/50 py-10 sm:py-12">
           <h2
             id="trust-title"
             className="font-mono text-[10px] font-normal uppercase leading-5 tracking-[0.14em] text-muted-foreground"
