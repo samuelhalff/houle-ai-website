@@ -71,7 +71,7 @@ function fixMalformedInternalMarkdownLinks(text) {
 // Pages that never existed on houle.ai: the link is removed, its text kept.
 const NO_PAGE = /^(?:\/(?:fr|en|de|es|pt))?\/(?:team|about|partners)\/?(?:#.*)?$/;
 // houle.ai sections that need the locale prefix the router expects.
-const NEEDS_PREFIX = /^\/(?:contact|solutions|ressources|products|services\/(?:ai-consulting|microsoft-consulting)|legal\/(?:privacy|terms|cookies))(?=\/|#|$)/;
+const NEEDS_PREFIX = /^\/(?:contact|solutions|ressources|products|services\/(?:ai-consulting|microsoft-consulting)|legal\/(?:privacy|terms|cookies))(?=\/|[?#]|$)/;
 
 /**
  * Internal links in the locale's own form: prefixed, trailing slash (the
@@ -90,10 +90,12 @@ function fixLocaleLinks(text, locale) {
     // The bare root redirects to /fr/: point to the home page of the article's language.
     if (p === "/" || /^\/[#?]/.test(p)) p = `/${locale}/${p.slice(1)}`;
     if (!/^\/(?:fr|en|de|es|pt)(?:\/|$)/.test(p)) return whole;
-    const [pathPart, hash = ""] = p.split(/(?=#)/);
+    // Only the pathname is normalised; the query string (e.g. ?sujet=, the
+    // contact intent) and the fragment are kept as written.
+    const [, pathPart, query = "", hash = ""] = /^([^?#]*)(\?[^#]*)?(#.*)?$/.exec(p);
     const last = pathPart.split("/").pop() || "";
     const fixedPath = pathPart.endsWith("/") || last.includes(".") ? pathPart : `${pathPart}/`;
-    const next = (host ? host[0] : "") + fixedPath + hash;
+    const next = (host ? host[0] : "") + fixedPath + query + hash;
     return next === target ? whole : `[${label}](${next})`;
   });
 }

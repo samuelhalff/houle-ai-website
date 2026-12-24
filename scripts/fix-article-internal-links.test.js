@@ -12,6 +12,11 @@ test("article links point straight at a 200 page in the article language", () =>
     ["[équipe](/team)", "fr", "équipe"],
     ["[Ark Fiduciaire](https://houle.ai/fr/)", "fr", "Ark Fiduciaire"],
     ["[guide](/fr/ressources/articles/x/)", "fr", "[guide](/fr/ressources/articles/x/)"],
+    // Query string and fragment are preserved; only the pathname is normalised.
+    ["[contact](/fr/contact/?sujet=ai-agents)", "fr", "[contact](/fr/contact/?sujet=ai-agents)"],
+    ["[contact](/fr/contact?sujet=ai-agents)", "fr", "[contact](/fr/contact/?sujet=ai-agents)"],
+    ["[contact](/contact?sujet=swiss-gpt#form)", "de", "[contact](/de/contact/?sujet=swiss-gpt#form)"],
+    ["[x](https://houle.ai/fr/services/ai-consulting#pilot)", "fr", "[x](https://houle.ai/fr/services/ai-consulting/#pilot)"],
   ];
   for (const [input, locale, expected] of cases) assert.equal(fixLocaleLinks(input, locale), expected, input);
 });
@@ -27,4 +32,12 @@ test("the published corpus needs no fix (every locale)", () => {
       }
     }
   }
+});
+
+test("a contact intent survives the fixer and is still accepted by the intent allowlist", () => {
+  const { loadTs } = require("./lib/loadTs");
+  const intents = loadTs(path.join(__dirname, "..", "src", "data", "contact-intents.ts"));
+  const fixed = fixLocaleLinks("[parler de vos agents](/fr/contact/?sujet=ai-agents)", "fr");
+  const href = /\]\(([^)]+)\)/.exec(fixed)[1];
+  assert.equal(intents.parseIntent(new URL(href, "https://houle.ai").search), "ai-agents");
 });
