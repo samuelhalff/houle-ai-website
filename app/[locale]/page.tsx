@@ -1,6 +1,8 @@
 import Link from "next/link";
 import TrackedLink from "@/src/components/ui/tracked-link";
 import StickyMobileCta from "@/src/components/StickyMobileCta";
+import ContactCta from "@/src/components/site/contact-cta";
+import { contactHref } from "@/src/data/contact-intents";
 import FAQ from "@/src/components/FAQ";
 import { getTranslations, type Locale } from "@/src/lib/i18n";
 import { getPageMetadata } from "@/src/lib/metadata";
@@ -500,24 +502,14 @@ export default async function HomePage(
               {heroIntro}
             </p>
             <div className="mt-4 flex sm:mt-10 w-full flex-col items-stretch gap-3 sm:w-auto sm:flex-row sm:items-center">
-              <TrackedLink id="home-hero-cta" cta="home_hero_contact" href={`${localePrefix}/contact/`} className="w-full sm:w-auto" prefetch={false}>
-                <Button
-                  size="lg"
-                  variant="brand"
-                  className="btn-main-cta w-full rounded-full px-6 text-base sm:w-auto"
-                >
-                  <span>{t.ctaPrimary}</span>
-                </Button>
-              </TrackedLink>
-              <TrackedLink cta="home_hero_ai_consulting" href={`${localePrefix}/services/ai-consulting/`} className="w-full sm:w-auto" prefetch={false}>
-                <Button
-                  size="lg"
-                  variant="secondary"
-                  className="btn-secondary-cta w-full rounded-full px-6 text-base sm:w-auto"
-                >
-                  <span>{t.ctaSecondary}</span>
-                </Button>
-              </TrackedLink>
+              <ContactCta locale={locale} id="home-hero-cta" cta="home_hero_contact" variant="brand" className="w-full px-6 sm:w-auto">
+                {t.ctaPrimary}
+              </ContactCta>
+              <Button asChild size="lg" variant="secondary" className="btn-secondary-cta w-full rounded-full px-6 text-base sm:w-auto">
+                <TrackedLink cta="home_hero_ai_consulting" href={`${localePrefix}/services/ai-consulting/`} prefetch={false}>
+                  {t.ctaSecondary}
+                </TrackedLink>
+              </Button>
             </div>
             {heroRest && (
               <p className="site-hero-description mt-8 max-w-[52ch] text-base leading-7 text-muted-foreground sm:text-lg">
@@ -546,7 +538,7 @@ export default async function HomePage(
       </section>
 
       <StickyMobileCta
-        href={`${localePrefix}/contact/`}
+        href={contactHref(locale)}
         label={t.ctaPrimary}
         cta="home_sticky_contact"
         targetId="home-hero-cta"
@@ -733,14 +725,9 @@ export default async function HomePage(
                 {t.ctaBody}
               </p>
               <div className="mt-8 flex justify-center">
-                <TrackedLink cta="home_bottom_contact" href={`${localePrefix}/contact/`} prefetch={false}>
-                  <Button
-                    size="lg"
-                    className="btn-main-cta rounded-full bg-foreground px-8 text-base text-background"
-                  >
-                    <span>{t.ctaPrimary}</span>
-                  </Button>
-                </TrackedLink>
+                <ContactCta locale={locale} cta="home_bottom_contact">
+                  {t.ctaPrimary}
+                </ContactCta>
               </div>
             </div>
           </Reveal>

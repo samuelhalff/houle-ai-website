@@ -1,5 +1,4 @@
 import { Metadata } from "next";
-import Link from "next/link";
 import { getTranslations, type Locale } from "@/src/lib/i18n";
 import { getCspNonce } from "@/src/lib/csp";
 import { generateMetadataForPage } from "@/src/lib/metadata";
@@ -17,7 +16,7 @@ import Reveal from "@/src/components/motion/reveal";
 import ChatSiteDemo, { type ChatSiteDemoLabels } from "@/src/components/ChatSiteDemo";
 import HeroWithDemo from "@/src/components/demo/HeroWithDemo";
 import { DEMO_KEYS, demoLabels } from "@/src/components/demo/keys";
-import { Button } from "@/src/components/ui/button";
+import ContactCta, { OfferNote } from "@/src/components/site/contact-cta";
 
 export const runtime = "nodejs";
 export const revalidate = false;
@@ -47,6 +46,8 @@ const ChatWebsitePage = async (props: { params: Promise<{ locale: string }> }) =
   // Amounts come from src/data/commercial-facts.ts through {chat.*} tokens.
   const s = (key: string) => fillCommercial((t(key) as string) || "");
   const tiers = chatTierViews(s);
+  const tc = await getTranslations(activeLocale, "commercial");
+  const c = (key: string) => fillCommercial((tc(key) as string) || "");
 
   const pageUrl = `${baseUrl}${localePrefix}${PAGE_PATH}/`;
   const name = s("Name") || "Chat-managed website";
@@ -71,14 +72,6 @@ const ChatWebsitePage = async (props: { params: Promise<{ locale: string }> }) =
     tiers,
   });
 
-  const ctaButton = (label: string) => (
-    <Link href={`${localePrefix}/contact/`} prefetch={false}>
-      <Button size="lg" className="btn-main-cta rounded-full bg-foreground px-8 text-base text-background">
-        <span>{label}</span>
-      </Button>
-    </Link>
-  );
-
   return (
     <div>
       <StructuredData
@@ -91,7 +84,12 @@ const ChatWebsitePage = async (props: { params: Promise<{ locale: string }> }) =
         <HeroWithDemo
           hero={
           <PageHero eyebrow={s("Hero.Badge")} title={s("Hero.Title")} description={s("Hero.Description")}>
-            <div className="flex justify-start">{ctaButton(s("CTA.Button"))}</div>
+            <div className="flex flex-col items-start gap-4">
+              <ContactCta locale={params.locale} cta="product_hero_contact_chat_website" intent="chat-website">
+                {s("CTA.Button")}
+              </ContactCta>
+              <OfferNote basis={c("Offer.ChatPrice")} next={c("Offer.ChatNextStep")} />
+            </div>
           </PageHero>
           }
           demo={<ChatSiteDemo labels={demoLabels(s, DEMO_KEYS.chat) as ChatSiteDemoLabels} />}
@@ -262,7 +260,11 @@ const ChatWebsitePage = async (props: { params: Promise<{ locale: string }> }) =
           <div className="rounded-2xl border border-brand/15 bg-brand-soft px-8 py-12 text-center sm:px-12">
             <h2 className="text-2xl font-semibold tracking-tight text-foreground">{s("CTA.Title")}</h2>
             <p className="mx-auto mt-4 max-w-[48ch] text-base text-foreground/70">{s("CTA.Description")}</p>
-            <div className="mt-8 flex justify-center">{ctaButton(s("CTA.Button"))}</div>
+            <div className="mt-8 flex justify-center">
+              <ContactCta locale={params.locale} cta="product_bottom_contact_chat_website" intent="chat-website">
+                {s("CTA.Button")}
+              </ContactCta>
+            </div>
           </div>
         </Reveal>
       </section>

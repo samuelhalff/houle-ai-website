@@ -15,7 +15,7 @@ import { DEMO_KEYS, demoLabels } from "@/src/components/demo/keys";
 import PageHero from "@/src/components/site/page-hero";
 import SectionHeading from "@/src/components/site/section-heading";
 import Reveal from "@/src/components/motion/reveal";
-import { Button } from "@/src/components/ui/button";
+import ContactCta, { OfferNote } from "@/src/components/site/contact-cta";
 
 export const runtime = "nodejs";
 export const revalidate = false;
@@ -41,6 +41,7 @@ const AIAgentsPage = async (props: { params: Promise<{ locale: string }> }) => {
   const faq = (getTranslationsRecord(activeLocale, "ai-agents").Faq ?? {}) as { Title?: string; Items?: unknown };
   const localePrefix = `/${params.locale}`;
   const t = await getTranslations(activeLocale, "ai-agents");
+  const tc = await getTranslations(activeLocale, "commercial");
 
   const productsLabel =
     params.locale === "fr" ? "Produits"
@@ -89,18 +90,15 @@ const AIAgentsPage = async (props: { params: Promise<{ locale: string }> }) => {
             title={(t("Hero.Title") as string) || "Swiss-Hosted AI Agents"}
             description={(t("Hero.Description") as string) || ""}
           >
-            <div className="flex justify-start">
-              <Link href={`${localePrefix}/contact/`} prefetch={false}>
-                <Button size="lg" className="btn-main-cta rounded-full bg-foreground px-8 text-base text-background">
-                  <span>
-                    {params.locale === "fr" ? "Demander une démo"
+            <div className="flex flex-col items-start gap-4">
+              <ContactCta locale={params.locale} cta="product_hero_contact_ai_agents" intent="ai-agents">
+                {params.locale === "fr" ? "Demander une démo"
                     : params.locale === "de" ? "Demo anfordern"
                     : params.locale === "es" ? "Solicitar demo"
                     : params.locale === "pt" ? "Solicitar demonstração"
                     : "Request Demo"}
-                  </span>
-                </Button>
-              </Link>
+              </ContactCta>
+              <OfferNote basis={tc("Offer.QuoteBasis") as string} next={tc("Offer.NextStep") as string} />
             </div>
           </PageHero>
           }
@@ -222,11 +220,9 @@ const AIAgentsPage = async (props: { params: Promise<{ locale: string }> }) => {
               {(t("CTA.Description") as string) || ""}
             </p>
             <div className="mt-8 flex justify-center">
-              <Link href={`${localePrefix}/contact/`} prefetch={false}>
-                <Button size="lg" className="btn-main-cta rounded-full bg-foreground px-8 text-base text-background">
-                  <span>{ctaBtn}</span>
-                </Button>
-              </Link>
+              <ContactCta locale={params.locale} cta="product_bottom_contact_ai_agents" intent="ai-agents">
+                {ctaBtn}
+              </ContactCta>
             </div>
           </div>
         </Reveal>

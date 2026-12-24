@@ -1,0 +1,111 @@
+#!/usr/bin/env node
+/**
+ * Commercial journey guard: offer pages reach /contact only through the
+ * shared ContactCta (one interactive element, tracked, carrying the offer
+ * intent), the first action of each offer page sits next to its price or
+ * quotation basis and next step, AI consulting has an action in the hero
+ * and after the pilot explanation, and the intent reaches the contact form.
+ */
+const { describe, it } = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+const { loadTs } = require("./lib/loadTs");
+
+const ROOT = path.resolve(__dirname, "..");
+const LOCALES = ["fr", "en", "de", "es", "pt"];
+const read = (p) => fs.readFileSync(path.join(ROOT, p), "utf8");
+const intents = loadTs(path.join(ROOT, "src/data/contact-intents.ts"));
+
+/** Offer pages and the intent their contact actions must carry. */
+const OFFER_PAGES = {
+  "app/[locale]/products/ai-agents/page.tsx": "ai-agents",
+  "app/[locale]/products/chat-website/page.tsx": "chat-website",
+  "app/[locale]/products/swiss-gpt/page.tsx": "swiss-gpt",
+  "app/[locale]/products/word-addin/page.tsx": "word-addin",
+  "app/[locale]/products/outlook-addin/page.tsx": "outlook-addin",
+  "app/[locale]/services/ai-consulting/page.tsx": "ai-consulting",
+  "app/[locale]/services/microsoft-consulting/page.tsx": "microsoft-consulting",
+};
+const ALL_PAGES = [...Object.keys(OFFER_PAGES), "app/[locale]/page.tsx", "app/[locale]/products/page.tsx", "app/[locale]/services/page.tsx"];
+const ctaTags = (src) => [...src.matchAll(/<ContactCta\b([^>]*)>/g)].map((m) => m[1]);
+
+describe("contact actions", () => {
+  for (const file of ALL_PAGES) {
+    it(`${file}: no <button> inside a link, no raw contact link`, () => {
+      const src = read(file);
+      assert.doesNotMatch(src, /<(Link|TrackedLink|a)\b[^>]*>\s*<Button\b/, "a <Button> nested in a link creates two interactive elements");
+      assert.doesNotMatch(src, /href=\{?[`"][^`"]*\/contact\//, "contact links go through ContactCta");
+    });
+  }
+
+  for (const [file, intent] of Object.entries(OFFER_PAGES)) {
+    it(`${file}: tracked actions carry the "${intent}" intent, first one next to its offer note`, () => {
+      const src = read(file);
+      const tags = ctaTags(src);
+      assert.ok(tags.length > 0, "no ContactCta");
+      for (const attrs of tags) {
+        assert.match(attrs, /cta="[a-z_]+"/, "missing cta event name");
+        assert.match(attrs, new RegExp(`intent="(${intent}|ai-pilot)"`), "wrong or missing intent");
+      }
+      const first = src.indexOf("<ContactCta");
+      const note = src.indexOf("<OfferNote");
+      assert.ok(note > first, "no OfferNote after the first ContactCta");
+      const between = src.slice(first, note);
+      assert.ok(between.split("\n").length < 12, "OfferNote must sit next to the first action");
+    });
+  }
+
+  it("cta event names are unique across pages", () => {
+    const names = ALL_PAGES.flatMap((f) => ctaTags(read(f)).map((a) => a.match(/cta="([^"]+)"/)[1]));
+    assert.equal(new Set(names).size, names.length, names.join(", "));
+  });
+
+  it("AI consulting: action in the hero and right after the pilot explanation", () => {
+    const src = read("app/[locale]/services/ai-consulting/page.tsx");
+    const hero = src.indexOf('cta="service_hero_contact_ai"');
+    const heroEnd = src.indexOf("</PageHero>");
+    assert.ok(hero > 0 && hero < heroEnd, "hero action");
+    const approach = src.indexOf("{/* Approach */}");
+    const pilot = src.indexOf('cta="service_after_pilot_contact_ai"');
+    const nextSection = src.indexOf("<Reveal>", src.indexOf("</Reveal>", approach) + 1);
+    assert.ok(pilot > approach && pilot < src.indexOf("</Reveal>", nextSection), "action after the pilot explanation");
+  });
+
+  it("the shared CTA renders one tracked link styled as a button", () => {
+    const src = read("src/components/site/contact-cta.tsx");
+    assert.match(src, /<Button\s+asChild/);
+    assert.match(src, /<TrackedLink[^>]*cta=\{cta\}[^>]*href=\{contactHref\(locale, intent\)\}/);
+  });
+});
+
+describe("intent to contact form", () => {
+  it("builds and parses intent URLs", () => {
+    assert.equal(intents.contactHref("fr", "ai-agents"), "/fr/contact/?sujet=ai-agents");
+    assert.equal(intents.contactHref("en"), "/en/contact/");
+    assert.equal(intents.parseIntent("?sujet=chat-website"), "chat-website");
+    assert.equal(intents.parseIntent("?sujet=unknown"), null);
+    assert.equal(intents.parseIntent(""), null);
+  });
+
+  for (const locale of LOCALES) {
+    it(`${locale}: every intent has a label, the field has a label and hint, offer notes exist`, () => {
+      const copy = JSON.parse(read(`src/translations/${locale}/commercial.json`));
+      for (const intent of intents.CONTACT_INTENTS) assert.ok(copy.Intents[intent], `${locale}: ${intent}`);
+      assert.ok(copy.Context.Label && copy.Context.Hint);
+      for (const k of ["QuoteBasis", "NextStep", "ChatPrice", "ChatNextStep", "PilotTitle", "PilotText", "PilotButton"]) {
+        assert.ok(copy.Offer[k], `${locale}: Offer.${k}`);
+      }
+      const ctx = intents.intentContext(locale, "?sujet=swiss-gpt");
+      assert.equal(ctx.value, copy.Intents["swiss-gpt"]);
+    });
+  }
+
+  it("the contact form prefills an editable context field and sends it", () => {
+    const src = read("src/components/ui/contact-form.tsx");
+    assert.match(src, /intentContext\(/);
+    assert.match(src, /name="context"/);
+    assert.match(src, /\.\.\.\(context \? \{ context \} : \{\}\)/, "context travels with the submission");
+    assert.doesNotMatch(src, /name="context"[^>]*readOnly/, "the field stays editable");
+  });
+});

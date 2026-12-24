@@ -2,6 +2,25 @@
 
 This document tracks translation keys added or modified in the repository.
 
+## Namespace: commercial (commercial.json, new, 24.12.2026)
+
+Shared commercial journey copy: offer notes beside the first contact action of
+each offer page, the AI consulting pilot action, and the editable "your enquiry
+is about" field of the contact form (src/data/contact-intents.ts). Amounts are
+registry tokens (`{chat.*}`, src/data/commercial-facts.ts), never numbers.
+
+| Key | Description |
+|-----|-------------|
+| `Offer.QuoteBasis` | No published price: scope and price set per project before any commitment |
+| `Offer.NextStep` | Next step after the contact action (first conversation) |
+| `Offer.ChatPrice` | Chat-managed website Essential price, both payment options, VAT note (tokens) |
+| `Offer.ChatNextStep` | Free mock-up before commitment |
+| `Offer.PilotTitle`, `Offer.PilotText`, `Offer.PilotButton` | AI consulting block after the measured-pilot step |
+| `Context.Label`, `Context.Hint` | Contact form field prefilled from `?sujet=` |
+| `Intents.<intent>` | Label of each intent: ai-consulting, ai-pilot, microsoft-consulting, ai-agents, swiss-gpt, chat-website, word-addin, outlook-addin |
+
+All five locales (fr, en, de, es, pt) carry every key; guard: scripts/commercial-journey.test.js.
+
 ## Namespace: resources (ressources.json)
 
 ### Banner Section

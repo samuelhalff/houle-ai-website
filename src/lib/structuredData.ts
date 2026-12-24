@@ -15,6 +15,11 @@ export function areaServedSchema() {
   ];
 }
 
+/** Areas served as plain names (Service.areaServed). */
+export function areaServedNames(): string[] {
+  return [...COMPANY.areasServed.cities, COMPANY.areasServed.country];
+}
+
 /** Registered address of West Bay SA (not a service location). */
 export function registeredAddressSchema() {
   return { "@type": "PostalAddress", ...COMPANY.registeredAddress };
@@ -464,7 +469,7 @@ export function buildChatWebsiteServiceSchema(cfg: { name: string; description: 
       description: cfg.description,
       serviceType: "Website design and hosting",
       url: cfg.url,
-      areaServed: [...COMPANY.areasServed.cities, COMPANY.areasServed.country],
+      areaServed: areaServedNames(),
       provider: { name: "houle.ai", url: "https://houle.ai", logo: "https://houle.ai/assets/logo.svg" },
     }),
     offers,

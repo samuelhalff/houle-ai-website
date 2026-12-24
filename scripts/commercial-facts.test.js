@@ -31,6 +31,7 @@ const OFFER_NS = [
   "home",
   "contact",
   "products",
+  "commercial",
 ];
 const readJson = (p) => JSON.parse(fs.readFileSync(path.join(ROOT, p), "utf8"));
 const get = (o, key) => key.split(".").reduce((acc, k) => (acc && typeof acc === "object" ? acc[k] : undefined), o);

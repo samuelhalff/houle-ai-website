@@ -27,6 +27,7 @@ import {
   FOUND_VIA_WITH_DETAIL,
   normalizeFoundVia,
 } from "@/src/lib/found-via";
+import { intentContext } from "@/src/data/contact-intents";
 import React from "react";
 
 // We keep the types and defaults outside the component
@@ -41,6 +42,7 @@ const defaultValues = {
   phone: "",
   foundVia: "",
   foundViaDetail: "",
+  context: "",
 };
 
 // Build the schema from provided error messages (server-supplied)
@@ -58,6 +60,8 @@ const createFormSchema = (errors: {
     // Optional, never validated: it must not block a submission.
     foundVia: z.string().optional(),
     foundViaDetail: z.string().optional(),
+    // Offer the visitor came from (?sujet=), prefilled and editable.
+    context: z.string().max(200).optional(),
     message: z
       .string()
       .min(1, { message: errors.required })
@@ -144,13 +148,24 @@ const ContactForm: FC<ContactFormProps> = ({
 
   const foundViaValue = form.watch("foundVia");
 
+  // Product intent carried from the page's contact action (src/data/contact-intents.ts):
+  // read after hydration, shown as an editable field, sent with the message.
+  const [intent, setIntent] = React.useState<ReturnType<typeof intentContext>>(null);
+  React.useEffect(() => {
+    const found = intentContext(document.documentElement.lang || "fr", window.location.search);
+    if (!found) return;
+    setIntent(found);
+    form.setValue("context", found.value);
+  }, [form]);
+
   // Handle form submission using async fetch API
   const onSubmit = async (data: FormValues) => {
     setSending(true);
     
     try {
       const gaClientId = getGaClientId();
-      const { foundVia: rawFoundVia, foundViaDetail: rawDetail, ...fields } = data;
+      const { foundVia: rawFoundVia, foundViaDetail: rawDetail, context: rawContext, ...fields } = data;
+      const context = rawContext?.trim();
       const found = normalizeFoundVia(rawFoundVia, rawDetail);
       const response = await fetch(FORMSPARK_ACTION_URL, {
         method: "POST",
@@ -164,6 +179,7 @@ const ContactForm: FC<ContactFormProps> = ({
           // French label for the notification email; detail only when given.
           ...(found.foundVia ? { foundVia: FOUND_VIA_LABELS_FR[found.foundVia] } : {}),
           ...(found.foundViaDetail ? { foundViaDetail: found.foundViaDetail } : {}),
+          ...(context ? { context } : {}),
           pageUrl: currentPageUrl(),
           ...flattenAttribution(getAttributionPayload()),
           ...(gaClientId ? { gaClientId } : {}),
@@ -181,6 +197,7 @@ const ContactForm: FC<ContactFormProps> = ({
         form_location: window.location.pathname,
         // Select value only: the free-text detail never goes to analytics.
         ...(found.foundVia ? { found_via: found.foundVia } : {}),
+        ...(intent ? { intent: intent.intent } : {}),
       });
       form.reset(defaultValues);
       toast.success(strings.toasts.success, {
@@ -218,6 +235,30 @@ const ContactForm: FC<ContactFormProps> = ({
                 onFocusCapture={handleFormStart}
                 aria-busy={sending}
               >
+                {intent && (
+                  <FormField
+                    control={form.control}
+                    name="context"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel className="form-label">{intent.label}</FormLabel>
+                        <FormControl>
+                          <Input
+                            {...field}
+                            name="context"
+                            disabled={sending}
+                            className={"border-color-primary"}
+                            maxLength={200}
+                            aria-describedby="contact-context-hint"
+                          />
+                        </FormControl>
+                        <p id="contact-context-hint" className="text-xs text-muted-foreground">
+                          {intent.hint}
+                        </p>
+                      </FormItem>
+                    )}
+                  />
+                )}
                 <div className="flex flex-col md:flex-row justify-between gap-4">
                   <FormField
                     control={form.control}

@@ -1,6 +1,4 @@
 import { Metadata } from "next";
-import Link from "next/link";
-import TrackedLink from "@/src/components/ui/tracked-link";
 import { getTranslations, getTranslationsRecord, type Locale } from "@/src/lib/i18n";
 import { getCspNonce } from "@/src/lib/csp";
 import { generateMetadataForPage } from "@/src/lib/metadata";
@@ -14,7 +12,7 @@ import { DEMO_KEYS, demoLabels } from "@/src/components/demo/keys";
 import PageHero from "@/src/components/site/page-hero";
 import SectionHeading from "@/src/components/site/section-heading";
 import Reveal from "@/src/components/motion/reveal";
-import { Button } from "@/src/components/ui/button";
+import ContactCta, { OfferNote } from "@/src/components/site/contact-cta";
 
 export const runtime = "nodejs";
 export const revalidate = false;
@@ -31,6 +29,7 @@ const SwissGPTPage = async (props: { params: Promise<{ locale: string }> }) => {
   const baseUrl = "https://houle.ai";
   const localePrefix = `/${params.locale}`;
   const t = await getTranslations(params.locale as Locale, "swiss-gpt");
+  const tc = await getTranslations(params.locale as Locale, "commercial");
 
   const productsLabel =
     params.locale === "fr" ? "Produits"
@@ -69,18 +68,15 @@ const SwissGPTPage = async (props: { params: Promise<{ locale: string }> }) => {
             title={(t("Hero.Title") as string) || "Enterprise GPT for Switzerland"}
             description={(t("Hero.Description") as string) || ""}
           >
-            <div className="flex justify-start">
-              <TrackedLink cta="product_hero_contact" href={`${localePrefix}/contact/`} prefetch={false}>
-                <Button size="lg" className="btn-main-cta rounded-full bg-foreground px-8 text-base text-background">
-                  <span>
-                    {params.locale === "fr" ? "Demander une démo"
+            <div className="flex flex-col items-start gap-4">
+              <ContactCta locale={params.locale} cta="product_hero_contact_swiss_gpt" intent="swiss-gpt">
+                {params.locale === "fr" ? "Demander une démo"
                     : params.locale === "de" ? "Demo anfordern"
                     : params.locale === "es" ? "Solicitar demo"
                     : params.locale === "pt" ? "Solicitar demonstração"
                     : "Request Demo"}
-                  </span>
-                </Button>
-              </TrackedLink>
+              </ContactCta>
+              <OfferNote basis={tc("Offer.QuoteBasis") as string} next={tc("Offer.NextStep") as string} />
             </div>
           </PageHero>
           }
@@ -205,11 +201,9 @@ const SwissGPTPage = async (props: { params: Promise<{ locale: string }> }) => {
               {(t("CTA.Description") as string) || ""}
             </p>
             <div className="mt-8 flex justify-center">
-              <TrackedLink cta="product_bottom_contact" href={`${localePrefix}/contact/`} prefetch={false}>
-                <Button size="lg" className="btn-main-cta rounded-full bg-foreground px-8 text-base text-background">
-                  <span>{ctaBtn}</span>
-                </Button>
-              </TrackedLink>
+              <ContactCta locale={params.locale} cta="product_bottom_contact_swiss_gpt" intent="swiss-gpt">
+                {ctaBtn}
+              </ContactCta>
             </div>
           </div>
         </Reveal>

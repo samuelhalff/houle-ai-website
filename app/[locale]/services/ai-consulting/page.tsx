@@ -1,6 +1,5 @@
 import { Metadata } from "next";
 import Link from "next/link";
-import TrackedLink from "@/src/components/ui/tracked-link";
 import ServicePillarCard from "@/src/components/ui/service-pillar-card";
 import ServiceTypicalSituations from "@/src/components/ui/service-typical-situations";
 import { getTranslations, getTranslationsRecord, type Locale } from "@/src/lib/i18n";
@@ -13,6 +12,7 @@ import {
   buildServiceSchema,
   buildOrganizationSchema,
   buildProfessionalServiceSchema,
+  areaServedNames,
 } from "@/src/lib/structuredData";
 import { localizePath } from "@/src/lib/paths";
 import ResponsiveImage from "@/src/components/media/ResponsiveImage";
@@ -22,7 +22,7 @@ import { DEMO_KEYS, demoLabels } from "@/src/components/demo/keys";
 import PageHero from "@/src/components/site/page-hero";
 import SectionHeading from "@/src/components/site/section-heading";
 import Reveal from "@/src/components/motion/reveal";
-import { Button } from "@/src/components/ui/button";
+import ContactCta, { OfferNote } from "@/src/components/site/contact-cta";
 
 export const runtime = "nodejs";
 export const revalidate = false;
@@ -41,6 +41,7 @@ const AIConsultingPage = async (props: { params: Promise<{ locale: string }> }) 
   const baseUrl = "https://houle.ai";
   const localePrefix = `/${params.locale}`;
   const tService = await getTranslations(params.locale as Locale, "ai-consulting");
+  const tc = await getTranslations(params.locale as Locale, "commercial");
 
   const servicesLabel =
     params.locale === "fr" ? "Services"
@@ -90,7 +91,7 @@ const AIConsultingPage = async (props: { params: Promise<{ locale: string }> }) 
     description: (tService("Hero.Description") as string) || "Transform your business with AI solutions.",
     serviceType: "Consulting",
     url: `${baseUrl}/${params.locale}${localizePath("/services/ai-consulting/", params.locale as Locale)}/`,
-    areaServed: ["Geneva", "Lausanne", "Zürich", "Switzerland"],
+    areaServed: areaServedNames(),
     provider: { name: "houle.ai", url: baseUrl, logo: `${baseUrl}/assets/logo.svg` },
   });
 
@@ -116,6 +117,12 @@ const AIConsultingPage = async (props: { params: Promise<{ locale: string }> }) 
             title={(tService("Hero.Title") as string) || "AI consulting"}
             description={(tService("Hero.Description") as string) || ""}
           >
+            <div className="mb-8 flex flex-col items-start gap-4">
+              <ContactCta locale={params.locale} cta="service_hero_contact_ai" intent="ai-consulting">
+                {ctaBtn}
+              </ContactCta>
+              <OfferNote basis={tc("Offer.QuoteBasis") as string} next={tc("Offer.NextStep") as string} />
+            </div>
             <div className="relative aspect-[16/7] max-w-4xl overflow-hidden rounded-2xl shadow-xl">
               <ResponsiveImage
                 mobileSrc="/assets/hero/services/ai-consulting-hero-mobile.avif"
@@ -197,6 +204,19 @@ const AIConsultingPage = async (props: { params: Promise<{ locale: string }> }) 
                 </ol>
               );
             })()}
+          </section>
+        </Reveal>
+
+        {/* After the pilot explanation: next step for a measured pilot */}
+        <Reveal>
+          <section className="mb-16 flex flex-col items-start gap-4 rounded-2xl border border-brand/15 bg-brand-soft px-6 py-8 sm:flex-row sm:items-center sm:justify-between sm:px-8">
+            <div className="max-w-[60ch]">
+              <h2 className="text-lg font-semibold text-foreground">{tc("Offer.PilotTitle") as string}</h2>
+              <p className="mt-2 text-sm leading-7 text-muted-foreground">{tc("Offer.PilotText") as string}</p>
+            </div>
+            <ContactCta locale={params.locale} cta="service_after_pilot_contact_ai" intent="ai-pilot" className="shrink-0">
+              {tc("Offer.PilotButton") as string}
+            </ContactCta>
           </section>
         </Reveal>
 
@@ -324,11 +344,9 @@ const AIConsultingPage = async (props: { params: Promise<{ locale: string }> }) 
             <h2 className="text-2xl font-semibold tracking-tight text-foreground">{ctaTitle}</h2>
             <p className="mx-auto mt-3 max-w-[48ch] text-sm leading-7 text-foreground/70">{ctaBody}</p>
             <div className="mt-8 flex justify-center">
-              <TrackedLink cta="service_bottom_contact_ai" href={`${localePrefix}/contact/`} prefetch={false}>
-                <Button size="lg" className="btn-main-cta rounded-full bg-foreground px-8 text-base text-background">
-                  <span>{ctaBtn}</span>
-                </Button>
-              </TrackedLink>
+              <ContactCta locale={params.locale} cta="service_bottom_contact_ai" intent="ai-consulting">
+                {ctaBtn}
+              </ContactCta>
             </div>
           </div>
         </Reveal>

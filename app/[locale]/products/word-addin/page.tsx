@@ -1,5 +1,4 @@
 import { Metadata } from "next";
-import Link from "next/link";
 import { getTranslations, getTranslationsRecord, type Locale } from "@/src/lib/i18n";
 import { getCspNonce } from "@/src/lib/csp";
 import { generateMetadataForPage } from "@/src/lib/metadata";
@@ -13,7 +12,7 @@ import { DEMO_KEYS, demoLabels } from "@/src/components/demo/keys";
 import PageHero from "@/src/components/site/page-hero";
 import SectionHeading from "@/src/components/site/section-heading";
 import Reveal from "@/src/components/motion/reveal";
-import { Button } from "@/src/components/ui/button";
+import ContactCta, { OfferNote } from "@/src/components/site/contact-cta";
 
 export const runtime = "nodejs";
 export const revalidate = false;
@@ -30,6 +29,7 @@ const WordAddinPage = async (props: { params: Promise<{ locale: string }> }) => 
   const baseUrl = "https://houle.ai";
   const localePrefix = `/${params.locale}`;
   const t = await getTranslations(params.locale as Locale, "word-addin");
+  const tc = await getTranslations(params.locale as Locale, "commercial");
 
   const productsLabel =
     params.locale === "fr" ? "Produits"
@@ -154,17 +154,11 @@ const WordAddinPage = async (props: { params: Promise<{ locale: string }> }) => 
               {(t("CTA.Description") as string) || ""}
             </p>
             <div className="mt-8 flex flex-wrap justify-center gap-3">
-              <Link href={`${localePrefix}/contact/`} prefetch={false}>
-                <Button size="lg" className="btn-main-cta rounded-full bg-foreground px-8 text-base text-background">
-                  <span>{(t("CTA.Demo") as string) || "Book a demo"}</span>
-                </Button>
-              </Link>
-              <Link href={`${localePrefix}/contact/`} prefetch={false}>
-                <Button size="lg" variant="secondary" className="btn-secondary-cta rounded-full px-8 text-base">
-                  <span>{(t("CTA.Contact") as string) || "Contact us"}</span>
-                </Button>
-              </Link>
+              <ContactCta locale={params.locale} cta="product_bottom_contact_word_addin" intent="word-addin">
+                {(t("CTA.Demo") as string) || "Book a demo"}
+              </ContactCta>
             </div>
+            <OfferNote className="mx-auto mt-6 text-center" basis={tc("Offer.QuoteBasis") as string} next={tc("Offer.NextStep") as string} />
           </div>
         </Reveal>
       </section>
