@@ -88,3 +88,24 @@ test("Markdown checklists, tables and code blocks are named and keyboard reachab
   assert.match(html, /<div[^>]*class="my-6 overflow-x-auto"[^>]*tabindex="0"[^>]*role="region"[^>]*aria-label="Tableau"[^>]*><table/);
   assert.match(html, /<pre[^>]*tabindex="0"[^>]*role="region"[^>]*aria-label="Code"/);
 });
+
+test("built-HTML checker flags the defects measured on the baseline", () => {
+  const { checkHtml, checkHeroPreload } = require("./check-built-a11y");
+  const bad =
+    '<html><body><main id="main-content"><main class="max-w-3xl">' +
+    '<h2 class="text-xl mb-2"></h2>' +
+    '<ul><li class="task-list-item"><input type="checkbox" disabled> Item</li></ul>' +
+    '<div class="my-6 overflow-x-auto"><table><tr><td>1</td></tr></table></div>' +
+    "</main></main></body></html>";
+  const problems = checkHtml(bad).join("\n");
+  assert.match(problems, /2 <main>/);
+  assert.match(problems, /empty <h2>/);
+  assert.match(problems, /unnamed <input/);
+  assert.match(problems, /scroll region without tabindex/);
+  const good =
+    '<html><body><main><h2>Sources</h2><label for="e">E-mail</label><input id="e" type="email">' +
+    '<input type="checkbox" aria-label="Item"><div class="my-6 overflow-x-auto" tabindex="0" role="region" aria-label="T"><table></table></div></main></body></html>';
+  assert.deepEqual(checkHtml(good), []);
+  assert.equal(checkHeroPreload('<link rel="preload" as="image" imageSrcSet="/_next/image?url=%2Fassets%2Fhero%2Fx.avif">').length, 1);
+  assert.equal(checkHeroPreload('<link rel="preload" as="image" media="(max-width: 639px)" imageSrcSet="/_next/image?url=%2Fassets%2Fhero%2Fx.avif">').length, 0);
+});
