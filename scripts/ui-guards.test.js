@@ -225,3 +225,71 @@ test("home page shows a single trust strip", () => {
   assert.equal((src.match(/\bt\.facts\.map\(/g) || []).length, 1, "facts rendered twice");
   assert.doesNotMatch(src, /\bt\.trust\.map\(/, "second trust strip repeats the facts");
 });
+
+// --- 6. Mobile layout conflicts (A10) --------------------------------------
+test("floating controls share the bottom dock instead of fixed offsets", () => {
+  const css = read(path.join(ROOT, "app/globals.css"));
+  for (const cls of ["dock-left", "dock-right", "dock-center", "dock-above-right"]) {
+    assert.match(css, new RegExp(`\\.${cls}\\s*\\{[^}]*position:\\s*fixed`), `.${cls} missing`);
+  }
+  assert.match(css, /footer\[role="contentinfo"\]\s*\{[^}]*padding-bottom:\s*var\(--dock-reserve\)/, "footer must reserve the dock height");
+  const slots = {
+    "src/components/CookieConsent.tsx": "dock-left",
+    "src/components/WhatsAppButton.tsx": "dock-right",
+    "src/components/StickyMobileCta.tsx": "dock-center",
+    "src/components/ui/back-to-top.tsx": "dock-above-right",
+  };
+  for (const [file, cls] of Object.entries(slots)) {
+    const src = read(path.join(ROOT, file));
+    assert.ok(src.includes(cls), `${file} must use .${cls}`);
+    assert.doesNotMatch(src, /\bfixed\b[^"`]*\b(?:sm:)?(?:bottom|left|right)-(?:[1-9]|\[)/, `${file}: ad-hoc fixed offset`);
+    assert.doesNotMatch(src, /style=\{\{\s*bottom:/, `${file}: inline bottom offset`);
+  }
+});
+
+test("controls hidden with opacity are also removed from the tab order", () => {
+  const offenders = [];
+  for (const f of files) {
+    if (!f.endsWith(".tsx")) continue;
+    const src = read(f);
+    for (const m of src.matchAll(/:\s*"([^"]*)"/g)) {
+      const cls = m[1];
+      if (/\bopacity-0\b/.test(cls) && /\bpointer-events-none\b/.test(cls) && !/\binvisible\b/.test(cls)) {
+        offenders.push(`${rel(f)}:${lineOf(src, m.index)}`);
+      }
+    }
+  }
+  assert.deepEqual(offenders, [], "add `invisible` so the hidden control cannot take focus");
+});
+
+test("breadcrumbs never cut a word", () => {
+  const { shortenAtWord } = require("../src/lib/shortenAtWord");
+  const labels = [
+    "Politique d'usage de l'IA : clauses de gouvernance pour les fiduciaires",
+    "Évaluer la qualité des assistants IA : tests, scoring et régression",
+    "Datenschutzkonforme KI-Assistenten für Treuhandunternehmen",
+    "Kurz",
+  ];
+  for (const label of labels) {
+    for (const max of [12, 20, 38, 56]) {
+      const out = shortenAtWord(label, max);
+      if (out === label) continue;
+      assert.ok(out.endsWith("…"), out);
+      const kept = out.slice(0, -1);
+      assert.ok(label.startsWith(kept), out);
+      assert.ok(/[\s,;:.–—-]/.test(label.charAt(kept.length)) || label.charAt(kept.length) === "", `${out} cuts a word`);
+      assert.ok(out.length <= max, out);
+    }
+  }
+  const src = read(path.join(ROOT, "src/components/navigation/Breadcrumbs.tsx"));
+  assert.doesNotMatch(src, /\btruncate\b/, "CSS truncate cuts labels mid-word");
+  assert.doesNotMatch(src, /\.slice\(0,\s*maxLabelChars/, "character slicing cuts labels mid-word");
+});
+
+test("headings and body text never break inside a word without a hyphen", () => {
+  const css = read(path.join(ROOT, "app/globals.css"));
+  const withoutUtility = css.replace(/\.break-anywhere\s*\{[^}]*\}/, "");
+  assert.doesNotMatch(withoutUtility, /overflow-wrap:\s*anywhere/);
+  assert.doesNotMatch(css, /word-break:\s*break-(?:all|word)/);
+  assert.match(css, /@media \(max-width: 639px\)\s*\{\s*h1,\s*h2,\s*h3\s*\{[^}]*hyphens:\s*auto/);
+});

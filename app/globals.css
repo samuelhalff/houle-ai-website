@@ -288,7 +288,6 @@
   /* Utility: allow long words to break without overflowing */
   .break-anywhere {
     overflow-wrap: anywhere;
-    word-break: break-word;
   }
 
   /* Utility: enable automatic hyphenation when lang is set */
@@ -406,17 +405,23 @@
   }
 }
 
-/* Target German pages only: apply safe breaks and hyphenation */
-[data-locale="de"] h1,
-[data-locale="de"] h2,
-[data-locale="de"] h3,
-[data-locale="de"] p,
-[data-locale="de"] .break-anywhere {
-  overflow-wrap: anywhere;
-  word-break: break-word;
+/* Long words never split without a hyphen. On small screens, headings (all
+   locales) and German body text use dictionary hyphenation (lang is set on the
+   layout wrapper); overflow-wrap: break-word only breaks a word that cannot fit
+   a line on its own. `anywhere` is reserved for .break-anywhere (URLs, IDs). */
+[data-locale="de"] p {
+  overflow-wrap: break-word;
   -webkit-hyphens: auto;
-  -ms-hyphens: auto;
   hyphens: auto;
+}
+
+@media (max-width: 639px) {
+  h1,
+  h2,
+  h3 {
+    -webkit-hyphens: auto;
+    hyphens: auto;
+  }
 }
 
 /* FAQ summary marker removal */
@@ -428,18 +433,57 @@ summary.faq-summary::marker {
   content: "";
 }
 
+/* ── Floating controls dock ──────────────────────────────────────────
+   Cookie settings (left), sticky CTA (centre, mobile), WhatsApp (right) share
+   one bottom row; back-to-top stacks above WhatsApp. The footer reserves the
+   row's height so the end of every page can scroll clear of the controls.
+   Positions are guarded by scripts/ui-guards.test.js. */
 :root {
-  --floating-whatsapp-bottom: calc(env(safe-area-inset-bottom, 0px) + 1.5rem);
-  --floating-secondary-bottom: calc(var(--floating-whatsapp-bottom) + 3.5rem);
-  --floating-tertiary-bottom: calc(var(--floating-secondary-bottom) + 3.5rem);
+  --dock-bottom: calc(env(safe-area-inset-bottom, 0px) + 0.75rem);
+  --dock-row: 3rem; /* tallest control: WhatsApp, 48px */
+  --dock-inset-left: 0.75rem;
+  --dock-inset-right: 1rem;
+  --dock-cookie: 2.75rem;
+  --dock-gap: 0.5rem;
+  --dock-reserve: calc(var(--dock-bottom) + var(--dock-row) + 0.75rem);
 }
 
 @media (min-width: 640px) {
   :root {
-    --floating-whatsapp-bottom: calc(env(safe-area-inset-bottom, 0px) + 2rem);
-    --floating-secondary-bottom: calc(var(--floating-whatsapp-bottom) + 3.75rem);
-    --floating-tertiary-bottom: calc(var(--floating-secondary-bottom) + 3.75rem);
+    --dock-bottom: calc(env(safe-area-inset-bottom, 0px) + 1.25rem);
+    --dock-inset-left: 1.25rem;
+    --dock-inset-right: 1.25rem;
   }
+}
+
+.dock-left {
+  position: fixed;
+  left: var(--dock-inset-left);
+  bottom: calc(var(--dock-bottom) + (var(--dock-row) - var(--dock-cookie)) / 2);
+}
+
+.dock-right {
+  position: fixed;
+  right: var(--dock-inset-right);
+  bottom: var(--dock-bottom);
+}
+
+/* Between the cookie button and WhatsApp, vertically centred on the row. */
+.dock-center {
+  position: fixed;
+  left: calc(var(--dock-inset-left) + var(--dock-cookie) + var(--dock-gap));
+  right: calc(var(--dock-inset-right) + var(--dock-row) + var(--dock-gap));
+  bottom: calc(var(--dock-bottom) + (var(--dock-row) - 2.5rem) / 2);
+}
+
+.dock-above-right {
+  position: fixed;
+  right: var(--dock-inset-right);
+  bottom: calc(var(--dock-bottom) + var(--dock-row) + 0.75rem);
+}
+
+footer[role="contentinfo"] {
+  padding-bottom: var(--dock-reserve);
 }
 
 @keyframes whatsapp-float-entry {
