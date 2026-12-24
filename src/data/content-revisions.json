@@ -1,0 +1,159 @@
+{
+  "records": {
+    "page:/": {
+      "date": "2026-12-22",
+      "source": "app/[locale]/page.tsx (inline copy)"
+    },
+    "page:/services": {
+      "date": "2026-10-28",
+      "source": "app/[locale]/services/page.tsx"
+    },
+    "page:/products": {
+      "date": "2026-12-24",
+      "source": "app/[locale]/products/page.tsx"
+    },
+    "page:/ressources": {
+      "date": "2026-10-28",
+      "source": "app/[locale]/ressources/page.tsx"
+    },
+    "page:/contact": {
+      "date": "2026-12-05",
+      "source": "app/[locale]/contact/page.tsx, contact.json"
+    },
+    "page:/legal": {
+      "date": "2026-10-26",
+      "source": "app/[locale]/legal/*, legal.json"
+    },
+    "ns:faq": {
+      "date": "2026-12-24",
+      "namespaces": [
+        "faq"
+      ],
+      "hash": "3071c48e8d3a8b48"
+    },
+    "ns:ai-consulting": {
+      "date": "2026-12-24",
+      "namespaces": [
+        "ai-consulting"
+      ],
+      "hash": "5626c2c60fa824b3"
+    },
+    "ns:microsoft-consulting": {
+      "date": "2026-11-23",
+      "namespaces": [
+        "microsoft-consulting"
+      ],
+      "hash": "2ae9c38bcca605de"
+    },
+    "ns:ai-agents": {
+      "date": "2026-12-24",
+      "namespaces": [
+        "ai-agents"
+      ],
+      "hash": "23f4905bbf8c9d34"
+    },
+    "ns:word-addin": {
+      "date": "2026-11-23",
+      "namespaces": [
+        "word-addin"
+      ],
+      "hash": "b4221d41738c0d5a"
+    },
+    "ns:outlook-addin": {
+      "date": "2026-11-23",
+      "namespaces": [
+        "outlook-addin"
+      ],
+      "hash": "9a19c02f29470ba7"
+    },
+    "ns:swiss-gpt": {
+      "date": "2026-12-22",
+      "namespaces": [
+        "swiss-gpt"
+      ],
+      "hash": "f5d87f046d91cbfe"
+    },
+    "ns:chat-website": {
+      "date": "2026-10-27",
+      "namespaces": [
+        "chat-website"
+      ],
+      "hash": "790c05f53d22e5ab"
+    },
+    "ns:commercial": {
+      "date": "2026-12-24",
+      "namespaces": [
+        "commercial"
+      ],
+      "hash": "ce0e0119bba61731"
+    },
+    "ns:solutions": {
+      "date": "2026-07-24",
+      "namespaces": [
+        "solutions"
+      ],
+      "hash": "4add368ef77ddf90"
+    }
+  },
+  "pages": {
+    "/": [
+      "page:/",
+      "ns:faq"
+    ],
+    "/services": [
+      "page:/services"
+    ],
+    "/products": [
+      "page:/products"
+    ],
+    "/ressources": [
+      "page:/ressources"
+    ],
+    "/contact": [
+      "page:/contact"
+    ],
+    "/solutions": [
+      "ns:solutions"
+    ],
+    "/legal/terms": [
+      "page:/legal"
+    ],
+    "/legal/privacy": [
+      "page:/legal"
+    ],
+    "/legal/cookies": [
+      "page:/legal"
+    ],
+    "/services/ai-consulting": [
+      "ns:ai-consulting",
+      "ns:commercial"
+    ],
+    "/services/microsoft-consulting": [
+      "ns:microsoft-consulting",
+      "ns:commercial"
+    ],
+    "/products/ai-agents": [
+      "ns:ai-agents",
+      "ns:commercial"
+    ],
+    "/products/word-addin": [
+      "ns:word-addin",
+      "ns:commercial"
+    ],
+    "/products/outlook-addin": [
+      "ns:outlook-addin",
+      "ns:commercial"
+    ],
+    "/products/swiss-gpt": [
+      "ns:swiss-gpt",
+      "ns:commercial"
+    ],
+    "/products/chat-website": [
+      "ns:chat-website",
+      "ns:commercial"
+    ],
+    "/solutions/*": [
+      "ns:solutions"
+    ]
+  }
+}

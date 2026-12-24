@@ -3,6 +3,7 @@ import TrackedLink from "@/src/components/ui/tracked-link";
 import StickyMobileCta from "@/src/components/StickyMobileCta";
 import ContactCta from "@/src/components/site/contact-cta";
 import { contactHref } from "@/src/data/contact-intents";
+import { formatRevision, recordRevision } from "@/src/data/content-revisions";
 import FAQ from "@/src/components/FAQ";
 import { getTranslations, type Locale } from "@/src/lib/i18n";
 import { getPageMetadata } from "@/src/lib/metadata";
@@ -39,12 +40,8 @@ export default async function HomePage(
       question: faqT(`Question${i}`) as string,
       answer: faqT(`Answer${i}`) as string,
     }));
-  const faqLastUpdatedDate = new Intl.DateTimeFormat(locale, {
-    day: "2-digit",
-    month: "2-digit",
-    year: "numeric",
-    timeZone: "UTC",
-  }).format(new Date());
+  // Date of the FAQ's last substantive revision, not of the build.
+  const faqLastUpdatedDate = formatRevision(locale, recordRevision("ns:faq"));
 
   const faqJsonLd =
     faqItems.length > 0

@@ -16,6 +16,7 @@ import SectionHeading from "@/src/components/site/section-heading";
 import Reveal from "@/src/components/motion/reveal";
 import { Button } from "@/src/components/ui/button";
 import FAQ from "@/src/components/FAQ";
+import { formatRevision, pageRevision, recordRevision } from "@/src/data/content-revisions";
 
 export const runtime = "nodejs";
 export const revalidate = false;
@@ -238,7 +239,7 @@ const SolutionPage = async (props: {
       <FAQ
         title={labels.faqTitle}
         lastUpdated={labels.lastUpdated}
-        lastUpdatedDate={labels.lastUpdatedDate}
+        lastUpdatedDate={formatRevision(locale, pageRevision(`/solutions/${useCase}`) ?? recordRevision("ns:solutions"), "month")}
         items={solution.faq.map((f) => ({ question: f.q, answer: f.a }))}
       />
 
@@ -281,7 +282,6 @@ function uiLabels(locale: Locale) {
         benefitsTitle: "Pourquoi les entreprises suisses l'adoptent",
         faqTitle: "Questions fréquentes",
         lastUpdated: "Dernière mise à jour :",
-        lastUpdatedDate: "juillet 2026",
       };
     case "de":
       return {
@@ -296,7 +296,6 @@ function uiLabels(locale: Locale) {
         benefitsTitle: "Warum Schweizer Unternehmen darauf setzen",
         faqTitle: "Häufig gestellte Fragen",
         lastUpdated: "Zuletzt aktualisiert:",
-        lastUpdatedDate: "Juli 2026",
       };
     case "es":
       return {
@@ -311,7 +310,6 @@ function uiLabels(locale: Locale) {
         benefitsTitle: "Por qué las empresas suizas lo adoptan",
         faqTitle: "Preguntas frecuentes",
         lastUpdated: "Última actualización:",
-        lastUpdatedDate: "julio de 2026",
       };
     case "pt":
       return {
@@ -326,7 +324,6 @@ function uiLabels(locale: Locale) {
         benefitsTitle: "Por que as empresas suíças adotam",
         faqTitle: "Perguntas frequentes",
         lastUpdated: "Última atualização:",
-        lastUpdatedDate: "julho de 2026",
       };
     default:
       return {
@@ -341,7 +338,6 @@ function uiLabels(locale: Locale) {
         benefitsTitle: "Why Swiss businesses adopt it",
         faqTitle: "Frequently Asked Questions",
         lastUpdated: "Last updated:",
-        lastUpdatedDate: "July 2026",
       };
   }
 }

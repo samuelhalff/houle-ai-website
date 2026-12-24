@@ -12,6 +12,7 @@ import path from "path";
 import { localizePath } from "./paths";
 import { getArticles, getValidLocalesForSlug } from "./articles";
 import { chatPricingMarkdown, fillCommercialDeep } from "../data/commercial-facts";
+import { pageRevision } from "../data/content-revisions";
 
 export const SITE_URL = "https://houle.ai";
 export type PublicLocale = "fr" | "en";
@@ -193,6 +194,7 @@ function solutionPages(locale: PublicLocale): PublicPage[] {
         locale,
         url: pageUrl(p, locale),
         title: clean(str(get(local, `${slug}.hero.title`))),
+        updated: pageRevision(p),
         description: clean(str(get(local, `${slug}.hero.description`))),
         rubric: section(locale, "solutions"),
         body: () => nsMarkdown(locale, "solutions", slug),
@@ -245,6 +247,7 @@ export async function publicPages(locale: PublicLocale): Promise<PublicPage[]> {
       locale,
       url: pageUrl(s.path, locale),
       title: pageTitle(locale, s.path),
+      updated: pageRevision(s.path),
       description: clean(str(metaPage(locale, s.path).description)),
       rubric: s.rubric(locale),
       body: () =>
