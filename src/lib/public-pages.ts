@@ -11,6 +11,7 @@ import fs from "fs";
 import path from "path";
 import { localizePath } from "./paths";
 import { getArticles, getValidLocalesForSlug } from "./articles";
+import { chatPricingMarkdown, fillCommercialDeep } from "../data/commercial-facts";
 
 export const SITE_URL = "https://houle.ai";
 export type PublicLocale = "fr" | "en";
@@ -39,7 +40,8 @@ function readNs(locale: PublicLocale, ns: string): Json | null {
   let value: Json | null = null;
   try {
     const file = path.join(process.cwd(), "src", "translations", locale, `${ns}.json`);
-    value = JSON.parse(fs.readFileSync(file, "utf8")) as Json;
+    // Registry tokens ({chat.*}) become the published amounts, as on the page.
+    value = fillCommercialDeep(JSON.parse(fs.readFileSync(file, "utf8")) as Json);
   } catch {
     value = null;
   }
@@ -106,8 +108,27 @@ function jsonToMarkdown(node: unknown, depth: number, out: string[]) {
   }
 }
 
+/**
+ * Sections whose Markdown is generated from src/data/commercial-facts.ts
+ * rather than walked key by key: the walk drops tier names (`Name`) and the
+ * alternative payment arrangement, and detaches "Recommended" from its tier.
+ */
+const GENERATED_SECTIONS: Record<string, Record<string, (data: Json) => Json>> = {
+  "chat-website": {
+    Pricing: (data) => {
+      const s = (key: string) => clean(str(get(data, key)));
+      return { Title: s("Pricing.Title"), Body: chatPricingMarkdown(s) };
+    },
+  },
+};
+
 function nsMarkdown(locale: PublicLocale, ns: string, pick?: string) {
   let data: unknown = readNs(locale, ns);
+  const generated = GENERATED_SECTIONS[ns];
+  if (generated && !pick && data && typeof data === "object") {
+    const full = data as Json;
+    data = Object.fromEntries(Object.entries(full).map(([k, v]) => [k, generated[k] ? generated[k](full) : v]));
+  }
   if (pick) data = get(data, pick);
   const out: string[] = [];
   jsonToMarkdown(data, 1, out);

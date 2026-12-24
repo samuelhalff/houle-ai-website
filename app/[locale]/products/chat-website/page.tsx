@@ -8,8 +8,9 @@ import {
   buildBreadcrumbList,
   buildFAQPage,
   buildOrganizationSchema,
-  buildServiceSchema,
+  buildChatWebsiteServiceSchema,
 } from "@/src/lib/structuredData";
+import { chatTierViews, fillCommercial } from "@/src/data/commercial-facts";
 import PageHero from "@/src/components/site/page-hero";
 import SectionHeading from "@/src/components/site/section-heading";
 import Reveal from "@/src/components/motion/reveal";
@@ -37,20 +38,15 @@ const INCLUDED = ["Fast", "Swiss", "Languages", "Seo", "Ownership"] as const;
 const FAQ_KEYS = ["Q1", "Q2", "Q3", "Q4", "Q5", "Q6"] as const;
 const ARK_URL = "https://ark-fid.ch";
 
-// Published prices, CHF excl. VAT. Keep in sync with the Pricing copy in chat-website.json.
-const TIERS = [
-  { key: "Essential", setup: 990, monthly: 29, recommended: false },
-  { key: "Pro", setup: 1900, monthly: 49, recommended: true },
-  { key: "Premium", setup: 3900, monthly: 149, recommended: false },
-] as const;
-
 const ChatWebsitePage = async (props: { params: Promise<{ locale: string }> }) => {
   const params = await props.params;
   const activeLocale = params.locale as Locale;
   const nonce = await getCspNonce();
   const localePrefix = `/${params.locale}`;
   const t = await getTranslations(activeLocale, "chat-website");
-  const s = (key: string) => (t(key) as string) || "";
+  // Amounts come from src/data/commercial-facts.ts through {chat.*} tokens.
+  const s = (key: string) => fillCommercial((t(key) as string) || "");
+  const tiers = chatTierViews(s);
 
   const pageUrl = `${baseUrl}${localePrefix}${PAGE_PATH}/`;
   const name = s("Name") || "Chat-managed website";
@@ -65,42 +61,15 @@ const ChatWebsitePage = async (props: { params: Promise<{ locale: string }> }) =
     { name, item: pageUrl },
   ]);
 
-  // Service markup with the published prices (CHF, excl. VAT). Product markup
-  // is deliberately not used on product pages (see scripts/structured-data.test.js).
-  const serviceJsonLd = {
-    ...buildServiceSchema({
-      name,
-      description: s("Hero.Description"),
-      serviceType: "Website design and hosting",
-      url: pageUrl,
-      areaServed: ["Geneva", "Lausanne", "Switzerland"],
-      provider: { name: "houle.ai", url: baseUrl, logo: `${baseUrl}/assets/logo.svg` },
-    }),
-    offers: TIERS.map((tier) => ({
-      "@type": "Offer",
-      name: `${name}: ${s(`Pricing.${tier.key}.Name`)}`,
-      description: s(`Pricing.${tier.key}.Includes`),
-      url: pageUrl,
-      priceCurrency: "CHF",
-      priceSpecification: [
-        {
-          "@type": "PriceSpecification",
-          name: s(`Pricing.${tier.key}.Setup`),
-          price: tier.setup,
-          priceCurrency: "CHF",
-          valueAddedTaxIncluded: false,
-        },
-        {
-          "@type": "UnitPriceSpecification",
-          name: s(`Pricing.${tier.key}.Monthly`),
-          price: tier.monthly,
-          priceCurrency: "CHF",
-          unitCode: "MON",
-          valueAddedTaxIncluded: false,
-        },
-      ],
-    })),
-  };
+  // Service markup with the published prices and the alternative payment
+  // arrangement, from the commercial-facts registry. Product markup is
+  // deliberately not used on product pages (see scripts/structured-data.test.js).
+  const serviceJsonLd = buildChatWebsiteServiceSchema({
+    name,
+    description: s("Hero.Description"),
+    url: pageUrl,
+    tiers,
+  });
 
   const ctaButton = (label: string) => (
     <Link href={`${localePrefix}/contact/`} prefetch={false}>
@@ -218,7 +187,7 @@ const ChatWebsitePage = async (props: { params: Promise<{ locale: string }> }) =
             className="mb-12"
           />
           <div className="grid gap-5 md:grid-cols-3">
-            {TIERS.map((tier) => (
+            {tiers.map((tier) => (
               <div
                 key={tier.key}
                 className={`relative flex flex-col rounded-2xl border bg-card p-8 shadow-sm ${
@@ -230,14 +199,14 @@ const ChatWebsitePage = async (props: { params: Promise<{ locale: string }> }) =
                     {s("Pricing.Recommended")}
                   </p>
                 )}
-                <h3 className="text-lg font-semibold text-foreground">{s(`Pricing.${tier.key}.Name`)}</h3>
+                <h3 className="text-lg font-semibold text-foreground">{tier.name}</h3>
                 <p className="mt-2 text-2xl font-semibold tracking-tight text-brand-hover dark:text-brand">
-                  {s(`Pricing.${tier.key}.Setup`)}
+                  {tier.setup}
                 </p>
-                <p className="mt-1 text-base font-medium text-foreground/80">{s(`Pricing.${tier.key}.Monthly`)}</p>
-                <p className="mt-4 text-sm leading-7 text-muted-foreground">{s(`Pricing.${tier.key}.Includes`)}</p>
-                {tier.key === "Essential" && (
-                  <p className="mt-3 text-sm leading-7 text-foreground/80">{s("Pricing.Essential.Alt")}</p>
+                <p className="mt-1 text-base font-medium text-foreground/80">{tier.monthly}</p>
+                <p className="mt-4 text-sm leading-7 text-muted-foreground">{tier.includes}</p>
+                {tier.alternative && (
+                  <p className="mt-3 text-sm leading-7 text-foreground/80">{tier.alternative}</p>
                 )}
               </div>
             ))}

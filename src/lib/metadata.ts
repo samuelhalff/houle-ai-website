@@ -4,6 +4,8 @@ import { Locale, locales } from "./i18n";
 import fs from "fs";
 import { join as pathJoin } from "path";
 import { buildInternalUrl } from "./paths";
+import { COMPANY, HOSTING } from "../data/commercial-facts";
+import { areaServedSchema, registeredAddressSchema } from "./structuredData";
 
 const siteUrl = "https://houle.ai";
 const brand = "houle";
@@ -370,7 +372,7 @@ export function generateOrganizationStructuredData() {
     "@id": `${siteUrl}/#organization`,
     name: brand,
     legalName: "West Bay SA",
-    taxID: "CHE-107.892.984",
+    taxID: COMPANY.uid,
     alternateName: ["Houle", "houle"],
     description:
       "houle is an independent Geneva AI consulting and integration firm that chooses the right model for each use case, including models hosted in Switzerland when professional secrecy or data requirements call for it.",
@@ -387,7 +389,7 @@ export function generateOrganizationStructuredData() {
     contactPoint: {
       "@type": "ContactPoint",
       contactType: "customer service",
-      email: "contact@houle.ai",
+      email: COMPANY.email,
       availableLanguage: [
         "English",
         "French",
@@ -397,26 +399,13 @@ export function generateOrganizationStructuredData() {
       ],
       areaServed: "CH",
     },
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: "Chemin du Pré-Roset 19",
-      addressLocality: "Genthod",
-      addressRegion: "Geneva",
-      postalCode: "1294",
-      addressCountry: "CH",
-    },
+    address: registeredAddressSchema(),
     geo: {
       "@type": "GeoCoordinates",
       latitude: 46.2667,
       longitude: 6.1569,
     },
-    areaServed: [
-      { "@type": "City", name: "Geneva" },
-      { "@type": "City", name: "Lausanne" },
-      { "@type": "City", name: "Zürich" },
-      { "@type": "City", name: "Bern" },
-      { "@type": "Country", name: "Switzerland" },
-    ],
+    areaServed: areaServedSchema(),
     sameAs: ["https://www.linkedin.com/company/houle-ai/"],
     knowsAbout: [
       "Artificial Intelligence",
@@ -450,13 +439,7 @@ export function generateOrganizationStructuredData() {
       name: "West Bay SA",
       legalName: "West Bay SA",
       sameAs: ["https://www.zefix.ch/fr/search/entity/list/firm/3858"],
-      address: {
-        "@type": "PostalAddress",
-        addressLocality: "Genthod",
-        addressRegion: "Geneva",
-        postalCode: "1294",
-        addressCountry: "CH",
-      },
+      address: registeredAddressSchema(),
     },
   };
 }
@@ -469,15 +452,9 @@ export function generateEnterpriseGPTServiceStructuredData() {
     "@context": "https://schema.org",
     "@type": "Service",
     "@id": `${siteUrl}/#enterprise-gpt-service`,
-    name: "Enterprise GPT Solutions",
-    description:
-      "Private GPT platform for enterprises, hosted exclusively on Microsoft Azure Switzerland. Features include document analysis, email automation, and custom AI workflows with complete data sovereignty.",
-    serviceType: [
-      "Enterprise AI Platform",
-      "Data Sovereignty",
-      "nLPD/GDPR Compliance",
-      "Swiss Azure Hosting",
-    ],
+    name: "Swiss GPT",
+    description: HOSTING.swissGptDescription,
+    serviceType: ["Enterprise AI Platform", "Private GPT", "Swiss-hosted AI"],
     url: `${siteUrl}/en/products/swiss-gpt/`,
     provider: {
       "@type": "Organization",
@@ -485,10 +462,7 @@ export function generateEnterpriseGPTServiceStructuredData() {
       name: "houle.ai",
       legalName: "West Bay SA",
     },
-    areaServed: {
-      "@type": "Country",
-      name: "Switzerland",
-    },
+    areaServed: areaServedSchema(),
     availableChannel: {
       "@type": "ServiceChannel",
       serviceUrl: `${siteUrl}/en/contact/`,
@@ -529,13 +503,7 @@ export function generateSwissAIIntegrationStructuredData() {
       name: "houle.ai",
       legalName: "West Bay SA",
     },
-    areaServed: [
-      { "@type": "Country", name: "Switzerland" },
-      { "@type": "City", name: "Geneva" },
-      { "@type": "City", name: "Lausanne" },
-      { "@type": "City", name: "Zürich" },
-      { "@type": "City", name: "Bern" },
-    ],
+    areaServed: areaServedSchema(),
     availableChannel: {
       "@type": "ServiceChannel",
       serviceUrl: `${siteUrl}/en/contact/`,
@@ -552,4 +520,77 @@ export function generateSwissAIIntegrationStructuredData() {
       "Enterprise AI Governance",
     ],
   };
+}
+
+/**
+ * Sitewide LocalBusiness / ProfessionalService markup (app/layout.tsx).
+ * Address = registered address of West Bay SA; areas served and hosting
+ * wording from src/data/commercial-facts.ts.
+ */
+export function generateLocalBusinessStructuredData() {
+  return {
+    "@context": "https://schema.org",
+    "@type": ["LocalBusiness", "ProfessionalService"],
+    "@id": "https://houle.ai/#localbusiness",
+    name: "houle.ai",
+    alternateName: "houle",
+    description:
+      "houle is an independent Geneva AI consulting and integration firm that chooses the right model for each use case, including models hosted in Switzerland when professional secrecy or data requirements call for it.",
+    url: "https://houle.ai",
+    logo: "https://houle.ai/assets/logo.svg",
+    image: "https://houle.ai/assets/og/og-en.webp",
+    email: COMPANY.email,
+    address: registeredAddressSchema(),
+    geo: {
+      "@type": "GeoCoordinates",
+      latitude: 46.2667,
+      longitude: 6.1569,
+    },
+    openingHoursSpecification: {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+      opens: "09:00",
+      closes: "18:00",
+    },
+    areaServed: areaServedSchema(),
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: "AI Consulting and Integration Services",
+      itemListElement: [
+        {
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Service",
+            name: "AI Consulting Geneva",
+            description: "Vendor-neutral AI consulting: use-case selection, model choice including open-source models hosted in Switzerland, pilot and production",
+          },
+        },
+        {
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Service",
+            name: "Microsoft 365 Consulting",
+            description: "Power Automate, SharePoint, Power BI, and SPFx expertise",
+          },
+        },
+        {
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "SoftwareApplication",
+            name: "Swiss GPT",
+            description: HOSTING.swissGptDescription,
+          },
+        },
+      ],
+    },
+    sameAs: ["https://www.linkedin.com/company/houle-ai/"],
+    parentOrganization: {
+      "@type": "Corporation",
+      name: "West Bay SA",
+      legalName: "West Bay SA",
+      sameAs: ["https://www.zefix.ch/fr/search/entity/list/firm/3858"],
+      taxID: COMPANY.uid,
+      address: registeredAddressSchema(),
+    },
+  } as const;
 }

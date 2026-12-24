@@ -81,35 +81,35 @@
     "Recommended": "Recommended",
     "Essential": {
       "Name": "Essential",
-      "Setup": "CHF 990 setup",
-      "Monthly": "then CHF 29 per month",
+      "Setup": "{chat.essential.setup} setup",
+      "Monthly": "then {chat.essential.monthly} per month",
       "Includes": "Up to 3 pages, a design adapted from one of our templates, one language, and changes by chat.",
-      "Alt": "Or no setup fee: CHF 79 per month with a 24-month commitment."
+      "Alt": "Or no setup fee: {chat.essential.alt.monthly} per month with a {chat.essential.alt.months}-month commitment."
     },
     "Pro": {
       "Name": "Pro",
-      "Setup": "CHF 1'900 setup",
-      "Monthly": "then CHF 49 per month",
+      "Setup": "{chat.pro.setup} setup",
+      "Monthly": "then {chat.pro.monthly} per month",
       "Includes": "Custom design, up to 5 pages, careful SEO, and changes by chat."
     },
     "Premium": {
       "Name": "Premium",
-      "Setup": "CHF 3'900 setup",
-      "Monthly": "then CHF 149 per month",
+      "Setup": "{chat.premium.setup} setup",
+      "Monthly": "then {chat.premium.monthly} per month",
       "Includes": "Everything in Pro, plus your Google Business Profile set up, one SEO article per month and a monthly report. You can also ask us to make changes for you."
     },
     "Options": {
       "Title": "Options",
-      "Text": "Each additional language: CHF 400. Online menu or booking, logo: on request."
+      "Text": "Each additional language: {chat.extraLanguage}. Online menu or booking, logo: on request."
     },
     "Preview": "Free preview: we show you a mock-up of your new site before you commit.",
     "Ark": {
       "Before": "With an accounting mandate at ",
       "Link": "Ark Fiduciaire",
-      "After": ", the setup is free and the first 6 months of subscription are offered."
+      "After": ", the setup is free and the first {chat.ark.freeMonths} months of subscription are offered."
     },
     "Subscription": "Your ChatGPT or Claude subscription is separate: you pay it directly to the provider.",
-    "MonthlyIncludes": "Every monthly fee includes Swiss hosting, SSL certificate, backups, automatic checks before each publication, updates and up to 30 minutes of help from us each month."
+    "MonthlyIncludes": "Every monthly fee includes Swiss hosting, SSL certificate, backups, automatic checks before each publication, updates and up to {chat.helpMinutes} minutes of help from us each month."
   },
   "Faq": {
     "Title": "Frequently asked questions",
@@ -135,7 +135,7 @@
     },
     "Q6": {
       "Question": "Is there an offer for Ark Fiduciaire clients?",
-      "Answer": "Yes. With an accounting mandate at Ark Fiduciaire, the setup is free and the first 6 months of subscription are offered."
+      "Answer": "Yes. With an accounting mandate at Ark Fiduciaire, the setup is free and the first {chat.ark.freeMonths} months of subscription are offered."
     }
   },
   "CTA": {

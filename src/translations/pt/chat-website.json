@@ -81,35 +81,35 @@
     "Recommended": "Recomendado",
     "Essential": {
       "Name": "Essencial",
-      "Setup": "CHF 990 de criação",
-      "Monthly": "depois CHF 29 por mês",
+      "Setup": "{chat.essential.setup} de criação",
+      "Monthly": "depois {chat.essential.monthly} por mês",
       "Includes": "Até 3 páginas, um design adaptado de um dos nossos modelos, uma língua e alterações por chat.",
-      "Alt": "Ou sem custo de criação: CHF 79 por mês com um compromisso de 24 meses."
+      "Alt": "Ou sem custo de criação: {chat.essential.alt.monthly} por mês com um compromisso de {chat.essential.alt.months} meses."
     },
     "Pro": {
       "Name": "Pro",
-      "Setup": "CHF 1'900 de criação",
-      "Monthly": "depois CHF 49 por mês",
+      "Setup": "{chat.pro.setup} de criação",
+      "Monthly": "depois {chat.pro.monthly} por mês",
       "Includes": "Design à medida, até 5 páginas, SEO cuidado e alterações por chat."
     },
     "Premium": {
       "Name": "Premium",
-      "Setup": "CHF 3'900 de criação",
-      "Monthly": "depois CHF 149 por mês",
+      "Setup": "{chat.premium.setup} de criação",
+      "Monthly": "depois {chat.premium.monthly} por mês",
       "Includes": "Tudo o que o Pro inclui, mais a configuração do seu Perfil da Empresa no Google, um artigo SEO por mês e um relatório mensal. Também pode pedir-nos que façamos as alterações por si."
     },
     "Options": {
       "Title": "Opções",
-      "Text": "Cada língua adicional: CHF 400. Menu ou reservas online, logótipo: sob orçamento."
+      "Text": "Cada língua adicional: {chat.extraLanguage}. Menu ou reservas online, logótipo: sob orçamento."
     },
     "Preview": "Pré-visualização gratuita: mostramos-lhe uma maqueta do seu novo site antes de se comprometer.",
     "Ark": {
       "Before": "Com um mandato de contabilidade na ",
       "Link": "Ark Fiduciaire",
-      "After": ", a criação é gratuita e os primeiros 6 meses de assinatura são oferecidos."
+      "After": ", a criação é gratuita e os primeiros {chat.ark.freeMonths} meses de assinatura são oferecidos."
     },
     "Subscription": "A sua assinatura do ChatGPT ou do Claude é à parte: paga-a diretamente ao fornecedor.",
-    "MonthlyIncludes": "Todas as mensalidades incluem alojamento na Suíça, certificado SSL, cópias de segurança, controlos automáticos antes de cada publicação, atualizações e até 30 minutos de ajuda nossa por mês."
+    "MonthlyIncludes": "Todas as mensalidades incluem alojamento na Suíça, certificado SSL, cópias de segurança, controlos automáticos antes de cada publicação, atualizações e até {chat.helpMinutes} minutos de ajuda nossa por mês."
   },
   "Faq": {
     "Title": "Perguntas frequentes",
@@ -135,7 +135,7 @@
     },
     "Q6": {
       "Question": "Há uma oferta para clientes da Ark Fiduciaire?",
-      "Answer": "Sim. Com um mandato de contabilidade na Ark Fiduciaire, a criação é gratuita e os primeiros 6 meses de assinatura são oferecidos."
+      "Answer": "Sim. Com um mandato de contabilidade na Ark Fiduciaire, a criação é gratuita e os primeiros {chat.ark.freeMonths} meses de assinatura são oferecidos."
     }
   },
   "CTA": {

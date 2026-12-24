@@ -81,35 +81,35 @@
     "Recommended": "Recommandé",
     "Essential": {
       "Name": "Essentiel",
-      "Setup": "CHF 990 de mise en place",
-      "Monthly": "puis CHF 29 par mois",
+      "Setup": "{chat.essential.setup} de mise en place",
+      "Monthly": "puis {chat.essential.monthly} par mois",
       "Includes": "Jusqu'à 3 pages, un design adapté de l'un de nos modèles, une langue, et les modifications par chat.",
-      "Alt": "Ou sans frais de mise en place : CHF 79 par mois avec un engagement de 24 mois."
+      "Alt": "Ou sans frais de mise en place : {chat.essential.alt.monthly} par mois avec un engagement de {chat.essential.alt.months} mois."
     },
     "Pro": {
       "Name": "Pro",
-      "Setup": "CHF 1'900 de mise en place",
-      "Monthly": "puis CHF 49 par mois",
+      "Setup": "{chat.pro.setup} de mise en place",
+      "Monthly": "puis {chat.pro.monthly} par mois",
       "Includes": "Design sur mesure, jusqu'à 5 pages, référencement soigné, et les modifications par chat."
     },
     "Premium": {
       "Name": "Premium",
-      "Setup": "CHF 3'900 de mise en place",
-      "Monthly": "puis CHF 149 par mois",
+      "Setup": "{chat.premium.setup} de mise en place",
+      "Monthly": "puis {chat.premium.monthly} par mois",
       "Includes": "Tout ce que comprend Pro, plus la mise en place de votre fiche Google Business Profile, un article SEO par mois et un rapport mensuel. Vous pouvez aussi nous demander de faire les modifications à votre place."
     },
     "Options": {
       "Title": "Options",
-      "Text": "Chaque langue supplémentaire : CHF 400. Carte ou réservation en ligne, logo : sur devis."
+      "Text": "Chaque langue supplémentaire : {chat.extraLanguage}. Carte ou réservation en ligne, logo : sur devis."
     },
     "Preview": "Aperçu gratuit : nous vous montrons une maquette de votre nouveau site avant que vous vous engagiez.",
     "Ark": {
       "Before": "Avec un mandat comptable chez ",
       "Link": "Ark Fiduciaire",
-      "After": ", la mise en place est gratuite et les 6 premiers mois d'abonnement sont offerts."
+      "After": ", la mise en place est gratuite et les {chat.ark.freeMonths} premiers mois d'abonnement sont offerts."
     },
     "Subscription": "Votre abonnement ChatGPT ou Claude est à part : vous le payez directement au fournisseur.",
-    "MonthlyIncludes": "Chaque abonnement mensuel comprend l'hébergement suisse, le certificat SSL, les sauvegardes, les contrôles automatiques avant chaque publication, les mises à jour et jusqu'à 30 minutes d'aide de notre part chaque mois."
+    "MonthlyIncludes": "Chaque abonnement mensuel comprend l'hébergement suisse, le certificat SSL, les sauvegardes, les contrôles automatiques avant chaque publication, les mises à jour et jusqu'à {chat.helpMinutes} minutes d'aide de notre part chaque mois."
   },
   "Faq": {
     "Title": "Questions fréquentes",
@@ -135,7 +135,7 @@
     },
     "Q6": {
       "Question": "Y a-t-il une offre pour les clients d'Ark Fiduciaire ?",
-      "Answer": "Oui. Avec un mandat comptable chez Ark Fiduciaire, la mise en place est gratuite et les 6 premiers mois d'abonnement sont offerts."
+      "Answer": "Oui. Avec un mandat comptable chez Ark Fiduciaire, la mise en place est gratuite et les {chat.ark.freeMonths} premiers mois d'abonnement sont offerts."
     }
   },
   "CTA": {

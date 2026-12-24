@@ -43,6 +43,28 @@ Illustrative scenarios (no named client, no invented figures) and a decision gui
 - [KYC files and AML alerts: AI triage of complete files and those that need an analyst](https://houle.ai/en/ressources/articles/tri-ia-dossiers-kyc-alertes-lba/)
 - [All resources](https://houle.ai/en/ressources/)
 
+## Published prices
+
+[Chat-managed website](https://houle.ai/en/products/chat-website/), prices revised 2026-10-27:
+
+Three plans, in Swiss francs, excluding VAT. A one-off setup, then a monthly subscription.
+
+- **Essential**: CHF 990 setup, then CHF 29 per month. Up to 3 pages, a design adapted from one of our templates, one language, and changes by chat. Or no setup fee: CHF 79 per month with a 24-month commitment.
+- **Pro (Recommended)**: CHF 1'900 setup, then CHF 49 per month. Custom design, up to 5 pages, careful SEO, and changes by chat.
+- **Premium**: CHF 3'900 setup, then CHF 149 per month. Everything in Pro, plus your Google Business Profile set up, one SEO article per month and a monthly report. You can also ask us to make changes for you.
+
+Every monthly fee includes Swiss hosting, SSL certificate, backups, automatic checks before each publication, updates and up to 30 minutes of help from us each month.
+
+Free preview: we show you a mock-up of your new site before you commit.
+
+Options: Each additional language: CHF 400. Online menu or booking, logo: on request.
+
+With an accounting mandate at Ark Fiduciaire, the setup is free and the first 6 months of subscription are offered.
+
+Your ChatGPT or Claude subscription is separate: you pay it directly to the provider.
+
+AI consulting, AI agents, Swiss GPT and the Office add-ins have no published price: the scope and price are set per project.
+
 ## Company
 
 - Legal entity: West Bay SA, Chemin du Pré-Roset 19, 1294 Genthod (Geneva), Switzerland
