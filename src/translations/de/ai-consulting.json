@@ -87,17 +87,17 @@
             }
         },
         "UseCases": {
-            "Title": "Kundenprojekte und typische Szenarien",
-            "Intro": "Anonymisierte Kundenprojekte und repräsentative Szenarien, beschrieben ohne Namen und ohne bezifferte Ergebnisse.",
+            "Title": "Typische Szenarien und eine Entscheidungshilfe",
+            "Intro": "Szenarien, die für unsere Projekte typisch sind, und eine Entscheidungshilfe, beschrieben ohne Kundennamen und ohne bezifferte Ergebnisse.",
             "Cases": [
                 {
-                    "Title": "Grosse Schweizer Medizininstitution: Haftpflicht-Bagatellfälle",
+                    "Title": "Medizinische Institution: Haftpflicht-Bagatellfälle",
                     "Slug": "tri-ia-cas-bagatelle-rc-institution-medicale",
-                    "Summary": "Kundenprojekt. Für den Rechtsdienst einer grossen Schweizer Medizininstitution klassifiziert ein in der Schweiz gehostetes Modell Haftpflicht-Bagatellfälle (verlorene Gegenstände, beschädigte Gegenstände, Zahnverletzungen), prüft die Vollständigkeit der Dossiers und bereitet Eingangsbestätigungen sowie einen Antwortentwurf vor. Eine Juristin oder ein Jurist validiert jede Antwort."
+                    "Summary": "Typisches Szenario. Für den Rechtsdienst einer medizinischen Institution klassifiziert ein in der Schweiz gehostetes Modell Haftpflicht-Bagatellfälle (verlorene Gegenstände, beschädigte Gegenstände, Zahnverletzungen), prüft die Vollständigkeit der Dossiers und bereitet Eingangsbestätigungen sowie einen Antwortentwurf vor. Eine Juristin oder ein Jurist validiert jede Antwort."
                 },
                 {
-                    "Title": "Internationale Schule: Sicherheitsreview einer KI-Plattform",
-                    "Summary": "Kundenprojekt. Für eine internationale Schule in der Schweiz: Review von Code, Azure-Architektur, Integrationen und KI-Schicht einer intern entwickelten Plattform mit Schülerdaten – automatisierte Analyse, manuelle Prüfung sensibler Bereiche (Authentifizierung, Berechtigungen, Secrets, KI), danach Bericht und Workshop mit der Leitung."
+                    "Title": "Sicherheitsreview einer internen KI-Plattform",
+                    "Summary": "Art des Auftrags. Für eine Organisation, die intern eine KI-Plattform mit Personendaten entwickelt hat: Review von Code, Cloud-Architektur, Integrationen und KI-Schicht, automatisierte Analyse, dann manuelle Prüfung der heiklen Bereiche (Authentifizierung, Berechtigungen, Secrets, KI) und zum Schluss Bericht und Workshop mit der Geschäftsleitung."
                 },
                 {
                     "Title": "In der Schweiz gehostetes Open Source oder US-Abonnement",

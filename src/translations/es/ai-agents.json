@@ -18,7 +18,7 @@
         },
         "Act": {
             "Title": "Actuar mediante herramientas",
-            "Description": "El agente ejecuta las acciones invocando herramientas conectadas: buscar en SharePoint, escribir en su ERP, generar un documento Word, redactar un borrador de correo. No inventa nada: utiliza sus sistemas reales."
+            "Description": "El agente prepara las acciones invocando herramientas conectadas: buscar en SharePoint, preparar un asiento para su ERP, generar un documento Word, redactar un borrador de correo. Trabaja con sus sistemas reales y no se ejecuta nada antes de la validación del paso siguiente."
         },
         "Review": {
             "Title": "Validación humana",
@@ -33,15 +33,15 @@
         },
         "Grounding": {
             "Title": "Anclaje en sus datos",
-            "Description": "Cada respuesta se apoya en sus documentos, sus reglas y su GPT interno alojado en Suiza, lo que reduce los errores y permite citar las fuentes utilizadas."
+            "Description": "Cada respuesta se apoya en sus documentos y sus reglas y cita las fuentes utilizadas, para que pueda comprobar de dónde viene la información."
         },
         "Governance": {
             "Title": "Gobernanza y auditoría",
             "Description": "Registro de las acciones, controles de acceso y puntos de validación humana integrados. Usted sabe qué ha hecho el agente, cuándo y con qué datos."
         },
         "Integration": {
-            "Title": "Alojamiento en Suiza",
-            "Description": "Los agentes se despliegan en Azure en Suiza con Azure AI Foundry. Sus datos permanecen dentro del perímetro suizo, en coherencia con su gobernanza de datos."
+            "Title": "Alojamiento elegido según el proyecto",
+            "Description": "Azure en Suiza, una nube suiza o sus propios servidores: el alojamiento se elige según sus datos. En cada proyecto documentamos dónde funcionan el modelo y los datos, y quién tiene acceso."
         }
     },
     "UseCases": {

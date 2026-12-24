@@ -18,7 +18,7 @@
         },
         "Act": {
             "Title": "Act through tools",
-            "Description": "The agent carries out actions by calling connected tools: searching SharePoint, writing to your ERP, generating a Word document, drafting an email. It invents nothing: it works through your actual systems."
+            "Description": "The agent prepares actions by calling connected tools: searching SharePoint, preparing an entry for your ERP, generating a Word document, drafting an email. It works with your actual systems, and nothing is carried out before the approval in the next step."
         },
         "Review": {
             "Title": "Human validation",
@@ -33,15 +33,15 @@
         },
         "Grounding": {
             "Title": "Grounded in your data",
-            "Description": "Every response draws on your documents, your rules and your in-house GPT hosted in Switzerland, which reduces errors and makes it possible to cite the sources used."
+            "Description": "Every response draws on your documents and your rules and cites the sources used, so you can check where the information comes from."
         },
         "Governance": {
             "Title": "Governance and audit",
             "Description": "Action logging, access controls and built-in human validation checkpoints. You know what the agent did, when and on which data."
         },
         "Integration": {
-            "Title": "Swiss hosting",
-            "Description": "The agents are deployed on Azure in Switzerland with Azure AI Foundry. Your data stays within Switzerland, in line with your data governance."
+            "Title": "Hosting chosen per project",
+            "Description": "Azure in Switzerland, a Swiss cloud or your own servers: hosting is chosen according to your data. For each project we document where the model and the data run and who can access them."
         }
     },
     "UseCases": {

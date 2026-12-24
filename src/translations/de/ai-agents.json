@@ -18,7 +18,7 @@
         },
         "Act": {
             "Title": "Über Werkzeuge handeln",
-            "Description": "Der Agent führt die Aktionen aus, indem er angebundene Werkzeuge aufruft: in SharePoint suchen, in Ihr ERP schreiben, ein Word-Dokument erstellen, einen E-Mail-Entwurf versenden. Er erfindet nichts: Er nutzt Ihre realen Systeme."
+            "Description": "Der Agent bereitet die Aktionen vor, indem er angebundene Werkzeuge aufruft: in SharePoint suchen, eine Buchung für Ihr ERP vorbereiten, ein Word-Dokument erstellen, einen E-Mail-Entwurf schreiben. Er arbeitet mit Ihren realen Systemen, und nichts wird vor der Freigabe im nächsten Schritt ausgeführt."
         },
         "Review": {
             "Title": "Menschliche Freigabe",
@@ -33,15 +33,15 @@
         },
         "Grounding": {
             "Title": "Verankerung in Ihren Daten",
-            "Description": "Jede Antwort stützt sich auf Ihre Dokumente, Ihre Regeln und Ihr in der Schweiz gehostetes internes GPT, was Fehler reduziert und es ermöglicht, die verwendeten Quellen zu nennen."
+            "Description": "Jede Antwort stützt sich auf Ihre Dokumente und Ihre Regeln und nennt die verwendeten Quellen, damit Sie prüfen können, woher die Information stammt."
         },
         "Governance": {
             "Title": "Governance und Audit",
             "Description": "Protokollierung der Aktionen, Zugriffskontrollen und integrierte menschliche Freigabepunkte. Sie wissen, was der Agent getan hat, wann und auf Basis welcher Daten."
         },
         "Integration": {
-            "Title": "Hosting in der Schweiz",
-            "Description": "Die Agenten werden in der Schweiz auf Azure mit Azure AI Foundry betrieben. Ihre Daten bleiben im schweizerischen Umfeld, im Einklang mit Ihrer Daten-Governance."
+            "Title": "Hosting je nach Projekt",
+            "Description": "Azure in der Schweiz, eine Schweizer Cloud oder Ihre eigenen Server: Das Hosting richtet sich nach Ihren Daten. Für jedes Projekt dokumentieren wir, wo Modell und Daten laufen und wer Zugriff hat."
         }
     },
     "UseCases": {

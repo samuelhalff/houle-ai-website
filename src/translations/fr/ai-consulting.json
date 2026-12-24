@@ -87,17 +87,17 @@
             }
         },
         "UseCases": {
-            "Title": "Projets clients et scénarios types",
-            "Intro": "Projets clients anonymisés et scénarios représentatifs, décrits sans nom ni résultat chiffré.",
+            "Title": "Scénarios types et guide de décision",
+            "Intro": "Scénarios représentatifs des projets que nous menons et guide de décision, décrits sans nom de client ni résultat chiffré.",
             "Cases": [
                 {
-                    "Title": "Grande institution médicale suisse : petits sinistres RC",
+                    "Title": "Institution médicale : petits sinistres RC",
                     "Slug": "tri-ia-cas-bagatelle-rc-institution-medicale",
-                    "Summary": "Projet client. Pour le service juridique d'une grande institution médicale suisse, un modèle hébergé en Suisse classe les cas bagatelle de responsabilité civile (objets perdus, objets endommagés, lésions dentaires), vérifie la complétude des dossiers, prépare les accusés de réception et un projet de réponse. Un juriste valide chaque réponse."
+                    "Summary": "Scénario type. Pour le service juridique d'une institution médicale, un modèle hébergé en Suisse classe les cas bagatelle de responsabilité civile (objets perdus, objets endommagés, lésions dentaires), vérifie la complétude des dossiers, prépare les accusés de réception et un projet de réponse. Un juriste valide chaque réponse."
                 },
                 {
-                    "Title": "École internationale : revue de sécurité d'une plateforme IA",
-                    "Summary": "Projet client. Pour une école internationale en Suisse, revue du code, de l'architecture Azure, des intégrations et de la couche IA d'une plateforme développée en interne qui contient des données d'élèves : analyse automatisée, revue manuelle des zones sensibles (authentification, autorisations, secrets, IA), puis rapport et atelier avec la direction."
+                    "Title": "Revue de sécurité d'une plateforme IA interne",
+                    "Summary": "Type de mission. Pour une organisation qui a développé en interne une plateforme IA contenant des données personnelles : revue du code, de l'architecture cloud, des intégrations et de la couche IA, analyse automatisée puis revue manuelle des zones sensibles (authentification, autorisations, secrets, IA), et enfin rapport et atelier avec la direction."
                 },
                 {
                     "Title": "Open source hébergé en Suisse ou abonnement américain",

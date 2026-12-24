@@ -18,7 +18,7 @@
         },
         "Act": {
             "Title": "Agir via des outils",
-            "Description": "L'agent exécute les actions en appelant des outils connectés : rechercher dans SharePoint, écrire dans votre ERP, générer un document Word, envoyer un brouillon d'e-mail. Il n'invente rien : il utilise vos systèmes réels."
+            "Description": "L'agent prépare les actions en appelant des outils connectés : rechercher dans SharePoint, préparer une écriture pour votre ERP, générer un document Word, rédiger un brouillon d'e-mail. Il travaille avec vos systèmes réels, et rien n'est exécuté avant la validation de l'étape suivante."
         },
         "Review": {
             "Title": "Validation humaine",
@@ -33,15 +33,15 @@
         },
         "Grounding": {
             "Title": "Ancrage dans vos données",
-            "Description": "Chaque réponse s'appuie sur vos documents, vos règles et votre GPT interne hébergé en Suisse, ce qui réduit les erreurs et permet de citer les sources utilisées."
+            "Description": "Chaque réponse s'appuie sur vos documents et vos règles, et cite les sources utilisées : vous pouvez vérifier d'où vient l'information."
         },
         "Governance": {
             "Title": "Gouvernance et audit",
             "Description": "Journalisation des actions, contrôles d'accès et points de validation humaine intégrés. Vous savez ce que l'agent a fait, quand et sur quelles données."
         },
         "Integration": {
-            "Title": "Hébergement suisse",
-            "Description": "Les agents sont déployés sur Azure en Suisse avec Azure AI Foundry. Vos données restent dans le périmètre suisse, en cohérence avec votre gouvernance des données."
+            "Title": "Hébergement choisi par projet",
+            "Description": "Azure en Suisse, un cloud suisse ou vos propres serveurs : l'hébergement se choisit selon vos données. Pour chaque projet, nous documentons où tournent le modèle et les données, et qui y a accès."
         }
     },
     "UseCases": {

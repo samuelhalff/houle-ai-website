@@ -41,14 +41,14 @@ export default async function ProductsPage(props: { params: Promise<{ locale: st
 
   const pageIntro =
     locale === "fr"
-      ? "Des produits IA prêts à l'emploi : add-ins pour Microsoft 365, modèles d'IA exécutés chez des fournisseurs de cloud suisses pour que vos données restent en Suisse (par exemple le tri des petits sinistres RC d'une grande institution médicale suisse), et sites web que vous modifiez vous-même par chat."
+      ? "Des produits IA prêts à l'emploi : add-ins pour Microsoft 365, modèles d'IA hébergés en Suisse quand vos données l'exigent (par exemple pour trier des petits sinistres RC couverts par le secret médical), et sites web que vous modifiez vous-même par chat."
     : locale === "de"
-      ? "Einsatzbereite KI-Produkte: Add-Ins für Microsoft 365, KI-Modelle bei Schweizer Cloud-Anbietern, damit Ihre Daten in der Schweiz bleiben (zum Beispiel die Triage kleiner Haftpflichtfälle für eine grosse Schweizer Gesundheitsinstitution), und Websites, die Sie selbst per Chat ändern."
+      ? "Einsatzbereite KI-Produkte: Add-Ins für Microsoft 365, KI-Modelle mit Hosting in der Schweiz, wenn Ihre Daten es verlangen (zum Beispiel für die Triage kleiner Haftpflichtfälle unter Arztgeheimnis), und Websites, die Sie selbst per Chat ändern."
     : locale === "es"
-      ? "Productos de IA listos para usar: complementos para Microsoft 365, modelos de IA en proveedores de nube suizos para que sus datos se queden en Suiza (por ejemplo, el triaje de pequeños siniestros de responsabilidad civil de una gran institución médica suiza) y sitios web que usted mismo edita por chat."
+      ? "Productos de IA listos para usar: complementos para Microsoft 365, modelos de IA alojados en Suiza cuando sus datos lo requieren (por ejemplo, para clasificar pequeños siniestros de responsabilidad civil sujetos al secreto médico) y sitios web que usted mismo edita por chat."
     : locale === "pt"
-      ? "Produtos de IA prontos a usar: complementos para Microsoft 365, modelos de IA em fornecedores de cloud suíços para que os seus dados fiquem na Suíça (por exemplo, a triagem de pequenos sinistros de responsabilidade civil de uma grande instituição médica suíça) e sites que altera por chat."
-    : "Ready-to-use AI products: add-ins for Microsoft 365, AI models run on Swiss cloud providers so your data stays in Switzerland (for example, triage of minor liability claims for a large Swiss medical institution), and websites you update yourself by chat.";
+      ? "Produtos de IA prontos a usar: complementos para Microsoft 365, modelos de IA alojados na Suíça quando os seus dados o exigem (por exemplo, para triar pequenos sinistros de responsabilidade civil sujeitos ao sigilo médico) e sites que altera por chat."
+    : "Ready-to-use AI products: add-ins for Microsoft 365, AI models hosted in Switzerland when your data requires it (for example, to sort minor liability claims covered by medical secrecy), and websites you update yourself by chat.";
 
   const learnMore =
     locale === "fr" ? "En savoir plus"

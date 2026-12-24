@@ -87,17 +87,17 @@
             }
         },
         "UseCases": {
-            "Title": "Proyectos de clientes y escenarios tipo",
-            "Intro": "Proyectos de clientes anonimizados y escenarios representativos, descritos sin nombres ni resultados cifrados.",
+            "Title": "Escenarios tipo y una guía de decisión",
+            "Intro": "Escenarios representativos de los proyectos que realizamos y una guía de decisión, descritos sin nombres de clientes ni resultados cifrados.",
             "Cases": [
                 {
-                    "Title": "Gran institución médica suiza: siniestros menores de RC",
+                    "Title": "Institución médica: siniestros menores de RC",
                     "Slug": "tri-ia-cas-bagatelle-rc-institution-medicale",
-                    "Summary": "Proyecto de cliente. Para el servicio jurídico de una gran institución médica suiza, un modelo alojado en Suiza clasifica los siniestros menores de responsabilidad civil (objetos perdidos, objetos dañados, lesiones dentales), verifica que los expedientes estén completos y prepara los acuses de recibo y un borrador de respuesta. Un jurista valida cada respuesta."
+                    "Summary": "Escenario tipo. Para el servicio jurídico de una institución médica, un modelo alojado en Suiza clasifica los siniestros menores de responsabilidad civil (objetos perdidos, objetos dañados, lesiones dentales), verifica que los expedientes estén completos y prepara los acuses de recibo y un borrador de respuesta. Un jurista valida cada respuesta."
                 },
                 {
-                    "Title": "Escuela internacional: revisión de seguridad de una plataforma de IA",
-                    "Summary": "Proyecto de cliente. Para una escuela internacional en Suiza, revisión del código, la arquitectura Azure, las integraciones y la capa de IA de una plataforma desarrollada internamente que contiene datos de alumnos: análisis automatizado, revisión manual de las zonas sensibles (autenticación, autorizaciones, secretos, IA) y, después, informe y taller con la dirección."
+                    "Title": "Revisión de seguridad de una plataforma de IA interna",
+                    "Summary": "Tipo de encargo. Para una organización que ha desarrollado internamente una plataforma de IA con datos personales: revisión del código, la arquitectura en la nube, las integraciones y la capa de IA, análisis automatizado y luego revisión manual de las zonas sensibles (autenticación, autorizaciones, secretos, IA), y por último un informe y un taller con la dirección."
                 },
                 {
                     "Title": "Código abierto alojado en Suiza o suscripción estadounidense",
