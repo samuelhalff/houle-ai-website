@@ -6,6 +6,7 @@
  * src/data/commercial-facts.ts.
  */
 import { COMPANY, CURRENCY, HOSTING, VAT_INCLUDED, type ChatTierView } from "../data/commercial-facts";
+import { SITE_LOGO, siteLogoImageObject } from "./site-logo";
 
 /** Areas served, from the registry: cities, then the country. */
 export function areaServedSchema() {
@@ -306,13 +307,8 @@ export function buildOrganizationSchema() {
     taxID: COMPANY.uid,
     alternateName: ["Houle", "houle"],
     url: "https://houle.ai",
-    logo: {
-      "@type": "ImageObject",
-      url: "https://houle.ai/assets/logo.svg",
-      width: "512",
-      height: "512",
-    },
-    image: "https://houle.ai/assets/logo.svg",
+    logo: siteLogoImageObject(),
+    image: SITE_LOGO.url,
     email: COMPANY.email,
     description:
       "houle is an independent Geneva AI consulting and integration firm that chooses the right model for each use case, including models hosted in Switzerland when professional secrecy or data requirements call for it.",
@@ -470,7 +466,7 @@ export function buildChatWebsiteServiceSchema(cfg: { name: string; description: 
       serviceType: "Website design and hosting",
       url: cfg.url,
       areaServed: areaServedNames(),
-      provider: { name: "houle.ai", url: "https://houle.ai", logo: "https://houle.ai/assets/logo.svg" },
+      provider: { name: "houle.ai", url: "https://houle.ai", logo: SITE_LOGO.url },
     }),
     offers,
   };

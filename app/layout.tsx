@@ -69,6 +69,15 @@ export const viewport: Viewport = {
   ],
 };
 
+/** Skip link text in the page language (was English everywhere). */
+const SKIP_LINK = {
+  fr: "Aller au contenu",
+  en: "Skip to content",
+  de: "Zum Inhalt springen",
+  es: "Ir al contenido",
+  pt: "Ir para o conteúdo",
+} as const;
+
 export default async function RootLayout({
   children,
 }: {
@@ -151,7 +160,7 @@ export default async function RootLayout({
           href="#main-content"
           className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[999] focus:w-auto focus:h-auto focus:px-5 focus:py-3 focus:rounded-lg bg-primary text-primary-foreground focus:shadow-xl"
         >
-          Skip to content
+          {SKIP_LINK[currentLocale as keyof typeof SKIP_LINK] ?? SKIP_LINK.fr}
         </a>
 
         {/* ✅ All inline JSON-LD scripts keep the same nonce */}

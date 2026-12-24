@@ -57,6 +57,7 @@ const path = require("path");
 
 // Import trend and reference validation modules
 const { buildSEOSuggestions, enrichKeywordsWithSuggest } = require("./lib/trends");
+const { articleScaffolding } = require("./lib/seoScaffolding");
 const articleBacklog = require("./lib/articleBacklog");
 const topicScope = require("./lib/topicScope");
 const {
@@ -2145,6 +2146,12 @@ function validateNewArticle(frData, article) {
     const err = new Error("Réponse agent invalide: newArticle manquant");
     err.code = "MISSING_ARTICLE";
     throw err;
+  }
+
+  // Blocking: no "search intent" / keyword-list block from the prompt.
+  const scaffolding = articleScaffolding(article);
+  if (scaffolding.length) {
+    throw new Error(`Article refusé: consignes SEO recopiées (${scaffolding.slice(0, 3).join(" | ")})`);
   }
 
   const required = [

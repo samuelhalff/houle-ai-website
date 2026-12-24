@@ -46,7 +46,7 @@
         "Blocks": [
           { "type": "p", "text": "We measure the use of our website and the effectiveness of our ads with Google Analytics 4 and Google Tag Manager (using Google Consent Mode), and with PostHog. For every visitor, whatever the country, this measurement is active from the first page unless you click \"Refuse\" in the cookie banner, or later on the \"Cookie Settings\" link at the bottom of the page. We never record what you type into a field, and PostHog session replay does not run on the contact page. Our cookies policy sets out what is measured, how long it is kept and the transfers to the United States." },
           { "type": "p", "text": "When you send a message through our contact form, we add how you reached our site: the first page you visited, the referring website (domain only), campaign parameters (utm_source, utm_medium, utm_campaign, utm_term, utm_content), the Google Ads click identifier (gclid) if present, and up to 20 pages viewed during the visit. For this attribution we never keep full addresses or other URL parameters." },
-          { "type": "p", "text": "This information stays in your browser's memory during the visit (and, unless you refused cookies, in session storage, which is cleared when you close the tab). It is only sent with your message, through our form provider Formspark, and kept with it. We use it, on the basis of our legitimate interest, to understand which channels bring us enquiries." },
+          { "type": "p", "text": "As long as you have not refused cookies, this information stays in your browser's memory during the visit and in session storage, which is cleared when you close the tab. If you click \"Refuse\", it is deleted at once, nothing more is recorded and your message is sent without it. It is only sent with your message, through our form provider Formspark, and kept with it. We use it, on the basis of our legitimate interest, to understand which channels bring us enquiries." },
           { "type": "p", "text": "Unless you refused analytics, we also add the Google Analytics identifier stored in your browser to a message you send us, to link it to our visit statistics. Refusing does not prevent you from contacting us." }
         ]
       },
@@ -296,6 +296,116 @@
         "Blocks": [
           { "type": "p", "text": "If you have any questions about this policy, please contact us:" },
           { "type": "box", "heading": "houle.ai (West Bay SA)", "lines": ["Chemin du Pré-Roset 19, 1294 Genthod, Switzerland", "Email: contact@houle.ai"] }
+        ]
+      }
+    ]
+  },
+  "Terms": {
+    "MetaTitle": "Terms of Service - houle.ai",
+    "MetaDescription": "Terms of service of houle.ai (West Bay SA): our services, fees, acceptable use, liability, termination and governing law (Swiss law, Geneva).",
+    "Title": "Terms of Service",
+    "Subtitle": "Our terms of service",
+    "Sections": [
+      {
+        "Title": "Introduction",
+        "Blocks": [
+          { "type": "p", "text": "Welcome to houle.ai. These Terms of Service govern your use of our website and AI services integrated into Microsoft tools." },
+          { "type": "p", "text": "By accessing or using our services, you agree to be bound by these Terms. If you disagree with any part of these terms, then you may not access our services." }
+        ]
+      },
+      {
+        "Title": "Our Services",
+        "Blocks": [
+          { "type": "p", "text": "houle.ai (operated by West Bay SA) provides private AI services built into Microsoft tools including Outlook, Word, and other Microsoft applications." },
+          { "type": "p", "text": "All services are provided in accordance with Swiss law and applicable data protection regulations." }
+        ]
+      },
+      {
+        "Title": "User Responsibilities",
+        "Blocks": [
+          { "type": "p", "text": "Users must comply with all applicable laws and regulations when using our services." },
+          { "type": "p", "text": "Users are responsible for maintaining the confidentiality of their login credentials and for all activities under their account." },
+          { "type": "p", "text": "Users must not use our services for any unlawful purpose or in any way that could harm our systems or other users." }
+        ]
+      },
+      {
+        "Title": "Data Privacy and Security",
+        "Blocks": [
+          { "type": "p", "text": "We maintain strict confidentiality regarding all user data in accordance with Swiss data protection laws and the Federal Act on Data Protection (FADP)." },
+          { "type": "p", "text": "Our services are designed to provide private AI processing, ensuring your data remains secure and confidential." },
+          { "type": "p", "text": "We implement appropriate technical and organizational measures to protect your data against unauthorized access, alteration, disclosure, or destruction." }
+        ]
+      },
+      {
+        "Title": "Fees and Payment Terms",
+        "Blocks": [
+          { "type": "p", "text": "Service fees are established based on:" },
+          { "type": "ul", "items": ["Selected service tier and features", "Number of users and usage volume", "Subscription duration and commitment", "Terms outlined in your service agreement"] },
+          { "type": "p", "text": "Payment terms are typically specified in your subscription agreement. All fees are subject to applicable Swiss VAT." }
+        ]
+      },
+      {
+        "Title": "Acceptable Use Policy",
+        "Blocks": [
+          { "type": "p", "text": "When using our services, you agree not to:" },
+          { "type": "ul", "items": ["Violate any applicable laws or regulations", "Infringe on intellectual property rights", "Transmit malicious code or harmful content", "Attempt to gain unauthorized access to our systems", "Use the service to spam or send unsolicited communications", "Reverse engineer or attempt to extract our AI models"] }
+        ]
+      },
+      {
+        "Title": "Intellectual Property",
+        "Blocks": [
+          { "type": "p", "text": "The houle.ai service, including all AI models, software, and content, is owned by West Bay SA and protected by intellectual property laws." },
+          { "type": "p", "text": "You retain all rights to your data and content. By using our service, you grant us a limited license to process your data solely to provide the agreed services." }
+        ]
+      },
+      {
+        "Title": "Limitation of Liability",
+        "Blocks": [
+          { "type": "p", "text": "Our liability is limited to the maximum extent permitted under Swiss law. We maintain appropriate insurance coverage." },
+          { "type": "p", "text": "We shall not be liable for:" },
+          { "type": "ul", "items": ["Consequential, indirect, or special damages", "Loss of profits or business opportunities", "Damages arising from user misuse of the service", "Force majeure events beyond our reasonable control"] },
+          { "type": "p", "text": "Our total liability shall not exceed the fees paid for the service in the 12 months preceding the claim." }
+        ]
+      },
+      {
+        "Title": "Service Availability",
+        "Blocks": [
+          { "type": "p", "text": "We strive to maintain high service availability but cannot guarantee uninterrupted access." },
+          { "type": "p", "text": "Scheduled maintenance will be communicated in advance when possible. We are not liable for service interruptions due to circumstances beyond our control." }
+        ]
+      },
+      {
+        "Title": "Termination",
+        "Blocks": [
+          { "type": "p", "text": "Either party may terminate the service agreement according to the terms specified in your subscription." },
+          { "type": "p", "text": "We may immediately suspend or terminate access in cases of:" },
+          { "type": "ul", "items": ["Material breach of these Terms", "Non-payment of fees", "Violation of acceptable use policy", "Legal requirements"] },
+          { "type": "p", "text": "Upon termination, we will:" },
+          { "type": "ul", "items": ["Cease providing the service", "Provide reasonable time to export your data", "Delete your data according to our retention policy"] }
+        ]
+      },
+      {
+        "Title": "Governing Law",
+        "Blocks": [
+          { "type": "p", "text": "These Terms are governed by Swiss law. Any disputes shall be resolved through:" },
+          { "type": "ol", "items": ["Good faith negotiations between the parties", "Mediation through a recognized Swiss mediation service", "If necessary, litigation before the competent Swiss courts"] },
+          { "type": "p", "text": "The place of jurisdiction is Geneva, Switzerland." }
+        ]
+      },
+      {
+        "Title": "Changes to These Terms",
+        "Blocks": [
+          { "type": "p", "text": "We may update these Terms from time to time. Material changes will be communicated through:" },
+          { "type": "ul", "items": ["Email notification to registered users", "Prominent notice on our website", "In-service notifications"] },
+          { "type": "p", "text": "Continued use of the service after changes constitutes acceptance of the updated Terms." }
+        ]
+      },
+      {
+        "Title": "Contact Information",
+        "Blocks": [
+          { "type": "p", "text": "For questions regarding these Terms of Service, please contact us:" },
+          { "type": "box", "heading": "houle.ai (West Bay SA)", "lines": ["Email: contact@houle.ai", "Address: Chemin du Pré-Roset 19, 1294 Genthod, Switzerland"] },
+          { "type": "p", "text": "We are committed to maintaining the highest standards of service and customer satisfaction." }
         ]
       }
     ]

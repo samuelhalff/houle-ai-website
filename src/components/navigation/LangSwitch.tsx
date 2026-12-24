@@ -82,7 +82,6 @@ export default function LangSwitch(): React.ReactElement {
               hrefLang={opt.code}
               rel="alternate"
               prefetch={false}
-              aria-label={`Switch language to ${opt.label}`}
               className="block w-full cursor-pointer rounded-sm px-4 py-3 text-left text-sm transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground focus:outline-none"
               role="menuitem"
             >

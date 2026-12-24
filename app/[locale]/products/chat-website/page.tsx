@@ -5,7 +5,6 @@ import { generateMetadataForPage } from "@/src/lib/metadata";
 import StructuredData from "@/src/components/seo/StructuredData";
 import {
   buildBreadcrumbList,
-  buildFAQPage,
   buildOrganizationSchema,
   buildChatWebsiteServiceSchema,
 } from "@/src/lib/structuredData";
@@ -17,6 +16,7 @@ import ChatSiteDemo, { type ChatSiteDemoLabels } from "@/src/components/ChatSite
 import HeroWithDemo from "@/src/components/demo/HeroWithDemo";
 import { DEMO_KEYS, demoLabels } from "@/src/components/demo/keys";
 import ContactCta, { OfferNote } from "@/src/components/site/contact-cta";
+import PageFaq from "@/src/components/seo/PageFaq";
 
 export const runtime = "nodejs";
 export const revalidate = false;
@@ -76,7 +76,7 @@ const ChatWebsitePage = async (props: { params: Promise<{ locale: string }> }) =
     <div>
       <StructuredData
         nonce={nonce}
-        data={[breadcrumbJsonLd, serviceJsonLd, buildFAQPage(faqEntries), buildOrganizationSchema()]}
+        data={[breadcrumbJsonLd, serviceJsonLd, buildOrganizationSchema()]}
       />
 
       {/* Hero */}
@@ -236,23 +236,7 @@ const ChatWebsitePage = async (props: { params: Promise<{ locale: string }> }) =
       </section>
 
       {/* FAQ */}
-      <section className="bg-surface-tint/40 px-5 py-16 sm:px-8">
-        <div className="mx-auto max-w-[860px]">
-          <Reveal>
-            <SectionHeading title={s("Faq.Title")} align="center" className="mb-10" />
-            <div className="space-y-4">
-              {faqEntries.map((entry) => (
-                <details data-faq key={entry.question} className="group rounded-2xl border bg-background p-6 shadow-sm">
-                  <summary className="cursor-pointer list-none font-semibold text-foreground">
-                    {entry.question}
-                  </summary>
-                  <p className="mt-3 text-sm leading-7 text-muted-foreground">{entry.answer}</p>
-                </details>
-              ))}
-            </div>
-          </Reveal>
-        </div>
-      </section>
+      <PageFaq nonce={nonce} title={s("Faq.Title")} items={faqEntries} />
 
       {/* CTA */}
       <section className="mx-auto max-w-[1200px] px-5 pb-20 pt-16 sm:px-8">

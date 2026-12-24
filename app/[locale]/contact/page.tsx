@@ -47,8 +47,9 @@ const copy = {
       consent: "I consent to being contacted by houle",
       submit: "Send",
       sending: "Sending...",
+      messageHint: "500 characters maximum",
       attributionNotice:
-        "With your message we also send how you found our site (referring site, campaign, pages viewed during this visit). Details in our privacy policy.",
+        "Unless you refused cookies, with your message we also send how you found our site (referring site, campaign, pages viewed during this visit). Details in our privacy policy.",
     },
     placeholders: {
       name: "Your name",
@@ -60,12 +61,15 @@ const copy = {
     errors: {
       required: "This field is required",
       invalidEmail: "Invalid email address",
-      maxLength: "Message is too long",
+      maxLength: "Your message is longer than 500 characters.",
       consent: "Please confirm consent",
     },
-    toasts: {
-      success: "Thanks! We'll reply soon.",
-      error: "Something went wrong.",
+    result: {
+      successTitle: "Message sent",
+      successBody: "Thank you, your message has been sent. We'll reply soon.",
+      sendAnother: "Send another message",
+      errorBody:
+        "Your message could not be sent. It is still in the form: check your connection and try again, or write to us at ",
     },
     foundVia: {
       label: "How did you find us? (optional)",
@@ -106,8 +110,9 @@ const copy = {
       consent: "J’accepte d’être contacté par houle",
       submit: "Envoyer",
       sending: "Envoi...",
+      messageHint: "500 caractères maximum",
       attributionNotice:
-        "Avec votre message, nous transmettons aussi la façon dont vous avez trouvé notre site (site d'origine, campagne, pages consultées pendant cette visite). Détails dans notre politique de confidentialité.",
+        "Sauf si vous avez refusé les cookies, nous transmettons aussi avec votre message la façon dont vous avez trouvé notre site (site d'origine, campagne, pages consultées pendant cette visite). Détails dans notre politique de confidentialité.",
     },
     placeholders: {
       name: "Votre nom",
@@ -119,12 +124,15 @@ const copy = {
     errors: {
       required: "Ce champ est requis",
       invalidEmail: "Adresse e-mail invalide",
-      maxLength: "Le message est trop long",
+      maxLength: "Votre message dépasse 500 caractères.",
       consent: "Veuillez confirmer votre consentement",
     },
-    toasts: {
-      success: "Merci ! Nous vous répondrons bientôt.",
-      error: "Une erreur s'est produite.",
+    result: {
+      successTitle: "Message envoyé",
+      successBody: "Merci, votre message a bien été envoyé. Nous vous répondrons bientôt.",
+      sendAnother: "Envoyer un autre message",
+      errorBody:
+        "Votre message n'a pas pu être envoyé. Il est toujours dans le formulaire : vérifiez votre connexion et réessayez, ou écrivez-nous à ",
     },
     foundVia: {
       label: "Comment nous avez-vous trouvés ? (optionnel)",
@@ -166,8 +174,9 @@ const copy = {
       consent: "Ich stimme zu, von houle kontaktiert zu werden",
       submit: "Senden",
       sending: "Wird gesendet...",
+      messageHint: "Höchstens 500 Zeichen",
       attributionNotice:
-        "Mit Ihrer Nachricht übermitteln wir auch, wie Sie auf unsere Website gekommen sind (verweisende Website, Kampagne, während dieses Besuchs angesehene Seiten). Details in unserer Datenschutzerklärung.",
+        "Sofern Sie Cookies nicht abgelehnt haben, übermitteln wir mit Ihrer Nachricht auch, wie Sie auf unsere Website gekommen sind (verweisende Website, Kampagne, während dieses Besuchs angesehene Seiten). Details in unserer Datenschutzerklärung.",
     },
     placeholders: {
       name: "Ihr Name",
@@ -179,12 +188,15 @@ const copy = {
     errors: {
       required: "Dieses Feld ist erforderlich",
       invalidEmail: "Ungültige E-Mail-Adresse",
-      maxLength: "Nachricht ist zu lang",
+      maxLength: "Ihre Nachricht ist länger als 500 Zeichen.",
       consent: "Bitte bestätigen Sie die Zustimmung",
     },
-    toasts: {
-      success: "Danke! Wir werden bald antworten.",
-      error: "Etwas ist schief gelaufen.",
+    result: {
+      successTitle: "Nachricht gesendet",
+      successBody: "Danke, Ihre Nachricht wurde gesendet. Wir antworten Ihnen bald.",
+      sendAnother: "Weitere Nachricht senden",
+      errorBody:
+        "Ihre Nachricht konnte nicht gesendet werden. Sie steht noch im Formular: Prüfen Sie Ihre Verbindung und versuchen Sie es erneut, oder schreiben Sie uns an ",
     },
     foundVia: {
       label: "Wie haben Sie uns gefunden? (optional)",
@@ -226,8 +238,9 @@ const copy = {
       consent: "Acepto ser contactado por houle",
       submit: "Enviar",
       sending: "Enviando...",
+      messageHint: "500 caracteres como máximo",
       attributionNotice:
-        "Junto con su mensaje enviamos también cómo llegó a nuestro sitio (sitio de origen, campaña, páginas vistas durante esta visita). Más detalles en nuestra política de privacidad.",
+        "Salvo que haya rechazado las cookies, junto con su mensaje enviamos también cómo llegó a nuestro sitio (sitio de origen, campaña, páginas vistas durante esta visita). Más detalles en nuestra política de privacidad.",
     },
     placeholders: {
       name: "Tu nombre",
@@ -239,12 +252,15 @@ const copy = {
     errors: {
       required: "Este campo es obligatorio",
       invalidEmail: "Dirección de correo electrónico inválida",
-      maxLength: "El mensaje es demasiado largo",
+      maxLength: "Su mensaje supera los 500 caracteres.",
       consent: "Por favor confirma el consentimiento",
     },
-    toasts: {
-      success: "¡Gracias! Responderemos pronto.",
-      error: "Algo salió mal.",
+    result: {
+      successTitle: "Mensaje enviado",
+      successBody: "Gracias, su mensaje se ha enviado. Le responderemos pronto.",
+      sendAnother: "Enviar otro mensaje",
+      errorBody:
+        "No se pudo enviar su mensaje. Sigue en el formulario: compruebe su conexión y vuelva a intentarlo, o escríbanos a ",
     },
     foundVia: {
       label: "¿Cómo nos encontró? (opcional)",
@@ -286,8 +302,9 @@ const copy = {
       consent: "Concordo em ser contatado pela houle",
       submit: "Enviar",
       sending: "Enviando...",
+      messageHint: "Máximo de 500 caracteres",
       attributionNotice:
-        "Junto com sua mensagem, enviamos também como você chegou ao nosso site (site de origem, campanha, páginas vistas durante esta visita). Detalhes na nossa política de privacidade.",
+        "Salvo se tiver recusado os cookies, junto com a sua mensagem enviamos também como você chegou ao nosso site (site de origem, campanha, páginas vistas durante esta visita). Detalhes na nossa política de privacidade.",
     },
     placeholders: {
       name: "Seu nome",
@@ -299,12 +316,15 @@ const copy = {
     errors: {
       required: "Este campo é obrigatório",
       invalidEmail: "Endereço de e-mail inválido",
-      maxLength: "Mensagem muito longa",
+      maxLength: "A sua mensagem ultrapassa 500 caracteres.",
       consent: "Por favor confirme o consentimento",
     },
-    toasts: {
-      success: "Obrigado! Responderemos em breve.",
-      error: "Algo deu errado.",
+    result: {
+      successTitle: "Mensagem enviada",
+      successBody: "Obrigado, a sua mensagem foi enviada. Responderemos em breve.",
+      sendAnother: "Enviar outra mensagem",
+      errorBody:
+        "Não foi possível enviar a sua mensagem. Ela continua no formulário: verifique a ligação e tente novamente, ou escreva-nos para ",
     },
     foundVia: {
       label: "Como nos encontrou? (opcional)",
@@ -390,7 +410,6 @@ export default async function ContactPage(
               placement="contact_page"
               target="_blank"
               rel="noopener noreferrer"
-              aria-label={whatsapp.floatingAriaLabel}
               className="flex items-start gap-3 rounded-xl border border-border/70 px-4 py-3 transition-colors hover:bg-accent/40"
             >
               <span className="mt-0.5 inline-flex size-9 items-center justify-center rounded-full bg-[#25D366]/12 text-[#1e9e53]">
@@ -410,7 +429,6 @@ export default async function ContactPage(
               channel="email"
               placement="contact_page"
               className="flex items-start gap-3 rounded-xl border border-border/70 px-4 py-3 transition-colors hover:bg-accent/40"
-              aria-label="Email contact@houle.ai"
             >
               <span className="mt-0.5 inline-flex size-9 items-center justify-center rounded-full bg-brand-soft text-brand">
                 <EnvelopeIcon className="size-5" />

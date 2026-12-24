@@ -46,7 +46,7 @@
         "Blocks": [
           { "type": "p", "text": "Medimos el uso de nuestro sitio web y la eficacia de nuestros anuncios con Google Analytics 4 y Google Tag Manager (con Google Consent Mode), y también con PostHog. Para todos los visitantes, sea cual sea su país, esta medición está activa desde la primera página salvo que usted haga clic en \"Rechazar\" en el banner de cookies, o más tarde en el enlace \"Ajustes de cookies\" al final de la página. Nunca registramos lo que escribe en un campo, y la grabación de sesiones de PostHog no funciona en la página de contacto. Nuestra política de cookies detalla qué se mide, cuánto tiempo se conserva y las transferencias a Estados Unidos." },
           { "type": "p", "text": "Cuando usted envía un mensaje a través de nuestro formulario de contacto, añadimos cómo llegó a nuestro sitio: la primera página que visitó, el sitio web de referencia (solo el dominio), los parámetros de campaña (utm_source, utm_medium, utm_campaign, utm_term, utm_content), el identificador de clic de Google Ads (gclid) si existe, y hasta 20 páginas vistas durante la visita. Para esta atribución nunca conservamos direcciones completas ni otros parámetros de URL." },
-          { "type": "p", "text": "Esta información permanece en la memoria de su navegador durante la visita (y, salvo que usted haya rechazado las cookies, en el almacenamiento de sesión, que se borra al cerrar la pestaña). Solo se envía junto con su mensaje, a través de nuestro proveedor de formularios Formspark, y se conserva con él. La utilizamos, sobre la base de nuestro interés legítimo, para entender qué canales nos traen consultas." },
+          { "type": "p", "text": "Mientras usted no haya rechazado las cookies, esta información permanece en la memoria de su navegador durante la visita y en el almacenamiento de sesión, que se borra al cerrar la pestaña. Si hace clic en «Rechazar», se borra en el acto, ya no se registra nada y su mensaje se envía sin ella. Solo se envía junto con su mensaje, a través de nuestro proveedor de formularios Formspark, y se conserva con él. La utilizamos, sobre la base de nuestro interés legítimo, para entender qué canales nos traen consultas." },
           { "type": "p", "text": "Salvo que usted haya rechazado la analítica, también añadimos a un mensaje que nos envíe el identificador de Google Analytics almacenado en su navegador, para vincularlo con nuestras estadísticas de visitas. Rechazar no le impide ponerse en contacto con nosotros." }
         ]
       },
@@ -296,6 +296,116 @@
         "Blocks": [
           { "type": "p", "text": "Si tiene alguna pregunta sobre esta política, contáctenos:" },
           { "type": "box", "heading": "houle.ai (West Bay SA)", "lines": ["Chemin du Pré-Roset 19, 1294 Genthod, Suiza", "Correo electrónico: contact@houle.ai"] }
+        ]
+      }
+    ]
+  },
+  "Terms": {
+    "MetaTitle": "Términos de servicio - houle.ai",
+    "MetaDescription": "Términos de servicio de houle.ai (West Bay SA): nuestros servicios, tarifas, uso aceptable, responsabilidad, rescisión y ley aplicable (derecho suizo, Ginebra).",
+    "Title": "Términos de servicio",
+    "Subtitle": "Nuestros términos de servicio",
+    "Sections": [
+      {
+        "Title": "Introducción",
+        "Blocks": [
+          { "type": "p", "text": "Bienvenido a houle.ai. Estos términos de servicio regulan el uso de nuestro sitio web y de nuestros servicios de IA integrados en herramientas de Microsoft." },
+          { "type": "p", "text": "Al acceder a nuestros servicios o utilizarlos, usted acepta quedar vinculado por estos términos. Si no está de acuerdo con alguna parte, no puede acceder a nuestros servicios." }
+        ]
+      },
+      {
+        "Title": "Nuestros servicios",
+        "Blocks": [
+          { "type": "p", "text": "houle.ai (gestionado por West Bay SA) ofrece servicios de IA privados integrados en herramientas de Microsoft como Outlook, Word y otras aplicaciones de Microsoft." },
+          { "type": "p", "text": "Todos los servicios se prestan conforme al derecho suizo y a la normativa de protección de datos aplicable." }
+        ]
+      },
+      {
+        "Title": "Responsabilidades de los usuarios",
+        "Blocks": [
+          { "type": "p", "text": "Los usuarios deben cumplir todas las leyes y normas aplicables al utilizar nuestros servicios." },
+          { "type": "p", "text": "Los usuarios son responsables de la confidencialidad de sus credenciales de acceso y de todas las actividades realizadas con su cuenta." },
+          { "type": "p", "text": "Los usuarios no deben utilizar nuestros servicios con fines ilícitos ni de un modo que pueda dañar nuestros sistemas o a otros usuarios." }
+        ]
+      },
+      {
+        "Title": "Privacidad y seguridad de los datos",
+        "Blocks": [
+          { "type": "p", "text": "Mantenemos una estricta confidencialidad de todos los datos de los usuarios, conforme al derecho suizo de protección de datos y a la Ley federal de protección de datos (LPD)." },
+          { "type": "p", "text": "Nuestros servicios están pensados para un tratamiento privado con IA, de modo que sus datos sigan siendo seguros y confidenciales." },
+          { "type": "p", "text": "Aplicamos medidas técnicas y organizativas adecuadas para proteger sus datos contra el acceso, la modificación, la divulgación o la destrucción no autorizados." }
+        ]
+      },
+      {
+        "Title": "Tarifas y condiciones de pago",
+        "Blocks": [
+          { "type": "p", "text": "Las tarifas se fijan en función de:" },
+          { "type": "ul", "items": ["el nivel de servicio y las funciones elegidas", "el número de usuarios y el volumen de uso", "la duración de la suscripción y el compromiso", "las condiciones de su contrato de servicio"] },
+          { "type": "p", "text": "Las condiciones de pago suelen figurar en su contrato de suscripción. Todas las tarifas están sujetas al IVA suizo aplicable." }
+        ]
+      },
+      {
+        "Title": "Uso aceptable",
+        "Blocks": [
+          { "type": "p", "text": "Al utilizar nuestros servicios, usted se compromete a no:" },
+          { "type": "ul", "items": ["infringir las leyes o normas aplicables", "vulnerar derechos de propiedad intelectual", "transmitir código malicioso o contenido dañino", "intentar acceder sin autorización a nuestros sistemas", "utilizar el servicio para enviar spam o comunicaciones no solicitadas", "aplicar ingeniería inversa a nuestros modelos de IA o intentar extraerlos"] }
+        ]
+      },
+      {
+        "Title": "Propiedad intelectual",
+        "Blocks": [
+          { "type": "p", "text": "El servicio houle.ai, incluidos todos los modelos de IA, el software y los contenidos, pertenece a West Bay SA y está protegido por las leyes de propiedad intelectual." },
+          { "type": "p", "text": "Usted conserva todos los derechos sobre sus datos y contenidos. Al utilizar nuestro servicio, nos concede una licencia limitada para tratar sus datos con el único fin de prestar los servicios acordados." }
+        ]
+      },
+      {
+        "Title": "Limitación de responsabilidad",
+        "Blocks": [
+          { "type": "p", "text": "Nuestra responsabilidad se limita en la mayor medida permitida por el derecho suizo. Contamos con una cobertura de seguro adecuada." },
+          { "type": "p", "text": "No seremos responsables de:" },
+          { "type": "ul", "items": ["daños consecuentes, indirectos o especiales", "lucro cesante u oportunidades de negocio perdidas", "daños derivados de un uso indebido del servicio por parte del usuario", "casos de fuerza mayor fuera de nuestro control razonable"] },
+          { "type": "p", "text": "Nuestra responsabilidad total no superará las tarifas pagadas por el servicio en los 12 meses anteriores a la reclamación." }
+        ]
+      },
+      {
+        "Title": "Disponibilidad del servicio",
+        "Blocks": [
+          { "type": "p", "text": "Nos esforzamos por mantener una alta disponibilidad del servicio, pero no podemos garantizar un acceso ininterrumpido." },
+          { "type": "p", "text": "El mantenimiento programado se anunciará con antelación siempre que sea posible. No somos responsables de interrupciones debidas a circunstancias ajenas a nuestro control." }
+        ]
+      },
+      {
+        "Title": "Rescisión",
+        "Blocks": [
+          { "type": "p", "text": "Cualquiera de las partes puede rescindir el contrato de servicio según las condiciones de su suscripción." },
+          { "type": "p", "text": "Podemos suspender o cancelar el acceso de inmediato en caso de:" },
+          { "type": "ul", "items": ["incumplimiento grave de estos términos", "impago de las tarifas", "infracción de las normas de uso aceptable", "requisitos legales"] },
+          { "type": "p", "text": "Tras la rescisión:" },
+          { "type": "ul", "items": ["dejaremos de prestar el servicio", "le daremos un plazo razonable para exportar sus datos", "eliminaremos sus datos según nuestra política de conservación"] }
+        ]
+      },
+      {
+        "Title": "Ley aplicable",
+        "Blocks": [
+          { "type": "p", "text": "Estos términos se rigen por el derecho suizo. Cualquier controversia se resolverá mediante:" },
+          { "type": "ol", "items": ["negociaciones de buena fe entre las partes", "una mediación ante un servicio de mediación suizo reconocido", "si fuera necesario, un procedimiento ante los tribunales suizos competentes"] },
+          { "type": "p", "text": "El fuero es Ginebra, Suiza." }
+        ]
+      },
+      {
+        "Title": "Cambios en estos términos",
+        "Blocks": [
+          { "type": "p", "text": "Podemos actualizar estos términos de vez en cuando. Los cambios importantes se comunicarán mediante:" },
+          { "type": "ul", "items": ["una notificación por correo electrónico a los usuarios registrados", "un aviso visible en nuestro sitio web", "notificaciones dentro del servicio"] },
+          { "type": "p", "text": "Seguir utilizando el servicio después de un cambio supone aceptar los términos actualizados." }
+        ]
+      },
+      {
+        "Title": "Contacto",
+        "Blocks": [
+          { "type": "p", "text": "Si tiene preguntas sobre estos términos de servicio, contáctenos:" },
+          { "type": "box", "heading": "houle.ai (West Bay SA)", "lines": ["Correo electrónico: contact@houle.ai", "Dirección: Chemin du Pré-Roset 19, 1294 Genthod, Suiza"] },
+          { "type": "p", "text": "Nos comprometemos a mantener un alto nivel de servicio y de satisfacción de nuestros clientes." }
         ]
       }
     ]

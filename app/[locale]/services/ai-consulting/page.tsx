@@ -1,3 +1,4 @@
+import { SITE_LOGO } from "@/src/lib/site-logo";
 import { Metadata } from "next";
 import Link from "next/link";
 import ServicePillarCard from "@/src/components/ui/service-pillar-card";
@@ -92,7 +93,7 @@ const AIConsultingPage = async (props: { params: Promise<{ locale: string }> }) 
     serviceType: "Consulting",
     url: `${baseUrl}/${params.locale}${localizePath("/services/ai-consulting/", params.locale as Locale)}/`,
     areaServed: areaServedNames(),
-    provider: { name: "houle.ai", url: baseUrl, logo: `${baseUrl}/assets/logo.svg` },
+    provider: { name: "houle.ai", url: baseUrl, logo: SITE_LOGO.url },
   });
 
   return (
@@ -310,7 +311,7 @@ const AIConsultingPage = async (props: { params: Promise<{ locale: string }> }) 
                   return cases.map((item: any, index: number) => item.Slug ? (
                     <Link
                       key={index}
-                      href={`${localePrefix}/ressources/articles/${item.Slug}`}
+                      href={`${localePrefix}/ressources/articles/${item.Slug}/`}
                       className="group flex flex-col rounded-2xl border bg-card p-5 shadow-sm transition-all duration-300 hover:border-brand/30 hover:shadow-md"
                     >
                       <h3 className="font-semibold text-foreground group-hover:text-brand transition-colors">

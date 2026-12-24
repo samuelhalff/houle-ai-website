@@ -1,3 +1,4 @@
+import { SITE_LOGO, siteLogoImageObject } from "./site-logo";
 import { Metadata } from "next";
 import { ogImageFor } from "./public-pages";
 import { Locale, locales } from "./i18n";
@@ -379,13 +380,8 @@ export function generateOrganizationStructuredData() {
     url: siteUrl,
     foundingDate: "2024-01-01",
     slogan: "The right AI model for each case, hosted in Switzerland when it matters",
-    logo: {
-      "@type": "ImageObject",
-      url: `${siteUrl}/assets/logo.svg`,
-      width: "512",
-      height: "512",
-    },
-    image: `${siteUrl}/assets/logo.svg`,
+    logo: siteLogoImageObject(),
+    image: SITE_LOGO.url,
     contactPoint: {
       "@type": "ContactPoint",
       contactType: "customer service",
@@ -537,7 +533,7 @@ export function generateLocalBusinessStructuredData() {
     description:
       "houle is an independent Geneva AI consulting and integration firm that chooses the right model for each use case, including models hosted in Switzerland when professional secrecy or data requirements call for it.",
     url: "https://houle.ai",
-    logo: "https://houle.ai/assets/logo.svg",
+    logo: SITE_LOGO.url,
     image: "https://houle.ai/assets/og/og-en.webp",
     email: COMPANY.email,
     address: registeredAddressSchema(),

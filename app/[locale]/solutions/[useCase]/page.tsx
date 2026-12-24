@@ -9,13 +9,12 @@ import {
   buildBreadcrumbList,
   buildServiceSchema,
   buildOrganizationSchema,
-  buildFAQPage,
 } from "@/src/lib/structuredData";
 import PageHero from "@/src/components/site/page-hero";
 import SectionHeading from "@/src/components/site/section-heading";
 import Reveal from "@/src/components/motion/reveal";
 import { Button } from "@/src/components/ui/button";
-import FAQ from "@/src/components/FAQ";
+import PageFaq from "@/src/components/seo/PageFaq";
 import { formatRevision, pageRevision, recordRevision } from "@/src/data/content-revisions";
 
 export const runtime = "nodejs";
@@ -111,9 +110,6 @@ const SolutionPage = async (props: {
     provider: { name: "houle.ai", url: baseUrl },
   });
 
-  const faqJsonLd = buildFAQPage(
-    solution.faq.map((f) => ({ question: f.q, answer: f.a })),
-  );
 
   return (
     <div>
@@ -122,7 +118,6 @@ const SolutionPage = async (props: {
         data={[
           breadcrumbJsonLd,
           serviceJsonLd,
-          faqJsonLd,
           buildOrganizationSchema(),
         ]}
       />
@@ -236,10 +231,10 @@ const SolutionPage = async (props: {
       </section>
 
       {/* FAQ */}
-      <FAQ
+      <PageFaq
+        nonce={nonce}
         title={labels.faqTitle}
-        lastUpdated={labels.lastUpdated}
-        lastUpdatedDate={formatRevision(locale, pageRevision(`/solutions/${useCase}`) ?? recordRevision("ns:solutions"), "month")}
+        lastUpdated={`${labels.lastUpdated} ${formatRevision(locale, pageRevision(`/solutions/${useCase}`) ?? recordRevision("ns:solutions"), "month")}`}
         items={solution.faq.map((f) => ({ question: f.q, answer: f.a }))}
       />
 

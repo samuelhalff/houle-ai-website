@@ -89,6 +89,11 @@ jobs:
       - name: Fast safety checks (structured data guardrails)
         run: npm run test:structured-data
 
+      # Attribution after refusal, contact submission (Formspark mocked),
+      # FAQ = FAQPage, catalogue coverage of menus/footer/llms.txt.
+      - name: Unit tests (blocking)
+        run: npm run test:unit
+
       - name: Check malformed internal markdown links (blocking)
         run: node scripts/fix-article-internal-links.js --check
 
@@ -104,6 +109,13 @@ jobs:
         env:
           NODE_OPTIONS: --max_old_space_size=4096
         run: npm run build
+
+      # Blocking crawl of the built standalone server, on PRs and before any
+      # deploy: every sitemap URL 200 without redirect, every internal link
+      # 200, reciprocal hreflang, valid schema assets, FAQ = FAQPage, hubs
+      # and menus complete (scripts/check-built-site.mjs).
+      - name: Crawl the built site (blocking)
+        run: npm run -s check:site
 
       - name: Prepare artifact
         run: bash scripts/prepare-artifact.sh

@@ -232,6 +232,21 @@ New namespace in all locales (`fr`, `en`, `de`, `es`, `pt`), rendered by `app/[l
 
 Block types: `p` (`text`), `h3` (`text`), `ul` (`items[]`), `box` (`heading?`, `lines?[]`, `items?[]`, `note?`), `rights` (`items[].{label,text}`), `links` (`heading`, `items[].{label,href}`). `scripts/validate-translations.js` fails the build when a locale's `legal.json` structure (sections, block types, list lengths, `href`s) differs from `en`. The privacy policy states that the Google Analytics identifier is added to a message unless the visitor refused analytics.
 
+## Namespace: legal (legal.json) — terms of service translated (Dec 2026)
+
+`/legal/terms` was hard-coded English in every locale, with a static English title and no canonical or hreflang. It is now rendered by `LegalDocument` like the two policies, with route-specific canonical and alternates (`getPageMetadata`). The text is a faithful translation of the former English page (no change of substance; `TERMS_LAST_UPDATED` stays 2025-11-24).
+
+| Key | Description |
+|-----|-------------|
+| `Terms.{MetaTitle,MetaDescription,Title,Subtitle}` | Terms of service metadata and header |
+| `Terms.Sections[].{Title,Blocks[]}` | Thirteen sections; new block type `ol` (`items[]`) for the ordered dispute-resolution steps |
+
+Dates are per document in `app/[locale]/legal/constants.ts` (`TERMS_LAST_UPDATED`, `PRIVACY_LAST_UPDATED`, `COOKIES_LAST_UPDATED`). Changed values (Dec 2026): `Privacy.Sections[3]` second paragraph (attribution erased after « Refuser », nothing sent), `PRIVACY_LAST_UPDATED` 2026-12-24. Guard: `src/lib/legal-pages.test.ts`.
+
+## Contact form copy (Dec 2026)
+
+Hard-coded per locale in `app/[locale]/contact/page.tsx` (not a JSON namespace): new `labels.messageHint` (500-character limit), `result.{successTitle,successBody,sendAnother,errorBody}` (persistent result region, replaces `toasts`), `errors.maxLength` now states the limit, `attributionNotice` now starts with "unless you refused cookies". Share buttons (`src/components/ui/ShareButtons.tsx`, `SHARE_LABELS`) carry their own five-locale labels; related articles use the existing `ressources:ReadArticle`.
+
 ## Same opt-out rule for every country (Nov 2026)
 
 No new keys. Changed values in all locales: `cookie:Text`; in `legal.json`, `Cookies.Sections[0]` (second paragraph), `Cookies.Sections[1]` ("How we measure visits", now six `p` blocks: rule, GA4 and GTM, what is measured, retention, US transfer, how to refuse; the regional list is gone), the advertising signals paragraph in `Cookies.Sections[3]`, `Privacy.Sections[3]` blocks 0 and 2, and a new item in the `Privacy.Sections[9]` list (Swiss-U.S. Data Privacy Framework). `PRIVACY_LAST_UPDATED` is 2026-11-23.

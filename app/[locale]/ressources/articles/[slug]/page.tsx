@@ -1,3 +1,4 @@
+import { siteLogoImageObject } from "@/src/lib/site-logo";
 import { notFound } from "next/navigation";
 import ReactMarkdown from "react-markdown";
 import type { Options as MarkdownOptions } from "react-markdown";
@@ -137,12 +138,7 @@ export default async function ArticlePage(props: Params) {
       "@type": "Organization",
       "@id": `${baseUrl}/#organization`,
       name: "houle",
-      logo: {
-        "@type": "ImageObject",
-        url: `${baseUrl}/favicon.png`,
-        width: 512,
-        height: 512,
-      },
+      logo: siteLogoImageObject(),
       url: baseUrl,
     },
     ...(article.updated ? { dateModified: article.updated } : {}),
@@ -232,7 +228,7 @@ export default async function ArticlePage(props: Params) {
           idle={250}
           placeholder={<div className="h-[36px] w-64 rounded-md bg-muted/40" />}
         >
-          <ShareButtons url={articleUrl} title={article.title} />
+          <ShareButtons url={articleUrl} title={article.title} locale={locale} />
         </Defer>
       </div>
 
