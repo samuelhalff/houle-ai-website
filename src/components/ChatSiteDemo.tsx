@@ -1,15 +1,16 @@
 "use client";
 
+import type { ReactNode } from "react";
 import DemoFrame, { Bubble, Typed, FLASH_CLASS, FLASH_ON, type FrameLabels } from "@/src/components/demo/DemoFrame";
 
 export type ChatSiteDemoLabels = FrameLabels &
   Record<"Tagline" | "HoursTitle" | "Mon" | "TueFri" | "SatSun" | "HMon" | "HTueFri" | "HSatSun" | "Closed" | "User1" | "Assistant1" | "User2" | "Assistant2", string>;
 
 export default function ChatSiteDemo({ labels: l }: { labels: ChatSiteDemoLabels }) {
-  const row = (day: string, hours: string, hl = false) => (
-    <div className={`flex justify-between rounded-md px-2 py-1 ${FLASH_CLASS} ${hl ? FLASH_ON : "bg-transparent"}`}>
+  const row = (day: string, hours: ReactNode, hl = false) => (
+    <div className={`flex justify-between gap-1 rounded-md px-2 py-1 ${FLASH_CLASS} ${hl ? FLASH_ON : "bg-transparent"}`}>
       <dt className="text-muted-foreground">{day}</dt>
-      <dd className={`font-medium text-foreground ${hl ? "min-w-[4.5rem] text-right" : ""}`}>{hours}</dd>
+      <dd className="text-right font-medium text-foreground">{hours}</dd>
     </div>
   );
   return (
@@ -24,7 +25,14 @@ export default function ChatSiteDemo({ labels: l }: { labels: ChatSiteDemoLabels
             <p className="mt-1 text-sm text-muted-foreground">{l.Tagline}</p>
             <p className="mt-5 text-xs font-semibold uppercase tracking-wider text-brand-hover dark:text-brand">{l.HoursTitle}</p>
             <dl className="mt-2 max-w-[220px] text-sm">
-              {row(l.Mon, closed ? l.Closed : l.HMon, flash(7600, 9200))}
+              {row(l.Mon, (
+                <span className="grid">
+                  <span className={`[grid-area:1/1] ${closed ? "invisible" : ""}`}>{l.HMon}</span>
+                  <span className={`[grid-area:1/1] ${closed ? "" : "invisible"}`}>
+                    <s className="text-muted-foreground">{l.HMon}</s> → {l.Closed}
+                  </span>
+                </span>
+              ), flash(7600, 9200))}
               {row(l.TueFri, l.HTueFri)}
               {row(l.SatSun, l.HSatSun)}
             </dl>

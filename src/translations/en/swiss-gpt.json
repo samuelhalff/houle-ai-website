@@ -4,6 +4,13 @@
         "Title": "Swiss GPT: private AI chat for your company",
         "Description": "Our Geneva team offers a private chat service separate from AlpineAI’s SwissGPT. We host our managed service exclusively on Microsoft Azure in Switzerland. We choose the model and access rights with your team."
     },
+    "Deployment": {
+        "Search": "An external search may send terms to another service. Use it only for public questions without client data.",
+        "Managed": "Managed by houle",
+        "ManagedText": "The managed service hosts the model and data exclusively on Microsoft Azure in Switzerland. You retain full sovereignty over the data hosted there.",
+        "Custom": "Your own infrastructure",
+        "CustomText": "You can use your own Azure tenant. For open-source models you can also choose your own servers or another Swiss host."
+    },
     "Features": {
         "Title": "Four settings to decide before the first trial",
         "Description": "For the first test, choose a fictional case and sources the team is allowed to read.",
@@ -17,7 +24,7 @@
         },
         "Search": {
             "Title": "Web-Grounded Responses",
-            "Description": "An external search may send terms to another service. Use it only for public questions without client data."
+            "Description": "Test a public question with and without web search. Compare the sources cited before allowing access."
         },
         "Enterprise": {
             "Title": "Enterprise-Grade Platform",
@@ -135,7 +142,7 @@
             },
             {
                 "Question": "Can we use our own Azure subscription instead of yours?",
-                "Answer": "Yes. You can host everything in your own Azure tenant, or use our infrastructure hosted in Switzerland for a faster setup. For open-source models, deployment can also be done on your own servers or with a Swiss host of your choice. In every case, your IT team keeps visibility over resources, costs and data flows."
+                "Answer": "You can use your own Azure tenant. For open-source models you can also choose your own servers or another Swiss host. For a faster setup, choose the managed service hosted exclusively on Microsoft Azure in Switzerland. Your IT team can track resources, costs and data flows in either setup. An external search may send terms to another service. Use it only for public questions without client data."
             },
             {
                 "Question": "What about multi-language support?",

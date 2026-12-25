@@ -80,6 +80,19 @@ const SwissGPTPage = async (props: { params: Promise<{ locale: string }> }) => {
         />
       </div>
 
+      <dl className="mx-auto grid max-w-[1200px] gap-5 px-5 sm:px-8 md:grid-cols-2">
+        {(["Managed", "Custom"] as const).map((option) => (
+          <div key={option} className="border-t-2 border-brand pt-4">
+            <dt className="text-xl font-semibold">{t(`Deployment.${option}`) as string}</dt>
+            <dd className="mt-2 leading-7 text-foreground-secondary">{t(`Deployment.${option}Text`) as string}</dd>
+          </div>
+        ))}
+        <div className="flex flex-wrap gap-x-3 border-y py-4 text-sm leading-6 md:col-span-2">
+          <dt className="font-semibold">{t("Features.Search.Title") as string}</dt>
+          <dd>{t("Deployment.Search") as string}</dd>
+        </div>
+      </dl>
+
       {/* Features */}
       <section className="mx-auto max-w-[1200px] px-5 py-16 sm:px-8">
         <Reveal>

@@ -8,6 +8,7 @@ import { notFound } from "next/navigation";
 import { getPageMetadata } from "@/src/lib/metadata";
 import { getCspNonce } from "@/src/lib/csp";
 import { getTranslations, isValidLocale, type Locale } from "@/src/lib/i18n";
+import { QuoteCaseLink } from "@/src/components/site/quote-workflow";
 import { filterRedirectedArticles } from "@/src/lib/redirectedArticles";
 import PageHero from "@/src/components/site/page-hero";
 import { buildInternalUrl } from "@/src/lib/paths";
@@ -206,18 +207,14 @@ export default async function RessourcesPage(
       <nav aria-label={eyebrow} className="mb-10 border-y py-4">
         <div className="flex flex-wrap items-center gap-x-6 font-semibold text-brand-hover dark:text-brand">
           {(["policy", "evaluation"] as const).map((id) => (
-            <a key={id} className="py-2 underline underline-offset-4" href={buildInternalUrl(`/ressources/articles/${GUIDE_SLUGS[id]}`, locale)}>
+            <a key={id} className="py-2 underline underline-offset-4" href={buildInternalUrl(`/ressources/articles/${GUIDE_SLUGS[id]}`, locale) + "#template"}>
               {guides[id]} <span aria-hidden="true">→</span>
             </a>
           ))}
         </div>
-        <div className="mt-2 flex flex-wrap items-center gap-x-5 text-sm">
-          <strong>{guides.topics}</strong>
-          {articleGroups.map(({ id }) => (
-            <a key={id} className="py-2 underline decoration-border underline-offset-4 hover:decoration-brand" href={`#resource-category-${id}`}>
-              {getResourceCategoryLabel(id, locale)}
-            </a>
-          ))}
+        <QuoteCaseLink locale={locale} />
+        <div>
+          <a href="#topics" className="inline-block py-2 underline underline-offset-4">{guides.topics} ↓</a>
         </div>
       </nav>
       <section id="articles" className="mb-20">
@@ -229,28 +226,21 @@ export default async function RessourcesPage(
         </div>
         <ResourceGrid articles={gridArticles} locale={locale} labels={labels} />
       </section>
-      <section className="mb-16">
+      <section id="topics" className="mb-16">
         <h2 className="text-2xl font-semibold tracking-tight">{guides.topics}</h2>
         {articleGroups.length > 0 && (
         <nav
           aria-label={guides.topics}
           className="mt-10"
         >
-          {/* CSS columns: groups of uneven length never leave empty grid cells. */}
-          <div className="gap-8 sm:columns-2 lg:columns-3">
+          <div className="divide-y border-y">
             {articleGroups.map((group) => (
-              <section
-                key={group.id}
-                aria-labelledby={`resource-category-${group.id}`}
-                className="mb-8 break-inside-avoid"
-              >
-                <h3
-                  id={`resource-category-${group.id}`}
-                  className="mb-3 text-sm font-semibold uppercase tracking-[0.14em] text-muted-foreground"
-                >
+              <details key={group.id} className="group" id={`resource-category-${group.id}`}>
+                <summary className="cursor-pointer py-4 text-lg font-semibold hover:text-brand-hover">
                   {getResourceCategoryLabel(group.id, locale)}
-                </h3>
-                <ul className="space-y-2">
+                  <span className="ml-2 text-sm font-normal text-muted-foreground">({group.articles.length})</span>
+                </summary>
+                <ul className="grid gap-x-8 pb-5 sm:grid-cols-2">
                   {group.articles.map((article) => (
                     <li key={article.slug}>
                       <a
@@ -258,14 +248,14 @@ export default async function RessourcesPage(
                           `/ressources/articles/${article.slug}`,
                           locale,
                         )}
-                        className="text-sm leading-6 text-foreground underline decoration-border underline-offset-4 hover:text-brand hover:decoration-brand"
+                        className="inline-block py-2 text-sm leading-6 text-foreground underline decoration-border underline-offset-4 hover:text-brand hover:decoration-brand"
                       >
                         {article.title}
                       </a>
                     </li>
                   ))}
                 </ul>
-              </section>
+              </details>
             ))}
           </div>
         </nav>

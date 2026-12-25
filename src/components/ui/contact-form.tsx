@@ -11,16 +11,15 @@ import {
   FormLabel,
   FormMessage,
 } from "@/src/components/ui/form";
-import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { z } from "zod";
+import { useForm, type Resolver } from "react-hook-form";
+import type { createContactSchema } from "@/src/lib/contact-validation";
+import type { z } from "zod";
 import { Input } from "@/src/components/ui/input";
 import { Button } from "@/src/components/ui/button";
 import { Textarea } from "@/src/components/ui/textarea";
 import { trackEvent } from "@/src/lib/analytics";
 import {
   CONTACT_MESSAGE_MAX,
-  createContactSchema,
   createContactSubmitter,
   readSubmissionContext,
 } from "@/src/lib/contact-submit";
@@ -54,6 +53,7 @@ interface ContactFormProps {
   showSubtitle?: boolean;
   strings: {
     title: string;
+    bookingButton: string;
     subtitle: string;
     labels: {
       name: string;
@@ -64,6 +64,8 @@ interface ContactFormProps {
       /** Message limit, displayed with the counter. */
       messageHint: string;
       messageGuide: string;
+      followUp: string;
+      emailAlternative: string;
       optionalContact: string;
       consent: string;
       submit: string;
@@ -154,10 +156,22 @@ const ContactForm: FC<ContactFormProps> = ({
     trackEvent("contact_form_start", { form_location: window.location.pathname });
   };
 
-  const formSchema = useMemo(() => createContactSchema(strings.errors), [strings.errors]);
+  // Keep the form available in server HTML. Load Zod only on first validation.
+  const resolver = useMemo<Resolver<FormValues>>(() => {
+    let validate: Resolver<FormValues> | undefined;
+    return async (...args) => {
+      try {
+        validate ??= (await import("@/src/lib/contact-validation")).contactResolver(strings.errors);
+      } catch {
+        setStatus("error");
+        return { values: {}, errors: { root: { type: "load" } } };
+      }
+      return validate(...args);
+    };
+  }, [strings.errors]);
 
   const form = useForm<FormValues>({
-    resolver: zodResolver(formSchema),
+    resolver,
     defaultValues,
     mode: "onTouched",
   });
@@ -401,64 +415,6 @@ const ContactForm: FC<ContactFormProps> = ({
             />
           </div>
         </details>
-        <FormField
-          control={form.control}
-          name="consent"
-          render={({ field }) => (
-            <FormItem className="flex flex-col">
-              <div className="flex flex-row content-center justify-items-start items-center gap-3">
-                <FormControl>
-                  <input
-                    type="checkbox"
-                    ref={field.ref}
-                    onBlur={field.onBlur}
-                    checked={field.value}
-                    onChange={field.onChange}
-                    disabled={sending}
-                    aria-required="true"
-                    className="size-5 shrink-0 accent-brand focus-visible:ring-2"
-                  />
-                </FormControl>
-                <FormLabel className="mt-0! hover:cursor-pointer">
-                  {strings.labels.consent}
-                  <span aria-hidden="true" className="text-green-700 dark:text-green-400">*</span>
-                </FormLabel>
-              </div>
-              <FormMessage className="text-destructive m-1! place-self-start" />
-            </FormItem>
-          )}
-        />
-        {strings.labels.attributionNotice ? (
-          <p className="text-xs text-muted-foreground">
-            {privacyNotice(strings.labels.attributionNotice, strings.labels.privacyLink, `/${locale}/legal/privacy/`)}
-          </p>
-        ) : null}
-        {status === "error" ? (
-          <div
-            role="alert"
-            className="rounded-md border border-destructive/60 px-4 py-3 text-sm text-foreground"
-            data-contact-result="error"
-          >
-            {strings.result.errorBody}
-            <a className="font-medium underline" href={`mailto:${CONTACT_EMAIL}`}>
-              {CONTACT_EMAIL}
-            </a>
-            .
-          </div>
-        ) : null}
-        <Button type="submit" disabled={!hydrated || sending} aria-disabled={!hydrated || sending}>
-          {sending ? (
-            <span className="inline-flex items-center gap-2">
-              <svg className="animate-spin size-4" viewBox="0 0 24 24" aria-hidden>
-                <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" fill="none" />
-                <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z" />
-              </svg>
-              {strings.labels.sending}
-            </span>
-          ) : (
-            <>{strings.labels.submit}</>
-          )}
-        </Button>
         {strings.foundVia ? (
           <details className="text-sm">
             <summary className="cursor-pointer py-3 text-muted-foreground">{strings.foundVia.label}</summary>
@@ -530,6 +486,76 @@ const ContactForm: FC<ContactFormProps> = ({
             ) : null}
           </details>
         ) : null}
+        <FormField
+          control={form.control}
+          name="consent"
+          render={({ field }) => (
+            <FormItem className="flex flex-col">
+              <div className="flex flex-row content-center justify-items-start items-center gap-3">
+                <FormControl>
+                  <input
+                    type="checkbox"
+                    ref={field.ref}
+                    onBlur={field.onBlur}
+                    checked={field.value}
+                    onChange={field.onChange}
+                    disabled={sending}
+                    aria-required="true"
+                    className="size-5 shrink-0 accent-brand focus-visible:ring-2"
+                  />
+                </FormControl>
+                <FormLabel className="mt-0! hover:cursor-pointer">
+                  {strings.labels.consent}
+                  <span aria-hidden="true" className="text-green-700 dark:text-green-400">*</span>
+                </FormLabel>
+              </div>
+              <FormMessage className="text-destructive m-1! place-self-start" />
+            </FormItem>
+          )}
+        />
+        {strings.labels.attributionNotice ? (
+          <p className="text-xs text-muted-foreground">
+            {privacyNotice(strings.labels.attributionNotice, strings.labels.privacyLink, `/${locale}/legal/privacy/`)}
+          </p>
+        ) : null}
+        <div className="space-y-1 text-sm leading-6">
+          <p id="contact-follow-up">
+            {strings.labels.followUp}{" "}
+            <a href="#booking" className="font-medium underline underline-offset-4">{strings.bookingButton}</a>
+          </p>
+          {status !== "error" && (
+            <p>
+              {strings.labels.emailAlternative}{" "}
+              <a href={`mailto:${CONTACT_EMAIL}`} className="font-medium underline underline-offset-4">{CONTACT_EMAIL}</a>.
+            </p>
+          )}
+        </div>
+        {status === "error" ? (
+          <div
+            role="alert"
+            className="rounded-md border border-destructive/60 px-4 py-3 text-sm text-foreground"
+            data-contact-result="error"
+          >
+            {strings.result.errorBody}
+            <a className="font-medium underline" href={`mailto:${CONTACT_EMAIL}`}>
+              {CONTACT_EMAIL}
+            </a>
+            .
+          </div>
+        ) : null}
+        <Button type="submit" aria-describedby="contact-follow-up" disabled={!hydrated || sending} aria-disabled={!hydrated || sending}>
+          {sending ? (
+            <span className="inline-flex items-center gap-2">
+              <svg className="animate-spin size-4" viewBox="0 0 24 24" aria-hidden>
+                <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" fill="none" />
+                <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z" />
+              </svg>
+              {strings.labels.sending}
+            </span>
+          ) : (
+            <>{strings.labels.submit}</>
+          )}
+        </Button>
       </form>
     </Form>,
   );

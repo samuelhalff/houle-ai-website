@@ -8,7 +8,7 @@ import {
   buildOrganizationSchema,
   buildChatWebsiteServiceSchema,
 } from "@/src/lib/structuredData";
-import { chatTierViews, fillCommercial, withChatConditions } from "@/src/data/commercial-facts";
+import { chatTierViews, fillCommercial, formatChf, withChatConditions } from "@/src/data/commercial-facts";
 import PageHero from "@/src/components/site/page-hero";
 import SectionHeading from "@/src/components/site/section-heading";
 import Reveal from "@/src/components/motion/reveal";
@@ -84,13 +84,18 @@ const ChatWebsitePage = async (props: { params: Promise<{ locale: string }> }) =
       <div className="abstract-background">
         <HeroWithDemo
           hero={
-          <PageHero eyebrow={s("Hero.Badge")} title={s("Hero.Title")} description={s("Hero.Description")}>
+          <PageHero eyebrow={s("Hero.Badge")} title={s("Hero.Title")} titleClassName="text-balance" description={s("Hero.Description")}>
             <div className="flex flex-col items-start gap-4">
               <ContactCta locale={params.locale} cta="product_hero_contact_chat_website" intent="chat-website">
                 {s("CTA.Button")}
               </ContactCta>
               <OfferNote basis={withChatConditions(c("Offer.ChatPrice"), s("Pricing.Subscription"))} next={c("Offer.ChatNextStep")} />
             </div>
+            <nav aria-label={s("Name")} className="mt-3 flex flex-wrap gap-x-5 text-sm font-medium text-brand-hover dark:text-brand">
+              <a className="py-3 underline underline-offset-4" href="#pricing">{s("Pricing.Title")}</a>
+              <a className="py-3 underline underline-offset-4" href="#how">{s("How.Eyebrow")}</a>
+              <a className="py-3 underline underline-offset-4" href="#included">{s("Included.Title")}</a>
+            </nav>
           </PageHero>
           }
           demo={<ChatSiteDemo labels={demoLabels(s, DEMO_KEYS.chat) as ChatSiteDemoLabels} />}
@@ -104,8 +109,72 @@ const ChatWebsitePage = async (props: { params: Promise<{ locale: string }> }) =
         </Reveal>
       </section>
 
+      {/* Pricing */}
+      <section id="pricing" className="mx-auto max-w-[1200px] px-5 pb-12 sm:px-8">
+        <Reveal>
+          <SectionHeading
+            title={s("Pricing.Title")}
+            description={withChatConditions(s("Pricing.Description"), s("Pricing.Subscription"))}
+            align="center"
+            className="mb-6"
+          />
+          <div className="divide-y border-y">
+            {tiers.map((tier) => (
+              <div
+                key={tier.key}
+                className={`grid items-start gap-x-6 gap-y-2 px-4 py-5 sm:grid-cols-[1fr_1.5fr] lg:grid-cols-[1fr_1.5fr_2fr] ${
+                  tier.recommended ? "bg-brand-soft" : ""
+                }`}
+              >
+                <div>
+                  <h3 className="text-xl font-semibold">{tier.name}</h3>
+                  {tier.recommended && <p className="text-sm font-medium text-brand-hover dark:text-brand">{s("Pricing.Recommended")}</p>}
+                </div>
+                <div className="text-sm leading-6">
+                  <p className="font-semibold text-brand-hover dark:text-brand">
+                    {tier.setup.replace(formatChf(tier.tier.setupChf), "").trim()}
+                    <span className="block whitespace-nowrap text-xl">{formatChf(tier.tier.setupChf)}</span>
+                  </p>
+                  <p>{tier.monthly}</p>
+                  {tier.alternative && <p className="mt-2 text-foreground-secondary">{tier.alternative}</p>}
+                </div>
+                <p className="text-sm leading-6 text-foreground-secondary sm:col-span-2 lg:col-span-1">{tier.includes}</p>
+              </div>
+            ))}
+          </div>
+
+          <div className="mx-auto mt-8 max-w-[760px] rounded-2xl border border-brand/15 bg-brand-soft px-6 py-5 text-center">
+            <p className="text-sm font-medium leading-7 text-foreground">
+              {s("Pricing.Ark.Before")}
+              <a
+                href={ARK_URL}
+                className="font-semibold text-brand-hover underline underline-offset-4 dark:text-brand"
+              >
+                {s("Pricing.Ark.Link")}
+              </a>
+              {s("Pricing.Ark.After")}
+            </p>
+          </div>
+
+          <div className="mx-auto mt-8 max-w-[760px] space-y-3 text-center text-sm leading-7 text-muted-foreground">
+            <p>{s("Pricing.MonthlyIncludes")}</p>
+            <p className="font-medium text-foreground-secondary">{s("Pricing.Preview")}</p>
+            <p>
+              <span className="font-medium text-foreground-secondary">{s("Pricing.Options.Title")}. </span>
+              {s("Pricing.Options.Text")}
+            </p>
+          </div>
+          {/* Next step right under the prices, before the FAQ. */}
+          <div className="mt-8 flex justify-center">
+            <ContactCta locale={params.locale} cta="product_pricing_contact_chat_website" intent="chat-website">
+              {s("CTA.Button")}
+            </ContactCta>
+          </div>
+        </Reveal>
+      </section>
+
       {/* How it works */}
-      <section className="bg-surface-tint/40 px-5 py-16 sm:px-8">
+      <section id="how" className="bg-surface-tint/40 px-5 py-16 sm:px-8">
         <div className="mx-auto max-w-[1200px]">
           <Reveal>
             <SectionHeading
@@ -151,7 +220,7 @@ const ChatWebsitePage = async (props: { params: Promise<{ locale: string }> }) =
       </section>
 
       {/* What is included + audience */}
-      <section className="bg-surface-tint/40 px-5 py-16 sm:px-8">
+      <section id="included" className="bg-surface-tint/40 px-5 py-16 sm:px-8">
         <div className="mx-auto max-w-[1200px]">
           <Reveal>
             <SectionHeading
@@ -174,71 +243,6 @@ const ChatWebsitePage = async (props: { params: Promise<{ locale: string }> }) =
             </div>
           </Reveal>
         </div>
-      </section>
-
-      {/* Pricing */}
-      <section className="mx-auto max-w-[1200px] px-5 py-16 sm:px-8">
-        <Reveal>
-          <SectionHeading
-            title={s("Pricing.Title")}
-            description={withChatConditions(s("Pricing.Description"), s("Pricing.Subscription"))}
-            align="center"
-            className="mb-12"
-          />
-          <div className="grid gap-5 md:grid-cols-3">
-            {tiers.map((tier) => (
-              <div
-                key={tier.key}
-                className={`relative flex flex-col rounded-2xl border bg-card p-8 shadow-sm ${
-                  tier.recommended ? "border-brand/40 ring-1 ring-brand/30" : ""
-                }`}
-              >
-                {tier.recommended && (
-                  <p className="mb-3 text-[0.68rem] font-semibold uppercase tracking-[0.2em] text-brand-hover dark:text-brand">
-                    {s("Pricing.Recommended")}
-                  </p>
-                )}
-                <h3 className="text-lg font-semibold text-foreground">{tier.name}</h3>
-                <p className="mt-2 text-2xl font-semibold tracking-tight text-brand-hover dark:text-brand">
-                  {tier.setup}
-                </p>
-                <p className="mt-1 text-base font-medium text-foreground-secondary">{tier.monthly}</p>
-                <p className="mt-4 text-sm leading-7 text-muted-foreground">{tier.includes}</p>
-                {tier.alternative && (
-                  <p className="mt-3 text-sm leading-7 text-foreground-secondary">{tier.alternative}</p>
-                )}
-              </div>
-            ))}
-          </div>
-
-          <div className="mx-auto mt-8 max-w-[760px] rounded-2xl border border-brand/15 bg-brand-soft px-6 py-5 text-center">
-            <p className="text-sm font-medium leading-7 text-foreground">
-              {s("Pricing.Ark.Before")}
-              <a
-                href={ARK_URL}
-                className="font-semibold text-brand-hover underline underline-offset-4 dark:text-brand"
-              >
-                {s("Pricing.Ark.Link")}
-              </a>
-              {s("Pricing.Ark.After")}
-            </p>
-          </div>
-
-          <div className="mx-auto mt-8 max-w-[760px] space-y-3 text-center text-sm leading-7 text-muted-foreground">
-            <p>{s("Pricing.MonthlyIncludes")}</p>
-            <p className="font-medium text-foreground-secondary">{s("Pricing.Preview")}</p>
-            <p>
-              <span className="font-medium text-foreground-secondary">{s("Pricing.Options.Title")}. </span>
-              {s("Pricing.Options.Text")}
-            </p>
-          </div>
-          {/* Next step right under the prices, before the FAQ. */}
-          <div className="mt-8 flex justify-center">
-            <ContactCta locale={params.locale} cta="product_pricing_contact_chat_website" intent="chat-website">
-              {s("CTA.Button")}
-            </ContactCta>
-          </div>
-        </Reveal>
       </section>
 
       {/* FAQ */}

@@ -2,7 +2,7 @@
   "Offer": {
     "QuoteBasis": "Pas de prix public : nous fixons avec vous le périmètre et le prix de chaque projet, avant tout engagement.",
     "NextStep": "Prochaine étape : un premier échange pour décrire votre processus, vos volumes et vos contraintes.",
-    "ChatPrice": "Formule Essentiel : {chat.essential.setup} de mise en place puis {chat.essential.monthly} par mois, ou {chat.essential.alt.monthly} par mois sur {chat.essential.alt.months} mois sans mise en place. Hors TVA.",
+    "ChatPrice": "Formule Essentiel : {chat.essential.setup} de mise en place puis {chat.essential.monthly} par mois, ou {chat.essential.alt.monthly} par mois sur {chat.essential.alt.months} mois sans frais de mise en place. Hors TVA.",
     "ChatNextStep": "Prochaine étape : nous vous montrons une maquette gratuite de votre site avant que vous vous engagiez.",
     "PilotTitle": "Un cas en tête pour un pilote ?",
     "PilotText": "Décrivez-nous le processus et les règles en jeu. Nous vous dirons si un pilote mesuré a du sens et ce qu'il couvrirait.",

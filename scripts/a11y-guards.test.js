@@ -149,7 +149,7 @@ test("the two guides link to real headings and export the local examples in all 
       const guide = articleGuide(slug, content, locale);
       assert.ok(guide, locale + slug);
       const { first, second } = splitArticleAtMidpoint(content);
-      const options = { headings: guide.headings, scrollHint: "Scroll", counter: { table: 0, code: 0 } };
+      const options = { headings: guide.headings, evaluation: slug === GUIDE_SLUGS.evaluation, counter: { table: 0, code: 0 } };
       const html = [first, second].map((body) => renderToStaticMarkup(React.createElement(
         Markdown, { remarkPlugins: [remarkGfm], rehypePlugins: [[rehypeArticleA11y, options]] }, body,
       ))).join("");
@@ -166,14 +166,21 @@ test("the two guides link to real headings and export the local examples in all 
         assert.ok(lines.length > 1);
         for (const row of lines) assert.equal(row.split('","').length, 10, locale);
         assert.match(download, /"Q01"/);
-        const tables = html.match(/<table\b[\s\S]*?<\/table>/g) || [];
-        const table = tables.find((markup) => markup.includes("<td>Q01</td>"));
-        assert.ok(table, locale);
-        assert.equal(table.match(/<th\b/g)?.length, 10, locale);
-        assert.match(table, /<thead>\s*<tr>\s*<th>id<\/th>/);
-        const before = html.slice(0, html.indexOf(table));
-        assert.match(before, /<p class="table-hint">Scroll →<\/p>\s*<div class="my-6 overflow-x-auto" tabindex="0" role="region" aria-label="Table \d+">$/);
-        assert.doesNotMatch(table, /record-table|data-column/);
+        assert.match(html, /class="csv-header"/);
+        assert.doesNotMatch(html, /table-hint/);
+        assert.match(html, /class="cell-label" aria-hidden="true"/);
+        const records = html.match(/<details>[\s\S]*?<\/details>/g) || [];
+        assert.equal(records.length, lines.length - 1, locale);
+        const cells = (line) => line.slice(1, -1).split('","');
+        const headers = cells(lines[0]);
+        for (const [i, record] of records.entries()) {
+          const values = cells(lines[i + 1]).map((value) => renderToStaticMarkup(value));
+          assert.ok(record.includes(`<summary>${values[0]} · ${values[2]}</summary>`), locale);
+          for (const [j, header] of headers.entries()) {
+            if (j === 0 || j === 2) continue;
+            assert.ok(record.includes(`<dt>${header}</dt><dd>${values[j]}</dd>`), `${locale}: ${header}`);
+          }
+        }
       } else {
         assert.match(download, /12\./);
         assert.doesNotMatch(download, /\*\*|^>/m);

@@ -18,11 +18,11 @@
         },
         "Act": {
             "Title": "Über Werkzeuge handeln",
-            "Description": "Der Agent führt die Aktionen aus, indem er angebundene Werkzeuge aufruft: in SharePoint suchen, in Ihr ERP schreiben, ein Word-Dokument erstellen, einen E-Mail-Entwurf vorbereiten. Er erfindet nichts: Er nutzt Ihre realen Systeme."
+            "Description": "Bei den Quelldaten erfindet der Agent nichts. Er liest Einträge in SharePoint oder Ihrem ERP und kann einen Datensatz anlegen, ein Word-Dokument erstellen oder eine E-Mail entwerfen. Das Modell kann eine Quelle falsch auslegen."
         },
         "Review": {
             "Title": "Menschliche Freigabe",
-            "Description": "Vor jeder Aktion mit realer Wirkung prüft und bestätigt ein Mitarbeitender. Der Agent schlägt vor, der Mensch entscheidet. Sie behalten die Kontrolle, die Nachvollziehbarkeit und die letzte Verantwortung."
+            "Description": "Vor jeder verbindlichen Handlung vergleicht eine Fachperson den Vorschlag mit den Quellen und genehmigt oder korrigiert ihn. Kontrolle, Nachvollziehbarkeit und Verantwortung bleiben bei Ihnen."
         }
     },
     "Features": {
@@ -47,7 +47,7 @@
     "UseCases": {
         "Eyebrow": "Anwendungsfälle",
         "Title": "Agenten für konkrete Prozesse",
-        "Description": "Jeder Agent ist für einen bestimmten Geschäftsprozess konzipiert. Entdecken Sie die von Schweizer Dienstleistungsunternehmen am häufigsten nachgefragten Anwendungsfälle.",
+        "Description": "Jeder Agent übernimmt einen konkreten Prozess. Nach diesen Anwendungen fragen uns Schweizer Dienstleistungsfirmen am häufigsten.",
         "AllLink": "Alle Lösungen ansehen",
         "Groups": {
           "finance": "Finanzen und Administration",
@@ -87,7 +87,7 @@
             },
             {
                 "Question": "Wie funktioniert die menschliche Validierung bei einem KI-Agenten?",
-                "Answer": "Vor jeder Aktion mit realer Wirkung prüft und genehmigt ein Mitarbeitender den Vorschlag des Agenten. Der Agent schlägt vor, der Mensch entscheidet: Sie behalten die Kontrolle und die endgültige Verantwortung."
+                "Answer": "Der Agent kann das Dossier automatisch vorbereiten. Für Offerten legt er den Eintrag in Odoo an und schlägt den Umfang vor. Eine Fachperson prüft Anfrage und Schätzung. Keine Offerte wird ohne ihre Freigabe verschickt."
             },
             {
                 "Question": "Welche Werkzeuge kann ein KI-Agent in meinem Unternehmen nutzen?",
@@ -95,7 +95,7 @@
             },
             {
                 "Question": "Welche Geschäftsprozesse lassen sich mit einem KI-Agenten automatisieren?",
-                "Answer": "Zu den gefragtesten Anwendungsfällen zählen die Verarbeitung von Lieferantenrechnungen, die Sortierung von Kunden-E-Mails, Vertragsüberprüfungen, das Onboarding neuer Mitarbeitender, Besprechungsprotokolle und die Lead-Qualifizierung."
+                "Answer": "Am häufigsten fragen uns Unternehmen nach Anwendungen für die Verarbeitung von Lieferantenrechnungen, die Sortierung von Kunden-E-Mails, Vertragsüberprüfungen, das Onboarding neuer Mitarbeitender, Besprechungsprotokolle und die Lead-Qualifizierung."
             },
             {
                 "Question": "Wie nimmt ein KI-Agent eine Situation wahr und entscheidet, was zu tun ist?",

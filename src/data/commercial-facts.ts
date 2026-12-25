@@ -72,7 +72,7 @@ export const HOSTING = {
   perProject: true,
   options: ["Microsoft Azure (Swiss region)", "a Swiss cloud provider", "the client's own servers"],
   swissGptDescription:
-    "Private GPT platform for enterprises with document analysis, email automation, and custom AI workflows. The managed service is hosted exclusively on Microsoft Azure Switzerland with complete data sovereignty. Customers can use their own Azure tenant or deploy open-source models on their own servers or with another Swiss host.",
+    "Private GPT platform for enterprises with document analysis, email automation, and custom AI workflows. The managed service is hosted exclusively on Microsoft Azure Switzerland with complete data sovereignty over the model and data hosted there. For a custom deployment, customers can use their own Azure tenant or deploy open-source models on their own servers or with another Swiss host. In either setup, external web searches may send query terms to another service. Use only public queries without client data.",
   agentsDescription:
     "AI agents built with Azure AI Foundry and hosted on Azure in Switzerland. They execute actions through connected tools with human validation at each sensitive step. Your data stays within Switzerland.",
 } as const;

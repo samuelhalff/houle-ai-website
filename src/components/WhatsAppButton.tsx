@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 
+import ContactChannelLink from "@/src/components/ui/contact-channel-link";
 import { WhatsAppIcon } from "@/src/components/icons/WhatsAppIcon";
 import { getWhatsAppContent, getWhatsAppLink } from "@/src/lib/whatsapp";
 import type { Locale } from "@/src/lib/i18n-locales";
@@ -11,15 +12,38 @@ import { trackEvent } from "@/src/lib/analytics";
 
 const ENTRANCE_ANIMATION_DELAY = 180;
 
+type Props = { locale: Locale; subjects?: Record<string, string> };
+
+function useOfferSubject(subjects: Props["subjects"]) {
+  // Offer pages prefill their own name (subjects: path without locale → name, from the catalogue).
+  const pathname = usePathname() || "";
+  const rest = pathname.replace(/^\/[a-z]{2}(?=\/|$)/, "").replace(/\/?$/, "/");
+  return subjects ? Object.entries(subjects).find(([path]) => rest.startsWith(path))?.[1] : undefined;
+}
+
+export function FooterWhatsApp({ locale, subjects }: Props) {
+  const subject = useOfferSubject(subjects);
+  return (
+    <ContactChannelLink
+      href={getWhatsAppLink(locale, subject)}
+      channel="whatsapp"
+      placement="footer"
+      target="_blank"
+      rel="noopener noreferrer"
+      className="flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
+    >
+      <WhatsAppIcon className="size-4 text-[#25d366]" />
+      {getWhatsAppContent(locale).footerLabel}
+    </ContactChannelLink>
+  );
+}
+
 /**
  * Floating WhatsApp button, right slot of the floating dock (app/globals.css).
  * Hidden while the cookie banner covers the bottom of the screen.
  */
-export default function WhatsAppButton({ locale, subjects }: { locale: Locale; subjects?: Record<string, string> }) {
-  // Offer pages prefill their own name (subjects: path without locale → name, from the catalogue).
-  const pathname = usePathname() || "";
-  const rest = pathname.replace(/^\/[a-z]{2}(?=\/|$)/, "").replace(/\/?$/, "/");
-  const subject = subjects ? Object.entries(subjects).find(([path]) => rest.startsWith(path))?.[1] : undefined;
+export default function WhatsAppButton({ locale, subjects }: Props) {
+  const subject = useOfferSubject(subjects);
   const [isReady, setIsReady] = useState(false);
   const [bannerVisible, setBannerVisible] = useState(false);
 

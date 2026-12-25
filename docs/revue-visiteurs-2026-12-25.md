@@ -17,3 +17,16 @@ Travail local, sans publication. Les trois évaluations indépendantes de la gri
 | Évaluation d’un assistant | Accès au tableau, lecture par fiche sur mobile et téléchargement CSV | Seul le tableau des questions alimente le CSV. |
 
 Les listes à cocher restent locales à la page. Le test de rendu des deux guides vérifie les ancres et les fichiers dans chaque langue. La comparaison de performance et la nouvelle note indépendante restent à mesurer.
+
+## Suivi local des trois revues de la grille v2
+
+| Source | Ancre française | Cible | Emplacement |
+| --- | --- | --- | --- |
+| Accueil, conseil IA et agents IA | Étude de cas en fiduciaire · du premier contact au devis | Étude publiée dans la langue de la page | Après les trois étapes |
+| Ressources | Même étude, modèle de politique IA et jeu de tests IA | Étude et sections `#template` des deux guides | Avant les nouveautés |
+| Site web par chat | Tarifs | `#pricing` | Introduction |
+| Agents IA | Des agents pour des processus concrets | `#use-cases` | Introduction |
+
+La version gérée de Swiss GPT et les déploiements personnalisés sont présentés côte à côte. La réserve sur les recherches externes figure aussi dans la FAQ, les pages de solutions, les données structurées et `llms.txt`. Le devis reste soumis à validation après la création automatique de la fiche. Le délai de réponse au formulaire et les résultats du mandat hospitalier restent non documentés. Le formulaire distingue la demande de contact de la prise de rendez-vous.
+
+Les fiches du jeu de tests reprennent les champs du CSV dans les cinq langues. Les contrôles comparent chaque valeur au téléchargement. Cette passe reste locale, sans publication ni nouvelle notation.

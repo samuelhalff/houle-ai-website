@@ -6,11 +6,11 @@ export const GUIDE_SLUGS = {
 } as const;
 
 export const guideLabels = {
-  fr: { topics: "Par thème", policy: "Modèle de politique IA", evaluation: "Jeu de tests IA", download: "Télécharger", contents: "Sommaire", scroll: "Faites défiler le tableau horizontalement" },
-  en: { topics: "By topic", policy: "AI policy template", evaluation: "AI test dataset", download: "Download", contents: "Contents", scroll: "Scroll horizontally to see the full table" },
-  de: { topics: "Nach Thema", policy: "Vorlage für eine KI-Richtlinie", evaluation: "KI-Testdaten", download: "Herunterladen", contents: "Inhalt", scroll: "Tabelle seitlich scrollen" },
-  es: { topics: "Por tema", policy: "Modelo de política de IA", evaluation: "Datos de prueba para IA", download: "Descargar", contents: "Índice", scroll: "Desplace la tabla horizontalmente" },
-  pt: { topics: "Por tema", policy: "Modelo de política de IA", evaluation: "Dados de teste para IA", download: "Descarregar", contents: "Índice", scroll: "Desloque a tabela na horizontal" },
+  fr: { topics: "Par thème", policy: "Modèle de politique IA", evaluation: "Jeu de tests IA", download: "Télécharger", contents: "Sommaire", copy: "Copier le CSV", copied: "CSV copié", error: "Copie impossible. Téléchargez le CSV." },
+  en: { topics: "By topic", policy: "AI policy template", evaluation: "AI test dataset", download: "Download", contents: "Contents", copy: "Copy CSV", copied: "CSV copied", error: "Copy failed. Download the CSV instead." },
+  de: { topics: "Nach Thema", policy: "Vorlage für eine KI-Richtlinie", evaluation: "KI-Testdaten", download: "Herunterladen", contents: "Inhalt", copy: "CSV kopieren", copied: "CSV kopiert", error: "Kopieren fehlgeschlagen. Laden Sie die CSV-Datei herunter." },
+  es: { topics: "Por tema", policy: "Modelo de política de IA", evaluation: "Datos de prueba para IA", download: "Descargar", contents: "Índice", copy: "Copiar CSV", copied: "CSV copiado", error: "No se pudo copiar. Descargue el CSV." },
+  pt: { topics: "Por tema", policy: "Modelo de política de IA", evaluation: "Dados de teste para IA", download: "Descarregar", contents: "Índice", copy: "Copiar CSV", copied: "CSV copiado", error: "Não foi possível copiar. Descarregue o CSV." },
 } satisfies Record<Locale, Record<string, string>>;
 
 // Use the actual localised examples, including quoted commas in the CSV.

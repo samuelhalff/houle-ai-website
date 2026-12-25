@@ -22,10 +22,10 @@ import {
   CONTACT_MESSAGE_MAX,
   FORMSPARK_ACTION_URL,
   buildContactPayload,
-  createContactSchema,
   createContactSubmitter,
   readSubmissionContext,
 } from "./contact-submit.ts";
+import { createContactSchema } from "./contact-validation.ts";
 
 type Store = Map<string, string>;
 const storage = (store: Store) => ({

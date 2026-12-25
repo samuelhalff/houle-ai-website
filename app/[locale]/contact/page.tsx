@@ -46,7 +46,9 @@ const copy = {
       consent: "I consent to being contacted by houle",
       submit: "Send",
       sending: "Sending...",
-      messageGuide: "What is the task, how often does it come up and who checks it? Mention tools and constraints. Use a fictional example without client or confidential data.",
+      messageGuide: "Describe one task in a sentence or two. Use a fictional example and leave out client or confidential information.",
+      followUp: "We use your email to follow up. Sending a message does not book a call.",
+      emailAlternative: "You can also email us at",
       optionalContact: "Company and phone (optional)",
       messageHint: "500 characters maximum",
       attributionNotice:
@@ -58,7 +60,7 @@ const copy = {
       companyName: "Your company",
       phone: "Phone number",
       email: "you@company.com",
-      message: "Tell us about your use case and your tools",
+      message: "What would you like to do?",
     },
     errors: {
       required: "This field is required",
@@ -111,7 +113,9 @@ const copy = {
       consent: "J’accepte d’être contacté par houle",
       submit: "Envoyer",
       sending: "Envoi...",
-      messageGuide: "Quelle tâche, à quelle fréquence et qui la vérifie ? Précisez vos outils et contraintes. Utilisez un exemple fictif, sans données de clients ni informations confidentielles.",
+      messageGuide: "Une ou deux phrases sur votre besoin suffisent. Utilisez un exemple fictif, sans données client ni informations confidentielles.",
+      followUp: "Votre e-mail nous permet de vous répondre. L’envoi du message ne réserve aucun créneau.",
+      emailAlternative: "Vous pouvez aussi écrire à",
       optionalContact: "Entreprise et téléphone (facultatif)",
       messageHint: "500 caractères maximum",
       attributionNotice:
@@ -123,7 +127,7 @@ const copy = {
       companyName: "Votre entreprise",
       phone: "Numéro de téléphone",
       email: "vous@entreprise.com",
-      message: "Parlez-nous de votre cas d'usage et de vos outils",
+      message: "Que souhaitez-vous faire ?",
     },
     errors: {
       required: "Ce champ est requis",
@@ -177,7 +181,9 @@ const copy = {
       consent: "Ich stimme zu, von houle kontaktiert zu werden",
       submit: "Senden",
       sending: "Wird gesendet...",
-      messageGuide: "Welche Aufgabe fällt wie oft an und wer prüft sie? Nennen Sie Werkzeuge und Vorgaben. Verwenden Sie ein fiktives Beispiel ohne Kundendaten oder vertrauliche Angaben.",
+      messageGuide: "Ein bis zwei Sätze zu Ihrer Aufgabe genügen. Verwenden Sie ein fiktives Beispiel ohne Kundendaten oder vertrauliche Angaben.",
+      followUp: "Über Ihre E-Mail-Adresse können wir Ihnen antworten. Mit der Nachricht buchen Sie noch keinen Termin.",
+      emailAlternative: "Sie erreichen uns auch unter",
       optionalContact: "Firma und Telefon (optional)",
       messageHint: "Höchstens 500 Zeichen",
       attributionNotice:
@@ -189,7 +195,7 @@ const copy = {
       companyName: "Ihr Unternehmen",
       phone: "Telefonnummer",
       email: "sie@firma.com",
-      message: "Erzählen Sie uns von Ihrem Anwendungsfall und Ihren Tools",
+      message: "Was möchten Sie erreichen?",
     },
     errors: {
       required: "Dieses Feld ist erforderlich",
@@ -243,7 +249,9 @@ const copy = {
       consent: "Acepto ser contactado por houle",
       submit: "Enviar",
       sending: "Enviando...",
-      messageGuide: "¿Qué tarea realiza, con qué frecuencia y quién la revisa? Indique las herramientas y las limitaciones. Use un ejemplo ficticio sin datos de clientes ni información confidencial.",
+      messageGuide: "Describa una tarea en una o dos frases. Use un ejemplo ficticio sin datos de clientes ni información confidencial.",
+      followUp: "Su correo nos permite responderle. Enviar un mensaje no reserva una cita.",
+      emailAlternative: "También puede escribir a",
       optionalContact: "Empresa y teléfono (opcional)",
       messageHint: "500 caracteres como máximo",
       attributionNotice:
@@ -255,7 +263,7 @@ const copy = {
       companyName: "Su empresa",
       phone: "Número de teléfono",
       email: "tu@empresa.com",
-      message: "Describa su caso y las herramientas que utiliza",
+      message: "¿Qué desea hacer?",
     },
     errors: {
       required: "Este campo es obligatorio",
@@ -309,7 +317,9 @@ const copy = {
       consent: "Concordo em ser contatado pela houle",
       submit: "Enviar",
       sending: "Enviando...",
-      messageGuide: "Qual é a tarefa, com que frequência se repete e quem a verifica? Indique as ferramentas e as restrições. Use um exemplo fictício sem dados de clientes nem informações confidenciais.",
+      messageGuide: "Descreva uma tarefa numa ou duas frases. Use um exemplo fictício, sem dados de clientes nem informações confidenciais.",
+      followUp: "O seu e-mail permite-nos responder. O envio da mensagem não marca uma reunião.",
+      emailAlternative: "Também pode escrever para",
       optionalContact: "Empresa e telefone (opcional)",
       messageHint: "Máximo de 500 caracteres",
       attributionNotice:
@@ -321,7 +331,7 @@ const copy = {
       companyName: "Sua empresa",
       phone: "Número de telefone",
       email: "voce@empresa.com",
-      message: "Conte-nos o seu caso de uso e as suas ferramentas",
+      message: "O que pretende fazer?",
     },
     errors: {
       required: "Este campo é obrigatório",
@@ -408,7 +418,7 @@ export default async function ContactPage(
           strings={strings}
         />
       </div>
-      <div className="mx-auto grid max-w-5xl gap-5 rounded-2xl border bg-surface-tint/40 px-6 py-6 md:grid-cols-2 md:px-8 md:py-8">
+      <div id="booking" className="mx-auto grid scroll-mt-24 max-w-5xl gap-5 rounded-2xl border bg-surface-tint/40 px-6 py-6 md:grid-cols-2 md:px-8 md:py-8">
           <div className="space-y-5">
             <div className="inline-flex items-center gap-2 rounded-full bg-brand-soft px-3 py-1 text-xs font-medium text-brand-hover dark:text-brand">
               <PhoneIcon className="size-3.5" />

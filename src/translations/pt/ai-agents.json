@@ -18,11 +18,11 @@
         },
         "Act": {
             "Title": "Atuar através de ferramentas",
-            "Description": "O agente executa as ações invocando ferramentas ligadas: pesquisar no SharePoint, escrever no seu ERP, gerar um documento Word, preparar um rascunho de e-mail. Não inventa nada: utiliza os seus sistemas reais."
+            "Description": "O agente não inventa os dados do processo. Lê os registos no SharePoint ou no seu sistema de gestão e pode criar uma ficha, preparar um documento Word ou redigir um e-mail. O modelo pode interpretar mal uma fonte."
         },
         "Review": {
             "Title": "Validação humana",
-            "Description": "Antes de qualquer ação com efeito real, um colaborador revê e valida. O agente propõe, o humano decide. Mantém o controlo, a rastreabilidade e a responsabilidade final."
+            "Description": "Antes de qualquer ação vinculativa, uma pessoa da equipa compara a proposta com as fontes e aprova ou corrige o conteúdo. Mantém o controlo, a rastreabilidade e a responsabilidade final."
         }
     },
     "Features": {
@@ -47,7 +47,7 @@
     "UseCases": {
         "Eyebrow": "Casos de utilização",
         "Title": "Agentes para processos concretos",
-        "Description": "Cada agente foi concebido para um processo de negócio específico. Descubra os casos de utilização mais procurados pelas empresas de serviços suíças.",
+        "Description": "Cada agente trata de um processo específico. Estes são os usos que as empresas de serviços suíças mais nos pedem.",
         "AllLink": "Ver todas as soluções",
         "Groups": {
           "finance": "Finanças e administração",
@@ -87,7 +87,7 @@
             },
             {
                 "Question": "Como funciona a validação humana num agente IA?",
-                "Answer": "Antes de qualquer ação com efeito real, um colaborador revê e aprova o que o agente propõe. O agente age, o humano decide: você mantém o controlo e a responsabilidade final."
+                "Answer": "O agente pode preparar o processo automaticamente. Para os orçamentos cria a ficha no Odoo e propõe o âmbito do trabalho. Um consultor verifica o pedido e a estimativa. Nenhum orçamento é enviado sem a sua aprovação."
             },
             {
                 "Question": "Que ferramentas pode um agente IA utilizar na minha empresa?",
@@ -95,7 +95,7 @@
             },
             {
                 "Question": "Que processos de negócio podem ser automatizados com um agente IA?",
-                "Answer": "Os casos de uso mais solicitados incluem o processamento de faturas de fornecedores, triagem de e-mails de clientes, revisão de contratos, integração de novos colaboradores, atas de reuniões e qualificação de leads."
+                "Answer": "Os usos que mais nos pedem incluem o processamento de faturas de fornecedores, triagem de e-mails de clientes, revisão de contratos, integração de novos colaboradores, atas de reuniões e qualificação de leads."
             },
             {
                 "Question": "Como percebe um agente IA uma situação e decide o que fazer?",

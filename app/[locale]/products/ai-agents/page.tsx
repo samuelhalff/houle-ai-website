@@ -112,6 +112,10 @@ const AIAgentsPage = async (props: { params: Promise<{ locale: string }> }) => {
               </ContactCta>
               <OfferNote basis={tc("Offer.QuoteBasis") as string} next={tc("Offer.NextStep") as string} />
             </div>
+            <nav aria-label={t("Hero.Title") as string} className="mt-3 flex flex-wrap gap-x-5 text-sm text-brand-hover dark:text-brand">
+              <a href="#quote-workflow" className="py-3 underline underline-offset-4">{t("How.Title") as string}</a>
+              <a href="#use-cases" className="py-3 underline underline-offset-4">{t("UseCases.Title") as string}</a>
+            </nav>
           </PageHero>
           }
           demo={<AgentsDemo labels={demoLabels((k) => (t(k) as string) || "", DEMO_KEYS.agents)} />}
@@ -120,6 +124,11 @@ const AIAgentsPage = async (props: { params: Promise<{ locale: string }> }) => {
 
       <div className="mx-auto max-w-3xl px-5 pt-6 sm:px-8">
         <QuoteWorkflow locale={activeLocale} showLink={false} />
+        <div className="mt-5">
+          <ContactCta locale={activeLocale} cta="product_quote_contact_ai_agents" intent="ai-agents" variant="secondary">
+            {tc("Offer.Button") as string}
+          </ContactCta>
+        </div>
       </div>
 
       {/* Answer-first paragraph */}
@@ -142,21 +151,17 @@ const AIAgentsPage = async (props: { params: Promise<{ locale: string }> }) => {
               align="center"
               className="mb-12"
             />
-            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            <ol className="mx-auto max-w-4xl divide-y border-y">
               {["Perceive", "Reason", "Act", "Review"].map((key, index) => (
-                <div key={key} className="rounded-2xl border bg-background p-6 shadow-sm">
-                  <div className="mb-3 inline-flex h-8 w-8 items-center justify-center rounded-full bg-brand-soft text-sm font-semibold text-brand-hover dark:text-brand">
-                    {index + 1}
-                  </div>
-                  <h3 className="font-semibold text-foreground">
-                    {t(`How.${key}.Title`) as string}
-                  </h3>
-                  <p className="mt-2 text-sm leading-7 text-muted-foreground">
+                <li key={key} className="grid grid-cols-[2rem_1fr] gap-x-3 gap-y-1 py-5 md:grid-cols-[2rem_12rem_1fr]">
+                  <span aria-hidden="true" className="font-mono text-brand-hover dark:text-brand">0{index + 1}</span>
+                  <h3 className="font-semibold">{t(`How.${key}.Title`) as string}</h3>
+                  <p className="col-start-2 text-sm leading-6 text-foreground-secondary md:col-start-3">
                     {t(`How.${key}.Description`) as string}
                   </p>
-                </div>
+                </li>
               ))}
-            </div>
+            </ol>
           </Reveal>
         </div>
       </section>
@@ -185,7 +190,7 @@ const AIAgentsPage = async (props: { params: Promise<{ locale: string }> }) => {
       </section>
 
       {/* Use-case grid */}
-      <section className="bg-surface-tint/40 px-5 py-16 sm:px-8">
+      <section id="use-cases" className="bg-surface-tint/40 px-5 py-16 sm:px-8">
         <div className="mx-auto max-w-[1200px]">
           <Reveal>
             <SectionHeading

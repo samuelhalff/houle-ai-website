@@ -19,6 +19,8 @@ export type VerifiedProject = {
   articleSlugs: readonly string[];
 };
 
+export const QUOTE_CASE_SLUG = "ark-fiduciaire-agent-devis-automatisation-comptable";
+
 export const VERIFIED_PROJECTS: readonly VerifiedProject[] = [
   {
     id: "swiss-hospital",
@@ -33,7 +35,7 @@ export const VERIFIED_PROJECTS: readonly VerifiedProject[] = [
     scope: "AI quote agent, part of the accounting automation, website",
     evidence: "DECISIONS.md 2026-11-23 (cross-site links approved by Sam); public/llms.txt, Related sites",
     revised: "2026-11-23",
-    articleSlugs: [],
+    articleSlugs: [QUOTE_CASE_SLUG],
   },
 ];
 

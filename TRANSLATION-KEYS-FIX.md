@@ -402,3 +402,9 @@ Checked by `src/lib/faq-content.test.ts` (counts, JSON-LD = visible text, no das
 | pt | Exemplos de utilização do Swiss GPT |
 
 The labels of the AI agents and Swiss GPT contact buttons now come from `commercial.json` `Offer.Button`. Every contact button label is resolved in every locale by `scripts/commercial-journey.test.js` (no « démo »).
+
+## Visitor review, 2026-12-25
+
+- All five `swiss-gpt.json` files use `Deployment.Managed`, `ManagedText`, `Custom`, `CustomText` and `Search` under `Deployment` for the hosting comparison and external search disclosure.
+- The home FAQ renders the fixed term in `Answer8` with `fillCommercial` before passing the answer to both the page and FAQ schema.
+- Local contact labels include `followUp` and `emailAlternative`. The article guide labels include `copy`, `copied` and `error` for the CSV action.

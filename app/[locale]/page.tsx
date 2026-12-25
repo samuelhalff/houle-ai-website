@@ -1,3 +1,4 @@
+import { fillCommercial } from "@/src/data/commercial-facts";
 import QuoteWorkflow from "@/src/components/site/quote-workflow";
 import Link from "next/link";
 import TrackedLink from "@/src/components/ui/tracked-link";
@@ -39,7 +40,7 @@ export default async function HomePage(
     })
     .map((i) => ({
       question: faqT(`Question${i}`) as string,
-      answer: faqT(`Answer${i}`) as string,
+      answer: fillCommercial(faqT(`Answer${i}`) as string),
     }));
   // Date of the FAQ's last substantive revision, not of the build.
   const faqLastUpdatedDate = formatRevision(locale, recordRevision("ns:faq"));

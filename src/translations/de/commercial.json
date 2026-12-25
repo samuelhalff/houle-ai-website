@@ -2,7 +2,7 @@
   "Offer": {
     "QuoteBasis": "Kein öffentlicher Preis: Umfang und Preis jedes Projekts legen wir mit Ihnen fest, bevor Sie sich verpflichten.",
     "NextStep": "Nächster Schritt: ein erstes Gespräch, in dem Sie Ihren Ablauf, Ihre Mengen und Ihre Vorgaben schildern.",
-    "ChatPrice": "Paket Essential: {chat.essential.setup} Einrichtung, danach {chat.essential.monthly} pro Monat, oder {chat.essential.alt.monthly} pro Monat über {chat.essential.alt.months} Monate ohne Einrichtung. Exkl. MWST.",
+    "ChatPrice": "Paket Essential: {chat.essential.setup} Einrichtung, danach {chat.essential.monthly} pro Monat, oder {chat.essential.alt.monthly} pro Monat über {chat.essential.alt.months} Monate ohne Einrichtungsgebühr. Exkl. MWST.",
     "ChatNextStep": "Nächster Schritt: Wir zeigen Ihnen kostenlos einen Entwurf Ihrer Website, bevor Sie sich verpflichten.",
     "PilotTitle": "Haben Sie einen Fall für einen Pilot im Kopf?",
     "PilotText": "Beschreiben Sie uns den Ablauf und die geltenden Regeln. Wir sagen Ihnen, ob ein gemessener Pilot sinnvoll ist und was er abdecken würde.",

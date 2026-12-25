@@ -4,6 +4,13 @@
         "Title": "Swiss GPT : le chat IA privé de votre entreprise",
         "Description": "houle.ai propose à Genève un chat interne distinct de SwissGPT d’AlpineAI. La version que nous gérons est hébergée exclusivement sur Microsoft Azure en Suisse. Nous choisissons avec vous le modèle et les droits d’accès."
     },
+    "Deployment": {
+        "Search": "Une recherche externe peut transmettre des termes à un autre service. Réservez-la aux questions publiques sans données client.",
+        "Managed": "Service géré par houle",
+        "ManagedText": "Le modèle et les données du service géré sont hébergés exclusivement sur Microsoft Azure en Suisse. Vous gardez la pleine souveraineté sur les données hébergées.",
+        "Custom": "Sur votre infrastructure",
+        "CustomText": "Vous pouvez utiliser votre propre environnement Azure. Pour les modèles open source, vous pouvez aussi choisir vos serveurs ou un autre hébergeur suisse."
+    },
     "Features": {
         "Title": "Quatre réglages à décider avant le premier essai",
         "Description": "Avant le premier essai, choisissez un dossier fictif et les sources que l’équipe peut consulter.",
@@ -17,7 +24,7 @@
         },
         "Search": {
             "Title": "Réponses enrichies par le web",
-            "Description": "Une recherche externe peut transmettre des termes à un autre service. Réservez-la aux questions publiques sans données client."
+            "Description": "Testez une question publique avec et sans recherche web. Comparez les sources citées avant d’autoriser cet accès."
         },
         "Enterprise": {
             "Title": "Plateforme d'entreprise",
@@ -135,7 +142,7 @@
             },
             {
                 "Question": "Pouvons-nous utiliser notre propre abonnement Azure au lieu du vôtre ?",
-                "Answer": "Oui. Vous pouvez tout héberger dans votre propre tenant Azure, ou utiliser notre infrastructure hébergée en Suisse pour une mise en place plus rapide. Pour les modèles open source, le déploiement peut aussi se faire sur vos propres serveurs ou chez un hébergeur suisse de votre choix. Dans tous les cas, votre équipe informatique garde la visibilité sur les ressources, les coûts et les flux de données."
+                "Answer": "Vous pouvez utiliser votre propre environnement Azure. Pour les modèles open source, vous pouvez aussi choisir vos serveurs ou un autre hébergeur suisse. Pour démarrer plus vite, choisissez le service géré par houle, hébergé exclusivement sur Microsoft Azure en Suisse. Votre équipe informatique peut suivre les ressources, les coûts et les flux de données dans les deux cas. Une recherche externe peut transmettre des termes à un autre service. Réservez-la aux questions publiques sans données client."
             },
             {
                 "Question": "Qu'en est-il du support multilingue ?",

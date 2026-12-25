@@ -4,7 +4,7 @@
         "Description": "Una consultoría de IA independiente de los proveedores, desde el taller de descubrimiento hasta la puesta en producción. Elegimos con usted los casos de uso que valen la pena y el modelo adecuado, incluidos modelos de código abierto alojados en Suiza."
     },
     "Presentation": {
-        "Intro": "La mayoría de los proyectos de IA no fracasan por el modelo, sino porque el caso de uso estaba mal elegido o porque nadie había fijado las reglas. Por eso nuestro trabajo empieza por sus procesos: dónde se va el tiempo, qué decisiones se repiten, qué datos están en juego. La elección del modelo viene después y no está ligada a ningún proveedor.",
+        "Intro": "En nuestra experiencia, la mayoría de los proyectos de IA no fracasan por el modelo, sino porque el caso de uso estaba mal elegido o porque nadie había fijado las reglas. Por eso nuestro trabajo empieza por sus procesos: dónde se va el tiempo, qué decisiones se repiten, qué datos están en juego. La elección del modelo viene después y no está ligada a ningún proveedor.",
         "Why": {
             "Title": "Por qué una consultoría independiente",
             "Text": "Un modelo de OpenAI en Azure, un modelo de Anthropic o de Mistral, o un modelo de código abierto como Llama, Qwen o Gemma no tienen ni los mismos puntos fuertes, ni los mismos costes, ni las mismas consecuencias para sus datos. Un integrador ligado a un solo proveedor le propondrá su plataforma. Nosotros comparamos las opciones sobre su caso, con sus documentos, y también le decimos cuándo la IA no es la respuesta adecuada."
@@ -46,7 +46,7 @@
                 },
                 {
                     "Title": "Piloto medido",
-                    "Text": "El piloto se ejecuta en un perímetro reducido, a menudo en paralelo al proceso existente. Los indicadores se fijan antes de empezar y se miden con sus propias cifras."
+                    "Text": "Un grupo reducido prueba la IA en un proceso concreto durante 4-8 semanas por lo general, a menudo en paralelo al proceso actual. Antes de empezar, acordamos qué indicadores medir con sus propios datos."
                 },
                 {
                     "Title": "Puesta en producción",
@@ -88,7 +88,7 @@
         },
         "UseCases": {
             "Title": "Ejemplos y guía de decisión",
-            "Intro": "Un proyecto en curso, escenarios tipo y una guía para elegir el modelo.",
+            "Intro": "No publicamos resultados del proyecto hospitalario. Los escenarios ilustran nuestro método y la guía le ayuda a elegir un modelo.",
             "Cases": [
                 {
                     "Title": "Salud",
@@ -247,7 +247,7 @@
             },
             {
                 "Question": "¿Qué soporte continuo proporcionan después de la implementación?",
-                "Answer": "Ofrecemos paquetes de soporte flexibles desde soporte básico por correo electrónico hasta gestión de cuenta dedicada. Los acuerdos típicos incluyen revisiones mensuales, correcciones de errores prioritarias, mejoras de funciones y monitoreo proactivo. Para sistemas críticos, proporcionamos soporte respaldado por SLA con tiempos de respuesta definidos y procedimientos de escalación."
+                "Answer": "Según el plan, recibe asistencia por correo o de un responsable dedicado. Solemos incluir revisiones mensuales, correcciones prioritarias, mejoras y supervisión continua. Para sistemas críticos, el acuerdo de servicio fija los tiempos de respuesta y los pasos para escalar incidencias."
             },
             {
                 "Question": "¿Son sus soluciones compatibles con requisitos gubernamentales y del sector público?",
