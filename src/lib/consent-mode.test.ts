@@ -472,6 +472,31 @@ test("« Refuser » after the libraries loaded: GA's opt-out property silences g
   }
 });
 
+test("« Refuser »: a GA batch formed before the click is not sent afterwards (beacon and fetch)", async () => {
+  const sent: string[] = [];
+  const win: Record<string, unknown> = {
+    navigator: { sendBeacon: (url: string) => (sent.push(`beacon ${url}`), true) },
+    fetch: (url: string) => (sent.push(`fetch ${url}`), Promise.resolve(new Response(null))),
+  };
+  const g = globalThis as Record<string, unknown>;
+  const saved = g.window;
+  g.window = win;
+  try {
+    setGoogleMeasurementRefused(true);
+    const nav = win.navigator as Navigator;
+    const fetchFn = win.fetch as typeof fetch;
+    assert.equal(nav.sendBeacon("https://region1.google-analytics.com/g/collect?v=2", "en=web_vitals"), true);
+    await fetchFn("https://www.google-analytics.com/g/collect?v=2");
+    await fetchFn("https://houle.ai/api/contact");
+    assert.deepEqual(sent, ["fetch https://houle.ai/api/contact"]);
+    setGoogleMeasurementRefused(false);
+    nav.sendBeacon("https://region1.google-analytics.com/g/collect?v=2");
+    assert.deepEqual(sent.at(-1), "beacon https://region1.google-analytics.com/g/collect?v=2");
+  } finally {
+    g.window = saved;
+  }
+});
+
 test("privacy and cookie policies say Google receives nothing after « Refuser » (5 languages)", () => {
   for (const locale of ["fr", "en", "de", "es", "pt"]) {
     const text = fs.readFileSync(`src/translations/${locale}/legal.json`, "utf8");

@@ -330,10 +330,42 @@ export function forgetAiSource() {
  * (window["ga-disable-<id>"]) silences a library that is already running.
  * Accepting again clears both and loads the libraries if they were held back.
  */
+const GOOGLE_HIT = /google-analytics\.com|googletagmanager\.com|analytics\.google\.com|doubleclick\.net|\/g\/collect/;
+
+/**
+ * gtag.js batches events (web_vitals, scroll…) and flushes them about a
+ * second later; ga-disable does not drop a batch already formed, so a hit
+ * captured before « Refuser » left after it (seen live, 25.12.2026). While
+ * refused, Google hits sent with sendBeacon or fetch are dropped here.
+ */
+export function installGoogleHitGuard() {
+  if (typeof window === "undefined") return;
+  const w = window as unknown as Record<string, unknown> & Window;
+  if (w.__gardeMesure) return;
+  w.__gardeMesure = true;
+  const refused = () => w.__mesureRefusee === true;
+  const urlOf = (input: unknown) =>
+    typeof input === "string" ? input : input instanceof URL ? input.href : (input as Request | undefined)?.url ?? "";
+  const nav = w.navigator as Navigator | undefined;
+  if (nav && typeof nav.sendBeacon === "function") {
+    const beacon = nav.sendBeacon.bind(nav);
+    nav.sendBeacon = (url: string | URL, data?: BodyInit | null) =>
+      refused() && GOOGLE_HIT.test(urlOf(url)) ? true : beacon(url, data);
+  }
+  if (typeof w.fetch === "function") {
+    const original = w.fetch.bind(w);
+    w.fetch = ((input: RequestInfo | URL, init?: RequestInit) =>
+      refused() && GOOGLE_HIT.test(urlOf(input))
+        ? Promise.resolve(new Response(null, { status: 204 }))
+        : original(input, init)) as typeof fetch;
+  }
+}
+
 export function setGoogleMeasurementRefused(refused: boolean) {
   try {
     if (typeof window === "undefined") return;
     const w = window as unknown as Record<string, unknown>;
+    if (refused) installGoogleHitGuard();
     w.__mesureRefusee = refused;
     if (typeof w.__gaId === "string") w[`ga-disable-${w.__gaId}`] = refused;
     if (!refused && typeof w.__chargerMesure === "function") (w.__chargerMesure as () => void)();
