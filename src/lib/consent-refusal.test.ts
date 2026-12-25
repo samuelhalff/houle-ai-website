@@ -62,9 +62,10 @@ let listeners: Map<string, (() => void)[]>;
 const posthogConfigured = Boolean(process.env.NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN && process.env.NEXT_PUBLIC_POSTHOG_HOST);
 
 /** Stand-in for the loaded PostHog library: records every capture. */
-function fakePostHog() {
+function fakePostHog(extra: Record<string, unknown> = {}) {
   const noop = () => undefined;
   setPostHogInstanceForTests({
+    ...extra,
     init: noop,
     capture: (event: string, props?: unknown) => void phCaptured.push([event, props]),
     identify: noop,
@@ -266,7 +267,7 @@ test("PostHog: the pending landing snapshot is discarded when the visitor refuse
   assert.match(lazy, /landingPageview\(landing, window\.location\.href, hasEffectiveConsent\(\)\)/, "consent re-checked before the replay");
 });
 
-test("PostHog: on withdrawal only attribution-bearing queued calls are dropped; later calls are queued without attribution", () => {
+test("PostHog: on withdrawal every queued call is dropped and nothing is queued afterwards", () => {
   browser("https://houle.ai/fr/");
   posthog.capture("cta_click", { cta: "x", destination: "/fr/contact/?sujet=swiss-gpt" });
   posthog.capture("faq_open", { faq_question: "Où ?" });
@@ -274,52 +275,31 @@ test("PostHog: on withdrawal only attribution-bearing queued calls are dropped; 
   assert.equal(pendingQueueForTests().length, 3);
   saveConsentChoice("minimal");
   consentChanged();
-  assert.deepEqual(pendingQueueForTests().map(([, args]) => args[0]), ["faq_open"], "attribution-bearing calls dropped");
-  posthog.capture("cta_click", { cta: "y", destination: "/fr/contact/?sujet=ai-agents#f", utm_source: "x" });
-  assert.deepEqual(pendingQueueForTests().at(-1)![1], ["cta_click", { cta: "y", destination: "/fr/contact/" }]);
+  assert.equal(pendingQueueForTests().length, 0, "all pending calls dropped");
+  posthog.capture("cta_click", { cta: "y", destination: "/fr/contact/" });
+  assert.equal(pendingQueueForTests().length, 0, "nothing queued after « Refuser »");
   resetPostHogForTests();
   startPostHogAfterLoad();
   assert.equal(pendingLandingForTests(), null, "no landing snapshot after a refusal");
 });
 
-test("PostHog after « Refuser »: memory persistence, no replay, events without attribution", () => {
+test("PostHog after « Refuser »: opted out, no replay, nothing sent, automatic events dropped", () => {
   browser("https://houle.ai/fr/");
-  fakePostHog();
+  const optOut: string[] = [];
+  fakePostHog({ opt_out_capturing: () => void optOut.push("out"), opt_in_capturing: () => void optOut.push("in"), has_opted_out_capturing: () => optOut.at(-1) === "out" });
   posthog.capture("cta_click", { cta: "before", destination: "/fr/contact/?sujet=swiss-gpt" });
   saveConsentChoice("minimal");
   consentChanged();
+  assert.deepEqual(optOut, ["out"], "opted out");
   assert.deepEqual(phConfig.at(-1), { persistence: "memory" }, "memory persistence");
   assert.notEqual(phRecording.at(-1), "start", "no replay");
-  posthog.capture("cta_click", { cta: "after", destination: "/fr/contact/?sujet=swiss-gpt", gclid: "g" });
-  assert.deepEqual(phCaptured, [
-    ["cta_click", { cta: "before", destination: "/fr/contact/?sujet=swiss-gpt" }],
-    ["cta_click", { cta: "after", destination: "/fr/contact/" }],
-  ]);
-  // Automatic events (pageviews, autocapture) are stripped in before_send.
-  const timestamp = new Date(0);
-  const automatic = {
-    event: "$pageview",
-    timestamp,
-    properties: {
-      $current_url: "https://houle.ai/fr/?utm_source=chatgpt.com&gclid=abc",
-      $pathname: "/fr/",
-      $referrer: "https://chatgpt.com/",
-      $referring_domain: "chatgpt.com",
-      utm_source: "chatgpt.com",
-      gclid: "abc",
-      $session_entry_referrer: "https://chatgpt.com/",
-      $session_entry_url: "https://houle.ai/fr/?utm_source=chatgpt.com",
-    },
-    $set_once: { $initial_referrer: "https://chatgpt.com/", $initial_utm_source: "chatgpt.com", $initial_current_url: "https://houle.ai/fr/?utm_source=x" },
-  };
-  assert.deepEqual(beforeSend(automatic), {
-    event: "$pageview",
-    timestamp,
-    properties: { $current_url: "https://houle.ai/fr/", $pathname: "/fr/", $session_entry_url: "https://houle.ai/fr/" },
-    $set_once: { $initial_current_url: "https://houle.ai/fr/" },
-  });
-  assert.equal(beforeSend(automatic)!.timestamp, timestamp, "timestamps kept as they are");
+  posthog.capture("cta_click", { cta: "after", destination: "/fr/contact/" });
+  assert.deepEqual(phCaptured, [["cta_click", { cta: "before", destination: "/fr/contact/?sujet=swiss-gpt" }]]);
+  const automatic = { event: "$pageview", timestamp: new Date(0), properties: { $current_url: "https://houle.ai/fr/" } };
+  assert.equal(beforeSend(automatic), null, "automatic events dropped in before_send");
   saveConsentChoice("accepted");
+  consentChanged();
+  assert.deepEqual(optOut, ["out", "in"], "opted back in after « Accepter »");
   assert.deepEqual(beforeSend(automatic), automatic, "full event under consent");
 });
 
@@ -334,11 +314,11 @@ test("one gate at dispatch: CTA click after « Refuser » carries no ?sujet=, to
   assert.deepEqual(clicks, ["/fr/contact/?sujet=swiss-gpt"], "GA: nothing after « Refuser », not even a cookieless ping");
   assert.deepEqual(
     phCaptured.map(([e, p]) => [e, (p as { destination: string }).destination]),
-    posthogConfigured ? [["cta_click", "/fr/contact/?sujet=swiss-gpt"], ["cta_click", "/fr/contact/"]] : [],
+    posthogConfigured ? [["cta_click", "/fr/contact/?sujet=swiss-gpt"]] : [],
   );
 });
 
-test("withdrawal during the POST: nothing to GA/GTM, PostHog without intent or campaign", async () => {
+test("withdrawal during the POST: nothing to GA/GTM or PostHog", async () => {
   browser(CAMPAIGN, { aiSource: "chatgpt" });
   fakePostHog();
   recordAttributionPage("/fr/contact/", hasEffectiveConsent());
@@ -364,8 +344,8 @@ test("withdrawal during the POST: nothing to GA/GTM, PostHog without intent or c
   const banned = ["intent", "ai_source", "lead_utm_source", "lead_utm_campaign", "found_via"];
   assertNothingToGoogle("generate_lead");
   const ph = phCaptured.filter(([e]) => e === "generate_lead");
-  assert.equal(ph.length, posthogConfigured ? 1 : 0);
-  for (const [, props] of ph) for (const key of banned) assert.equal(key in (props as object), false, `PostHog: ${key}`);
+  assert.equal(ph.length, 0, "PostHog: nothing after « Refuser »");
+  void banned;
 });
 
 test("the gate strips every attribution parameter and URL query under refusal only", () => {
@@ -443,8 +423,8 @@ test("refusal before the Google scripts load: queued GTM lead objects and gtag e
   consentChanged();
   assert.deepEqual(Array.from(event as ArrayLike<unknown>), ["event", "generate_lead", { lead_name: "f", page_location: "https://houle.ai/fr/contact/" }]);
   assert.deepEqual(gtmPushes.find((e) => e.event === "generate_lead"), { event: "generate_lead", destination: "/fr/contact/", page_url: "https://houle.ai/fr/" });
-  // PostHog's before_send uses the same function.
-  assert.deepEqual(beforeSend({ event: "x", properties: { sccid: "1", $referrer: "r", u: "https://houle.ai/?a=1" } }), { event: "x", properties: { u: "https://houle.ai/" } });
+  // PostHog's before_send drops the event entirely after « Refuser » (25.12.2026).
+  assert.equal(beforeSend({ event: "x", properties: { sccid: "1", $referrer: "r", u: "https://houle.ai/?a=1" } }), null);
 });
 
 test("« Refuser » then « Accepter » in the same document: Google measurement resumes", () => {

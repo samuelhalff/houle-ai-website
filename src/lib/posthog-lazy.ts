@@ -9,10 +9,9 @@
  * - consent (hasEffectiveConsent) is read when each event leaves: stored
  *   choice first, otherwise the default, granted everywhere since 23.11.2026
  *   (ignoring the banner = accepting): localStorage+cookie. "Refuser" →
- *   memory persistence, identifiers wiped, no replay (DECISIONS.md
- *   23.11.2026), and no attribution: before_send strips referrer, campaign
- *   and click ids and URL queries (stripAttributionProps), the landing
- *   snapshot and attribution-bearing queued calls are discarded;
+ *   nothing (Sam, 25.12.2026): PostHog does not load, queued calls and the
+ *   landing snapshot are discarded, and if it is already loaded it is opted
+ *   out (identifiers wiped, replay stopped, before_send drops every event);
  * - autocapture (never input values), heatmaps, dead and rage clicks, web
  *   vitals, page leave with scroll depth;
  * - session replay only for persistent visitors, all inputs masked, and never
@@ -26,7 +25,6 @@
 import { hasEffectiveConsent, isPostHogBlocked } from "@/src/lib/consent-mode";
 import { isReplayExcluded } from "@/src/lib/replay-policy";
 import { afterFirstInteraction } from "@/src/lib/after-interaction";
-import { hasAttribution, stripAttributionProps } from "@/src/lib/measurement-gate";
 
 type Props = Record<string, unknown>;
 type PostHogLike = {
@@ -39,6 +37,9 @@ type PostHogLike = {
   startSessionRecording: (override?: unknown) => unknown;
   stopSessionRecording: () => unknown;
   sessionRecordingStarted: () => boolean;
+  opt_out_capturing?: () => unknown;
+  opt_in_capturing?: (options?: { captureEventName?: string | false }) => unknown;
+  has_opted_out_capturing?: () => boolean;
 };
 type Call = [keyof Pick<PostHogLike, "capture" | "identify" | "reset" | "captureException">, unknown[]];
 
@@ -81,7 +82,7 @@ function wipeIdentifiers() {
 }
 
 async function load() {
-  if (!TOKEN || !HOST || typeof window === "undefined" || isPostHogBlocked()) return;
+  if (!TOKEN || !HOST || typeof window === "undefined" || isPostHogBlocked() || !hasEffectiveConsent()) return;
   const { default: posthog } = await import("posthog-js");
   posthog.init(TOKEN, {
     api_host: HOST,
@@ -109,6 +110,14 @@ async function load() {
     debug: process.env.NODE_ENV === "development",
   });
   instance = posthog as unknown as PostHogLike;
+  // Refused while the library was loading: opt out at once, nothing is sent.
+  if (!hasEffectiveConsent()) {
+    queue.length = 0;
+    landing = null;
+    onConsentChange();
+    return;
+  }
+  if (instance.has_opted_out_capturing?.()) instance.opt_in_capturing?.({ captureEventName: false });
   // Visitor navigated before PostHog arrived: keep the landing page, referrer
   // and UTM parameters as a pageview of their own, unless they refused
   // meanwhile (consent read again now).
@@ -133,25 +142,36 @@ export function beforeSend<T extends { event?: string } | null>(event: T): T | n
   if (isPostHogBlocked()) return null;
   const { hostname, pathname } = window.location;
   if (event && CLICK_EVENTS.has(event.event || "") && isReplayExcluded(hostname, pathname)) return null;
-  // « Refuser »: the event still leaves (memory persistence), without attribution.
-  if (event && !hasEffectiveConsent()) return stripAttributionProps(event);
+  // « Refuser »: nothing leaves (Sam, 25.12.2026).
+  if (!hasEffectiveConsent()) return null;
   return event;
 }
 
 /** Consent changed (this tab or another one). */
 function onConsentChange() {
   if (!hasEffectiveConsent()) {
-    // Withdrawn: the landing snapshot and attribution-bearing pending calls are discarded.
+    // Withdrawn: every pending call and the landing snapshot are discarded.
     landing = null;
-    const kept = queue.filter(([, args]) => !hasAttribution(args));
     queue.length = 0;
-    queue.push(...kept);
   }
-  if (!instance) return;
+  if (!instance) {
+    // Accepted after a refusal on this page: PostHog may load now.
+    if (hasEffectiveConsent()) startPostHogAfterLoad();
+    return;
+  }
   const next = persistence();
   instance.set_config({ persistence: next });
-  // Consent withdrawn: no replay, drop the identifiers stored meanwhile.
-  if (next === "memory") wipeIdentifiers();
+  if (next === "memory") {
+    // Consent withdrawn: stop sending, no replay, drop the identifiers stored meanwhile.
+    try {
+      instance.opt_out_capturing?.();
+    } catch {}
+    wipeIdentifiers();
+  } else {
+    try {
+      if (instance.has_opted_out_capturing?.()) instance.opt_in_capturing?.({ captureEventName: false });
+    } catch {}
+  }
   syncSessionRecording();
 }
 
@@ -211,7 +231,8 @@ export function resetPostHogForTests() {
 export function startPostHogAfterLoad() {
   if (typeof window === "undefined" || isPostHogBlocked()) return;
   listenToConsent();
-  if (loading || instance) return;
+  // « Refuser »: PostHog is never loaded (Sam, 25.12.2026).
+  if (loading || instance || !hasEffectiveConsent()) return;
   // Landing page and referrer as seen at hydration, before any navigation;
   // never kept after a refusal, discarded if the visitor refuses before
   // PostHog has loaded.
@@ -220,7 +241,11 @@ export function startPostHogAfterLoad() {
     const go = () => {
       load()
         .catch(() => {})
-        .finally(resolve);
+        .finally(() => {
+          // Not loaded (refused meanwhile): a later « Accepter » may start it again.
+          if (!instance) loading = null;
+          resolve();
+        });
     };
     afterFirstInteraction(() => {
       if (typeof window.requestIdleCallback === "function") window.requestIdleCallback(go, { timeout: 3000 });
@@ -230,9 +255,8 @@ export function startPostHogAfterLoad() {
 }
 
 function call(method: Call[0], args: unknown[]) {
-  if (typeof window === "undefined" || isPostHogBlocked()) return;
-  // Consent read when the call is made: after « Refuser », no attribution.
-  if (!hasEffectiveConsent()) args = stripAttributionProps(args);
+  // Consent read when the call is made: after « Refuser », nothing is queued or sent.
+  if (typeof window === "undefined" || isPostHogBlocked() || !hasEffectiveConsent()) return;
   if (instance) {
     try {
       (instance[method] as (...a: unknown[]) => unknown)(...args);

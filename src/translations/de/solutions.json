@@ -445,7 +445,7 @@
         "faq": [
             {
                 "q": "Kann ich den Antworten des Agenten vertrauen?",
-                "a": "Der Agent nennt für jede Antwort seine Quellen, sodass Sie sie überprüfen können. Er ist darauf ausgelegt, Unsicherheiten zu melden, statt etwas zu erfinden."
+                "a": "Ja, wenn Sie sie überprüfen: Der Agent nennt für jede Antwort seine Quellen. Er ist darauf ausgelegt, Unsicherheiten zu melden, statt etwas zu erfinden."
             },
             {
                 "q": "Kann er in unseren internen Dokumenten suchen?",
@@ -1454,7 +1454,7 @@
             },
             {
                 "q": "Wo werden unsere Dokumente gehostet?",
-                "a": "Der von houle.ai verwaltete Dienst läuft auf Azure in der Schweiz. Ihre Dokumente und Ihr Austausch bleiben im schweizerischen Umfeld und speisen kein öffentliches Modell. Eine externe Suche kann Begriffe an einen anderen Dienst übermitteln. Nutzen Sie sie nur für öffentliche Fragen ohne Kundendaten."
+                "a": "Der von houle.ai verwaltete Dienst läuft auf Azure in der Schweiz. Ihre Dokumente und Ihr Austausch bleiben im schweizerischen Umfeld und speisen kein öffentliches Modell. Eine externe Suche kann Begriffe an einen anderen Dienst übermitteln; nutzen Sie sie daher nur für öffentliche Fragen ohne Kundendaten."
             }
         ],
         "cta": {
@@ -1523,7 +1523,7 @@
         "faq": [
             {
                 "q": "Worin unterscheidet sich Swiss GPT von einem KI-Chat für das breite Publikum?",
-                "a": "Der von houle.ai verwaltete Swiss GPT-Dienst wird in der Schweiz auf Azure gehostet und Ihr Austausch bleibt im schweizerischen Umfeld, ohne ein öffentliches Modell zu speisen. Ihre Unternehmensdaten werden keinem Publikumsdienst preisgegeben. Eine externe Suche kann Begriffe an einen anderen Dienst übermitteln. Nutzen Sie sie nur für öffentliche Fragen ohne Kundendaten."
+                "a": "Der von houle.ai verwaltete Swiss GPT-Dienst wird in der Schweiz auf Azure gehostet und Ihr Austausch bleibt im schweizerischen Umfeld, ohne ein öffentliches Modell zu speisen. Ihre Unternehmensdaten werden keinem Publikumsdienst preisgegeben. Eine externe Suche kann Begriffe an einen anderen Dienst übermitteln; nutzen Sie sie daher nur für öffentliche Fragen ohne Kundendaten."
             },
             {
                 "q": "Können meine Mitarbeitenden es täglich nutzen?",

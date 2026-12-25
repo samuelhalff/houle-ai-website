@@ -6,6 +6,7 @@ import Footer from "@/app/[locale]/shared/footer";
 import WhatsAppButton from "@/src/components/WhatsAppButton";
 import { locales, isLocale, type Locale } from "@/src/lib/i18n-locales";
 import { CATALOGUE, getNavData } from "@/src/lib/catalogue";
+import ScrollToTop from "@/src/components/ScrollToTop";
 
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
@@ -31,6 +32,7 @@ export default async function LocaleLayout({
 
   return (
     <div data-locale={activeLocale} lang={activeLocale}>
+      <ScrollToTop />
       <NavbarClient locale={activeLocale} navData={navData} />
       <main id="main-content" role="main">
         {children}

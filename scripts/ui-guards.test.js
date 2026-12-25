@@ -322,3 +322,18 @@ test("mobile hyphenation is limited to long words", () => {
     assert.match(block, /hyphenate-limit-chars:\s*1\d/, `short words would be hyphenated: ${block.trim().slice(0, 60)}`);
   }
 });
+
+// Visual unity (25.12.2026): colours come from the design tokens only, never
+// from Tailwind's default palette (no one-off pill or icon colours).
+test("no Tailwind palette colours outside the design tokens", () => {
+  const PALETTE = /\b(?:bg|text|border|ring|fill|stroke|from|via|to|outline|decoration|divide|shadow)-(?:red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose|slate|gray|zinc|neutral|stone)-\d{2,3}\b/g;
+  const hits = [];
+  for (const dir of SCAN_DIRS) {
+    for (const file of walk(path.join(ROOT, dir))) {
+      if (!file.endsWith(".tsx")) continue;
+      const src = fs.readFileSync(file, "utf8");
+      for (const m of src.matchAll(PALETTE)) hits.push(`${path.relative(ROOT, file)}: ${m[0]}`);
+    }
+  }
+  assert.deepEqual(hits, []);
+});

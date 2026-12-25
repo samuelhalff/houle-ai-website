@@ -298,7 +298,7 @@ const ContactForm: FC<ContactFormProps> = ({
             <FormItem>
               <FormLabel className="form-label">
                 {strings.labels.name}
-                <span aria-hidden="true" className="text-green-700 dark:text-green-400">*</span>
+                <span aria-hidden="true" className="text-brand dark:text-brand-onDark">*</span>
               </FormLabel>
               <FormControl>
                 <Input
@@ -322,7 +322,7 @@ const ContactForm: FC<ContactFormProps> = ({
             <FormItem>
               <FormLabel className="form-label">
                 {strings.labels.email}
-                <span aria-hidden="true" className="text-green-700 dark:text-green-400">*</span>
+                <span aria-hidden="true" className="text-brand dark:text-brand-onDark">*</span>
               </FormLabel>
               <FormControl>
                 <Input
@@ -346,7 +346,7 @@ const ContactForm: FC<ContactFormProps> = ({
             <FormItem hasDescription>
               <FormLabel className="form-label">
                 {strings.labels.message}
-                <span aria-hidden="true" className="text-green-700 dark:text-green-400">*</span>
+                <span aria-hidden="true" className="text-brand dark:text-brand-onDark">*</span>
               </FormLabel>
               <FormDescription className="text-sm leading-5">
                 {strings.labels.messageGuide}
@@ -508,7 +508,7 @@ const ContactForm: FC<ContactFormProps> = ({
                 </FormControl>
                 <FormLabel className="mt-0! hover:cursor-pointer">
                   {strings.labels.consent}
-                  <span aria-hidden="true" className="text-green-700 dark:text-green-400">*</span>
+                  <span aria-hidden="true" className="text-brand dark:text-brand-onDark">*</span>
                 </FormLabel>
               </div>
               <FormMessage className="text-destructive m-1! place-self-start" />

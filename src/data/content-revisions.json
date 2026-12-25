@@ -45,7 +45,7 @@
       ],
       "section": "Cookies",
       "source": "legal.json Cookies: consent default and PostHog (6f08d4e, 07e348a, 23.11.2026)",
-      "hash": "097083ff0e7875eb"
+      "hash": "b0a1ce20e46d6a63"
     },
     "ns:faq": {
       "date": "2026-12-25",
@@ -115,7 +115,7 @@
       "namespaces": [
         "solutions"
       ],
-      "hash": "d3f657c03ab82ef2"
+      "hash": "2d34958fee025603"
     }
   },
   "pages": {

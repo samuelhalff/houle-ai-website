@@ -2021,7 +2021,7 @@
       "faq": [
         {
           "q": "Onde são processados os meus dados com um deployment Azure Standard na Suíça?",
-          "a": "Com um deployment Standard regional, os pedidos são processados na geografia Azure do seu recurso, seja na Suíça Norte (Zurique) ou Suíça Oeste (Genebra). Os tipos de deployment Data zone ou Global podem processar os dados fora da Suíça."
+          "a": "Na Suíça: com um deployment Standard regional, os pedidos são processados na geografia Azure do seu recurso, Suíça Norte (Zurique) ou Suíça Oeste (Genebra). Os tipos de deployment Data zone ou Global podem processar os dados fora da Suíça."
         },
         {
           "q": "A nLPD obriga a alojar os dados na Suíça?",
@@ -2707,7 +2707,7 @@
         },
         {
           "q": "Em que pilares se apoia uma governança de IA eficaz?",
-          "a": "Uma governança de IA eficaz assenta em três pilares: princípios éticos claros (equidade, transparência, responsabilidade), controlos internos com auditorias regulares e supervisão por um comité composto por direção, TI, jurídico e representantes dos utilizadores."
+          "a": "Em três: princípios éticos claros (equidade, transparência, responsabilidade), controlos internos com auditorias regulares e supervisão por um comité composto por direção, TI, jurídico e representantes dos utilizadores."
         },
         {
           "q": "Como uma PME pode implementar uma governança de IA com recursos limitados?",
@@ -4602,7 +4602,7 @@
         },
         {
           "q": "O que acontece se o modelo cometer um erro?",
-          "a": "O tipo de erro determina quem o suporta. Um processo pago indevidamente é limitado pelo limiar de valor escolhido pela instituição. Um dano corporal não detetado é o erro prioritário a evitar, tratado por regras estritas que encaminham automaticamente o processo para revisão humana. O paciente nunca suporta um erro do sistema."
+          "a": "O tipo de erro determina quem o suporta: um processo pago indevidamente é limitado pelo limiar de valor escolhido pela instituição, e um dano corporal não detetado, o erro prioritário a evitar, é tratado por regras estritas que encaminham automaticamente o processo para revisão humana. O paciente nunca suporta um erro do sistema."
         },
         {
           "q": "É preciso treinar o modelo com os processos da instituição?",
@@ -5141,7 +5141,7 @@
         },
         {
           "q": "É necessário hospedar o modelo de IA na Suíça para um site de informações regulamentado?",
-          "a": "Não é obrigatório, mas é preciso saber por onde os dados trafegam, o que o fornecedor faz com eles e poder documentar isso. Para um site que recebe perguntas relacionadas à saúde, uma hospedagem na Suíça ou na Europa facilita essa justificativa."
+          "a": "Não, não é obrigatório, mas é preciso saber por onde os dados trafegam, o que o fornecedor faz com eles e poder documentar isso. Para um site que recebe perguntas relacionadas à saúde, uma hospedagem na Suíça ou na Europa facilita essa justificativa."
         },
         {
           "q": "Como testar um assistente de IA antes de publicá-lo em um site regulamentado?",

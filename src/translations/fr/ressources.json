@@ -2032,7 +2032,7 @@
       "faq": [
         {
           "q": "Où sont traitées mes données avec un déploiement Azure Standard en Suisse ?",
-          "a": "Avec un déploiement Standard régional, les requêtes sont traitées dans la géographie Azure de votre ressource, soit Suisse Nord (Zurich) ou Suisse Ouest (Genève). Les types de déploiement Data zone ou Global peuvent traiter les données en dehors de la Suisse."
+          "a": "En Suisse : avec un déploiement Standard régional, les requêtes sont traitées dans la géographie Azure de votre ressource, Suisse Nord (Zurich) ou Suisse Ouest (Genève). Les types de déploiement Data zone ou Global peuvent traiter les données en dehors de la Suisse."
         },
         {
           "q": "La nLPD oblige-t-elle à héberger les données en Suisse ?",
@@ -2714,7 +2714,7 @@
         },
         {
           "q": "Sur quels piliers repose une gouvernance IA efficace ?",
-          "a": "Une gouvernance IA efficace repose sur trois piliers : des principes éthiques clairs (équité, transparence, responsabilité), des contrôles internes incluant des audits réguliers, et une supervision par un comité réunissant direction, informatique, juridique et représentants des utilisateurs."
+          "a": "Sur trois : des principes éthiques clairs (équité, transparence, responsabilité), des contrôles internes incluant des audits réguliers, et une supervision par un comité réunissant direction, informatique, juridique et représentants des utilisateurs."
         },
         {
           "q": "Comment une PME peut-elle mettre en place une gouvernance IA avec des ressources limitées ?",
@@ -4585,7 +4585,7 @@
         },
         {
           "q": "Que se passe-t-il si le modèle se trompe ?",
-          "a": "Le type d'erreur détermine qui l'assume. Un dossier payé à tort est borné par le seuil de montant choisi par l'institution. Un dommage corporel non détecté est l'erreur prioritaire à éviter, traitée par des règles strictes qui envoient automatiquement le dossier en revue humaine. Le patient ne supporte jamais une erreur du système."
+          "a": "Le type d'erreur détermine qui l'assume : un dossier payé à tort est borné par le seuil de montant choisi par l'institution, et un dommage corporel non détecté, l'erreur prioritaire à éviter, est traité par des règles strictes qui envoient automatiquement le dossier en revue humaine. Le patient ne supporte jamais une erreur du système."
         },
         {
           "q": "Faut-il entraîner le modèle sur les dossiers de l'institution ?",
@@ -5133,7 +5133,7 @@
         },
         {
           "q": "Faut-il héberger le modèle IA en Suisse pour un site d'information réglementé ?",
-          "a": "Ce n'est pas obligatoire, mais il faut savoir où transitent les données, ce que le fournisseur en fait et pouvoir le documenter. Pour un site qui reçoit des questions touchant à la santé, un hébergement en Suisse ou en Europe simplifie cette justification."
+          "a": "Non, ce n'est pas obligatoire, mais il faut savoir où transitent les données, ce que le fournisseur en fait et pouvoir le documenter. Pour un site qui reçoit des questions touchant à la santé, un hébergement en Suisse ou en Europe simplifie cette justification."
         },
         {
           "q": "Comment tester un assistant IA avant sa mise en ligne sur un site réglementé ?",

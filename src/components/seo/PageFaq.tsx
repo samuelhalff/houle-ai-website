@@ -21,17 +21,21 @@ export function faqEntries(items: unknown): FAQEntry[] {
     .filter((e) => e.question && e.answer);
 }
 
-/** Visible open/closed marker (CSS only, works without JavaScript). */
+/** Chevron that turns on open (CSS only, works without JavaScript). */
 function Marker() {
   return (
-    <span
+    <svg
       aria-hidden="true"
-      className="mt-0.5 inline-flex size-6 flex-none items-center justify-center rounded-full border border-foreground/30 text-foreground transition-transform group-open:rotate-45"
+      viewBox="0 0 16 16"
+      className="faq-chevron size-4 flex-none text-muted-foreground transition-transform duration-200 group-open:rotate-180 group-hover:text-foreground"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.6}
+      strokeLinecap="round"
+      strokeLinejoin="round"
     >
-      <svg viewBox="0 0 16 16" className="size-3.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
-        <path d="M3 8h10M8 3v10" />
-      </svg>
-    </span>
+      <path d="M3.5 6 8 10.5 12.5 6" />
+    </svg>
   );
 }
 
@@ -51,7 +55,7 @@ export default function PageFaq({
   nonce,
   className = "",
   compact = false,
-  columns = false,
+  columns: _columns = false,
 }: {
   title: string;
   subtitle?: string;
@@ -63,19 +67,21 @@ export default function PageFaq({
   className?: string;
   /** Article layout: narrower, no tinted band. */
   compact?: boolean;
-  /** Long lists (home): two columns from md up. */
+  /** Kept for callers; long lists now use the same single-column rows. */
   columns?: boolean;
 }) {
   if (!items.length) return null;
+  // Plain editorial accordion (same as ark-fid.ch, 25.12.2026): full-width
+  // rows on a fine divider, 48 px rows, visible focus; no cards or shadows.
   const list = (
-    <div className={columns ? "gap-4 md:columns-2 [&>details]:mb-4 [&>details]:break-inside-avoid" : "space-y-3"}>
+    <div className="faq-list border-t border-border">
       {items.map((entry) => (
-        <details data-faq key={entry.question} className="group rounded-2xl border bg-background p-5 shadow-sm">
-          <summary className="flex cursor-pointer list-none items-start justify-between gap-4 [&::-webkit-details-marker]:hidden">
-            <h3 className="text-base font-semibold text-foreground">{entry.question}</h3>
+        <details data-faq key={entry.question} className="faq-item group border-b border-border">
+          <summary className="faq-summary flex min-h-12 cursor-pointer list-none items-center justify-between gap-6 py-4 text-left [&::-webkit-details-marker]:hidden">
+            <h3 className="text-base font-medium leading-snug text-foreground sm:text-[17px]">{entry.question}</h3>
             <Marker />
           </summary>
-          <p className="mt-3 text-sm leading-7 text-muted-foreground">{entry.answer}</p>
+          <p className="max-w-[68ch] pb-5 text-[15px] leading-relaxed text-muted-foreground sm:pr-10">{entry.answer}</p>
         </details>
       ))}
     </div>
@@ -97,7 +103,7 @@ export default function PageFaq({
         </section>
       ) : (
         <section id="faq" className={`bg-surface-tint/40 px-5 py-16 sm:px-8 ${className}`}>
-          <div className={`mx-auto ${columns ? "max-w-[1200px]" : "max-w-[860px]"}`}>
+          <div className="mx-auto max-w-[860px]">
             {heading("mb-8 text-center text-2xl font-semibold tracking-tight text-foreground sm:text-3xl")}
             {list}
           </div>

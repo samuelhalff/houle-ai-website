@@ -88,6 +88,16 @@ describe("sitewide entities (default of 25.12.2026 and after2 scorings)", () => 
     assert.ok(refs >= 2, "article author and publisher found");
   });
 
+  it("no review count and no aggregateRating anywhere (25.12.2026)", () => {
+    const files = [];
+    const walk = (d) => { for (const e of fs.readdirSync(d, { withFileTypes: true })) { const f = path.join(d, e.name); if (e.isDirectory()) walk(f); else if (/\.(tsx?|js|json)$/.test(e.name) && !/\.test\./.test(e.name)) files.push(f); } };
+    walk(path.join(ROOT, "app")); walk(path.join(ROOT, "src"));
+    for (const f of files) {
+      const src = fs.readFileSync(f, "utf8");
+      assert.doesNotMatch(src, /aggregateRating|AggregateRating|reviewCount|ratingCount/, path.relative(ROOT, f));
+    }
+  });
+
   it("sitewide service entities point to the page's language", () => {
     for (const locale of ["fr", "de", "es", "pt", "en"]) {
       const text = JSON.stringify([meta.generateEnterpriseGPTServiceStructuredData(locale), meta.generateSwissAIIntegrationStructuredData(locale)]);

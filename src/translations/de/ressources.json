@@ -2037,7 +2037,7 @@
       "faq": [
         {
           "q": "Wo werden meine Daten bei einem Azure-Standard-Deployment in der Schweiz verarbeitet?",
-          "a": "Bei einem regionalen Standard-Deployment werden Anfragen in der Azure-Geografie Ihrer Ressource verarbeitet, also entweder in der Schweiz Nord (Zürich) oder der Schweiz West (Genf). Beim Deployment-Typ Data zone oder Global kann die Verarbeitung ausserhalb der Schweiz erfolgen."
+          "a": "In der Schweiz: Bei einem regionalen Standard-Deployment werden Anfragen in der Azure-Geografie Ihrer Ressource verarbeitet, in der Schweiz Nord (Zürich) oder der Schweiz West (Genf). Beim Deployment-Typ Data zone oder Global kann die Verarbeitung ausserhalb der Schweiz erfolgen."
         },
         {
           "q": "Schreibt das nDSG eine Datenspeicherung in der Schweiz vor?",
@@ -2714,7 +2714,7 @@
         },
         {
           "q": "Auf welchen Säulen beruht eine wirksame KI-Governance?",
-          "a": "Eine wirksame KI-Governance stützt sich auf drei Säulen: klare ethische Grundsätze (Fairness, Transparenz, Verantwortlichkeit), interne Kontrollmechanismen mit regelmässigen Prüfungen sowie die Aufsicht durch ein Komitee aus Geschäftsleitung, IT, Recht und Nutzervertretungen."
+          "a": "Auf drei: klare ethische Grundsätze (Fairness, Transparenz, Verantwortlichkeit), interne Kontrollmechanismen mit regelmässigen Prüfungen sowie die Aufsicht durch ein Komitee aus Geschäftsleitung, IT, Recht und Nutzervertretungen."
         },
         {
           "q": "Wie kann ein KMU mit begrenzten Ressourcen eine KI-Governance einführen?",
@@ -4586,7 +4586,7 @@
         },
         {
           "q": "Was passiert, wenn das Modell einen Fehler macht?",
-          "a": "Die Fehlerart bestimmt, wer ihn trägt. Eine zu Unrecht bezahlte Akte ist durch den von der Institution gewählten Betragsschwellenwert begrenzt. Ein nicht erkannter Körperschaden ist der vorrangig zu vermeidende Fehler, dem strenge Regeln begegnen, die die Akte automatisch zur menschlichen Überprüfung weiterleiten. Der Patient trägt nie einen Systemfehler."
+          "a": "Die Fehlerart bestimmt, wer ihn trägt: Eine zu Unrecht bezahlte Akte ist durch den von der Institution gewählten Betragsschwellenwert begrenzt, und einem nicht erkannten Körperschaden, dem vorrangig zu vermeidenden Fehler, begegnen strenge Regeln, die die Akte automatisch zur menschlichen Überprüfung weiterleiten. Der Patient trägt nie einen Systemfehler."
         },
         {
           "q": "Muss das Modell auf den Akten der Institution trainiert werden?",

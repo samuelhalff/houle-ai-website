@@ -155,7 +155,7 @@ function renderBlock(block: Block, index: number) {
               <li key={item.href}>
                 <a
                   href={item.href}
-                  className="text-blue-600 hover:underline"
+                  className="text-brand hover:underline"
                   target="_blank"
                   rel="noopener noreferrer"
                 >
