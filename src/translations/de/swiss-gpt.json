@@ -4,6 +4,13 @@
         "Title": "Swiss GPT: der private KI-Chat für Ihr Unternehmen",
         "Description": "Der interne Chat von houle.ai in Genf ist ein eigenständiges Angebot und von SwissGPT von AlpineAI zu unterscheiden. Der von uns verwaltete Dienst läuft ausschliesslich auf Microsoft Azure in der Schweiz. Modell und Zugriffsrechte legen wir mit Ihnen fest."
     },
+    "Deployment": {
+        "Search": "Eine externe Suche kann Begriffe an einen anderen Dienst übermitteln. Nutzen Sie sie nur für öffentliche Fragen ohne Kundendaten.",
+        "Managed": "Von houle verwaltet",
+        "ManagedText": "Beim verwalteten Dienst liegen Modell und Daten ausschliesslich auf Microsoft Azure in der Schweiz. Sie behalten die volle Hoheit über die dort gespeicherten Daten.",
+        "Custom": "Ihre eigene Infrastruktur",
+        "CustomText": "Sie können Ihren eigenen Azure-Mandanten nutzen. Für Open-Source-Modelle kommen auch Ihre eigenen Server oder ein anderer Schweizer Hoster infrage."
+    },
     "Features": {
         "Title": "Vier Einstellungen, die vor dem ersten Test festzulegen sind",
         "Description": "Wählen Sie für den ersten Test einen fiktiven Fall und Quellen, die das Team einsehen darf.",
@@ -17,7 +24,7 @@
         },
         "Search": {
             "Title": "Web-fundierte Antworten",
-            "Description": "Eine externe Suche kann Begriffe an einen anderen Dienst übermitteln. Nutzen Sie sie nur für öffentliche Fragen ohne Kundendaten."
+            "Description": "Testen Sie eine öffentliche Frage mit und ohne Websuche. Vergleichen Sie die Quellen, bevor Sie den Zugriff erlauben."
         },
         "Enterprise": {
             "Title": "Unternehmensplattform",
@@ -135,7 +142,7 @@
             },
             {
                 "Question": "Können wir unser eigenes Azure-Abonnement anstelle Ihres verwenden?",
-                "Answer": "Ja. Sie können alles in Ihrem eigenen Azure-Tenant hosten oder für eine schnellere Umsetzung unsere in der Schweiz gehostete Infrastruktur nutzen. Bei Open-Source-Modellen kann der Betrieb auch auf Ihren eigenen Servern oder bei einem Schweizer Hoster Ihrer Wahl erfolgen. In jedem Fall behält Ihre IT-Abteilung den Überblick über Ressourcen, Kosten und Datenflüsse."
+                "Answer": "Sie können Ihren eigenen Azure-Mandanten nutzen. Für Open-Source-Modelle kommen auch Ihre eigenen Server oder ein anderer Schweizer Hoster infrage. Für einen schnelleren Start wählen Sie den von houle verwalteten Dienst, der ausschliesslich auf Microsoft Azure in der Schweiz läuft. In beiden Fällen hat Ihre IT Einblick in Ressourcen, Kosten und Datenflüsse. Eine externe Suche kann Begriffe an einen anderen Dienst übermitteln. Nutzen Sie sie nur für öffentliche Fragen ohne Kundendaten."
             },
             {
                 "Question": "Was ist mit mehrsprachiger Unterstützung?",

@@ -81,20 +81,20 @@
     "Recommended": "Recommended",
     "Essential": {
       "Name": "Essential",
-      "Setup": "{chat.essential.setup} setup",
+      "Setup": "Setup fee {chat.essential.setup}",
       "Monthly": "then {chat.essential.monthly} per month",
       "Includes": "Up to 3 pages, a design adapted from one of our templates, one language, and changes by chat.",
       "Alt": "Or no setup fee: {chat.essential.alt.monthly} per month with a {chat.essential.alt.months}-month commitment."
     },
     "Pro": {
       "Name": "Pro",
-      "Setup": "{chat.pro.setup} setup",
+      "Setup": "Setup fee {chat.pro.setup}",
       "Monthly": "then {chat.pro.monthly} per month",
       "Includes": "Custom design, up to 5 pages, careful SEO, and changes by chat."
     },
     "Premium": {
       "Name": "Premium",
-      "Setup": "{chat.premium.setup} setup",
+      "Setup": "Setup fee {chat.premium.setup}",
       "Monthly": "then {chat.premium.monthly} per month",
       "Includes": "Everything in Pro, plus your Google Business Profile set up, one SEO article per month and a monthly report. You can also ask us to make changes for you."
     },

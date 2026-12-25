@@ -61,6 +61,7 @@ export default function DemoFrame({ labels: l, windowBody, panelBody, panelVaria
   // Server HTML and reduced motion show the same completed example.
   const [t, setT] = useState(finalAt);
   const [visible, setVisible] = useState(false);
+  const [started, setStarted] = useState(false);
   const [reduced, setReduced] = useState(false);
   const [paused, setPaused] = useState(false);
 
@@ -80,11 +81,21 @@ export default function DemoFrame({ labels: l, windowBody, panelBody, panelVaria
     return () => io.disconnect();
   }, []);
 
+  // Keep the completed server preview still while the page loads.
   useEffect(() => {
-    if (reduced || !visible || paused) return;
-    const id = setTimeout(() => setT((p) => (p + TICK >= loop ? 0 : p + TICK)), TICK);
-    return () => clearTimeout(id);
-  }, [t, reduced, visible, paused, loop]);
+    if (started || reduced || !visible || paused) return;
+    const id = window.setTimeout(() => {
+      setT(0);
+      setStarted(true);
+    }, 1800);
+    return () => window.clearTimeout(id);
+  }, [started, reduced, visible, paused]);
+
+  useEffect(() => {
+    if (!started || reduced || !visible || paused) return;
+    const id = window.setInterval(() => setT((p) => (p + TICK) % loop), TICK);
+    return () => window.clearInterval(id);
+  }, [started, reduced, visible, paused, loop]);
 
   const now = reduced ? finalAt : t;
   const clock: Clock = { now, reduced, flash: (a, b) => !reduced && now >= a && now < b };

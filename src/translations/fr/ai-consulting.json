@@ -4,7 +4,7 @@
         "Description": "Un conseil IA indépendant des éditeurs, de l'atelier de découverte à la mise en production. Nous choisissons avec vous les cas d'usage qui valent la peine et le modèle adapté, y compris des modèles open source hébergés en Suisse."
     },
     "Presentation": {
-        "Intro": "La plupart des projets IA n'échouent pas à cause du modèle, mais parce que le cas d'usage était mal choisi ou que personne n'avait fixé les règles. Notre travail commence donc par vos processus : où part le temps, quelles décisions se répètent, quelles données sont en jeu. Le choix du modèle vient ensuite, et il n'est lié à aucun éditeur.",
+        "Intro": "D’après notre expérience, la plupart des projets IA n'échouent pas à cause du modèle, mais parce que le cas d'usage était mal choisi ou que personne n'avait fixé les règles. Notre travail commence donc par vos processus : où part le temps, quelles décisions se répètent, quelles données sont en jeu. Le choix du modèle vient ensuite, et il n'est lié à aucun éditeur.",
         "Why": {
             "Title": "Pourquoi un conseil indépendant",
             "Text": "Un modèle d'OpenAI sur Azure, un modèle d'Anthropic ou de Mistral, ou un modèle open source comme Llama, Qwen ou Gemma n'ont ni les mêmes forces, ni les mêmes coûts, ni les mêmes conséquences pour vos données. Un intégrateur lié à un seul éditeur vous proposera sa plateforme. Nous comparons les options sur votre cas, avec vos documents, et nous vous disons aussi quand l'IA n'est pas la bonne réponse."
@@ -46,7 +46,7 @@
                 },
                 {
                     "Title": "Pilote mesuré",
-                    "Text": "Le pilote tourne sur un périmètre restreint, souvent en parallèle du processus existant. Les indicateurs sont fixés avant le départ et mesurés sur vos propres chiffres."
+                    "Text": "Sur un périmètre limité, un petit groupe teste l’IA pendant 4-8 semaines en général, souvent en parallèle du processus actuel. Avant de commencer, nous choisissons avec vous les indicateurs à mesurer sur vos propres données."
                 },
                 {
                     "Title": "Mise en production",
@@ -88,7 +88,7 @@
         },
         "UseCases": {
             "Title": "Cas concrets et guide de décision",
-            "Intro": "Un mandat en cours, des scénarios types et un guide pour choisir votre modèle.",
+            "Intro": "Nous ne publions pas de résultats pour le mandat hospitalier. Les scénarios illustrent notre démarche et le guide vous aide à choisir un modèle.",
             "Cases": [
                 {
                     "Title": "Santé",
@@ -247,7 +247,7 @@
             },
             {
                 "Question": "Quel support continu fournissez-vous après l'implémentation ?",
-                "Answer": "Nous proposons des forfaits de support flexibles allant du support email de base à la gestion de compte dédiée. Les arrangements typiques incluent des points mensuels, des corrections de bugs prioritaires, des améliorations de fonctionnalités et un monitoring proactif. Pour les systèmes critiques, nous fournissons un support avec SLA et des temps de réponse définis et des procédures d'escalade."
+                "Answer": "Selon le forfait, vous échangez par e-mail ou avec un responsable dédié. Le suivi comprend généralement un point mensuel, la correction prioritaire des erreurs, des améliorations et la surveillance du système. Pour les systèmes critiques, le contrat précise les délais de réponse et qui contacter en cas d’incident."
             },
             {
                 "Question": "Vos solutions sont-elles compatibles avec les exigences du secteur public et gouvernemental ?",

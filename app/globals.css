@@ -568,15 +568,62 @@ footer[role="contentinfo"] {
   accent-color: oklch(var(--brand));
 }
 
-.table-hint {
+.prose pre.csv-header,
+.prose pre.csv-header code {
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+}
+
+.prose .example-records {
+  @apply my-6 divide-y border-y;
+}
+
+.prose .example-records summary {
+  @apply cursor-pointer py-4 text-base font-medium;
+}
+
+.prose .example-records dl {
+  @apply mb-5 mt-0 grid gap-x-4 gap-y-1 text-sm leading-6 sm:grid-cols-[12rem_1fr];
+  overflow-wrap: break-word;
+}
+
+.prose .example-records :is(dt, dd) {
+  margin: 0;
+  padding: 0;
+}
+
+.prose .example-records dt {
+  @apply font-mono text-muted-foreground;
+}
+
+.prose .cell-label {
   display: none;
 }
 
-@media (max-width: 767px) {
-  .prose .table-hint {
+@media (max-width: 639px) {
+  .prose table thead {
+    @apply sr-only;
+  }
+
+  .prose table, .prose tbody, .prose tbody tr, .prose tbody td {
     display: block;
-    margin-bottom: 0;
-    font-size: 0.875rem;
-    color: oklch(var(--muted-foreground));
+    width: 100%;
+    overflow-wrap: break-word;
+  }
+
+  .prose tbody tr {
+    @apply border-b py-3;
+  }
+
+  .prose tbody td {
+    padding: 0.375rem 0;
+  }
+
+  .prose .cell-label {
+    @apply block text-sm font-semibold text-muted-foreground;
+  }
+
+  .prose .example-records dd {
+    margin-bottom: 0.5rem;
   }
 }

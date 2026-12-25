@@ -1,3 +1,4 @@
+import { QUOTE_CASE_SLUG } from "@/src/data/evidence";
 import Link from "next/link";
 import type { Locale } from "@/src/lib/i18n-locales";
 
@@ -50,6 +51,21 @@ const workflow = {
   },
 };
 
+export function QuoteCaseLink({ locale }: { locale: Locale }) {
+  const label = {
+    fr: "Étude de cas en fiduciaire · du premier contact au devis",
+    en: "Accounting case study · from first enquiry to quote",
+    de: "Fallstudie aus der Treuhandpraxis · von der Anfrage zur Offerte",
+    es: "Caso de asesoría contable · de la consulta al presupuesto",
+    pt: "Caso de contabilidade · do primeiro contacto ao orçamento",
+  };
+  return (
+    <a href={`/${locale}/ressources/articles/${QUOTE_CASE_SLUG}/`} className="inline-block py-2 font-medium text-brand-hover underline underline-offset-4 dark:text-brand">
+      {label[locale]} <span aria-hidden="true">→</span>
+    </a>
+  );
+}
+
 export default function QuoteWorkflow({ locale, showLink = true }: { locale: Locale; showLink?: boolean }) {
   const copy = workflow[locale];
   return (
@@ -63,11 +79,14 @@ export default function QuoteWorkflow({ locale, showLink = true }: { locale: Loc
           </li>
         ))}
       </ol>
-      {showLink && (
-        <Link href={`/${locale}/products/ai-agents/`} prefetch={false} className="mt-5 inline-block py-2 font-medium text-brand-hover underline underline-offset-4 dark:text-brand">
-          {copy.link} <span aria-hidden="true">→</span>
-        </Link>
-      )}
+      <div className="mt-4 flex flex-wrap items-center gap-x-6">
+        <QuoteCaseLink locale={locale} />
+        {showLink && (
+          <Link href={`/${locale}/products/ai-agents/`} prefetch={false} className="py-2 text-sm underline underline-offset-4">
+            {copy.link}
+          </Link>
+        )}
+      </div>
     </section>
   );
 }

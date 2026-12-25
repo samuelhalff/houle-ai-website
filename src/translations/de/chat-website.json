@@ -81,20 +81,20 @@
     "Recommended": "Empfohlen",
     "Essential": {
       "Name": "Essential",
-      "Setup": "{chat.essential.setup} Einrichtung",
+      "Setup": "Einrichtungsgebühr {chat.essential.setup}",
       "Monthly": "danach {chat.essential.monthly} pro Monat",
       "Includes": "Bis zu 3 Seiten, ein Design auf Basis einer unserer Vorlagen, eine Sprache und Änderungen per Chat.",
       "Alt": "Oder ohne Einrichtungsgebühr: {chat.essential.alt.monthly} pro Monat bei {chat.essential.alt.months} Monaten Laufzeit."
     },
     "Pro": {
       "Name": "Pro",
-      "Setup": "{chat.pro.setup} Einrichtung",
+      "Setup": "Einrichtungsgebühr {chat.pro.setup}",
       "Monthly": "danach {chat.pro.monthly} pro Monat",
       "Includes": "Individuelles Design, bis zu 5 Seiten, sorgfältiges SEO und Änderungen per Chat."
     },
     "Premium": {
       "Name": "Premium",
-      "Setup": "{chat.premium.setup} Einrichtung",
+      "Setup": "Einrichtungsgebühr {chat.premium.setup}",
       "Monthly": "danach {chat.premium.monthly} pro Monat",
       "Includes": "Alles aus Pro, dazu die Einrichtung Ihres Google-Unternehmensprofils, ein SEO-Artikel pro Monat und ein monatlicher Bericht. Auf Wunsch nehmen wir Änderungen auch für Sie vor."
     },

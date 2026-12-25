@@ -2,7 +2,7 @@
   "Offer": {
     "QuoteBasis": "Sin precio publicado: fijamos con usted el alcance y el precio de cada proyecto antes de cualquier compromiso.",
     "NextStep": "Siguiente paso: una primera conversación para describir su proceso, sus volúmenes y sus limitaciones.",
-    "ChatPrice": "Plan Esencial: {chat.essential.setup} de puesta en marcha y luego {chat.essential.monthly} al mes, o {chat.essential.alt.monthly} al mes durante {chat.essential.alt.months} meses sin puesta en marcha. IVA no incluido.",
+    "ChatPrice": "Plan Esencial: {chat.essential.setup} de puesta en marcha y luego {chat.essential.monthly} al mes, o {chat.essential.alt.monthly} al mes durante {chat.essential.alt.months} meses sin coste de puesta en marcha. IVA no incluido.",
     "ChatNextStep": "Siguiente paso: le mostramos una maqueta gratuita de su sitio antes de que se comprometa.",
     "PilotTitle": "¿Tiene en mente un caso para un piloto?",
     "PilotText": "Cuéntenos el proceso y las reglas que intervienen. Le diremos si un piloto medido tiene sentido y qué abarcaría.",

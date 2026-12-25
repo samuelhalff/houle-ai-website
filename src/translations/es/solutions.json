@@ -1454,7 +1454,7 @@
             },
             {
                 "q": "¿Dónde se alojan nuestros documentos?",
-                "a": "El servicio gestionado por houle.ai se aloja en Azure en Suiza. Sus documentos y sus intercambios permanecen dentro del perímetro suizo y no alimentan ningún modelo público."
+                "a": "El servicio gestionado por houle.ai se aloja en Azure en Suiza. Sus documentos y sus intercambios permanecen dentro del perímetro suizo y no alimentan ningún modelo público. Una búsqueda externa puede transmitir términos a otro servicio. Limítela a consultas públicas sin datos de clientes."
             }
         ],
         "cta": {
@@ -1523,7 +1523,7 @@
         "faq": [
             {
                 "q": "¿En qué se diferencia Swiss GPT de un chat de IA de consumo general?",
-                "a": "La versión de Swiss GPT gestionada por houle.ai está alojada en Azure en Suiza y sus intercambios permanecen dentro del perímetro suizo, sin alimentar ningún modelo público. Sus datos de empresa no quedan expuestos a un servicio de consumo general."
+                "a": "La versión de Swiss GPT gestionada por houle.ai está alojada en Azure en Suiza y sus intercambios permanecen dentro del perímetro suizo, sin alimentar ningún modelo público. Sus datos de empresa no quedan expuestos a un servicio de consumo general. Una búsqueda externa puede transmitir términos a otro servicio. Limítela a consultas públicas sin datos de clientes."
             },
             {
                 "q": "¿Pueden mis colaboradores utilizarlo a diario?",

@@ -4,7 +4,7 @@
         "Description": "Eine von Anbietern unabhängige KI-Beratung, vom Discovery-Workshop bis zum Produktivbetrieb. Wir wählen mit Ihnen die Anwendungsfälle, die sich lohnen, und das passende Modell, auch Open-Source-Modelle, die in der Schweiz gehostet sind."
     },
     "Presentation": {
-        "Intro": "Die meisten KI-Projekte scheitern nicht am Modell, sondern daran, dass der Anwendungsfall schlecht gewählt war oder niemand die Regeln festgelegt hatte. Unsere Arbeit beginnt deshalb bei Ihren Prozessen: wo die Zeit verloren geht, welche Entscheidungen sich wiederholen, welche Daten im Spiel sind. Die Wahl des Modells folgt danach und ist an keinen Anbieter gebunden.",
+        "Intro": "Nach unserer Erfahrung scheitern die meisten KI-Projekte nicht am Modell, sondern daran, dass der Anwendungsfall schlecht gewählt war oder niemand die Regeln festgelegt hatte. Unsere Arbeit beginnt deshalb bei Ihren Prozessen: wo die Zeit verloren geht, welche Entscheidungen sich wiederholen, welche Daten im Spiel sind. Die Wahl des Modells folgt danach und ist an keinen Anbieter gebunden.",
         "Why": {
             "Title": "Warum eine unabhängige Beratung",
             "Text": "Ein Modell von OpenAI auf Azure, ein Modell von Anthropic oder Mistral oder ein Open-Source-Modell wie Llama, Qwen oder Gemma haben weder dieselben Stärken noch dieselben Kosten noch dieselben Folgen für Ihre Daten. Ein Integrator, der an einen einzigen Anbieter gebunden ist, wird Ihnen seine Plattform vorschlagen. Wir vergleichen die Optionen anhand Ihres Falls und mit Ihren Dokumenten, und wir sagen Ihnen auch, wenn KI nicht die richtige Antwort ist."
@@ -46,7 +46,7 @@
                 },
                 {
                     "Title": "Gemessener Pilot",
-                    "Text": "Der Pilot läuft in einem begrenzten Rahmen, oft parallel zum bestehenden Prozess. Die Kennzahlen werden vor dem Start festgelegt und an Ihren eigenen Zahlen gemessen."
+                    "Text": "Eine kleine Gruppe testet den KI-Einsatz in einem begrenzten Bereich, meist 4-8 Wochen lang und oft parallel zum bisherigen Ablauf. Vorab legen wir mit Ihnen fest, welche Kennzahlen wir anhand Ihrer Daten messen."
                 },
                 {
                     "Title": "Produktivbetrieb",
@@ -88,7 +88,7 @@
         },
         "UseCases": {
             "Title": "Beispiele und Entscheidungshilfe",
-            "Intro": "Ein laufender Auftrag, typische Szenarien und eine Entscheidungshilfe zur Modellwahl.",
+            "Intro": "Zum Spitalmandat veröffentlichen wir keine Ergebnisse. Die Szenarien zeigen unser Vorgehen. Der Leitfaden hilft Ihnen bei der Modellwahl.",
             "Cases": [
                 {
                     "Title": "Gesundheitswesen",
@@ -247,7 +247,7 @@
             },
             {
                 "Question": "Welche laufende Unterstützung bieten Sie nach der Implementierung?",
-                "Answer": "Wir bieten flexible Support-Pakete vom einfachen E-Mail-Support bis hin zu dediziertem Account-Management. Typische Arrangements umfassen monatliche Check-ins, prioritäre Fehlerbehebungen, Feature-Verbesserungen und proaktives Monitoring. Für geschäftskritische Systeme bieten wir SLA-gestützten Support mit definierten Reaktionszeiten und Eskalationsverfahren."
+                "Answer": "Je nach Paket erhalten Sie Hilfe per E-Mail oder eine feste Ansprechperson. Üblich sind monatliche Gespräche, priorisierte Fehlerbehebung, Verbesserungen und laufende Überwachung. Bei kritischen Systemen regelt die Leistungsvereinbarung Reaktionszeiten und Eskalationswege."
             },
             {
                 "Question": "Sind Ihre Lösungen kompatibel mit Anforderungen der Regierung und des öffentlichen Sektors?",

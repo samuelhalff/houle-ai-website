@@ -22,7 +22,24 @@ function hasClass(node, name) {
   return Array.isArray(cls) ? cls.includes(name) : typeof cls === "string" && cls.split(/\s+/).includes(name);
 }
 
-/** @param {{ tableLabel?: string, codeLabel?: string, headings?: { title: string, id: string }[], scrollHint?: string, counter?: { table: number, code: number } }} [options] */
+// The evaluation guide's CSV schema has a stable id and question in
+// columns 1 and 3. Keep the other fields with their original column names.
+function exampleRecords(headers, rows) {
+  const el = (tagName, children) => ({ type: "element", tagName, properties: {}, children });
+  const records = rows.map((row) => {
+    const cells = row.children.filter((n) => n.tagName === "td");
+    const summary = el("summary", [
+      ...cells[0].children, { type: "text", value: " · " }, ...cells[2].children,
+    ]);
+    const fields = headers.flatMap((header, index) =>
+      index === 0 || index === 2 ? [] : [el("dt", header.children), el("dd", cells[index].children)],
+    );
+    return el("details", [summary, el("dl", fields)]);
+  });
+  return { ...el("div", records), properties: { className: ["example-records"] } };
+}
+
+/** @param {{ tableLabel?: string, codeLabel?: string, headings?: { title: string, id: string }[], evaluation?: boolean, counter?: { table: number, code: number } }} [options] */
 function rehypeArticleA11y(options = {}) {
   const tableLabel = options.tableLabel || "Table";
   const codeLabel = options.codeLabel || "Code";
@@ -45,15 +62,27 @@ function rehypeArticleA11y(options = {}) {
 
       if (child.tagName === "table") {
         const head = child.children.find((n) => n.tagName === "thead");
-        const columns = head?.children.find((n) => n.tagName === "tr")?.children
-          .filter((n) => n.tagName === "th").length || 0;
-        if (options.scrollHint && columns >= 3) {
-          node.children.splice(i++, 0, {
-            type: "element",
-            tagName: "p",
-            properties: { className: ["table-hint"] },
-            children: [{ type: "text", value: options.scrollHint + " →" }],
-          });
+        const headers = head?.children.find((n) => n.tagName === "tr")?.children
+          .filter((n) => n.tagName === "th") || [];
+        const body = child.children.find((n) => n.tagName === "tbody");
+        const rows = body?.children.filter((n) => n.tagName === "tr") || [];
+        if (options.evaluation && headers.length === 10 && textOf(headers[0]) === "id" && rows.length) {
+          node.children[i] = exampleRecords(headers, rows);
+          continue;
+        }
+        // Preserve the native headings for screen readers. The visible labels
+        // are only needed when CSS stacks a row on a narrow screen.
+        if (headers.length && rows.length) {
+          for (const row of rows) {
+            row.children.filter((n) => n.tagName === "td").forEach((cell, index) => {
+              cell.children.unshift({
+                type: "element",
+                tagName: "span",
+                properties: { className: ["cell-label"], ariaHidden: true },
+                children: [{ type: "text", value: textOf(headers[index]) }],
+              });
+            });
+          }
         }
         const wrapper = {
           type: "element",
@@ -74,6 +103,7 @@ function rehypeArticleA11y(options = {}) {
       }
 
       if (child.tagName === "pre") {
+        if (options.evaluation) props.className = ["csv-header"];
         props.tabIndex = 0;
         props.role = "region";
         props.ariaLabel = `${codeLabel} ${++codeCount}`;

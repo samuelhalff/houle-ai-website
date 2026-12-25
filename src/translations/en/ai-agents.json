@@ -18,11 +18,11 @@
         },
         "Act": {
             "Title": "Act through tools",
-            "Description": "The agent carries out actions by calling connected tools: searching SharePoint, writing to your ERP, generating a Word document, drafting an email. It invents nothing: it works through your actual systems."
+            "Description": "The agent invents nothing about the source records. It reads data from SharePoint or your ERP and can create a record, prepare a Word document or draft an email. The model can still misinterpret a source."
         },
         "Review": {
             "Title": "Human validation",
-            "Description": "Before any action with a real-world effect, a member of your team reviews and approves it. The agent proposes, the human decides. You retain control, traceability and ultimate responsibility."
+            "Description": "Before any binding action, a team member checks the proposal against the sources and approves or corrects it. You retain control, traceability and final responsibility."
         }
     },
     "Features": {
@@ -47,7 +47,7 @@
     "UseCases": {
         "Eyebrow": "Use cases",
         "Title": "Agents for real-world processes",
-        "Description": "Each agent is designed for a specific business process. Explore the use cases most in demand among Swiss professional services firms.",
+        "Description": "Each agent handles a specific process. These are the uses Swiss service firms ask us about most often.",
         "AllLink": "See all solutions",
         "Groups": {
           "finance": "Finance and administration",
@@ -87,7 +87,7 @@
             },
             {
                 "Question": "How does human validation work in an AI agent?",
-                "Answer": "Before any action with real-world effect, a team member reviews and approves what the agent proposes. The agent acts, the human decides: you keep control and final responsibility."
+                "Answer": "The agent can prepare a file automatically. For quotes it creates the Odoo record and suggests a scope. An adviser checks the request and estimate. No quote goes out without approval."
             },
             {
                 "Question": "Which tools can an AI agent use within my company?",
@@ -95,7 +95,7 @@
             },
             {
                 "Question": "Which business processes can be automated with an AI agent?",
-                "Answer": "The most requested use cases include supplier invoice processing, customer email sorting, contract review, employee onboarding, meeting minutes and lead qualification."
+                "Answer": "The requests we receive most often include supplier invoice processing, customer email sorting, contract review, employee onboarding, meeting minutes and lead qualification."
             },
             {
                 "Question": "How does an AI agent perceive a situation and decide what to do?",

@@ -37,7 +37,7 @@ export default async function LocaleLayout({
       </main>
       <WhatsAppButton locale={activeLocale} subjects={whatsappSubjects} />
       <Suspense fallback={<div className="h-64 bg-muted" aria-hidden="true" />}>
-        <Footer locale={activeLocale} />
+        <Footer locale={activeLocale} subjects={whatsappSubjects} />
       </Suspense>
     </div>
   );

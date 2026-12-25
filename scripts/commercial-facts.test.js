@@ -196,13 +196,18 @@ describe("owner-confirmed terms and hosting (5 languages)", () => {
       assert.equal(faq.Answer5.match(/2-4/g)?.length, 2);
       assert.match(faq.Answer7, /4-8/);
       assert.match(faq.Answer8, /30-60/);
+      const months = facts.CHAT_WEBSITE.tiers[0].alternative.commitmentMonths;
+      assert.ok(facts.fillCommercial(faq.Answer8).includes(String(months)), "fixed website term");
+      assert.match(readJson(`src/translations/${locale}/ai-consulting.json`).Presentation.Approach.Steps[3].Text, /4-8/);
     });
 
     it(`${locale}: Swiss GPT limits Azure hosting claims to the managed service`, () => {
       const managed = {
         en: /managed/i, fr: /géré|gérons/i, de: /verwaltet/i, es: /gestionado|gestionada/i, pt: /gerido|gerida/i,
       }[locale];
-      const hero = readJson(`src/translations/${locale}/swiss-gpt.json`).Hero.Description;
+      const gpt = readJson(`src/translations/${locale}/swiss-gpt.json`);
+      const hero = gpt.Hero.Description;
+      assert.ok(gpt.Deployment.Search && gpt.Faq.Items[6].Answer.includes(gpt.Deployment.Search));
       const meta = readJson(`src/translations/${locale}/metadata.json`).pages["/products/swiss-gpt"].description;
       for (const text of [hero, meta]) {
         assert.match(text, /Microsoft Azure/);

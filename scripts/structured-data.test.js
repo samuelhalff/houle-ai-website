@@ -51,6 +51,10 @@ describe("sitewide entities (default of 25.12.2026 and after2 scorings)", () => 
       assert.match(text, /managed service is hosted exclusively on Microsoft Azure Switzerland/);
       assert.match(text, /open-source models on their own servers or with another Swiss host/);
     }
+    const hosting = gpt.description.slice(gpt.description.indexOf("The managed service"));
+    assert.match(hosting, /complete data sovereignty over the model and data hosted there/);
+    assert.match(hosting, /external web searches may send query terms to another service/);
+    assert.ok(listing.endsWith(hosting), "the AI index must include the same scope and search exception as the service");
     assert.match(gpt.hasOfferCatalog.itemListElement[0].itemOffered.description, /managed service.*Azure/);
     assert.ok(gpt.serviceType.includes("Data Sovereignty"));
     assert.ok(gpt.serviceType.includes("nLPD/GDPR Compliance"));

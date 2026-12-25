@@ -1,19 +1,15 @@
 import Link from "next/link";
 import Logo from "@/src/components/site/Logo";
 import { Separator } from "@/src/components/ui/separator";
-import { WhatsAppIcon } from "@/src/components/icons/WhatsAppIcon";
-import { getWhatsAppContent, getWhatsAppLink } from "@/src/lib/whatsapp";
+import { FooterWhatsApp } from "@/src/components/WhatsAppButton";
 import { isLocale, type Locale } from "@/src/lib/i18n-locales";
 import ContactChannelLink from "@/src/components/ui/contact-channel-link";
 import CookieSettingsLink from "@/src/components/CookieSettingsLink";
 import { PRODUCTS, SERVICES } from "@/src/lib/catalogue";
 
-export default function Footer({ locale }: { locale?: string }) {
+export default function Footer({ locale, subjects }: { locale?: string; subjects?: Record<string, string> }) {
   const localePrefix = locale ? `/${locale}` : "/en";
   const activeLocale: Locale = locale && isLocale(locale) ? locale : "en";
-  const whatsapp = getWhatsAppContent(activeLocale);
-  const whatsappLink = getWhatsAppLink(activeLocale);
-
   const labels = {
     en: {
       brand: "A brand of West Bay SA, Genthod (Geneva)",
@@ -118,17 +114,7 @@ export default function Footer({ locale }: { locale?: string }) {
             >
               contact@houle.ai
             </ContactChannelLink>
-            <ContactChannelLink
-              href={whatsappLink}
-              channel="whatsapp"
-              placement="footer"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
-            >
-              <WhatsAppIcon className="size-4 text-[#25d366]" />
-              {whatsapp.footerLabel}
-            </ContactChannelLink>
+            <FooterWhatsApp locale={activeLocale} subjects={subjects} />
             <a
               href="https://www.linkedin.com/company/houle-ai/"
               target="_blank"

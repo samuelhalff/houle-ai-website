@@ -4,6 +4,13 @@
         "Title": "Swiss GPT: el chat de IA privado de su empresa",
         "Description": "El chat interno de houle.ai en Ginebra es distinto de SwissGPT de AlpineAI. Alojamos nuestro servicio gestionado exclusivamente en Microsoft Azure en Suiza. Elegimos el modelo y los permisos de acceso con su equipo."
     },
+    "Deployment": {
+        "Search": "Una búsqueda externa puede transmitir términos a otro servicio. Limítela a consultas públicas sin datos de clientes.",
+        "Managed": "Servicio gestionado por houle",
+        "ManagedText": "El servicio gestionado aloja el modelo y los datos exclusivamente en Microsoft Azure en Suiza. Conserva la plena soberanía sobre los datos alojados allí.",
+        "Custom": "Su propia infraestructura",
+        "CustomText": "Puede usar su propio entorno de Azure. Para modelos de código abierto también puede elegir sus servidores u otro proveedor suizo."
+    },
     "Features": {
         "Title": "Cuatro ajustes que decidir antes de la primera prueba",
         "Description": "Para la primera prueba, elija un expediente ficticio y fuentes que el equipo pueda consultar.",
@@ -17,7 +24,7 @@
         },
         "Search": {
             "Title": "Respuestas basadas en la web",
-            "Description": "Una búsqueda externa puede transmitir términos a otro servicio. Limítela a consultas públicas sin datos de clientes."
+            "Description": "Pruebe una pregunta pública con y sin búsqueda web. Compare las fuentes citadas antes de permitir el acceso."
         },
         "Enterprise": {
             "Title": "Plataforma de nivel empresarial",
@@ -135,7 +142,7 @@
             },
             {
                 "Question": "¿Podemos usar nuestra propia suscripción de Azure en lugar de la suya?",
-                "Answer": "Sí. Puede alojarlo todo en su propio tenant de Azure, o utilizar nuestra infraestructura alojada en Suiza para una puesta en marcha más rápida. Para los modelos de código abierto, el despliegue también puede hacerse en sus propios servidores o en un proveedor de alojamiento suizo de su elección. En todos los casos, su equipo de informática mantiene la visibilidad sobre los recursos, los costes y los flujos de datos."
+                "Answer": "Puede usar su propio entorno de Azure. Para modelos de código abierto también puede elegir sus servidores u otro proveedor suizo. Para empezar antes, elija el servicio gestionado por houle, alojado exclusivamente en Microsoft Azure en Suiza. En ambos casos, su equipo informático puede supervisar los recursos, los costes y los flujos de datos. Una búsqueda externa puede transmitir términos a otro servicio. Limítela a consultas públicas sin datos de clientes."
             },
             {
                 "Question": "¿Qué pasa con el soporte multilingüe?",

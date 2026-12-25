@@ -81,20 +81,20 @@
     "Recommended": "Recomendado",
     "Essential": {
       "Name": "Essencial",
-      "Setup": "{chat.essential.setup} de criação",
+      "Setup": "Taxa de criação {chat.essential.setup}",
       "Monthly": "depois {chat.essential.monthly} por mês",
       "Includes": "Até 3 páginas, um design adaptado de um dos nossos modelos, uma língua e alterações por chat.",
       "Alt": "Ou sem custo de criação: {chat.essential.alt.monthly} por mês com um compromisso de {chat.essential.alt.months} meses."
     },
     "Pro": {
       "Name": "Pro",
-      "Setup": "{chat.pro.setup} de criação",
+      "Setup": "Taxa de criação {chat.pro.setup}",
       "Monthly": "depois {chat.pro.monthly} por mês",
       "Includes": "Design à medida, até 5 páginas, SEO cuidado e alterações por chat."
     },
     "Premium": {
       "Name": "Premium",
-      "Setup": "{chat.premium.setup} de criação",
+      "Setup": "Taxa de criação {chat.premium.setup}",
       "Monthly": "depois {chat.premium.monthly} por mês",
       "Includes": "Tudo o que o Pro inclui, mais a configuração do seu Perfil da Empresa no Google, um artigo SEO por mês e um relatório mensal. Também pode pedir-nos que façamos as alterações por si."
     },

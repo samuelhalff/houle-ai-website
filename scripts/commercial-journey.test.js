@@ -324,6 +324,31 @@ describe("after2 scorings (25.12.2026): consistency and usability", () => {
     }
   });
 
+  it("the AI agents hero links to the four-step explanation", () => {
+    const page = read("app/[locale]/products/ai-agents/page.tsx");
+    assert.match(page, /<a href="#how"[^>]*>\{t\("How\.Title"\)/);
+    const section = page.match(/<section id="how"[^>]*>([\s\S]*?)<\/section>/)?.[1] ?? "";
+    assert.match(section, /t\("How\.Title"\)/);
+    assert.match(section, /"Perceive", "Reason", "Act", "Review"/);
+  });
+
+  it("the quote case and both templates can be reached in every language", () => {
+    const { QUOTE_CASE_SLUG } = loadTs(path.join(ROOT, "src/data/evidence.ts"));
+    const { filterRedirectedArticles } = loadTs(path.join(ROOT, "src/lib/redirectedArticles.ts"));
+    const { GUIDE_SLUGS } = loadTs(path.join(ROOT, "src/lib/article-guides.ts"));
+    for (const locale of LOCALES) {
+      const { Articles } = JSON.parse(read(`src/translations/${locale}/ressources.json`));
+      const live = filterRedirectedArticles(locale, Articles);
+      for (const slug of [QUOTE_CASE_SLUG, ...Object.values(GUIDE_SLUGS)]) {
+        assert.ok(live.some((a) => a.slug === slug && a.content), `${locale}: ${slug}`);
+      }
+    }
+    const hub = read("app/[locale]/ressources/page.tsx");
+    assert.match(hub, /<QuoteCaseLink locale=/);
+    assert.match(hub, /GUIDE_SLUGS\[id\].*#template/);
+    assert.match(read("src/components/site/quote-workflow.tsx"), /<QuoteCaseLink locale=/);
+  });
+
   it("WhatsApp prefill names the offer or article", () => {
     const { getWhatsAppLink } = loadTs(path.join(ROOT, "src/lib/whatsapp.ts"));
     for (const locale of LOCALES) {
@@ -336,11 +361,13 @@ describe("after2 scorings (25.12.2026): consistency and usability", () => {
     assert.match(read("app/[locale]/ressources/articles/[slug]/page.tsx"), /getWhatsAppLink\(locale, article\.title\)/);
   });
 
-  it("contact form: required enquiry fields first, optional attribution after submit", () => {
+  it("contact form: required enquiry fields first, optional attribution before consent and submit", () => {
     const src = read("src/components/ui/contact-form.tsx");
     const at = (n) => src.indexOf(`          name="${n}"`);
     assert.ok(at("name") < at("email") && at("email") < at("message") && at("message") < at("company") && at("company") < at("phone"));
-    assert.ok(src.indexOf('type="submit"') < at("foundVia"));
+    assert.ok(at("phone") < at("foundVia") && at("foundVia") < at("consent"));
+    assert.ok(at("consent") < src.indexOf('type="submit"'));
+    assert.match(src, /labels\.followUp[\s\S]*mailto:[\s\S]*type="submit"/);
     assert.match(src, /messageGuide[\s\S]*<Textarea/);
     // Each FormControl (a Slot) wraps exactly one control, or the page throws
     // React.Children.only at render (25.12.2026: a bad reorder nested fields).

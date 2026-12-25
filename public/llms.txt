@@ -15,7 +15,7 @@ Full text of every public page in French and English, as Markdown: [llms-full.tx
 - Ongoing engagement for a Swiss hospital.
 - Open-source models hosted in Switzerland: self-hosted or in a Swiss cloud. For each project houle documents where inference runs, where data is stored, who has access and what is logged.
 - Microsoft 365 expertise: Azure, Power Automate, SharePoint, Power BI, SPFx. One competence among others.
-- Ready-to-use products for teams working in Microsoft 365: AI add-ins for Outlook and Word, AI agents hosted on Azure in Switzerland, and Swiss GPT, a private GPT platform. The managed service is hosted exclusively on Microsoft Azure Switzerland with complete data sovereignty. Customers can use their own Azure tenant or deploy open-source models on their own servers or with another Swiss host.
+- Ready-to-use products for teams working in Microsoft 365: AI add-ins for Outlook and Word, AI agents hosted on Azure in Switzerland, and Swiss GPT, a private GPT platform. The managed service is hosted exclusively on Microsoft Azure Switzerland with complete data sovereignty over the model and data hosted there. For a custom deployment, customers can use their own Azure tenant or deploy open-source models on their own servers or with another Swiss host. In either setup, external web searches may send query terms to another service. Use only public queries without client data.
 
 houle does not claim certifications or turnkey compliance. Hosting in Switzerland simplifies a client's own legal analysis; it does not replace it.
 
@@ -51,9 +51,9 @@ Illustrative scenarios (no named client, no invented figures) and a decision gui
 
 Three plans, in Swiss francs, excluding VAT. A one-off setup, then a monthly subscription. Your ChatGPT or Claude subscription is separate: you pay it directly to the provider.
 
-- **Essential**: CHF 990 setup, then CHF 29 per month. Up to 3 pages, a design adapted from one of our templates, one language, and changes by chat. Or no setup fee: CHF 79 per month with a 24-month commitment.
-- **Pro (Recommended)**: CHF 1'900 setup, then CHF 49 per month. Custom design, up to 5 pages, careful SEO, and changes by chat.
-- **Premium**: CHF 3'900 setup, then CHF 149 per month. Everything in Pro, plus your Google Business Profile set up, one SEO article per month and a monthly report. You can also ask us to make changes for you.
+- **Essential**: Setup fee CHF 990, then CHF 29 per month. Up to 3 pages, a design adapted from one of our templates, one language, and changes by chat. Or no setup fee: CHF 79 per month with a 24-month commitment.
+- **Pro (Recommended)**: Setup fee CHF 1'900, then CHF 49 per month. Custom design, up to 5 pages, careful SEO, and changes by chat.
+- **Premium**: Setup fee CHF 3'900, then CHF 149 per month. Everything in Pro, plus your Google Business Profile set up, one SEO article per month and a monthly report. You can also ask us to make changes for you.
 
 Every monthly fee includes Swiss hosting, SSL certificate, backups, automatic checks before each publication, updates and up to 30 minutes of help from us each month.
 

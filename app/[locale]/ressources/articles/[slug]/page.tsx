@@ -1,4 +1,5 @@
-import { articleGuide, guideLabels } from "@/src/lib/article-guides";
+import CopyCsv from "../components/CopyCsv";
+import { articleGuide, guideLabels, GUIDE_SLUGS } from "@/src/lib/article-guides";
 import { ogImageFor } from "@/src/lib/public-pages";
 import { siteLogoImageObject } from "@/src/lib/site-logo";
 import { notFound } from "next/navigation";
@@ -70,7 +71,7 @@ export default async function ArticlePage(props: Params) {
       rehypeArticleA11y,
       {
         headings: guide?.headings,
-        scrollHint: labels.scroll,
+        evaluation: params.slug === GUIDE_SLUGS.evaluation,
         tableLabel: ressources.TableRegion || "Table",
         codeLabel: ressources.CodeRegion || "Code",
         // Both article halves share one counter so region names stay unique.
@@ -160,7 +161,7 @@ export default async function ArticlePage(props: Params) {
   } as const;
 
   return (
-    <div className="max-w-3xl mx-auto px-5 py-12 sm:px-6 mt-8">
+    <div className="max-w-3xl mx-auto px-5 py-5 sm:px-6 sm:py-12">
       <Defer rootMargin="300px" idle={200}>
         <ReadingProgress targetSelector="#article-content" />
       </Defer>
@@ -178,7 +179,7 @@ export default async function ArticlePage(props: Params) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
       />
       <Breadcrumbs
-        className="mb-6"
+        className="mb-3"
         baseLabel={ressources.IntroShort || "Resources"}
         rootLabel={(tNav("Home") as string) || "Home"}
         segments={[
@@ -192,20 +193,23 @@ export default async function ArticlePage(props: Params) {
         maxLabelChars={56}
         hideRootWhenDuplicate={false}
       />
-      <h1 className="text-3xl font-semibold tracking-tight text-foreground sm:text-4xl mt-8 mb-4 text-balance">
+      <h1 className="text-3xl font-semibold tracking-tight text-foreground sm:text-4xl mt-4 mb-3 text-balance">
         {article.title}
       </h1>
       {/* Feature image intentionally not displayed to keep layout compact */}
-      <p className="site-hero-description text-lg mb-5 leading-8 text-foreground-secondary">{article.description}</p>
+      <p className="site-hero-description text-base sm:text-lg mb-4 leading-7 text-foreground-secondary">{article.description}</p>
 
       {guide && (
-        <nav aria-label={labels.contents} className="mb-6 border-l-2 border-brand pl-4 text-sm">
+        <nav aria-label={labels.contents} className="mb-3 border-l-2 border-brand pl-4 text-sm">
           <div className="flex flex-wrap items-center gap-x-5 font-medium text-brand-hover dark:text-brand">
             <a className="py-2 underline underline-offset-4" href="#template">{guide.label}</a>
             <a className="py-2 underline underline-offset-4" href="#checklist">{guide.checklist}</a>
             <a className="py-2 font-semibold underline underline-offset-4" download={guide.filename} href={guide.href}>
               {labels.download} ({guide.filename.endsWith(".csv") ? "CSV" : "TXT"})
             </a>
+            {params.slug === GUIDE_SLUGS.evaluation && (
+              <CopyCsv href={guide.href} copy={labels.copy} copied={labels.copied} error={labels.error} />
+            )}
           </div>
           <details>
             <summary className="cursor-pointer py-2 font-medium">{labels.contents}</summary>
@@ -217,7 +221,7 @@ export default async function ArticlePage(props: Params) {
           </details>
         </nav>
       )}
-      <div className="text-sm mb-6 space-y-1 text-muted-foreground border-b border-border pb-6">
+      <div className="flex flex-wrap gap-x-4 gap-y-1 text-sm mb-4 text-muted-foreground border-b border-border pb-4">
         <p>
           {ressources.By} <span className="font-medium text-foreground">{article.author}</span>
         </p>
@@ -237,16 +241,6 @@ export default async function ArticlePage(props: Params) {
             {reading.words} {ressources.Words as string})
           </p>
         )}
-      </div>
-
-      <div className="flex mb-10 min-h-[40px]">
-        <Defer
-          rootMargin="200px"
-          idle={250}
-          placeholder={<div className="h-[36px] w-64 rounded-md bg-muted/40" />}
-        >
-          <ShareButtons url={articleUrl} title={article.title} locale={locale} />
-        </Defer>
       </div>
 
       <article
@@ -297,6 +291,16 @@ export default async function ArticlePage(props: Params) {
           </ReactMarkdown>
         )}
       </article>
+
+      <div className="flex my-6 min-h-[40px]">
+        <Defer
+          rootMargin="200px"
+          idle={250}
+          placeholder={<div className="h-[36px] w-64 rounded-md bg-muted/40" />}
+        >
+          <ShareButtons url={articleUrl} title={article.title} locale={locale} />
+        </Defer>
+      </div>
 
       <PageFaq
         compact

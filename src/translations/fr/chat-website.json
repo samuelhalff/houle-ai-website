@@ -2,7 +2,7 @@
   "Name": "Site web géré par chat",
   "Hero": {
     "Badge": "Site internet pour PME",
-    "Title": "Un site internet que vous modifiez vous-même, en discutant",
+    "Title": "Un site internet que vous modifiez vous‑même, en discutant",
     "Description": "Nous créons votre nouveau site. Ensuite, vous changez textes, couleurs et photos en écrivant à ChatGPT ou Claude depuis votre téléphone, avec vos mots. Chaque changement est vérifié avant d'être mis en ligne."
   },
   "Answer": "C'est un site internet clé en main pour les PME, commerces, restaurants, indépendants et cabinets. Nous le concevons, nous l'hébergeons en Suisse et nous configurons un assistant IA qui en connaît les règles. Quand vous voulez changer quelque chose, vous l'expliquez à l'assistant comme vous le diriez à un collègue. Il vous propose comment faire, attend votre accord et seulement ensuite publie. Pas de Wix ni de WordPress à apprendre, et pas de facture d'agence pour chaque petite modification.",
@@ -81,20 +81,20 @@
     "Recommended": "Recommandé",
     "Essential": {
       "Name": "Essentiel",
-      "Setup": "{chat.essential.setup} de mise en place",
+      "Setup": "Frais de mise en place {chat.essential.setup}",
       "Monthly": "puis {chat.essential.monthly} par mois",
       "Includes": "Jusqu'à 3 pages, un design adapté de l'un de nos modèles, une langue, et les modifications par chat.",
       "Alt": "Ou sans frais de mise en place : {chat.essential.alt.monthly} par mois avec un engagement de {chat.essential.alt.months} mois."
     },
     "Pro": {
       "Name": "Pro",
-      "Setup": "{chat.pro.setup} de mise en place",
+      "Setup": "Frais de mise en place {chat.pro.setup}",
       "Monthly": "puis {chat.pro.monthly} par mois",
       "Includes": "Design sur mesure, jusqu'à 5 pages, référencement soigné, et les modifications par chat."
     },
     "Premium": {
       "Name": "Premium",
-      "Setup": "{chat.premium.setup} de mise en place",
+      "Setup": "Frais de mise en place {chat.premium.setup}",
       "Monthly": "puis {chat.premium.monthly} par mois",
       "Includes": "Tout ce que comprend Pro, plus la mise en place de votre fiche Google Business Profile, un article SEO par mois et un rapport mensuel. Vous pouvez aussi nous demander de faire les modifications à votre place."
     },
