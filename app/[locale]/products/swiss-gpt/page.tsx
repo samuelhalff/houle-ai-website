@@ -70,11 +70,7 @@ const SwissGPTPage = async (props: { params: Promise<{ locale: string }> }) => {
           >
             <div className="flex flex-col items-start gap-4">
               <ContactCta locale={params.locale} cta="product_hero_contact_swiss_gpt" intent="swiss-gpt">
-                {params.locale === "fr" ? "Demander une démo"
-                    : params.locale === "de" ? "Demo anfordern"
-                    : params.locale === "es" ? "Solicitar demo"
-                    : params.locale === "pt" ? "Solicitar demonstração"
-                    : "Request Demo"}
+                {tc("Offer.Button") as string}
               </ContactCta>
               <OfferNote basis={tc("Offer.QuoteBasis") as string} next={tc("Offer.NextStep") as string} />
             </div>

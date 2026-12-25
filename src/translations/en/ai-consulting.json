@@ -4,7 +4,7 @@
         "Description": "Independent AI consulting, from discovery workshop to production. Together we choose the use cases worth pursuing and the right model, including open-source models hosted in Switzerland."
     },
     "Presentation": {
-        "Intro": "Most AI projects do not fail because of the model, but because the use case was poorly chosen or nobody had set the rules. Our work therefore starts with your processes: where time goes, which decisions repeat, what data is involved. The choice of model comes afterwards, and it is not tied to any vendor.",
+        "Intro": "An AI project rarely depends on the choice of model alone: it also needs a well-chosen use case and rules set from the start. Our work therefore starts with your processes: where time goes, which decisions repeat, what data is involved. The choice of model comes afterwards, and it is not tied to any vendor.",
         "Why": {
             "Title": "Why independent consulting",
             "Text": "An OpenAI model on Azure, a model from Anthropic or Mistral, or an open-source model such as Llama, Qwen or Gemma each have different strengths, different costs and different consequences for your data. An integrator tied to a single vendor will offer you its platform. We compare the options on your case, with your documents, and we also tell you when AI is not the right answer."

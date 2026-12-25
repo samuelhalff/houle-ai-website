@@ -16,13 +16,13 @@
     "pages": {
         "/": {
             "title": "houle | AI consulting in Geneva, models hosted in Switzerland",
-            "description": "Independent AI consulting and integration in Geneva. Microsoft, OpenAI, Mistral or open-source models hosted in Switzerland, as needed. Free first call.",
+            "description": "Independent AI consulting and integration in Geneva. Microsoft, OpenAI, Mistral or open-source models hosted in Switzerland, as needed.",
             "keywords": "ai consulting geneva, ai consulting lausanne, ai consultant switzerland, open-source models hosted in switzerland, sovereign ai, llm hosted in switzerland, private gpt switzerland, microsoft 365 ai, ai integration"
         },
         "/contact": {
-            "title": "Book a Free AI Consultation | houle Geneva & Lausanne",
-            "description": "Book a free AI strategy call with houle's consultants in Geneva. Use cases, model choice, hosting in Switzerland, integration.",
-            "keywords": "ai consultant geneva contact, free ai consultation switzerland, book ai strategy call, independent ai consulting"
+            "title": "Contact houle | AI consulting in Geneva and Lausanne",
+            "description": "Talk to houle in Geneva about your AI project: use cases, model choice, hosting, integration. Book a call or write to us.",
+            "keywords": "ai consultant geneva contact, ai consulting switzerland contact, book ai call, independent ai consulting"
         },
         "/products": {
             "title": "AI products: M365 add-ins, Swiss-hosted AI, websites",
@@ -30,8 +30,8 @@
             "keywords": "word ai add-in, outlook ai assistant, swiss gpt, microsoft 365 ai products, office add-ins switzerland"
         },
         "/products/ai-agents": {
-            "title": "AI Agents Hosted in Switzerland | Swiss AI Agents on Azure",
-            "description": "Specialised AI agents that perceive, reason, act via tools and keep a human in the loop. Hosted on Azure in Switzerland for Microsoft 365 workflows.",
+            "title": "AI Agents for Microsoft 365 | houle Geneva",
+            "description": "Specialised AI agents that perceive, reason, act via tools and keep a human in the loop. Hosting chosen per project, including in Switzerland.",
             "keywords": "ai agents switzerland, swiss ai agents, azure ai foundry, agentic ai, human-in-the-loop ai, business process automation"
         },
         "/products/chat-website": {
@@ -40,13 +40,13 @@
             "keywords": "small business website switzerland, website for smes, website creation geneva, ai website editing, website edited with chatgpt, swiss hosted website"
         },
         "/products/word-addin": {
-            "title": "Word Add-in with AI | houle - Swiss-hosted Assistant",
-            "description": "AI-powered Word add-in for drafting, editing, and summarizing documents. Integrates with your Swiss-hosted GPT for complete data control.",
+            "title": "Word Add-in with AI | houle Geneva",
+            "description": "AI-powered Word add-in for drafting, editing and summarising documents. Works with your private GPT, with hosting chosen per project.",
             "keywords": "word ai add-in, microsoft word ai assistant, document automation ai, swiss word plugin"
         },
         "/products/outlook-addin": {
             "title": "Outlook Add-in with AI | Email Assistant for Microsoft 365",
-            "description": "AI assistant for Outlook that drafts emails, summarizes threads, and manages responses. Swiss-hosted with zero data retention.",
+            "description": "AI assistant for Outlook that drafts emails, summarises threads and manages responses. Hosting chosen per project.",
             "keywords": "outlook ai add-in, email ai assistant, microsoft outlook automation, swiss email ai"
         },
         "/products/swiss-gpt": {
@@ -56,12 +56,12 @@
         },
         "/solutions": {
             "title": "AI Solutions by Use Case | Swiss AI Agents & M365 Add-ins",
-            "description": "Swiss-hosted AI agents and Microsoft 365 add-ins for accounting, payroll, invoicing, email triage and more. Explore solutions by use case.",
+            "description": "AI agents and Microsoft 365 add-ins for accounting, payroll, invoicing, email triage and more, with hosting chosen per project. Solutions by use case.",
             "keywords": "ai use cases switzerland, ai automation solutions, swiss ai agents, microsoft 365 ai add-ins"
         },
         "/services": {
             "title": "Independent AI consulting & Microsoft 365 | houle Geneva",
-            "description": "Vendor-independent AI consulting and Microsoft 365 expertise for Swiss companies. Open-source models hosted in Switzerland. Free first call.",
+            "description": "Vendor-independent AI consulting and Microsoft 365 expertise for Swiss companies. Open-source models hosted in Switzerland when needed.",
             "keywords": "ai consulting geneva, ai consulting lausanne, independent ai consulting, open-source models switzerland, microsoft 365 consulting switzerland, power automate switzerland"
         },
         "/services/ai-consulting": {
@@ -88,7 +88,7 @@
         },
         "solutions": {
             "titleTemplate": "{title} | houle",
-            "descriptionTemplate": "{description} | Swiss-hosted AI, human-in-the-loop, built for Microsoft 365.",
+            "descriptionTemplate": "{description} | Human-in-the-loop, hosting chosen per project, built for Microsoft 365.",
             "keywords": "ai agents switzerland, ai automation, swiss ai solutions, human-in-the-loop ai, microsoft 365 automation"
         }
     }

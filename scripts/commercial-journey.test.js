@@ -135,3 +135,79 @@ describe("intent to contact form", () => {
     assert.doesNotMatch(src, /name="context"[^>]*readOnly/, "the field stays editable");
   });
 });
+
+/**
+ * Pass 2 (25.12.2026): what the contact journey promises. The offer pages'
+ * action says what happens (the contact form, not a demo), the contact page
+ * shows the next step of the intent the visitor came with (same commercial.json
+ * key as the offer page), the generic copy promises no pilot, the form comes
+ * before the other channels and its privacy disclosure links the policy.
+ */
+describe("next step per intent", () => {
+  const PILOT = /pilote|pilot|piloto/i;
+  for (const locale of LOCALES) {
+    it(`${locale}: every intent shows an existing next step, only ai-pilot a pilot`, () => {
+      const copy = JSON.parse(read(`src/translations/${locale}/commercial.json`));
+      for (const intent of intents.CONTACT_INTENTS) {
+        const key = intents.INTENT_NEXT_STEP[intent];
+        assert.ok(copy.Offer[key], `${locale}: Offer.${key} for ${intent}`);
+        const ctx = intents.intentContext(locale, `?sujet=${intent}`);
+        assert.equal(ctx.nextStep, copy.Offer[key]);
+        assert.equal(PILOT.test(ctx.nextStep), intent === "ai-pilot", `${locale} ${intent}: pilot promise`);
+      }
+      assert.equal(intents.INTENT_NEXT_STEP["chat-website"], "ChatNextStep");
+    });
+  }
+
+  it("offer pages show the same next-step key as the contact page for their intent", () => {
+    for (const [file, intent] of Object.entries(OFFER_PAGES)) {
+      const src = read(file);
+      const key = intents.INTENT_NEXT_STEP[intent];
+      for (const m of src.matchAll(/next=\{\w+\("Offer\.(\w+)"\)/g)) assert.equal(m[1], key, `${file}: Offer.${m[1]} vs contact Offer.${key}`);
+    }
+  });
+
+  it("the contact form displays the intent's next step", () => {
+    assert.match(read("src/components/ui/contact-form.tsx"), /\{intent\.nextStep\}/);
+  });
+
+  it("the contact page's generic copy promises no pilot", () => {
+    const page = read("app/[locale]/contact/page.tsx");
+    const subtitles = [...page.matchAll(/subtitle:\s*\n?\s*"([^"]+)"/g)].map((m) => m[1]);
+    assert.equal(subtitles.length, LOCALES.length);
+    for (const s of subtitles) assert.doesNotMatch(s, PILOT, s);
+  });
+
+  it("offer pages never label the contact action as a demo", () => {
+    for (const file of Object.keys(OFFER_PAGES)) {
+      const src = read(file);
+      for (const m of src.matchAll(/<ContactCta\b[^>]*>([\s\S]*?)<\/ContactCta>/g)) {
+        assert.doesNotMatch(m[1], /d[eé]mo|CTA\.Demo/i, `${file}: a contact action labelled as a demo`);
+      }
+    }
+    for (const locale of LOCALES) {
+      for (const ns of ["swiss-gpt", "word-addin", "outlook-addin", "ai-agents"]) {
+        const cta = JSON.parse(read(`src/translations/${locale}/${ns}.json`)).CTA ?? {};
+        assert.equal(cta.Demo, undefined, `${locale}/${ns}: CTA.Demo`);
+      }
+      assert.ok(JSON.parse(read(`src/translations/${locale}/commercial.json`)).Offer.Button, `${locale}: Offer.Button`);
+    }
+  });
+
+  it("contact page: the form comes before booking, WhatsApp and e-mail", () => {
+    const page = read("app/[locale]/contact/page.tsx");
+    const body = page.slice(page.indexOf("export default async function ContactPage"));
+    const form = body.indexOf("<ContactForm");
+    for (const channel of ['channel="booking"', 'channel="whatsapp"', 'channel="email"']) {
+      assert.ok(form > 0 && form < body.indexOf(channel), `form before ${channel}`);
+    }
+  });
+
+  it("contact form: the privacy disclosure links the privacy policy in every locale", () => {
+    assert.match(read("src/components/ui/contact-form.tsx"), /privacyNotice\(strings\.labels\.attributionNotice, strings\.labels\.privacyLink, `\/\$\{locale\}\/legal\/privacy\/`\)/);
+    const page = read("app/[locale]/contact/page.tsx");
+    const notices = [...page.matchAll(/attributionNotice:\s*\n?\s*"([^"]+)",\s*\n\s*privacyLink: "([^"]+)"/g)];
+    assert.equal(notices.length, LOCALES.length, "each locale has attributionNotice followed by privacyLink");
+    for (const [, notice, link] of notices) assert.ok(notice.includes(link), `"${link}" not in the notice`);
+  });
+});

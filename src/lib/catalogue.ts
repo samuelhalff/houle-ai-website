@@ -35,11 +35,11 @@ export const CATALOGUE: readonly CatalogueEntry[] = [
       pt: "Agentes de IA",
     },
     description: {
-      fr: "Agents IA spécialisés hébergés en Suisse",
-      en: "Swiss-hosted specialised AI agents",
-      de: "Spezialisierte KI-Agenten, in der Schweiz gehostet",
-      es: "Agentes de IA especializados alojados en Suiza",
-      pt: "Agentes de IA especializados hospedados na Suíça",
+      fr: "Agents IA spécialisés, hébergement choisi par projet",
+      en: "Specialised AI agents, hosting chosen per project",
+      de: "Spezialisierte KI-Agenten, Hosting je nach Projekt",
+      es: "Agentes de IA especializados, alojamiento según el proyecto",
+      pt: "Agentes de IA especializados, alojamento por projeto",
     },
   },
   {
@@ -92,11 +92,11 @@ export const CATALOGUE: readonly CatalogueEntry[] = [
       pt: "Swiss GPT",
     },
     description: {
-      fr: "Plateforme GPT hébergée en Suisse",
-      en: "Swiss-hosted GPT platform",
-      de: "Schweizer GPT-Plattform",
-      es: "Plataforma GPT alojada en Suiza",
-      pt: "Plataforma GPT hospedada na Suíça",
+      fr: "Plateforme GPT privée, hébergement en Suisse possible",
+      en: "Private GPT platform, Swiss hosting available",
+      de: "Private GPT-Plattform, Hosting in der Schweiz möglich",
+      es: "Plataforma GPT privada, alojamiento en Suiza posible",
+      pt: "Plataforma GPT privada, alojamento na Suíça possível",
     },
   },
   {

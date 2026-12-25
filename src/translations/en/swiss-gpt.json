@@ -1,6 +1,6 @@
 {
     "Hero": {
-        "Badge": "Swiss-Hosted AI Platform",
+        "Badge": "Private AI platform, hosting chosen per project",
         "Title": "Swiss GPT: private AI chat for your company",
         "Description": "This is the team chat offered by houle.ai in Geneva. It is separate from AlpineAI’s SwissGPT. We assess model choice, access rights and Swiss hosting options with your team."
     },
@@ -90,11 +90,10 @@
     "CTA": {
         "Title": "Which task would you like to test?",
         "Description": "Describe a task and the result you expect. A fictional example is enough for the first call.",
-        "Demo": "Request Demo",
         "Contact": "Get Started"
     },
     "Demo": {
-        "Label": "Illustration: an employee asks a question in a chat; the assistant answers from the company's own documents and cites the source, hosted in Switzerland.",
+        "Label": "Illustration: an employee asks a question in a chat; the assistant answers from the company's own documents and cites the source; shown here in a Swiss-hosted configuration.",
         "Question": "Can I work from abroad for a few days?",
         "Answer": "Yes, with your manager's approval, as set out in the remote work policy.",
         "SourceLabel": "Source",
@@ -102,7 +101,7 @@
         "Doc1": "Remote work policy",
         "Doc2": "Expense guidelines",
         "Doc3": "Onboarding guide",
-        "Tag": "Hosted in Switzerland",
+        "Tag": "Swiss-hosted configuration",
         "Pause": "Pause animation",
         "Play": "Play animation",
         "Fiction": "Example"

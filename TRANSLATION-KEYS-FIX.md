@@ -18,8 +18,12 @@ registry tokens (`{chat.*}`, src/data/commercial-facts.ts), never numbers.
 | `Offer.PilotTitle`, `Offer.PilotText`, `Offer.PilotButton` | AI consulting block after the measured-pilot step |
 | `Context.Label`, `Context.Hint` | Contact form field prefilled from `?sujet=` |
 | `Intents.<intent>` | Label of each intent: ai-consulting, ai-pilot, microsoft-consulting, ai-agents, swiss-gpt, chat-website, word-addin, outlook-addin |
+| `Offer.Button` | Label of the offer pages' contact action (25.12.2026, replaces `CTA.Demo` of swiss-gpt, word-addin, outlook-addin): the action opens the contact form, never a demo |
+| `Offer.PilotNextStep` | Next step for the `ai-pilot` intent (25.12.2026); which next step each intent shows: `INTENT_NEXT_STEP` in src/data/contact-intents.ts |
+| `Hosting.Title`, `Hosting.Statement` | Hosting chosen per project (25.12.2026): the one hosting statement, copied verbatim in ai-agents `Features.Integration`, `Faq.Items[0]` and every solution's hosting feature and FAQ |
+| `Hosting.Short` | Short form of the same statement |
 
-All five locales (fr, en, de, es, pt) carry every key; guard: scripts/commercial-journey.test.js.
+All five locales (fr, en, de, es, pt) carry every key; guards: scripts/commercial-journey.test.js, scripts/commercial-facts.test.js.
 
 ## Namespace: resources (ressources.json)
 

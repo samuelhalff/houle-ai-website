@@ -27,7 +27,7 @@ const copy = {
   en: {
     title: "Get in touch",
     subtitle:
-      "Tell us about a use case. We start with a small, measured pilot.",
+      "Tell us about your project. We start with a first conversation, then propose the next step that fits the service you are interested in.",
     callLabel: "Call",
     callTitle: "Book a short call",
     callDescription:
@@ -37,7 +37,7 @@ const copy = {
     emailLabel: "Email",
     emailDescription: "Best if you already know what you need.",
     whatsappDescription: "Quick questions, short updates, and easy follow-up.",
-    formIntro: "Or send a message",
+    formIntro: "Send us a message",
     labels: {
       name: "Name",
       companyName: "Company (optional)",
@@ -50,6 +50,7 @@ const copy = {
       messageHint: "500 characters maximum",
       attributionNotice:
         "Unless you refused cookies, with your message we also send how you found our site (referring site, campaign, pages viewed during this visit). Details in our privacy policy.",
+      privacyLink: "privacy policy",
     },
     placeholders: {
       name: "Your name",
@@ -89,7 +90,7 @@ const copy = {
   fr: {
     title: "Contactez-nous",
     subtitle:
-      "Parlez-nous d'un cas d'usage. Nous commençons par un petit pilote mesuré.",
+      "Parlez-nous de votre projet. Nous commençons par un premier échange, puis nous vous proposons la suite adaptée au service qui vous intéresse.",
     callLabel: "Appel",
     callTitle: "Réservez un court appel",
     callDescription:
@@ -100,7 +101,7 @@ const copy = {
     emailDescription: "Idéal si vous savez déjà ce dont vous avez besoin.",
     whatsappDescription:
       "Pour des questions rapides, un suivi simple ou un premier échange.",
-    formIntro: "Ou envoyez-nous un message",
+    formIntro: "Envoyez-nous un message",
     labels: {
       name: "Nom",
       companyName: "Entreprise (optionnel)",
@@ -113,6 +114,7 @@ const copy = {
       messageHint: "500 caractères maximum",
       attributionNotice:
         "Sauf si vous avez refusé les cookies, nous transmettons aussi avec votre message la façon dont vous avez trouvé notre site (site d'origine, campagne, pages consultées pendant cette visite). Détails dans notre politique de confidentialité.",
+      privacyLink: "politique de confidentialité",
     },
     placeholders: {
       name: "Votre nom",
@@ -152,7 +154,7 @@ const copy = {
   de: {
     title: "Kontakt aufnehmen",
     subtitle:
-      "Erzählen Sie uns von einem Anwendungsfall. Wir beginnen mit einem kleinen, gemessenen Pilot.",
+      "Erzählen Sie uns von Ihrem Projekt. Wir beginnen mit einem ersten Gespräch und schlagen Ihnen dann den nächsten Schritt vor, der zum gewünschten Angebot passt.",
     callLabel: "Anruf",
     callTitle: "Kurzen Anruf buchen",
     callDescription:
@@ -164,7 +166,7 @@ const copy = {
       "Ideal, wenn Sie bereits wissen, wobei wir Ihnen helfen sollen.",
     whatsappDescription:
       "Für kurze Fragen, schnelle Rückfragen und einfache Updates.",
-    formIntro: "Oder senden Sie uns eine Nachricht",
+    formIntro: "Senden Sie uns eine Nachricht",
     labels: {
       name: "Name",
       companyName: "Firma (optional)",
@@ -177,6 +179,7 @@ const copy = {
       messageHint: "Höchstens 500 Zeichen",
       attributionNotice:
         "Sofern Sie Cookies nicht abgelehnt haben, übermitteln wir mit Ihrer Nachricht auch, wie Sie auf unsere Website gekommen sind (verweisende Website, Kampagne, während dieses Besuchs angesehene Seiten). Details in unserer Datenschutzerklärung.",
+      privacyLink: "Datenschutzerklärung",
     },
     placeholders: {
       name: "Ihr Name",
@@ -216,7 +219,7 @@ const copy = {
   es: {
     title: "Contactar",
     subtitle:
-      "Cuéntanos un caso de uso. Empezamos con un piloto pequeño y medido.",
+      "Cuéntenos su proyecto. Empezamos con una primera conversación y luego le proponemos el siguiente paso adecuado al servicio que le interesa.",
     callLabel: "Llamada",
     callTitle: "Reserva una llamada breve",
     callDescription:
@@ -228,7 +231,7 @@ const copy = {
       "Ideal si ya sabes qué necesitas y quieres compartir algo de contexto.",
     whatsappDescription:
       "Para preguntas rápidas, seguimiento simple y una primera conversación.",
-    formIntro: "O envíanos un mensaje",
+    formIntro: "Envíenos un mensaje",
     labels: {
       name: "Nombre",
       companyName: "Empresa (opcional)",
@@ -241,6 +244,7 @@ const copy = {
       messageHint: "500 caracteres como máximo",
       attributionNotice:
         "Salvo que haya rechazado las cookies, junto con su mensaje enviamos también cómo llegó a nuestro sitio (sitio de origen, campaña, páginas vistas durante esta visita). Más detalles en nuestra política de privacidad.",
+      privacyLink: "política de privacidad",
     },
     placeholders: {
       name: "Tu nombre",
@@ -280,7 +284,7 @@ const copy = {
   pt: {
     title: "Entre em contato",
     subtitle:
-      "Conte-nos um caso de uso. Começamos com um piloto pequeno e medido.",
+      "Fale-nos do seu projeto. Começamos com uma primeira conversa e depois propomos o próximo passo adequado ao serviço que lhe interessa.",
     callLabel: "Ligação",
     callTitle: "Agende uma ligação curta",
     callDescription:
@@ -292,7 +296,7 @@ const copy = {
       "Ideal se você já sabe do que precisa e quer enviar mais contexto.",
     whatsappDescription:
       "Para perguntas rápidas, acompanhamento simples e um primeiro contato.",
-    formIntro: "Ou envie uma mensagem",
+    formIntro: "Envie-nos uma mensagem",
     labels: {
       name: "Nome",
       companyName: "Empresa (opcional)",
@@ -305,6 +309,7 @@ const copy = {
       messageHint: "Máximo de 500 caracteres",
       attributionNotice:
         "Salvo se tiver recusado os cookies, junto com a sua mensagem enviamos também como você chegou ao nosso site (site de origem, campanha, páginas vistas durante esta visita). Detalhes na nossa política de privacidade.",
+      privacyLink: "política de privacidade",
     },
     placeholders: {
       name: "Seu nome",
@@ -373,6 +378,20 @@ export default async function ContactPage(
         </p>
       </div>
 
+      {/* The form comes first: it is the measured lead; booking, WhatsApp and e-mail follow. */}
+      <div className="mx-auto max-w-4xl space-y-4">
+        <div className="text-center">
+          <p className="text-sm font-medium text-muted-foreground">
+            {strings.formIntro}
+          </p>
+        </div>
+        <ContactForm
+          locale={locale}
+          showTitle={false}
+          showSubtitle={false}
+          strings={strings}
+        />
+      </div>
       <div className="mx-auto grid max-w-5xl gap-5 rounded-2xl border bg-surface-tint/40 px-6 py-6 md:grid-cols-2 md:px-8 md:py-8">
           <div className="space-y-5">
             <div className="inline-flex items-center gap-2 rounded-full bg-brand-soft px-3 py-1 text-xs font-medium text-brand-hover dark:text-brand">
@@ -448,19 +467,6 @@ export default async function ContactPage(
           </div>
       </div>
 
-      <div className="mx-auto max-w-4xl space-y-4">
-        <div className="text-center">
-          <p className="text-sm font-medium text-muted-foreground">
-            {strings.formIntro}
-          </p>
-        </div>
-        <ContactForm
-          locale={locale}
-          showTitle={false}
-          showSubtitle={false}
-          strings={strings}
-        />
-      </div>
       <PageFaq compact nonce={nonce} title={faq.Title || "FAQ"} items={faqEntries(faq.Items)} />
     </div>
   );

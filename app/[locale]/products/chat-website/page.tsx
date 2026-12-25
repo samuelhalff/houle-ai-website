@@ -8,7 +8,7 @@ import {
   buildOrganizationSchema,
   buildChatWebsiteServiceSchema,
 } from "@/src/lib/structuredData";
-import { chatTierViews, fillCommercial } from "@/src/data/commercial-facts";
+import { chatTierViews, fillCommercial, withChatConditions } from "@/src/data/commercial-facts";
 import PageHero from "@/src/components/site/page-hero";
 import SectionHeading from "@/src/components/site/section-heading";
 import Reveal from "@/src/components/motion/reveal";
@@ -88,7 +88,7 @@ const ChatWebsitePage = async (props: { params: Promise<{ locale: string }> }) =
               <ContactCta locale={params.locale} cta="product_hero_contact_chat_website" intent="chat-website">
                 {s("CTA.Button")}
               </ContactCta>
-              <OfferNote basis={c("Offer.ChatPrice")} next={c("Offer.ChatNextStep")} />
+              <OfferNote basis={withChatConditions(c("Offer.ChatPrice"), s("Pricing.Subscription"))} next={c("Offer.ChatNextStep")} />
             </div>
           </PageHero>
           }
@@ -180,7 +180,7 @@ const ChatWebsitePage = async (props: { params: Promise<{ locale: string }> }) =
         <Reveal>
           <SectionHeading
             title={s("Pricing.Title")}
-            description={s("Pricing.Description")}
+            description={withChatConditions(s("Pricing.Description"), s("Pricing.Subscription"))}
             align="center"
             className="mb-12"
           />
@@ -230,7 +230,6 @@ const ChatWebsitePage = async (props: { params: Promise<{ locale: string }> }) =
               <span className="font-medium text-foreground-secondary">{s("Pricing.Options.Title")}. </span>
               {s("Pricing.Options.Text")}
             </p>
-            <p>{s("Pricing.Subscription")}</p>
           </div>
         </Reveal>
       </section>

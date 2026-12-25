@@ -6,7 +6,9 @@
     "ChatNextStep": "Siguiente paso: le mostramos una maqueta gratuita de su sitio antes de que se comprometa.",
     "PilotTitle": "¿Tiene en mente un caso para un piloto?",
     "PilotText": "Cuéntenos el proceso y las reglas que intervienen. Le diremos si un piloto medido tiene sentido y qué abarcaría.",
-    "PilotButton": "Hablar de un piloto"
+    "PilotButton": "Hablar de un piloto",
+    "Button": "Hablar de su proyecto",
+    "PilotNextStep": "Siguiente paso: una primera conversación sobre el proceso y las reglas que intervienen. Después le diremos si un piloto medido tiene sentido y qué abarcaría."
   },
   "Context": {
     "Label": "Su consulta trata sobre",
@@ -21,5 +23,10 @@
     "word-addin": "IA para Word",
     "outlook-addin": "IA para Outlook",
     "ai-pilot": "Consultoría en IA: piloto medido"
+  },
+  "Hosting": {
+    "Short": "Alojamiento elegido según el proyecto, también en Suiza",
+    "Title": "Alojamiento elegido según el proyecto",
+    "Statement": "Azure en Suiza, una nube suiza o sus propios servidores: el alojamiento se elige según sus datos. En cada proyecto documentamos dónde funcionan el modelo y los datos, y quién tiene acceso."
   }
 }

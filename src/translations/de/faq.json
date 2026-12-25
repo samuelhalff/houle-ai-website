@@ -11,7 +11,7 @@
     "Question4": "Was ist der typische ROI-Zeitrahmen für eine KI-Implementierung?",
     "Answer4": "Die Dauer hängt von Arbeitsvolumen und Prüfaufwand ab. Vergleichen Sie die Bearbeitungszeit derselben Dokumente mit und ohne KI einschliesslich Kontrolle. Ziehen Sie Lizenz- und Betriebskosten von der monatlichen Einsparung ab.",
     "Question5": "Funktionieren Ihre Lösungen offline oder benötigen sie eine konstante Internetverbindung?",
-    "Answer5": "Unsere Office-Add-Ins benötigen eine Internetverbindung, um auf KI-Modelle zuzugreifen, da sie mit in der Schweiz gehosteten GPT-Servern kommunizieren. Die Microsoft 365-Apps selbst funktionieren jedoch offline, und Ihre Dokumente bleiben zugänglich. Wir gestalten Lösungen, die intermittierende Konnektivität elegant handhaben, mit klarem Benutzer-Feedback, wenn KI-Funktionen nicht verfügbar sind.",
+    "Answer5": "Unsere Office-Add-Ins benötigen eine Internetverbindung, um auf KI-Modelle zuzugreifen, da sie mit den Servern des Modells kommunizieren, deren Hosting je nach Projekt gewählt wird. Die Microsoft 365-Apps selbst funktionieren jedoch offline, und Ihre Dokumente bleiben zugänglich. Wir gestalten Lösungen, die intermittierende Konnektivität elegant handhaben, mit klarem Benutzer-Feedback, wenn KI-Funktionen nicht verfügbar sind.",
     "Question6": "Wie gehen Sie mit unseren proprietären Daten und Geschäftsgeheimnissen um?",
     "Answer6": "Wir dokumentieren Modellstandort, Speicherung, Zugriffsrechte und Protokollierung. Muss die Verarbeitung in der Schweiz bleiben, prüfen Sie auch Sicherungskopien und externe Verbindungen.",
     "Question7": "Können wir unser eigenes Azure-Abonnement anstelle Ihres verwenden?",

@@ -188,3 +188,52 @@ describe("exports", () => {
     for (const t of facts.CHAT_WEBSITE.tiers) assert.ok(current.includes(facts.formatChf(t.setupChf)));
   });
 });
+
+/**
+ * Hosting is chosen per project (HOSTING.perProject): one localised statement,
+ * commercial.json Hosting.Statement, is the only hosting answer of the AI
+ * agents page (feature, FAQ) and of every solution page (hosting feature,
+ * hosting FAQ), so hero, FAQ, JSON-LD and llms-full.txt cannot drift apart.
+ */
+describe("hosting statement (5 languages)", () => {
+  it("the registry says per project", () => assert.equal(facts.HOSTING.perProject, true));
+  for (const locale of LOCALES) {
+    it(`${locale}: AI agents and solutions repeat commercial Hosting.Statement`, () => {
+      const hosting = readJson(`src/translations/${locale}/commercial.json`).Hosting;
+      assert.ok(hosting && hosting.Title && hosting.Statement && hosting.Short, `${locale}: commercial Hosting`);
+      const agents = readJson(`src/translations/${locale}/ai-agents.json`);
+      assert.deepEqual(agents.Features.Integration, { Title: hosting.Title, Description: hosting.Statement });
+      assert.equal(agents.Faq.Items[0].Answer, hosting.Statement, "agents FAQ: where are the agents hosted");
+      for (const [slug, s] of Object.entries(readJson(`src/translations/${locale}/solutions.json`))) {
+        if (!s || typeof s !== "object" || !s.features) continue;
+        assert.deepEqual(s.features[3], { title: hosting.Title, description: hosting.Statement }, `${slug}: hosting feature`);
+        if (slug === "swiss-gpt-secure-chat") assert.equal(s.how[2].description, hosting.Statement, `${slug}: hosting step`);
+        else assert.equal(s.faq[2].a, hosting.Statement, `${slug}: hosting FAQ`);
+      }
+    });
+  }
+});
+
+/** The separate ChatGPT or Claude subscription sits next to every chat-website price. */
+describe("chat-website price conditions", () => {
+  it("withChatConditions appends the subscription while it is not included", () => {
+    assert.equal(facts.CHAT_WEBSITE.aiSubscriptionIncluded, false);
+    assert.equal(facts.withChatConditions("Price.", "Subscription."), "Price. Subscription.");
+  });
+  it("the hero offer note and the pricing heading carry it, no detached paragraph", () => {
+    const src = fs.readFileSync(path.join(ROOT, "app/[locale]/products/chat-website/page.tsx"), "utf8");
+    assert.match(src, /<OfferNote basis=\{withChatConditions\(c\("Offer\.ChatPrice"\), s\("Pricing\.Subscription"\)\)\}/);
+    assert.match(src, /description=\{withChatConditions\(s\("Pricing\.Description"\), s\("Pricing\.Subscription"\)\)\}/);
+    assert.equal(src.match(/Pricing\.Subscription/g).length, 2, "Pricing.Subscription only through withChatConditions");
+  });
+  it("llms-full.txt: the subscription follows the plan description, before the tiers", async () => {
+    const { publicPages } = load(path.join(ROOT, "src/lib/public-pages.ts"));
+    for (const locale of LOCALES) {
+      const body = (await publicPages(locale)).find((p) => p.path === facts.CHAT_WEBSITE.path).body();
+      const s = sFor(locale);
+      const at = body.indexOf(s("Pricing.Subscription"));
+      const firstTier = body.indexOf(`- **${s("Pricing.Essential.Name")}`);
+      assert.ok(at >= 0 && at < firstTier, `${locale}: subscription before the tier list`);
+    }
+  });
+});

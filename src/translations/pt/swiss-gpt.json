@@ -1,6 +1,6 @@
 {
     "Hero": {
-        "Badge": "Plataforma de IA alojada na Suíça",
+        "Badge": "Plataforma de IA privada, alojamento escolhido por projeto",
         "Title": "Swiss GPT: o chat de IA privado da sua empresa",
         "Description": "Este é o chat interno da houle.ai em Genebra, um serviço distinto do SwissGPT da AlpineAI. Analisamos com a sua equipa o modelo, os direitos de acesso e as opções de alojamento na Suíça."
     },
@@ -90,11 +90,10 @@
     "CTA": {
         "Title": "Que tarefa pretende testar?",
         "Description": "Descreva a tarefa e o resultado esperado. Um exemplo fictício basta para a primeira conversa.",
-        "Demo": "Solicitar Demonstração",
         "Contact": "Começar"
     },
     "Demo": {
-        "Label": "Ilustração: um colaborador faz uma pergunta em um chat; o assistente responde com os documentos da própria empresa e cita a fonte, hospedado na Suíça.",
+        "Label": "Ilustração: um colaborador faz uma pergunta em um chat; o assistente responde com os documentos da própria empresa e cita a fonte; aqui, numa configuração alojada na Suíça.",
         "Question": "Posso trabalhar alguns dias do exterior?",
         "Answer": "Sim, com a aprovação do seu gestor, conforme a política de trabalho remoto.",
         "SourceLabel": "Fonte",
@@ -102,7 +101,7 @@
         "Doc1": "Política de trabalho remoto",
         "Doc2": "Regras de reembolso de despesas",
         "Doc3": "Guia de integração",
-        "Tag": "Hospedado na Suíça",
+        "Tag": "Configuração alojada na Suíça",
         "Pause": "Pausar a animação",
         "Play": "Iniciar a animação",
         "Fiction": "Exemplo"

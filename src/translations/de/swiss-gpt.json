@@ -1,6 +1,6 @@
 {
     "Hero": {
-        "Badge": "In der Schweiz gehostete KI-Plattform",
+        "Badge": "Private KI-Plattform, Hosting je nach Projekt",
         "Title": "Swiss GPT: der private KI-Chat für Ihr Unternehmen",
         "Description": "Hier geht es um den Teamchat von houle.ai in Genf. Er ist ein eigenständiges Angebot und von SwissGPT von AlpineAI zu unterscheiden. Wir prüfen mit Ihnen die Modellwahl, Zugriffsrechte und Hostingmöglichkeiten in der Schweiz."
     },
@@ -90,11 +90,10 @@
     "CTA": {
         "Title": "Was möchten Sie testen?",
         "Description": "Beschreiben Sie die Aufgabe und das gewünschte Ergebnis. Ein fiktives Beispiel genügt für das erste Gespräch.",
-        "Demo": "Demo Anfordern",
         "Contact": "Loslegen"
     },
     "Demo": {
-        "Label": "Illustration: Ein Mitarbeiter stellt im Chat eine Frage; der Assistent antwortet aus den eigenen Dokumenten des Unternehmens und nennt die Quelle, gehostet in der Schweiz.",
+        "Label": "Illustration: Ein Mitarbeiter stellt im Chat eine Frage; der Assistent antwortet aus den eigenen Dokumenten des Unternehmens und nennt die Quelle; hier in einer Konfiguration mit Hosting in der Schweiz.",
         "Question": "Darf ich ein paar Tage aus dem Ausland arbeiten?",
         "Answer": "Ja, mit Zustimmung Ihrer Vorgesetzten, wie in der Homeoffice-Richtlinie geregelt.",
         "SourceLabel": "Quelle",
@@ -102,7 +101,7 @@
         "Doc1": "Homeoffice-Richtlinie",
         "Doc2": "Spesenreglement",
         "Doc3": "Einführungsleitfaden",
-        "Tag": "In der Schweiz gehostet",
+        "Tag": "Konfiguration mit Hosting in der Schweiz",
         "Pause": "Animation anhalten",
         "Play": "Animation abspielen",
         "Fiction": "Beispiel"

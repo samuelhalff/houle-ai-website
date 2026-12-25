@@ -1,10 +1,10 @@
 {
     "Hero": {
-        "Badge": "Agentes de IA alojados en Suiza",
+        "Badge": "Agentes de IA, alojamiento elegido según el proyecto",
         "Title": "Agentes de IA especializados para su empresa",
-        "Description": "Agentes de IA que ejecutan tareas de negocio de principio a fin — lectura de documentos, registro de datos, redacción, seguimiento — alojados en Azure en Suiza, con validación humana en cada paso sensible."
+        "Description": "Agentes de IA que ejecutan tareas de negocio de principio a fin — lectura de documentos, registro de datos, redacción, seguimiento — con validación humana en cada paso sensible. El alojamiento se elige según el proyecto, también en Suiza."
     },
-    "Answer": "Un agente de IA es un software que persigue un objetivo de forma autónoma: percibe una situación (un correo entrante, una factura, un formulario), razona sobre qué hacer, actúa utilizando sus herramientas (Microsoft 365, su ERP, su GPT interno) y somete el resultado a una persona para su validación. Nuestros agentes están alojados en Azure en Suiza y se construyen con Azure AI Foundry, de modo que sus datos permanecen dentro del perímetro suizo y cada decisión sigue siendo trazable y supervisada.",
+    "Answer": "Un agente de IA es un software que persigue un objetivo de forma autónoma: percibe una situación (un correo entrante, una factura, un formulario), razona sobre qué hacer, actúa utilizando sus herramientas (Microsoft 365, su ERP, su GPT interno) y somete el resultado a una persona para su validación. El alojamiento se elige según el proyecto (Azure en Suiza, una nube suiza o sus propios servidores) y cada decisión sigue siendo trazable y supervisada.",
     "How": {
         "Title": "Cómo funciona un agente de IA",
         "Description": "Cuatro etapas, desde la señal de entrada hasta la validación humana.",
@@ -47,7 +47,7 @@
     "UseCases": {
         "Eyebrow": "Casos de uso",
         "Title": "Agentes para procesos concretos",
-        "Description": "Cada agente está diseñado para un proceso de negocio preciso. Descubra los casos de uso más solicitados por las empresas de servicios suizas.",
+        "Description": "Cada agente está diseñado para un proceso de negocio preciso. Estos son ejemplos de procesos que se pueden confiar a un agente.",
         "AllLink": "Ver todas las soluciones",
         "Groups": {
           "finance": "Finanzas y administración",
@@ -83,7 +83,7 @@
         "Items": [
             {
                 "Question": "¿Dónde están alojados los agentes IA de houle.ai?",
-                "Answer": "Los agentes se despliegan en Azure en Suiza con Azure AI Foundry. Sus datos permanecen dentro del perímetro suizo y cada decisión es trazable."
+                "Answer": "Azure en Suiza, una nube suiza o sus propios servidores: el alojamiento se elige según sus datos. En cada proyecto documentamos dónde funcionan el modelo y los datos, y quién tiene acceso."
             },
             {
                 "Question": "¿Cómo funciona la validación humana en un agente IA?",
@@ -95,7 +95,7 @@
             },
             {
                 "Question": "¿Qué procesos de negocio se pueden automatizar con un agente IA?",
-                "Answer": "Los casos de uso más solicitados incluyen el procesamiento de facturas de proveedores, la clasificación de correos de clientes, la revisión de contratos, la incorporación de empleados, las actas de reuniones y la calificación de leads."
+                "Answer": "Por ejemplo: el procesamiento de facturas de proveedores, la clasificación de correos de clientes, la revisión de contratos, la incorporación de empleados, las actas de reuniones y la calificación de leads."
             },
             {
                 "Question": "¿Cómo percibe un agente IA una situación y decide qué hacer?",

@@ -1,6 +1,6 @@
 {
     "Hero": {
-        "Badge": "Plateforme IA hébergée en Suisse",
+        "Badge": "Plateforme IA privée, hébergement choisi par projet",
         "Title": "Swiss GPT : le chat IA privé de votre entreprise",
         "Description": "Voici le chat interne proposé par houle.ai à Genève. Il est distinct de SwissGPT d’AlpineAI. Pour votre équipe, nous étudions le choix du modèle, les accès et les possibilités d’hébergement en Suisse."
     },
@@ -90,11 +90,10 @@
     "CTA": {
         "Title": "Quelle tâche voulez-vous tester ?",
         "Description": "Décrivez une tâche et le résultat attendu. Un exemple fictif suffit pour le premier échange.",
-        "Demo": "Demander une Démo",
         "Contact": "Commencer"
     },
     "Demo": {
-        "Label": "Illustration : un collaborateur pose une question dans un chat ; l'assistant répond à partir des documents de l'entreprise et cite la source, hébergé en Suisse.",
+        "Label": "Illustration : un collaborateur pose une question dans un chat ; l'assistant répond à partir des documents de l'entreprise et cite la source ; ici, dans une configuration hébergée en Suisse.",
         "Question": "Puis-je travailler quelques jours depuis l'étranger ?",
         "Answer": "Oui, avec l'accord de votre responsable, comme le prévoit la directive sur le télétravail.",
         "SourceLabel": "Source",
@@ -102,7 +101,7 @@
         "Doc1": "Directive télétravail",
         "Doc2": "Règles de frais",
         "Doc3": "Guide d'accueil",
-        "Tag": "Hébergé en Suisse",
+        "Tag": "Configuration hébergée en Suisse",
         "Pause": "Mettre l'animation en pause",
         "Play": "Lancer l'animation",
         "Fiction": "Exemple"

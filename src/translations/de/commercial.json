@@ -6,7 +6,9 @@
     "ChatNextStep": "Nächster Schritt: Wir zeigen Ihnen kostenlos einen Entwurf Ihrer Website, bevor Sie sich verpflichten.",
     "PilotTitle": "Haben Sie einen Fall für einen Pilot im Kopf?",
     "PilotText": "Beschreiben Sie uns den Ablauf und die geltenden Regeln. Wir sagen Ihnen, ob ein gemessener Pilot sinnvoll ist und was er abdecken würde.",
-    "PilotButton": "Über einen Pilot sprechen"
+    "PilotButton": "Über einen Pilot sprechen",
+    "Button": "Projekt besprechen",
+    "PilotNextStep": "Nächster Schritt: ein erstes Gespräch über den Ablauf und die geltenden Regeln. Danach sagen wir Ihnen, ob ein gemessener Pilot sinnvoll ist und was er abdecken würde."
   },
   "Context": {
     "Label": "Ihre Anfrage betrifft",
@@ -21,5 +23,10 @@
     "word-addin": "KI für Word",
     "outlook-addin": "KI für Outlook",
     "ai-pilot": "KI-Beratung: gemessener Pilot"
+  },
+  "Hosting": {
+    "Short": "Hosting je nach Projekt, auch in der Schweiz",
+    "Title": "Hosting je nach Projekt",
+    "Statement": "Azure in der Schweiz, eine Schweizer Cloud oder Ihre eigenen Server: Das Hosting richtet sich nach Ihren Daten. Für jedes Projekt dokumentieren wir, wo Modell und Daten laufen und wer Zugriff hat."
   }
 }

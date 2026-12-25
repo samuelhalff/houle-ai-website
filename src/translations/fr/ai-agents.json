@@ -1,10 +1,10 @@
 {
     "Hero": {
-        "Badge": "Agents IA hébergés en Suisse",
+        "Badge": "Agents IA, hébergement choisi par projet",
         "Title": "Agents IA spécialisés pour votre entreprise",
-        "Description": "Des agents IA qui exécutent des tâches métier de bout en bout — lecture de documents, saisie, rédaction, suivi — hébergés sur Azure en Suisse, avec une validation humaine à chaque étape sensible."
+        "Description": "Des agents IA qui exécutent des tâches métier de bout en bout — lecture de documents, saisie, rédaction, suivi — avec une validation humaine à chaque étape sensible. L'hébergement se choisit par projet, y compris en Suisse."
     },
-    "Answer": "Un agent IA est un logiciel qui poursuit un objectif de façon autonome : il perçoit une situation (un e-mail entrant, une facture, un formulaire), raisonne sur ce qu'il faut faire, agit en utilisant vos outils (Microsoft 365, votre ERP, votre GPT interne) et soumet le résultat à une personne pour validation. Nos agents sont hébergés sur Azure en Suisse et construits avec Azure AI Foundry, afin que vos données restent dans le périmètre suisse et que chaque décision reste traçable et supervisée.",
+    "Answer": "Un agent IA est un logiciel qui poursuit un objectif de façon autonome : il perçoit une situation (un e-mail entrant, une facture, un formulaire), raisonne sur ce qu'il faut faire, agit en utilisant vos outils (Microsoft 365, votre ERP, votre GPT interne) et soumet le résultat à une personne pour validation. L'hébergement se choisit par projet (Azure en Suisse, un cloud suisse ou vos propres serveurs) et chaque décision reste traçable et supervisée.",
     "How": {
         "Title": "Comment fonctionne un agent IA",
         "Description": "Quatre étapes, du signal d'entrée jusqu'à la validation humaine.",
@@ -41,13 +41,13 @@
         },
         "Integration": {
             "Title": "Hébergement choisi par projet",
-            "Description": "Azure en Suisse, un cloud suisse ou vos propres serveurs : l'hébergement se choisit selon vos données. Pour chaque projet, nous documentons où tournent le modèle et les données, et qui y a accès."
+            "Description": "Azure en Suisse, un cloud suisse ou vos propres serveurs : l'hébergement se choisit selon vos données. Pour chaque projet, nous documentons où tournent le modèle et les données, et qui y a accès."
         }
     },
     "UseCases": {
         "Eyebrow": "Cas d'usage",
         "Title": "Des agents pour des processus concrets",
-        "Description": "Chaque agent est conçu pour un processus métier précis. Découvrez les cas d'usage les plus demandés par les entreprises de services suisses.",
+        "Description": "Chaque agent est conçu pour un processus métier précis. Voici des exemples de processus que l'on peut confier à un agent.",
         "AllLink": "Voir toutes les solutions",
         "Groups": {
           "finance": "Finance et administration",
@@ -83,7 +83,7 @@
         "Items": [
             {
                 "Question": "Où sont hébergés les agents IA de houle.ai ?",
-                "Answer": "Les agents sont déployés sur Azure en Suisse avec Azure AI Foundry. Vos données restent dans le périmètre suisse et chaque décision est traçable."
+                "Answer": "Azure en Suisse, un cloud suisse ou vos propres serveurs : l'hébergement se choisit selon vos données. Pour chaque projet, nous documentons où tournent le modèle et les données, et qui y a accès."
             },
             {
                 "Question": "Comment fonctionne la validation humaine dans un agent IA ?",
@@ -95,7 +95,7 @@
             },
             {
                 "Question": "Quels processus métier peut-on automatiser avec un agent IA ?",
-                "Answer": "Parmi les cas les plus demandés : traitement de factures fournisseurs, tri des e-mails clients, revue de contrats, onboarding de collaborateurs, comptes rendus de réunion et qualification de leads."
+                "Answer": "Par exemple : traitement de factures fournisseurs, tri des e-mails clients, revue de contrats, onboarding de collaborateurs, comptes rendus de réunion et qualification de leads."
             },
             {
                 "Question": "Comment un agent IA perçoit-il une situation et décide-t-il quoi faire ?",

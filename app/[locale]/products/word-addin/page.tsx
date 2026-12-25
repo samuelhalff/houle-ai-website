@@ -155,7 +155,7 @@ const WordAddinPage = async (props: { params: Promise<{ locale: string }> }) => 
             </p>
             <div className="mt-8 flex flex-wrap justify-center gap-3">
               <ContactCta locale={params.locale} cta="product_bottom_contact_word_addin" intent="word-addin">
-                {(t("CTA.Demo") as string) || "Book a demo"}
+                {tc("Offer.Button") as string}
               </ContactCta>
             </div>
             <OfferNote className="mx-auto mt-6 text-center" basis={tc("Offer.QuoteBasis") as string} next={tc("Offer.NextStep") as string} />

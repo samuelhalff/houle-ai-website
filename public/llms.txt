@@ -48,7 +48,7 @@ Illustrative scenarios (no named client, no invented figures) and a decision gui
 
 [Chat-managed website](https://houle.ai/en/products/chat-website/), prices revised 2026-10-27:
 
-Three plans, in Swiss francs, excluding VAT. A one-off setup, then a monthly subscription.
+Three plans, in Swiss francs, excluding VAT. A one-off setup, then a monthly subscription. Your ChatGPT or Claude subscription is separate: you pay it directly to the provider.
 
 - **Essential**: CHF 990 setup, then CHF 29 per month. Up to 3 pages, a design adapted from one of our templates, one language, and changes by chat. Or no setup fee: CHF 79 per month with a 24-month commitment.
 - **Pro (Recommended)**: CHF 1'900 setup, then CHF 49 per month. Custom design, up to 5 pages, careful SEO, and changes by chat.
@@ -61,8 +61,6 @@ Free preview: we show you a mock-up of your new site before you commit.
 Options: Each additional language: CHF 400. Online menu or booking, logo: on request.
 
 With an accounting mandate at Ark Fiduciaire, the setup is free and the first 6 months of subscription are offered.
-
-Your ChatGPT or Claude subscription is separate: you pay it directly to the provider.
 
 AI consulting, AI agents, Swiss GPT and the Office add-ins have no published price: the scope and price are set per project.
 

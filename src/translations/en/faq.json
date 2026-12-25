@@ -11,7 +11,7 @@
     "Question4": "What is the typical ROI timeline for AI implementation?",
     "Answer4": "It depends on task volume and review time. Time the same batch of documents with and without AI, including review. Subtract licensing and operating costs to estimate monthly savings.",
     "Question5": "Do your solutions work offline or require constant internet connection?",
-    "Answer5": "Our Office add-ins require internet connectivity to access AI models, as they communicate with Swiss-hosted GPT servers. However, Microsoft 365 apps themselves work offline, and your documents remain accessible. We design solutions to handle intermittent connectivity gracefully, with clear user feedback when AI features are unavailable.",
+    "Answer5": "Our Office add-ins require internet connectivity to access AI models, as they communicate with the model servers, whose hosting is chosen per project. However, Microsoft 365 apps themselves work offline, and your documents remain accessible. We design solutions to handle intermittent connectivity gracefully, with clear user feedback when AI features are unavailable.",
     "Question6": "How do you handle our proprietary data and business secrets?",
     "Answer6": "We document where the model runs, what is stored, who has access and what gets logged. If processing must stay in Switzerland, check backups and external connections too.",
     "Question7": "Can we use our own Azure subscription instead of yours?",

@@ -17,7 +17,7 @@
       "source": "app/[locale]/ressources/page.tsx"
     },
     "page:/contact": {
-      "date": "2026-12-05",
+      "date": "2026-12-25",
       "source": "app/[locale]/contact/page.tsx, contact.json"
     },
     "legal:terms": {
@@ -48,53 +48,53 @@
       "hash": "87d91baf6dcb58f4"
     },
     "ns:faq": {
-      "date": "2026-12-24",
+      "date": "2026-12-25",
       "namespaces": [
         "faq"
       ],
-      "hash": "3071c48e8d3a8b48"
+      "hash": "2249f6f9f5f4e7c6"
     },
     "ns:ai-consulting": {
-      "date": "2026-12-24",
+      "date": "2026-12-25",
       "namespaces": [
         "ai-consulting"
       ],
-      "hash": "5626c2c60fa824b3"
+      "hash": "ddd91eae17b7fa09"
     },
     "ns:microsoft-consulting": {
-      "date": "2026-11-23",
+      "date": "2026-12-25",
       "namespaces": [
         "microsoft-consulting"
       ],
-      "hash": "2ae9c38bcca605de"
+      "hash": "fcb3b950cbbd8b69"
     },
     "ns:ai-agents": {
-      "date": "2026-12-24",
+      "date": "2026-12-25",
       "namespaces": [
         "ai-agents"
       ],
-      "hash": "ef833b11f5351d78"
+      "hash": "e10d9042eb3fa6d0"
     },
     "ns:word-addin": {
-      "date": "2026-11-23",
+      "date": "2026-12-25",
       "namespaces": [
         "word-addin"
       ],
-      "hash": "b4221d41738c0d5a"
+      "hash": "31a7a1a25367c4f8"
     },
     "ns:outlook-addin": {
-      "date": "2026-11-23",
+      "date": "2026-12-25",
       "namespaces": [
         "outlook-addin"
       ],
-      "hash": "9a19c02f29470ba7"
+      "hash": "ade8bf2f2681638d"
     },
     "ns:swiss-gpt": {
-      "date": "2026-12-22",
+      "date": "2026-12-25",
       "namespaces": [
         "swiss-gpt"
       ],
-      "hash": "f5d87f046d91cbfe"
+      "hash": "e2b377aeff7a2b3b"
     },
     "ns:chat-website": {
       "date": "2026-10-27",
@@ -104,18 +104,18 @@
       "hash": "790c05f53d22e5ab"
     },
     "ns:commercial": {
-      "date": "2026-12-24",
+      "date": "2026-12-25",
       "namespaces": [
         "commercial"
       ],
-      "hash": "ce0e0119bba61731"
+      "hash": "a7f308594a8c41aa"
     },
     "ns:solutions": {
-      "date": "2026-07-24",
+      "date": "2026-12-25",
       "namespaces": [
         "solutions"
       ],
-      "hash": "4add368ef77ddf90"
+      "hash": "119c422498877a9b"
     }
   },
   "pages": {

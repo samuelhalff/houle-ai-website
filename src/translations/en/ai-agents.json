@@ -1,10 +1,10 @@
 {
     "Hero": {
-        "Badge": "AI agents hosted in Switzerland",
+        "Badge": "AI agents, hosting chosen per project",
         "Title": "Specialised AI agents for your business",
-        "Description": "AI agents that carry out business tasks end to end — reading documents, data entry, drafting, follow-up — hosted on Azure in Switzerland, with human validation at every sensitive step."
+        "Description": "AI agents that carry out business tasks end to end — reading documents, data entry, drafting, follow-up — with human validation at every sensitive step. Hosting is chosen per project, including in Switzerland."
     },
-    "Answer": "An AI agent is software that pursues a goal autonomously: it perceives a situation (an incoming email, an invoice, a form), reasons about what needs to be done, acts using your tools (Microsoft 365, your ERP, your in-house GPT) and submits the result to a person for validation. Our agents are hosted on Azure in Switzerland and built with Azure AI Foundry, so that your data stays within Switzerland and every decision remains traceable and supervised.",
+    "Answer": "An AI agent is software that pursues a goal autonomously: it perceives a situation (an incoming email, an invoice, a form), reasons about what needs to be done, acts using your tools (Microsoft 365, your ERP, your in-house GPT) and submits the result to a person for validation. Hosting is chosen per project (Azure in Switzerland, a Swiss cloud or your own servers) and every decision remains traceable and supervised.",
     "How": {
         "Title": "How an AI agent works",
         "Description": "Four steps, from the input signal through to human validation.",
@@ -47,7 +47,7 @@
     "UseCases": {
         "Eyebrow": "Use cases",
         "Title": "Agents for real-world processes",
-        "Description": "Each agent is designed for a specific business process. Explore the use cases most in demand among Swiss professional services firms.",
+        "Description": "Each agent is designed for a specific business process. Here are examples of processes you can hand over to an agent.",
         "AllLink": "See all solutions",
         "Groups": {
           "finance": "Finance and administration",
@@ -83,7 +83,7 @@
         "Items": [
             {
                 "Question": "Where are houle.ai's AI agents hosted?",
-                "Answer": "The agents are deployed on Azure in Switzerland using Azure AI Foundry. Your data stays within the Swiss perimeter and every decision is traceable."
+                "Answer": "Azure in Switzerland, a Swiss cloud or your own servers: hosting is chosen according to your data. For each project we document where the model and the data run and who can access them."
             },
             {
                 "Question": "How does human validation work in an AI agent?",
@@ -95,7 +95,7 @@
             },
             {
                 "Question": "Which business processes can be automated with an AI agent?",
-                "Answer": "The most requested use cases include supplier invoice processing, customer email sorting, contract review, employee onboarding, meeting minutes and lead qualification."
+                "Answer": "For example: supplier invoice processing, customer email sorting, contract review, employee onboarding, meeting minutes and lead qualification."
             },
             {
                 "Question": "How does an AI agent perceive a situation and decide what to do?",

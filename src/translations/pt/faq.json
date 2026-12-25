@@ -11,7 +11,7 @@
     "Question4": "Qual é o cronograma típico de ROI para implementação de IA?",
     "Answer4": "Depende do volume e do tempo de revisão. Compare o tempo necessário para tratar os mesmos documentos com e sem IA, incluindo a revisão. Desconte os custos de licença e operação para estimar a poupança mensal.",
     "Question5": "Suas soluções funcionam offline ou requerem conexão constante à internet?",
-    "Answer5": "Nossos complementos do Office requerem conectividade à internet para acessar modelos de IA, pois se comunicam com servidores GPT hospedados na Suíça. No entanto, os aplicativos Microsoft 365 funcionam offline e seus documentos permanecem acessíveis. Projetamos soluções que lidam com conectividade intermitente de forma elegante, com feedback claro ao usuário quando recursos de IA não estão disponíveis.",
+    "Answer5": "Nossos complementos do Office requerem conectividade à internet para acessar modelos de IA, pois se comunicam com os servidores do modelo, cujo alojamento é escolhido por projeto. No entanto, os aplicativos Microsoft 365 funcionam offline e seus documentos permanecem acessíveis. Projetamos soluções que lidam com conectividade intermitente de forma elegante, com feedback claro ao usuário quando recursos de IA não estão disponíveis.",
     "Question6": "Como vocês lidam com nossos dados proprietários e segredos comerciais?",
     "Answer6": "Documentamos onde funciona o modelo, o que é guardado, quem tem acesso e o que fica registado. Se o tratamento tiver de ficar na Suíça, verifique também as cópias de segurança e as ligações externas.",
     "Question7": "Podemos usar nossa própria assinatura Azure em vez da sua?",

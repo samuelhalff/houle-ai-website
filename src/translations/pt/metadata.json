@@ -16,13 +16,13 @@
     "pages": {
         "/": {
             "title": "houle | Consultoria de IA em Genebra, modelos hospedados na Suíça",
-            "description": "Consultoria e integração de IA independente em Genebra. Microsoft, OpenAI, Mistral ou open source hospedado na Suíça, conforme o caso. Primeiro contato grátis.",
+            "description": "Consultoria e integração de IA independente em Genebra. Microsoft, OpenAI, Mistral ou open source hospedado na Suíça, conforme o caso.",
             "keywords": "consultoria de ia genebra, consultoria de ia lausanne, consultor de ia suíça, modelos de código aberto hospedados na suíça, ia soberana, llm hospedado na suíça, gpt privado suíça, microsoft 365 ia, integração de ia"
         },
         "/contact": {
             "title": "Contato houle | Soluções de IA para Microsoft 365",
-            "description": "Reserve uma conversa estratégica gratuita sobre IA com os consultores da houle em Genebra. Casos de uso, escolha do modelo, hospedagem na Suíça, integração.",
-            "keywords": "consultor de ia genebra contato, consulta de ia gratuita suíça, reservar conversa de estratégia de ia, consultoria de ia independente"
+            "description": "Fale com a houle em Genebra sobre o seu projeto de IA: casos de uso, escolha do modelo, alojamento, integração. Agende uma conversa ou escreva-nos.",
+            "keywords": "consultor de ia genebra contato, consultoria de ia suíça contato, agendar conversa sobre ia, consultoria de ia independente"
         },
         "/products": {
             "title": "Produtos de IA: Microsoft 365 e IA alojada na Suíça",
@@ -30,8 +30,8 @@
             "keywords": "complemento ia word, assistente ia outlook, gpt suíço, produtos ia microsoft 365, complementos office suíça"
         },
         "/products/ai-agents": {
-            "title": "Agentes de IA hospedados na Suíça | Agentes de IA suíços no Azure",
-            "description": "Agentes de IA especializados que percebem, raciocinam e agem com ferramentas, com validação humana. Hospedados no Azure na Suíça para Microsoft 365.",
+            "title": "Agentes de IA para Microsoft 365 | houle Genebra",
+            "description": "Agentes de IA especializados que percebem, raciocinam e agem com ferramentas, com validação humana. Alojamento por projeto, incluindo na Suíça.",
             "keywords": "agentes ia suíça, agentes ia hospedados suíça, azure ai foundry, ia agêntica, ia validação humana, automação de processos de negócio"
         },
         "/products/chat-website": {
@@ -40,13 +40,13 @@
             "keywords": "site para pme, criação de site suíça, editar site com ia, site com chatgpt, alojamento na suíça"
         },
         "/products/word-addin": {
-            "title": "Complemento Word com IA | houle - Assistente Hospedado na Suíça",
-            "description": "Complemento Word com IA para redigir, editar e resumir documentos. Integra-se com seu GPT hospedado na Suíça para controle total de dados.",
+            "title": "Complemento Word com IA | houle Genebra",
+            "description": "Complemento Word com IA para redigir, editar e resumir documentos. Funciona com o seu GPT privado, com alojamento escolhido por projeto.",
             "keywords": "complemento ia word, assistente ia microsoft word, automação documentos ia, plugin word suíça"
         },
         "/products/outlook-addin": {
             "title": "Complemento Outlook com IA | Assistente de email Microsoft 365",
-            "description": "Assistente de IA para Outlook que redige e-mails, resume threads e gerencia respostas. Hospedado na Suíça com retenção zero de dados.",
+            "description": "Assistente de IA para Outlook que redige e-mails, resume threads e gere respostas. Alojamento escolhido por projeto.",
             "keywords": "complemento ia outlook, assistente ia email, automação microsoft outlook, ia email suíça"
         },
         "/products/swiss-gpt": {
@@ -56,7 +56,7 @@
         },
         "/solutions": {
             "title": "Soluções de IA por caso de uso | Agentes IA suíços & add-ins",
-            "description": "Agentes de IA hospedados na Suíça e add-ins Microsoft 365 para contabilidade, salários, faturas, triagem de e-mail e mais. Soluções por caso de uso.",
+            "description": "Agentes de IA e add-ins Microsoft 365 para contabilidade, salários, faturas, triagem de e-mail e mais, alojamento por projeto. Soluções por caso de uso.",
             "keywords": "casos de uso ia suíça, soluções automação ia, agentes ia suíços, add-ins ia microsoft 365"
         },
         "/services": {
@@ -88,7 +88,7 @@
         },
         "solutions": {
             "titleTemplate": "{title} | houle",
-            "descriptionTemplate": "{description} | IA hospedada na Suíça, validação humana, pensada para Microsoft 365.",
+            "descriptionTemplate": "{description} | Validação humana, alojamento escolhido por projeto, pensado para Microsoft 365.",
             "keywords": "agentes ia suíça, automação ia, soluções ia suíças, ia validação humana, automação microsoft 365"
         }
     }

@@ -69,6 +69,8 @@ interface ContactFormProps {
       sending: string;
       /** One-line notice about the attribution sent with the message. */
       attributionNotice?: string;
+      /** Words of attributionNotice that link to the privacy policy. */
+      privacyLink?: string;
     };
     placeholders: {
       name: string;
@@ -101,6 +103,21 @@ interface ContactFormProps {
       detailPlaceholderOther: string;
     };
   };
+}
+
+/** The privacy disclosure with its policy words linked to the privacy policy page. */
+function privacyNotice(text: string, linkText: string | undefined, href: string): React.ReactNode {
+  const at = linkText ? text.indexOf(linkText) : -1;
+  if (!linkText || at < 0) return text;
+  return (
+    <>
+      {text.slice(0, at)}
+      <a className="underline underline-offset-2 hover:text-foreground" href={href}>
+        {linkText}
+      </a>
+      {text.slice(at + linkText.length)}
+    </>
+  );
 }
 
 const ContactForm: FC<ContactFormProps> = ({
@@ -248,6 +265,9 @@ const ContactForm: FC<ContactFormProps> = ({
                 </FormControl>
                 <p id="contact-context-hint" className="text-xs text-muted-foreground">
                   {intent.hint}
+                </p>
+                <p className="text-sm text-foreground-secondary" data-intent-next-step>
+                  {intent.nextStep}
                 </p>
               </FormItem>
             )}
@@ -464,7 +484,9 @@ const ContactForm: FC<ContactFormProps> = ({
           )}
         />
         {strings.labels.attributionNotice ? (
-          <p className="text-xs text-muted-foreground">{strings.labels.attributionNotice}</p>
+          <p className="text-xs text-muted-foreground">
+            {privacyNotice(strings.labels.attributionNotice, strings.labels.privacyLink, `/${locale}/legal/privacy/`)}
+          </p>
         ) : null}
         {status === "error" ? (
           <div

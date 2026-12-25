@@ -172,9 +172,18 @@ export function chatTierViews(s: (key: string) => string): ChatTierView[] {
   }));
 }
 
+/**
+ * A price sentence followed by the conditions that change what the client
+ * pays in total: the separate ChatGPT or Claude subscription sits next to
+ * every chat-website price (hero offer note, pricing heading, llms-full.txt).
+ */
+export function withChatConditions(price: string, subscription: string): string {
+  return CHAT_WEBSITE.aiSubscriptionIncluded ? price : `${price} ${subscription}`;
+}
+
 /** Pricing as Markdown lines (llms-full.txt): every tier, its name, the recommendation and the alternative. */
 export function chatPricingMarkdown(s: (key: string) => string): string {
-  const lines = [s("Pricing.Description"), ""];
+  const lines = [withChatConditions(s("Pricing.Description"), s("Pricing.Subscription")), ""];
   for (const v of chatTierViews(s)) {
     const label = v.recommended ? `${v.name} (${s("Pricing.Recommended")})` : v.name;
     lines.push(`- **${label}**: ${v.setup}, ${v.monthly}. ${v.includes}${v.alternative ? ` ${v.alternative}` : ""}`);
@@ -188,8 +197,6 @@ export function chatPricingMarkdown(s: (key: string) => string): string {
     `${s("Pricing.Options.Title")}: ${s("Pricing.Options.Text")}`,
     "",
     `${s("Pricing.Ark.Before")}${s("Pricing.Ark.Link")}${s("Pricing.Ark.After")}`,
-    "",
-    s("Pricing.Subscription"),
   );
   return lines.join("\n");
 }
