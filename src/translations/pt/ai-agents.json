@@ -2,7 +2,7 @@
     "Hero": {
         "Badge": "Agentes de IA, alojamento escolhido por projeto",
         "Title": "Agentes de IA especializados para a sua empresa",
-        "Description": "Agentes de IA que executam tarefas de negócio de ponta a ponta — leitura de documentos, lançamentos, redação, acompanhamento — com validação humana em cada etapa sensível. O alojamento escolhe-se por projeto, incluindo na Suíça."
+        "Description": "Agentes de IA que executam tarefas de negócio de ponta a ponta — leitura de documentos, lançamentos, redação, acompanhamento — com validação humana antes de qualquer ação com efeito real. O alojamento escolhe-se por projeto, incluindo na Suíça."
     },
     "Answer": "Um agente de IA é um software que persegue um objetivo de forma autónoma: perceciona uma situação (um e-mail recebido, uma fatura, um formulário), raciocina sobre o que fazer, atua utilizando as suas ferramentas (Microsoft 365, o seu ERP, o seu GPT interno) e submete o resultado a uma pessoa para validação. O alojamento escolhe-se por projeto (Azure na Suíça, uma cloud suíça ou os seus próprios servidores) e cada decisão continua rastreável e supervisionada.",
     "How": {
@@ -87,7 +87,7 @@
             },
             {
                 "Question": "Como funciona a validação humana num agente IA?",
-                "Answer": "Antes de qualquer ação com efeito real, um colaborador revê e aprova o que o agente propõe. O agente age, o humano decide: você mantém o controlo e a responsabilidade final."
+                "Answer": "Antes de qualquer ação com efeito real, um colaborador revê e aprova o que o agente propõe. O agente propõe, o humano decide: você mantém o controlo e a responsabilidade final."
             },
             {
                 "Question": "Que ferramentas pode um agente IA utilizar na minha empresa?",
@@ -99,7 +99,11 @@
             },
             {
                 "Question": "Como percebe um agente IA uma situação e decide o que fazer?",
-                "Answer": "O agente recebe uma entrada (e-mail, PDF, formulário), extrai as informações-chave, divide o objetivo em etapas de acordo com as suas regras de negócio e executa as ações através das suas ferramentas ligadas."
+                "Answer": "O agente recebe uma entrada (e-mail, PDF, formulário), extrai as informações-chave, divide o objetivo em etapas de acordo com as suas regras de negócio e prepara as ações nas suas ferramentas ligadas; as que têm efeito real só são executadas depois de um colaborador as aprovar."
+            },
+            {
+                "Question": "Podemos integrar com sistemas que não são da Microsoft?",
+                "Answer": "Sim. Nossas soluções se conectam a sistemas de terceiros por API, webhooks e conectores de dados: ERP, CRM, softwares contábeis, ferramentas de negócio. Em um ambiente Microsoft, o Azure Logic Apps oferece muitos conectores prontos para uso; fora dele, desenvolvemos os conectores necessários."
             }
         ]
     }

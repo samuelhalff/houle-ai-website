@@ -110,7 +110,7 @@ function uiLabels(locale: Locale) {
           "ai-agents": "Agents IA",
           "word-addin": "Add-in Word",
           "outlook-addin": "Add-in Outlook",
-          "swiss-gpt": "GPT Suisse",
+          "swiss-gpt": "Swiss GPT",
         } as Record<Product, string>,
       };
     case "de":

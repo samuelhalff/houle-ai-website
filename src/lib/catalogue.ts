@@ -85,7 +85,7 @@ export const CATALOGUE: readonly CatalogueEntry[] = [
     kind: "product",
     path: "/products/swiss-gpt/",
     title: {
-      fr: "GPT Suisse",
+      fr: "Swiss GPT",
       en: "Swiss GPT",
       de: "Swiss GPT",
       es: "Swiss GPT",

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 
 import { WhatsAppIcon } from "@/src/components/icons/WhatsAppIcon";
 import { getWhatsAppContent, getWhatsAppLink } from "@/src/lib/whatsapp";
@@ -14,7 +15,11 @@ const ENTRANCE_ANIMATION_DELAY = 180;
  * Floating WhatsApp button, right slot of the floating dock (app/globals.css).
  * Hidden while the cookie banner covers the bottom of the screen.
  */
-export default function WhatsAppButton({ locale }: { locale: Locale }) {
+export default function WhatsAppButton({ locale, subjects }: { locale: Locale; subjects?: Record<string, string> }) {
+  // Offer pages prefill their own name (subjects: path without locale → name, from the catalogue).
+  const pathname = usePathname() || "";
+  const rest = pathname.replace(/^\/[a-z]{2}(?=\/|$)/, "").replace(/\/?$/, "/");
+  const subject = subjects ? Object.entries(subjects).find(([path]) => rest.startsWith(path))?.[1] : undefined;
   const [isReady, setIsReady] = useState(false);
   const [bannerVisible, setBannerVisible] = useState(false);
 
@@ -42,7 +47,7 @@ export default function WhatsAppButton({ locale }: { locale: Locale }) {
   }, []);
 
   const copy = getWhatsAppContent(locale);
-  const href = getWhatsAppLink(locale);
+  const href = getWhatsAppLink(locale, subject);
 
   return (
     <aside aria-label={copy.floatingAriaLabel}>

@@ -59,7 +59,17 @@ export function getWhatsAppContent(locale: Locale) {
   return whatsappCopy[locale] ?? whatsappCopy.en;
 }
 
-export function getWhatsAppLink(locale: Locale) {
-  const { message } = getWhatsAppContent(locale);
+/** Prefilled message naming the offer or article the visitor came from. */
+const subjectMessage: Record<Locale, (subject: string) => string> = {
+  fr: (x) => `Bonjour houle, je vous écris au sujet de « ${x} ».`,
+  en: (x) => `Hello houle, I am writing about "${x}".`,
+  de: (x) => `Hallo houle, ich schreibe Ihnen zum Thema «${x}».`,
+  es: (x) => `Hola houle, les escribo sobre «${x}».`,
+  pt: (x) => `Olá houle, escrevo-vos sobre «${x}».`,
+};
+
+export function getWhatsAppLink(locale: Locale, subject?: string) {
+  const topic = subject?.trim();
+  const message = topic ? (subjectMessage[locale] ?? subjectMessage.en)(topic) : getWhatsAppContent(locale).message;
   return `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(message)}`;
 }

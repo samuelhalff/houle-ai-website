@@ -202,6 +202,10 @@
             {
                 "Question": "O SharePoint pode fazer mais do que armazenar ficheiros?",
                 "Answer": "Sim, o SharePoint pode estruturar informação, automatizar processos de negócio, facilitar a colaboração e criar intranets modernos, tudo configurado de acordo com as suas necessidades e as boas práticas de governação."
+            },
+            {
+                "Question": "O Microsoft 365 está em conformidade com as leis suíças de proteção de dados para profissões sensíveis?",
+                "Answer": "Depende da utilização, do contrato e da configuração. Primeiro identificamos os processos excluídos, os utilizadores autorizados e os serviços ligados. Valide o âmbito antes de testar com dados reais."
             }
         ]
     },

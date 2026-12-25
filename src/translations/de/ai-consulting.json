@@ -224,7 +224,7 @@
             },
             {
                 "Question": "Was bedeutet 'in der Schweiz gehostet' konkret für ein KI-Projekt?",
-                "Answer": "Für jedes Projekt legen wir schriftlich fest, wo die Inferenz läuft, wo die Daten gespeichert werden, wer Zugang hat und was protokolliert wird."
+                "Answer": "Für jedes Projekt halten wir vier Punkte schriftlich fest: wo das Modell läuft (Maschinen in der Schweiz, Ihre eigenen oder die eines Schweizer Hosters), wo die Daten gespeichert sind (Dokumente, Indizes und Ergebnisse auf derselben Infrastruktur), wer Zugriff hat (eine eingeschränkte Liste benannter Personen) und was protokolliert wird (die Entscheidungen und die Zugriffe, ohne mehr Inhalt aufzubewahren als nötig). Bei einem selbst gehosteten Open-Source-Modell werden die verarbeiteten Texte nicht an den Herausgeber des Modells übermittelt. Das ersetzt Ihre eigene rechtliche Analyse nicht, vereinfacht sie aber."
             },
             {
                 "Question": "Wie läuft ein KI-Beratungsprojekt von der Entdeckung bis zur Produktion ab?",
@@ -232,11 +232,31 @@
             },
             {
                 "Question": "Wann ist ein in der Schweiz gehostetes Open-Source-Modell vorzuziehen?",
-                "Answer": "Ein Open-Source-Modell ist sinnvoll, wenn Daten dem Berufs- oder Arztgeheimnis unterliegen, die Aufgabe wiederkehrend und klar definiert ist oder Volumina die nutzungsbasierte Abrechnung teuer machen."
+                "Answer": "Vor allem in vier Situationen: Ihre Daten unterliegen dem Berufs- oder Arztgeheimnis; die Aufgabe ist repetitiv und klar definiert, etwa Triage oder Extraktion; Ihre Volumen machen die nutzungsabhängige Abrechnung teuer; oder Sie möchten nicht von einem einzigen Anbieter abhängig sein. Umgekehrt ist bei abwechslungsreichen Anwendungen, kleinen Volumen oder einem Team ohne Betriebskompetenz ein Managed Service oft einfacher. Diese Wahl erläutern wir ausführlich in der Entscheidungshilfe in unseren Ressourcen."
             },
             {
                 "Question": "Was passiert, wenn KI für einen Anwendungsfall nicht die richtige Lösung ist?",
                 "Answer": "Das sagen wir klar. Unsere Arbeit umfasst das Ausschließen von Fällen, in denen ein Fehler zu teuer wäre, die Regel nicht formuliert werden kann oder eine Tabellenkalkulation ausreicht."
+            },
+            {
+                "Question": "Was passiert, wenn die KI falsche Informationen generiert?",
+                "Answer": "KI-Modelle können Fehler machen, weshalb wir Lösungen mit angemessenen Schutzmaßnahmen gestalten. Kritische Workflows beinhalten menschliche Überprüfungsschritte. Wir implementieren Vertrauensbewertung, Quellenangaben und Validierungspunkte. Für sensible Bereiche wie rechtliche oder finanzielle Inhalte empfehlen wir KI als Assistenten für Experten statt als Ersatz, wobei endgültige Entscheidungen immer von qualifizierten Fachleuten getroffen werden."
+            },
+            {
+                "Question": "Wie handhaben Sie Updates und neue KI-Modellversionen?",
+                "Answer": "Bei unseren Managed Services verfolgen wir neue Modellversionen und testen sie an Ihren Fällen, bevor wir sie in Betrieb nehmen. Bei Bereitstellungen in Ihrer Umgebung, ob Azure-Tenant oder selbst gehostetes Open-Source-Modell, entscheiden Sie über den Zeitpunkt: Eine Version ändert sich nicht ohne Ihre Zustimmung, und wir führen die Updates in geplanten Wartungsfenstern durch."
+            },
+            {
+                "Question": "Welche laufende Unterstützung bieten Sie nach der Implementierung?",
+                "Answer": "Der Support nach dem Produktivstart wird im schriftlichen Angebot jedes Projekts vereinbart. Er kann regelmässige Abstimmungen, Korrekturen, Verbesserungen und eine Überwachung des Betriebs umfassen. Für ein kritisches System können dort Reaktionszeiten und ein Eskalationsverfahren festgelegt werden."
+            },
+            {
+                "Question": "Sind Ihre Lösungen kompatibel mit Anforderungen der Regierung und des öffentlichen Sektors?",
+                "Answer": "Die Anforderungen hängen von der Ausschreibung ab. Wir können das Pflichtenheft prüfen und die nötigen Nachweise zu Barrierefreiheit, Sprachen und Verarbeitungsort für den Pilotversuch festhalten."
+            },
+            {
+                "Question": "Wie wirkt sich der europäische AI Act auf unsere Nutzung von KI aus?",
+                "Answer": "Beschreiben Sie für die rechtliche Prüfung Zweck, betroffene Personen, Einsatzländer und mögliche Auswirkungen auf Entscheidungen. Ihre Rechtsberatung kann dann die anwendbaren Regeln klären."
             }
         ]
     },

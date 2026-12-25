@@ -232,6 +232,12 @@ const ChatWebsitePage = async (props: { params: Promise<{ locale: string }> }) =
               {s("Pricing.Options.Text")}
             </p>
           </div>
+          {/* Next step right under the prices, before the FAQ. */}
+          <div className="mt-8 flex justify-center">
+            <ContactCta locale={params.locale} cta="product_pricing_contact_chat_website" intent="chat-website">
+              {s("CTA.Button")}
+            </ContactCta>
+          </div>
         </Reveal>
       </section>
 

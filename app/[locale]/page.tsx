@@ -29,7 +29,7 @@ export default async function HomePage(
   const nonce = await getCspNonce();
 
   const faqT = await getTranslations(locale as Locale, "faq");
-  const faqItems = Array.from({ length: 25 })
+  const faqItems = Array.from({ length: 10 })
     .map((_, i) => i + 1)
     .filter((i) => {
       const q = faqT(`Question${i}`) as string;

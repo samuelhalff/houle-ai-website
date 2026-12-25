@@ -224,7 +224,7 @@
             },
             {
                 "Question": "O que significa concretamente 'alojado na Suíça' para um projeto de IA?",
-                "Answer": "Para cada projeto, registamos por escrito onde corre a inferência, onde os dados são armazenados, quem tem acesso e o que é registado."
+                "Answer": "Para cada projeto, definimos por escrito quatro pontos: onde roda o modelo (máquinas situadas na Suíça, as suas ou as de um provedor de hospedagem suíço), onde os dados são armazenados (documentos, índices e resultados nessa mesma infraestrutura), quem tem acesso (uma lista restrita de pessoas designadas) e o que é registrado (as decisões e os acessos, sem guardar mais conteúdo do que o necessário). Com um modelo de código aberto auto-hospedado, os textos processados não são transmitidos ao editor do modelo. Isso não substitui a sua própria análise jurídica, mas a simplifica."
             },
             {
                 "Question": "Como decorre um projeto de consultoria IA desde a descoberta até à produção?",
@@ -232,11 +232,31 @@
             },
             {
                 "Question": "Quando é preferível um modelo open source alojado na Suíça?",
-                "Answer": "Um modelo open source torna-se vantajoso quando os dados estão cobertos por sigilo profissional ou médico, quando a tarefa é repetitiva e bem definida, ou quando os volumes tornam a faturação por uso dispendiosa."
+                "Answer": "Principalmente em quatro situações: os seus dados são cobertos por sigilo profissional ou médico; a tarefa é repetitiva e bem definida, como a triagem ou a extração; os seus volumes tornam a cobrança por uso cara; ou você não quer depender de um único fornecedor. Em contrapartida, para usos variados, pequenos volumes ou uma equipe sem competências de operação, um serviço gerenciado costuma continuar mais simples. Detalhamos essa escolha no guia de decisão publicado nos nossos recursos."
             },
             {
                 "Question": "O que acontece se a IA não for a solução certa para um caso de uso?",
                 "Answer": "Dizemo-lo claramente. O nosso trabalho inclui excluir os casos em que um erro seria demasiado caro, onde a regra não pode ser escrita ou onde uma folha de cálculo é suficiente."
+            },
+            {
+                "Question": "O que acontece se a IA gerar informações incorretas?",
+                "Answer": "Modelos de IA podem cometer erros, por isso projetamos soluções com salvaguardas apropriadas. Fluxos de trabalho críticos incluem etapas de revisão humana. Implementamos pontuação de confiança, citação de fontes e pontos de validação. Para domínios sensíveis como conteúdo jurídico ou financeiro, recomendamos IA como assistente de especialistas em vez de substituição, com decisões finais sempre tomadas por profissionais qualificados."
+            },
+            {
+                "Question": "Como vocês lidam com atualizações e novas versões de modelos de IA?",
+                "Answer": "Para as nossas soluções gerenciadas, acompanhamos as novas versões dos modelos e as testamos nos seus casos antes de colocá-las em serviço. Para as implantações no seu ambiente, seja um tenant do Azure ou um modelo de código aberto auto-hospedado, é você quem decide o momento: uma versão não muda sem a sua concordância, e realizamos as atualizações em janelas de manutenção planejadas."
+            },
+            {
+                "Question": "Qual suporte contínuo vocês fornecem após a implementação?",
+                "Answer": "O suporte após a entrada em produção é acordado na proposta escrita de cada projeto. Pode incluir reuniões regulares, correções, melhorias e monitorização do funcionamento. Para um sistema crítico, podem ser fixados nela tempos de resposta e um procedimento de escalonamento."
+            },
+            {
+                "Question": "Suas soluções são compatíveis com requisitos governamentais e do setor público?",
+                "Answer": "Os requisitos dependem do concurso. Podemos analisar o caderno de encargos e identificar o que demonstrar antes do teste, incluindo acessibilidade, idiomas e local de tratamento."
+            },
+            {
+                "Question": "Como o AI Act europeu afeta o nosso uso de IA?",
+                "Answer": "Para a análise jurídica, descreva a utilização, as pessoas afetadas, os países de implementação e as decisões que o sistema pode influenciar. A assessoria jurídica poderá avaliar que regras se aplicam."
             }
         ]
     },

@@ -364,7 +364,7 @@ Headings of the grouped use-case list on `app/[locale]/products/ai-agents/page.t
 
 ### Page FAQ (`Faq` key) and article FAQ (`faq` field)
 
-`Faq` in `src/translations/<locale>/{ai-agents,word-addin,outlook-addin,swiss-gpt,ai-consulting,microsoft-consulting,contact}.json`, shape `{ "Title": "...", "Items": [ { "Question": "...", "Answer": "..." } ] }` (3 to 6 items). Rendered by `src/components/seo/PageFaq.tsx`, which outputs the visible block (H2 title, H3 questions) and the FAQPage JSON-LD from the same strings.
+`Faq` in `src/translations/<locale>/{ai-agents,word-addin,outlook-addin,swiss-gpt,ai-consulting,microsoft-consulting,contact}.json`, shape `{ "Title": "...", "Items": [ { "Question": "...", "Answer": "..." } ] }` (3 to 12 items since 25.12.2026: the specialist questions moved off the home page live there). Rendered by `src/components/seo/PageFaq.tsx`, which outputs the visible block (H2 title, H3 questions) and the FAQPage JSON-LD from the same strings.
 
 Each article in `ressources.json` has a `faq` array `[ { "q": "...", "a": "..." } ]` (3 to 5 items) shown under the article with the existing `FAQ.Title` heading. Former `## FAQ` sections of the Markdown moved into this field. The article workflows (`scripts/ai-ressources-update.js`, `scripts/lib/articleRefresh.js`) generate and translate it.
 
@@ -377,3 +377,28 @@ Each article in `ressources.json` has a `faq` array `[ { "q": "...", "a": "..." 
 | pt | Perguntas frequentes |
 
 Checked by `src/lib/faq-content.test.ts` (counts, JSON-LD = visible text, no dashes or Markdown, U+202F in French).
+
+### Pass 3 (25.12.2026)
+
+- Home FAQ (`faq.json`): `Question1`–`Question10` / `Answer1`–`Answer10` (buying questions only; `app/[locale]/page.tsx` reads 10). The other 15 questions moved to the `Faq.Items` of `swiss-gpt`, `ai-consulting`, `ai-agents`, `word-addin` and `microsoft-consulting` (two replaced the shorter answers of the same questions on `ai-consulting`). Guard: `src/lib/faq-content.test.ts`.
+- `ai-consulting.json` and `microsoft-consulting.json`: `CTA.Button`, label of the contact buttons that were hard-coded per locale in the page (`ctaBtn`).
+
+| Locale | `ai-consulting` `CTA.Button` | `microsoft-consulting` `CTA.Button` |
+|--------|------------------------------|-------------------------------------|
+| en | Discuss Your AI Project | Schedule Consultation |
+| fr | Discuter de votre projet IA | Planifier une consultation |
+| de | Ihr KI-Projekt besprechen | Beratung vereinbaren |
+| es | Hablar de su proyecto de IA | Programar consulta |
+| pt | Discutir seu projeto de IA | Agendar consulta |
+
+- `swiss-gpt.json`: `UseCases.Title`, heading of the links to the Swiss GPT solution pages.
+
+| Locale | `UseCases.Title` |
+|--------|------------------|
+| en | Swiss GPT use cases |
+| fr | Exemples d'usage de Swiss GPT |
+| de | Anwendungsbeispiele für Swiss GPT |
+| es | Ejemplos de uso de Swiss GPT |
+| pt | Exemplos de utilização do Swiss GPT |
+
+The labels of the AI agents and Swiss GPT contact buttons now come from `commercial.json` `Offer.Button`. Every contact button label is resolved in every locale by `scripts/commercial-journey.test.js` (no « démo »).

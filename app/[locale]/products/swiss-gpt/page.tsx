@@ -1,4 +1,5 @@
 import { Metadata } from "next";
+import Link from "next/link";
 import { getTranslations, getTranslationsRecord, type Locale } from "@/src/lib/i18n";
 import { getCspNonce } from "@/src/lib/csp";
 import { generateMetadataForPage } from "@/src/lib/metadata";
@@ -28,6 +29,10 @@ const SwissGPTPage = async (props: { params: Promise<{ locale: string }> }) => {
   const faq = (getTranslationsRecord((params.locale as Locale), "swiss-gpt").Faq ?? {}) as { Title?: string; Items?: unknown };
   const baseUrl = "https://houle.ai";
   const localePrefix = `/${params.locale}`;
+  // Solution pages built on Swiss GPT (solutions.json, product "swiss-gpt"), linked below.
+  const swissGptSolutions = Object.entries(
+    getTranslationsRecord(params.locale as Locale, "solutions") as Record<string, { product?: string; hero?: { title: string; description: string } }>,
+  ).filter((entry): entry is [string, { product: string; hero: { title: string; description: string } }] => Boolean(entry[1]?.hero) && entry[1]?.product === "swiss-gpt");
   const t = await getTranslations(params.locale as Locale, "swiss-gpt");
   const tc = await getTranslations(params.locale as Locale, "commercial");
 
@@ -178,6 +183,29 @@ const SwissGPTPage = async (props: { params: Promise<{ locale: string }> }) => {
               </div>
             </Reveal>
           </div>
+        </section>
+      ) : null}
+
+      {/* Use cases: the Swiss GPT solution pages */}
+      {swissGptSolutions.length ? (
+        <section className="mx-auto max-w-[1200px] px-5 pt-16 sm:px-8" aria-labelledby="swiss-gpt-use-cases">
+          <Reveal>
+            <h2 id="swiss-gpt-use-cases" className="text-2xl font-semibold tracking-tight text-foreground">
+              {t("UseCases.Title") as string}
+            </h2>
+            <ul className="mt-6 divide-y divide-border border-y border-border">
+              {swissGptSolutions.map(([slug, sol]) => (
+                <li key={slug}>
+                  <Link href={`${localePrefix}/solutions/${slug}/`} prefetch={false} className="group block py-4">
+                    <span className="font-medium text-foreground underline decoration-border underline-offset-4 group-hover:text-brand-hover group-hover:decoration-brand dark:group-hover:text-brand">
+                      {sol.hero.title}
+                    </span>
+                    <span className="mt-1 block text-sm leading-6 text-muted-foreground">{sol.hero.description}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </Reveal>
         </section>
       ) : null}
 

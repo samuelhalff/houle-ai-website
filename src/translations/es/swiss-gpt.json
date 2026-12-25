@@ -5,7 +5,7 @@
         "Description": "Este es el chat interno de houle.ai en Ginebra, un servicio distinto de SwissGPT de AlpineAI. Estudiamos con su equipo el modelo, los permisos de acceso y las opciones de alojamiento en Suiza."
     },
     "Features": {
-        "Title": "¿A qué puede acceder el chat?",
+        "Title": "Cuatro ajustes que decidir antes de la primera prueba",
         "Description": "Para la primera prueba, elija un expediente ficticio y fuentes que el equipo pueda consultar.",
         "Models": {
             "Title": "Selección del modelo",
@@ -132,7 +132,30 @@
             {
                 "Question": "¿Hay soporte disponible en español desde Suiza?",
                 "Answer": "El equipo de Ginebra ofrece asistencia en francés, alemán e inglés. El horario y los plazos dependen del acuerdo de soporte."
+            },
+            {
+                "Question": "¿Podemos usar nuestra propia suscripción de Azure en lugar de la suya?",
+                "Answer": "Sí. Puede alojarlo todo en su propio tenant de Azure o confiarnos el alojamiento en una región elegida para el proyecto, también en Suiza. Para los modelos de código abierto, el despliegue también puede hacerse en sus propios servidores o en un proveedor suizo de su elección. En todos los casos, su equipo informático mantiene la visibilidad sobre los recursos, los costes y los flujos de datos."
+            },
+            {
+                "Question": "¿Qué pasa con el soporte multilingüe?",
+                "Answer": "Nuestras soluciones soportan múltiples idiomas de forma nativa. Los modelos de IA que usamos manejan francés, alemán, italiano, inglés y otros idiomas con fluidez. Las empresas suizas multilingües se benefician particularmente de esto, ya que la misma herramienta puede servir a equipos que trabajan en diferentes idiomas sin requerir despliegues o configuraciones separadas."
+            },
+            {
+                "Question": "¿Qué certificaciones de seguridad tienen?",
+                "Answer": "Las certificaciones dependen de la infraestructura elegida. En Azure, la plataforma dispone de las certificaciones de Microsoft, como ISO 27001 y SOC 2; en un proveedor de alojamiento suizo o en sus propios servidores se aplican las de ese proveedor o las suyas, y las comprobamos con usted. Para los sectores regulados, proporcionamos la documentación técnica, las pistas de auditoría y la descripción de las medidas que sus responsables de cumplimiento necesitan para su propia evaluación."
+            },
+            {
+                "Question": "¿Pueden los empleados usar ChatGPT o Claude de forma segura con datos de la empresa?",
+                "Answer": "Use solo cuentas y tipos de datos autorizados por su empresa. Revise el contrato, la conservación y las herramientas conectadas. En caso de duda, use un ejemplo ficticio."
+            },
+            {
+                "Question": "¿Qué pasa con el secreto profesional para abogados y otras profesiones reguladas?",
+                "Answer": "Empiece con un documento ficticio. Antes de usar información sujeta al secreto profesional, revise con el responsable del expediente y su asesor los accesos, subcontratistas, registros y condiciones de borrado."
             }
         ]
+    },
+    "UseCases": {
+        "Title": "Ejemplos de uso de Swiss GPT"
     }
 }

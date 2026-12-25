@@ -94,15 +94,10 @@ export default async function ArticlePage(props: Params) {
         name: ressources.IntroTitle || "Resources",
         item: `${baseUrl}/${locale}/ressources/`,
       },
+      // No "Articles" level: /ressources/articles/ is not a listed page, the hub is /ressources/.
       {
         "@type": "ListItem",
         position: 3,
-        name: ressources.ArticlesTitle || "Articles",
-        item: `${baseUrl}/${locale}/ressources/articles/`,
-      },
-      {
-        "@type": "ListItem",
-        position: 4,
         name: article.title,
         item: articleUrl,
       },
@@ -187,12 +182,9 @@ export default async function ArticlePage(props: Params) {
             segment: "ressources",
             label: ressources.IntroShort || "Resources",
           },
-          {
-            segment: "articles",
-            label: ressources.ArticlesShort || "Articles",
-          },
           { segment: params.slug, label: article.title },
         ]}
+        skipSegments={["articles"]}
         maxLabelChars={56}
         hideRootWhenDuplicate={false}
       />
@@ -341,7 +333,7 @@ export default async function ArticlePage(props: Params) {
             secondary={
               whatsappLabel
                 ? {
-                    href: getWhatsAppLink(locale),
+                    href: getWhatsAppLink(locale, article.title),
                     label: whatsappLabel,
                     channel: "whatsapp",
                     placement: "article_end",

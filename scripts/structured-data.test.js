@@ -78,3 +78,25 @@ describe("sitewide entities (default of 25.12.2026 and after2 scorings)", () => 
     assert.match(fs.readFileSync(path.join(ROOT, "app/[locale]/products/chat-website/page.tsx"), "utf8"), /conditions: withChatConditions\("", s\("Pricing\.Subscription"\)\)/);
   });
 });
+
+describe("sitemap dates and breadcrumbs (after2 scorings, 25.12.2026)", () => {
+  const { loadTs } = require("./lib/loadTs");
+  const dates = loadTs(path.join(ROOT, "src/lib/sitemap-dates.ts"));
+
+  it("the resources hub is dated by its newest listed article", () => {
+    const articles = [{ path: "/ressources/articles/a", date: "2026-11-19" }, { path: "/ressources/articles/b", date: "2026-12-10" }, { path: "/ressources/articles/c", date: "2026-10-01", updated: "2026-12-03" }];
+    const listing = dates.listingDateOf(articles);
+    assert.equal(listing, "2026-12-10");
+    assert.ok(dates.lastmodFor({ path: "/ressources" }, listing) >= "2026-12-10");
+    assert.equal(dates.lastmodFor({ path: "/ressources/articles/c", date: "2026-10-01", updated: "2026-12-03" }), "2026-12-03");
+    assert.match(fs.readFileSync(path.join(ROOT, "app/sitemap.xml/route.ts"), "utf8"), /lastmodFor\(pObj, listingDate\)/);
+  });
+
+  it("article breadcrumbs lead to the listed hub, not the unlisted /ressources/articles/", () => {
+    const src = fs.readFileSync(path.join(ROOT, "app/[locale]/ressources/articles/[slug]/page.tsx"), "utf8");
+    assert.doesNotMatch(src, /item: `\$\{baseUrl\}\/\$\{locale\}\/ressources\/articles\/`/);
+    assert.match(src, /skipSegments=\{\["articles"\]\}/);
+    const sitemap = fs.readFileSync(path.join(ROOT, "app/sitemap.xml/route.ts"), "utf8");
+    assert.doesNotMatch(sitemap, /"\/ressources\/articles",/, "if the index becomes a listed page, restore the crumb");
+  });
+});

@@ -202,6 +202,10 @@
             {
                 "Question": "Kann SharePoint mehr als nur Dateien speichern?",
                 "Answer": "Ja, SharePoint kann Informationen strukturieren, Geschäftsprozesse automatisieren, die Zusammenarbeit verbessern und moderne Intranets erstellen, alles nach Ihren Anforderungen und Governance-Best-Practices konfiguriert."
+            },
+            {
+                "Question": "Ist Microsoft 365 konform mit Schweizer Datenschutzgesetzen für sensible Berufe?",
+                "Answer": "Das hängt von Nutzung, Vertrag und Konfiguration ab. Wir klären zuerst, welche Akten ausgeschlossen sind, wer Zugriff hat und welche Dienste verbunden sind. Lassen Sie den Umfang vor Tests mit echten Daten prüfen."
             }
         ]
     },

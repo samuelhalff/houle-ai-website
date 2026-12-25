@@ -224,7 +224,7 @@
             },
             {
                 "Question": "Que signifie concrètement « hébergé en Suisse » pour un projet IA ?",
-                "Answer": "Nous fixons par écrit l'emplacement de l'inférence, la localisation des données, la liste des personnes ayant accès et ce qui est journalisé, pour chaque projet."
+                "Answer": "Pour chaque projet, nous précisons par écrit quatre points : où tourne le modèle (des machines situées en Suisse, les vôtres ou celles d'un hébergeur suisse), où sont stockées les données (documents, index et résultats sur cette même infrastructure), qui y a accès (une liste restreinte de personnes désignées) et ce qui est journalisé (les décisions et les accès, sans conserver plus de contenu que nécessaire). Avec un modèle open source auto-hébergé, les textes traités ne sont pas transmis à l'éditeur du modèle. Cela ne remplace pas votre propre analyse juridique, mais la simplifie."
             },
             {
                 "Question": "Comment se déroule un projet de conseil IA, de la découverte à la production ?",
@@ -232,11 +232,31 @@
             },
             {
                 "Question": "Dans quelles situations un modèle open source hébergé en Suisse est-il préférable ?",
-                "Answer": "Un modèle open source devient intéressant quand les données sont couvertes par un secret professionnel ou médical, quand la tâche est répétitive et bien définie, ou quand les volumes rendent la facturation à l'usage coûteuse."
+                "Answer": "Surtout dans quatre situations : vos données sont couvertes par un secret professionnel ou médical ; la tâche est répétitive et bien définie, comme le tri ou l'extraction ; vos volumes rendent la facturation à l'usage coûteuse ; ou vous ne voulez pas dépendre d'un seul fournisseur. À l'inverse, pour des usages variés, de petits volumes ou une équipe sans compétences d'exploitation, un service géré reste souvent plus simple. Nous détaillons ce choix dans le guide de décision publié dans nos ressources."
             },
             {
                 "Question": "Que se passe-t-il si l'IA n'est pas la bonne solution pour un cas d'usage ?",
                 "Answer": "Nous le disons. Notre travail inclut d'écarter les cas où une erreur coûterait trop cher, dont la règle ne peut pas être écrite ou pour lesquels un tableur suffit."
+            },
+            {
+                "Question": "Que se passe-t-il si l'IA génère des informations incorrectes ?",
+                "Answer": "Les modèles IA peuvent faire des erreurs, c'est pourquoi nous concevons des solutions avec des garde-fous appropriés. Les workflows critiques incluent des étapes de révision humaine. Nous implémentons du scoring de confiance, de la citation de sources et des points de validation. Pour les domaines sensibles comme le contenu juridique ou financier, nous recommandons l'IA comme assistant d'experts plutôt que remplacement, les décisions finales étant toujours prises par des professionnels qualifiés."
+            },
+            {
+                "Question": "Comment gérez-vous les mises à jour et nouvelles versions de modèles IA ?",
+                "Answer": "Pour nos solutions gérées, nous suivons les nouvelles versions de modèles et les testons sur vos cas avant de les mettre en service. Pour les déploiements dans votre environnement, qu'il s'agisse d'un tenant Azure ou d'un modèle open source auto-hébergé, c'est vous qui décidez du moment : une version ne change pas sans votre accord, et nous réalisons les mises à jour dans des fenêtres de maintenance planifiées."
+            },
+            {
+                "Question": "Quel support continu fournissez-vous après l'implémentation ?",
+                "Answer": "Le support après la mise en production est convenu dans l'offre écrite de chaque projet. Il peut comprendre des points réguliers, des corrections, des améliorations et une surveillance du fonctionnement. Pour un système critique, des temps de réponse et une procédure d'escalade peuvent y être fixés."
+            },
+            {
+                "Question": "Vos solutions sont-elles compatibles avec les exigences du secteur public et gouvernemental ?",
+                "Answer": "Les exigences varient selon le marché. Nous pouvons examiner votre cahier des charges et relever les points à démontrer avant un pilote, notamment l’accessibilité, les langues et le lieu de traitement."
+            },
+            {
+                "Question": "Comment l'AI Act européen affecte-t-il notre utilisation de l'IA ?",
+                "Answer": "Pour préparer une analyse juridique, décrivez l’usage prévu, les personnes concernées, les pays de déploiement et les décisions que le système peut influencer. Votre conseil pourra déterminer quelles règles s’appliquent à ce cas."
             }
         ]
     },

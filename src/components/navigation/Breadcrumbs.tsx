@@ -16,6 +16,8 @@ interface BreadcrumbsProps {
   rootLabel?: string;
   /** Optional override labels for specific path segments */
   segments?: { segment: string; label?: string }[];
+  /** Path segments not shown as a crumb (their URL is not a listed page), e.g. "articles". */
+  skipSegments?: string[];
   className?: string;
   /** When true, if first crumb label === rootLabel, the root link is hidden to avoid duplication. */
   hideRootWhenDuplicate?: boolean;
@@ -35,6 +37,7 @@ export default function Breadcrumbs({
   baseLabel = "Home",
   rootLabel = "Home",
   segments,
+  skipSegments,
   className,
   hideRootWhenDuplicate = true,
   maxLabelChars = 38,
@@ -59,6 +62,7 @@ export default function Breadcrumbs({
 
     dynamicParts.forEach((part, idx) => {
       cumulative += `/${part}`;
+      if (skipSegments?.includes(part) && idx < dynamicParts.length - 1) return;
       const override = segments?.find((s) => s.segment === part)?.label;
       acc.push({
         label:
@@ -68,7 +72,7 @@ export default function Breadcrumbs({
       });
     });
     return acc;
-  }, [pathname, segments, baseLabel]);
+  }, [pathname, segments, baseLabel, skipSegments]);
 
   if (crumbs.length === 0) return null;
 

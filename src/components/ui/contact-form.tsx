@@ -296,6 +296,31 @@ const ContactForm: FC<ContactFormProps> = ({
             </FormItem>
           )}
         />
+        {/* Required fields first: name, then e-mail; company and phone are optional. */}
+        <FormField
+          control={form.control}
+          name="email"
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel className="form-label">
+                {strings.labels.email}
+                <span aria-hidden="true" className="text-green-700 dark:text-green-400">*</span>
+              </FormLabel>
+              <FormControl>
+                <Input
+                  {...field}
+                  type="email"
+                  placeholder={strings.placeholders.email}
+                  disabled={sending}
+                  className={FIELD_CLASS}
+                  autoComplete="email"
+                  aria-required="true"
+                />
+              </FormControl>
+              <FormMessage className="place-self-start text-destructive m-1!" />
+            </FormItem>
+          )}
+        />
         <FormField
           control={form.control}
           name="company"
@@ -335,33 +360,9 @@ const ContactForm: FC<ContactFormProps> = ({
         />
         <FormField
           control={form.control}
-          name="email"
-          render={({ field }) => (
-            <FormItem>
-              <FormLabel className="form-label">
-                {strings.labels.email}
-                <span aria-hidden="true" className="text-green-700 dark:text-green-400">*</span>
-              </FormLabel>
-              <FormControl>
-                <Input
-                  {...field}
-                  type="email"
-                  placeholder={strings.placeholders.email}
-                  disabled={sending}
-                  className={FIELD_CLASS}
-                  autoComplete="email"
-                  aria-required="true"
-                />
-              </FormControl>
-              <FormMessage className="place-self-start text-destructive m-1!" />
-            </FormItem>
-          )}
-        />
-        <FormField
-          control={form.control}
           name="message"
           render={({ field }) => (
-            <FormItem>
+            <FormItem hasDescription>
               <FormLabel className="form-label">
                 {strings.labels.message}
                 <span aria-hidden="true" className="text-green-700 dark:text-green-400">*</span>
@@ -370,6 +371,7 @@ const ContactForm: FC<ContactFormProps> = ({
                 <Textarea
                   {...field}
                   rows={8}
+                  maxLength={CONTACT_MESSAGE_MAX}
                   placeholder={strings.placeholders.message}
                   disabled={sending}
                   className={FIELD_CLASS}

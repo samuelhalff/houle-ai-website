@@ -4,7 +4,7 @@ import { localizePath } from "@/src/lib/paths";
 import { hreflangFor } from "@/src/lib/hreflang";
 import { getArticles, getValidLocalesForSlug } from "@/src/lib/articles";
 import { getTranslationsRecord } from "@/src/lib/i18n";
-import { pageRevision } from "@/src/data/content-revisions";
+import { lastmodFor, listingDateOf, type PathEntry } from "@/src/lib/sitemap-dates";
 
 const BASE = "https://houle.ai";
 const canonicalLocale: Locale = "fr";
@@ -13,11 +13,6 @@ const canonicalLocale: Locale = "fr";
 // never from the build date: a build date would mark every URL as modified on
 // each deploy, and IndexNow pings the URLs whose lastmod changed. Articles use
 // `updated` or `date`.
-function lastmodFor(entry: PathEntry): string | undefined {
-  if (entry.path.startsWith("/ressources/articles/")) return entry.updated || entry.date;
-  return pageRevision(entry.path);
-}
-
 function getPlaceholderLocales(): Set<string> {
   const raw = process.env.PLACEHOLDER_LOCALES || "";
   return new Set(
@@ -72,12 +67,6 @@ function buildSolutionEntries(): PathEntry[] {
     .map((slug) => ({ path: `/solutions/${slug}` }));
 }
 
-type PathEntry = {
-  path: string;
-  date?: string;
-  updated?: string;
-  locales?: Locale[];
-};
 
 function escapeXml(s: string) {
   return s
@@ -110,6 +99,7 @@ async function buildArticleEntries(sitemapLocales: Locale[]): Promise<PathEntry[
 export async function GET() {
   const sitemapLocales = getSitemapLocales();
   const articleEntries = await buildArticleEntries(sitemapLocales);
+  const listingDate = listingDateOf(articleEntries);
   const solutionEntries = buildSolutionEntries();
   const paths: PathEntry[] = [
     ...staticPaths.map((path) => ({ path })),
@@ -128,7 +118,7 @@ export async function GET() {
       const basePath = p === "/" ? "" : p;
       const localized = basePath ? localizePath(basePath, locale) : "";
       const loc = `${BASE}/${locale}${localized}/`;
-      const lastmodValue = lastmodFor(pObj);
+      const lastmodValue = lastmodFor(pObj, listingDate);
       const lastmodTag = lastmodValue
         ? `\n    <lastmod>${escapeXml(lastmodValue)}</lastmod>`
         : "";

@@ -131,11 +131,11 @@ const SolutionPage = async (props: {
             description={solution.hero.description}
           >
             <div className="flex flex-wrap items-center justify-start gap-4">
-              <Link href={`${localePrefix}/contact/`} prefetch={false}>
-                <Button size="lg" className="btn-main-cta rounded-full bg-foreground px-8 text-base text-background">
+              <Button asChild size="lg" className="btn-main-cta rounded-full bg-foreground px-8 text-base text-background">
+                <Link href={`${localePrefix}/contact/`} prefetch={false}>
                   <span>{labels.cta}</span>
-                </Button>
-              </Link>
+                </Link>
+              </Button>
               <Link
                 href={productHref}
                 prefetch={false}
@@ -249,11 +249,11 @@ const SolutionPage = async (props: {
               {solution.cta.description}
             </p>
             <div className="mt-8 flex justify-center">
-              <Link href={`${localePrefix}/contact/`} prefetch={false}>
-                <Button size="lg" className="btn-main-cta rounded-full bg-foreground px-8 text-base text-background">
+              <Button asChild size="lg" className="btn-main-cta rounded-full bg-foreground px-8 text-base text-background">
+                <Link href={`${localePrefix}/contact/`} prefetch={false}>
                   <span>{labels.cta}</span>
-                </Button>
-              </Link>
+                </Link>
+              </Button>
             </div>
           </div>
         </Reveal>

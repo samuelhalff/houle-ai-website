@@ -49,6 +49,8 @@ const FORBIDDEN_COMMERCIAL = [
   [/Agents IA (spécialisés )?hébergés en Suisse|Plateforme (GPT|IA) hébergée en Suisse|Swiss-[Hh]osted (AI (agents|[Pp]latform)|GPT|specialised)|AI [Aa]gents [Hh]osted in Switzerland|In der Schweiz gehostete (KI-Agenten|KI-Plattform)|KI-Agenten, in der Schweiz gehostet|Agentes de IA (especializados )?(alojados|hospedados) (en Suiza|na Suíça)|Plataforma (GPT|de IA) (alojada|hospedada) (en Suiza|na Suíça)|serveurs GPT hébergés|GPT servers|GPT-Servern|servidores GPT/, "unconditional product hosting label"],
   [/contrôle total des données|complete data control|control total de datos|controle total de dados|zéro rétention|zero data retention|Null-Datenaufbewahrung|cero retención|retenção zero/i, "total control or zero retention promise"],
   [/assurent la conformité avec les exigences|gewährleisten die Einhaltung der Schweizer|garantizan el cumplimiento de los requisitos|garantem a conformidade com os requisitos|garantissant la conformité avec la LPD|ensuring compliance with Swiss nLPD|gewährleisten die (Einhaltung|Konformität)|garantizando (el cumplimiento|la conformidad) de la LPD|garantindo a conformidade com a LPD/i, "compliance by hosting"],
+  // Agents (HOSTING.agentsDescription): a person approves every action with real effect, said the same way everywhere.
+  [/étapes? sensibles?|sensitive steps?|sensiblen Schritt|pasos? sensibles?|etapas? sensíve(l|is)|L'agent agit, l'humain|The agent acts, the human|El agente actúa, el humano|O agente age, o humano|puis exécute les actions via vos outils|then executes actions through your connected tools/i, "agents approval rule stated inconsistently"],
   [/appel gratuit|appel stratégique IA gratuit|appels? (stratégiques? )?(IA )?gratuits?|consultation IA gratuite|Free first call|free AI (consultation|strategy call)|Erstes Gespräch gratis|kostenlose(s|n)? (strategisches )?KI-(Gespräch|Beratung)|Primera llamada (gratis|gratuita)|llamada estratégica de IA gratuita|consulta ia gratuita|Primeiro contato grátis|conversa estratégica gratuita|consulta de ia gratuita/i, "free first call not stated on the visible pages"],
 ];
 /** Articles rewritten as representative examples: no outcome percentage at all. */
@@ -130,6 +132,76 @@ describe("unsupported claims", () => {
  * official page (pass 2, 25.12.2026: the AI policy article named a Federal
  * Chancellery page its references did not carry).
  */
+/**
+ * Pass 3 (25.12.2026, default while the owner is away): the old « client
+ * story » articles are illustrative scenarios, clearly labelled, without
+ * first-person delivery claims or outcome figures; no article promises
+ * Swiss-only processing or quotes unsourced client feedback or studies.
+ */
+const SCENARIO_SLUGS = [
+  "automatisation-courrier-entrant-ia",
+  "allocation-taches-dynamique-teams-planner",
+  "detection-delais-SPFx-calendriers",
+  "validation-notes-frais-power-automate-approvals",
+  "relance-factures-impayees-power-automate",
+  "onboarding-clients-automatise-sharepoint-forms",
+  "resume-documents-juridiques-azure-ai",
+  "tableau-bord-projets-power-bi-project",
+  "assistant-redaction-contrats-ia",
+  "gestion-contrats-SPFx-alertes-metadata",
+  "base-connaissances-recherche-semantique-ai",
+  "transcription-reunions-extraction-actions",
+  "workflows-approbation-multi-niveaux-adaptive-cards",
+];
+const SCENARIO_LABEL = {
+  fr: "*Scénario illustratif. Cette situation est un exemple construit pour montrer la démarche. Elle ne décrit pas un mandat réel de houle, et les chiffres de départ sont des hypothèses, pas des résultats mesurés.*",
+  en: "*Illustrative scenario. This situation is a constructed example to show the approach. It does not describe a real houle engagement, and the starting figures are assumptions, not measured results.*",
+  de: "*Illustratives Szenario. Diese Situation ist ein konstruiertes Beispiel, das die Vorgehensweise zeigt. Sie beschreibt kein reales Mandat von houle, und die Ausgangszahlen sind Annahmen, keine gemessenen Ergebnisse.*",
+  es: "*Escenario ilustrativo. Esta situación es un ejemplo construido para mostrar el enfoque. No describe un encargo real de houle y las cifras de partida son hipótesis, no resultados medidos.*",
+  pt: "*Cenário ilustrativo. Esta situação é um exemplo construído para mostrar a abordagem. Não descreve um projeto real da houle e os números de partida são hipóteses, não resultados medidos.*",
+};
+const SCENARIO_WORD = { fr: /[Ss]cénario/, en: /[Ss]cenario/, de: /[Ss]zenario/, es: /[Ee]scenario/, pt: /[Cc]enário/ };
+const FIRST_PERSON = {
+  fr: /\b[Nn]ous avons\b|\b[Nn]otre (équipe|solution|client)|\b[Nn]os clients\b/,
+  en: /\b[Ww]e (have )?(built|developed|created|designed|deployed|implemented|delivered|helped|set up)\b|\b[Oo]ur (team|client|clients|solution)\b/,
+  de: /\b[Ww]ir haben\b|\b[Uu]nser(e|en)? (Team|Kunde|Kunden|Lösung)\b|\bentwickelten wir\b/,
+  es: /\b(hemos|desarrollamos|creamos|diseñamos|implementamos|construimos|ayudamos)\b|\bnuestr[oa]s? (equipo|cliente|clientes|solución)\b/i,
+  pt: /\b(desenvolvemos|criámos|criamos|concebemos|implementámos|implementamos|construímos|ajudámos|ajudamos)\b|\bnoss[oa]s? (equipa|equipe|cliente|clientes|solução)\b/i,
+};
+const OUTCOME = /\d[\s  ]?%|\b(dix|trois|deux|ten|three|zehn|drei|diez|tres|dez|três)\s+(fois|times|mal|veces|vezes)\b|\b\d+\s*(fois|times|mal|veces|vezes|x)\b|divis(é|ée)s? par|tripl|vervielfach|verdreifach|halbiert/i;
+const ARTICLE_CLAIMS = [
+  [/périmètre suisse|Swiss perimeter|within Switzerland|schweizerischen (Umfeld|Perimeter)|perímetro suizo|perímetro suíço/i, "Swiss-only processing promised in an article"],
+  [/\btripl(e|é|er|ed|ing)\b|verdreifach|triplic/i, "unsourced « tripled » outcome"],
+  [/retours des clients|client feedback|Kundenfeedback|Rückmeldungen (von|der) Kunden|comentarios de (los )?clientes|feedback dos clientes/i, "unsourced client feedback"],
+  [/étude récente menée auprès|recent study (of|among|conducted)|kürzlich durchgeführte Studie|estudio reciente realizado|estudo recente realizado/i, "unsourced study"],
+];
+
+describe("articles: scenarios and unsupported claims (pass 3)", () => {
+  for (const locale of LOCALES) {
+    it(`${locale}: former client stories are labelled scenarios without outcome figures or first-person delivery`, () => {
+      const articles = readJson(`src/translations/${locale}/ressources.json`).Articles;
+      for (const slug of SCENARIO_SLUGS) {
+        const a = articles.find((x) => x.slug === slug);
+        assert.ok(a, `${locale}: ${slug} missing`);
+        assert.equal(a.content.split(SCENARIO_LABEL[locale]).length - 1, 1, `${locale} ${slug}: scenario label once`);
+        assert.match(a.description, SCENARIO_WORD[locale], `${locale} ${slug}: description says « scenario »`);
+        if (a.metaDescription) assert.match(a.metaDescription, SCENARIO_WORD[locale], `${locale} ${slug}: metaDescription`);
+        const fields = { title: a.title, metaTitle: a.metaTitle || "", description: a.description, metaDescription: a.metaDescription || "", content: a.content, faq: JSON.stringify(a.faq || []) };
+        for (const [field, text] of Object.entries(fields)) {
+          assert.doesNotMatch(text, FIRST_PERSON[locale], `${locale} ${slug}.${field}: first-person delivery claim`);
+          assert.doesNotMatch(text, OUTCOME, `${locale} ${slug}.${field}: outcome figure`);
+        }
+      }
+    });
+    it(`${locale}: no article promises Swiss-only processing or quotes unsourced feedback or studies`, () => {
+      for (const a of readJson(`src/translations/${locale}/ressources.json`).Articles) {
+        const text = [a.title, a.description, a.metaDescription || "", a.content, JSON.stringify(a.faq || [])].join("\n");
+        for (const [re, why] of ARTICLE_CLAIMS) assert.doesNotMatch(text, re, `${locale} ${a.slug}: ${why}`);
+      }
+    });
+  }
+});
+
 describe("article sources", () => {
   const COMMISSION = /(Selon la|According to the|Laut der|Según la|Segundo a) (Commission européenne|European Commission|Europäischen Kommission|Comisión Europea|Comissão Europeia)/;
   const CHANCELLERY = /Chancellerie fédérale|Federal Chancellery|Bundeskanzlei|Cancillería Federal|Chancelaria Federal/;

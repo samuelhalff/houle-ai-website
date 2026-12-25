@@ -224,7 +224,7 @@
             },
             {
                 "Question": "¿Qué significa concretamente 'alojado en Suiza' para un proyecto de IA?",
-                "Answer": "Para cada proyecto, dejamos por escrito dónde se ejecuta la inferencia, dónde se almacenan los datos, quién tiene acceso y qué se registra."
+                "Answer": "Para cada proyecto, precisamos por escrito cuatro puntos: dónde se ejecuta el modelo (máquinas situadas en Suiza, las suyas o las de un proveedor de alojamiento suizo), dónde se almacenan los datos (documentos, índices y resultados en esa misma infraestructura), quién tiene acceso (una lista restringida de personas designadas) y qué se registra (las decisiones y los accesos, sin conservar más contenido del necesario). Con un modelo de código abierto autoalojado, los textos tratados no se transmiten al proveedor del modelo. Esto no sustituye su propio análisis jurídico, pero lo simplifica."
             },
             {
                 "Question": "¿Cómo se desarrolla un proyecto de consultoría IA desde el descubrimiento hasta la producción?",
@@ -232,11 +232,31 @@
             },
             {
                 "Question": "¿Cuándo es preferible un modelo de código abierto alojado en Suiza?",
-                "Answer": "Un modelo de código abierto resulta ventajoso cuando los datos están cubiertos por secreto profesional o médico, cuando la tarea es repetitiva y bien definida, o cuando los volúmenes hacen costosa la facturación por uso."
+                "Answer": "Sobre todo en cuatro situaciones: sus datos están cubiertos por un secreto profesional o médico; la tarea es repetitiva y está bien definida, como la clasificación o la extracción; sus volúmenes hacen costosa la facturación por uso; o no quiere depender de un solo proveedor. En cambio, para usos variados, volúmenes pequeños o un equipo sin competencias de explotación, un servicio gestionado suele seguir siendo más sencillo. Detallamos esta elección en la guía de decisión publicada en nuestros recursos."
             },
             {
                 "Question": "¿Qué ocurre si la IA no es la solución adecuada para un caso de uso?",
                 "Answer": "Lo decimos claramente. Nuestro trabajo incluye descartar los casos en que un error sería demasiado costoso, donde la regla no puede escribirse o donde una hoja de cálculo es suficiente."
+            },
+            {
+                "Question": "¿Qué sucede si la IA genera información incorrecta?",
+                "Answer": "Los modelos de IA pueden cometer errores, por eso diseñamos soluciones con salvaguardas apropiadas. Los flujos de trabajo críticos incluyen pasos de revisión humana. Implementamos puntuación de confianza, citación de fuentes y puntos de validación. Para dominios sensibles como contenido legal o financiero, recomendamos la IA como asistente de expertos en lugar de reemplazo, con decisiones finales siempre tomadas por profesionales cualificados."
+            },
+            {
+                "Question": "¿Cómo manejan las actualizaciones y nuevas versiones de modelos de IA?",
+                "Answer": "Para nuestras soluciones gestionadas, seguimos las nuevas versiones de los modelos y las probamos en sus casos antes de ponerlas en servicio. Para los despliegues en su entorno, ya se trate de un tenant de Azure o de un modelo de código abierto autoalojado, es usted quien decide el momento: una versión no cambia sin su acuerdo, y realizamos las actualizaciones en ventanas de mantenimiento planificadas."
+            },
+            {
+                "Question": "¿Qué soporte continuo proporcionan después de la implementación?",
+                "Answer": "El soporte tras la puesta en producción se acuerda en la oferta escrita de cada proyecto. Puede incluir reuniones periódicas, correcciones, mejoras y supervisión del funcionamiento. Para un sistema crítico, pueden fijarse en ella tiempos de respuesta y un procedimiento de escalado."
+            },
+            {
+                "Question": "¿Son sus soluciones compatibles con requisitos gubernamentales y del sector público?",
+                "Answer": "Los requisitos dependen de la licitación. Podemos revisar el pliego e identificar qué debe demostrarse antes de la prueba, como la accesibilidad, los idiomas y el lugar de tratamiento."
+            },
+            {
+                "Question": "¿Cómo afecta la ley europea de IA (AI Act) a nuestro uso de la IA?",
+                "Answer": "Para el análisis jurídico, detalle el uso, las personas afectadas, los países de implantación y las decisiones en las que puede influir el sistema. Su asesor podrá determinar las normas aplicables."
             }
         ]
     },

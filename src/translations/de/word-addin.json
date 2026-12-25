@@ -104,6 +104,10 @@
             {
                 "Question": "Können die KI-Funktionen des Word-Add-ins pro Team angepasst werden?",
                 "Answer": "Ja, eine Administrationskonsole ermöglicht es, KI-Agenten zu konfigurieren, Prompts zu verwalten und Funktionen nach Benutzer oder Team zu steuern."
+            },
+            {
+                "Question": "Funktionieren Ihre Lösungen offline oder benötigen sie eine konstante Internetverbindung?",
+                "Answer": "Unsere Office-Add-Ins benötigen eine Internetverbindung, um auf KI-Modelle zuzugreifen, da sie mit den Servern des Modells kommunizieren, deren Hosting je nach Projekt gewählt wird. Die Microsoft 365-Apps selbst funktionieren jedoch offline, und Ihre Dokumente bleiben zugänglich. Wir gestalten Lösungen, die intermittierende Konnektivität elegant handhaben, mit klarem Benutzer-Feedback, wenn KI-Funktionen nicht verfügbar sind."
             }
         ]
     }

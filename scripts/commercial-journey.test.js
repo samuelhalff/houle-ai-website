@@ -55,6 +55,13 @@ describe("contact actions", () => {
     });
   }
 
+  // Resources hub and article pages: their closing contact panel too (after2 scorings, 25.12.2026).
+  for (const file of ["app/[locale]/ressources/page.tsx", "app/[locale]/ressources/articles/[slug]/page.tsx", "app/[locale]/ressources/articles/components/ContactSection.tsx", "app/[locale]/solutions/[useCase]/page.tsx"]) {
+    it(`${file}: no <button> inside a link`, () => {
+      assert.doesNotMatch(read(file), NESTED_BUTTON, "a <Button> nested in a link creates two interactive elements");
+    });
+  }
+
   const components = [...new Set(ALL_PAGES.flatMap(importedComponents))];
   it("the pages' own components are followed (sticky mobile CTA included)", () => {
     assert.ok(components.includes("src/components/StickyMobileCta.tsx"), components.join(", "));
@@ -266,5 +273,73 @@ describe("next step per intent", () => {
     const notices = [...page.matchAll(/attributionNotice:\s*\n?\s*"([^"]+)",\s*\n\s*privacyLink: "([^"]+)"/g)];
     assert.equal(notices.length, LOCALES.length, "each locale has attributionNotice followed by privacyLink");
     for (const [, notice, link] of notices) assert.ok(notice.includes(link), `"${link}" not in the notice`);
+  });
+});
+
+describe("after2 scorings (25.12.2026): consistency and usability", () => {
+  const { loadTs } = require("./lib/loadTs");
+  it("one product name: Swiss GPT everywhere (menus, solutions hub)", () => {
+    const { CATALOGUE } = loadTs(path.join(ROOT, "src/lib/catalogue.ts"));
+    const entry = CATALOGUE.find((e) => e.id === "swiss-gpt");
+    for (const locale of LOCALES) assert.equal(entry.title[locale], "Swiss GPT", locale);
+    assert.doesNotMatch(read("app/[locale]/solutions/page.tsx"), /"swiss-gpt": "(?!Swiss GPT")/);
+  });
+
+  it("the Swiss GPT page links its solution pages", () => {
+    const src = read("app/[locale]/products/swiss-gpt/page.tsx");
+    assert.match(src, /entry\[1\]\?\.product === "swiss-gpt"/);
+    assert.match(src, /href=\{`\$\{localePrefix\}\/solutions\/\$\{slug\}\/`\}/);
+    for (const locale of LOCALES) {
+      assert.ok(JSON.parse(read(`src/translations/${locale}/swiss-gpt.json`)).UseCases.Title, locale);
+      const sols = Object.entries(JSON.parse(read(`src/translations/${locale}/solutions.json`))).filter(([, s]) => s && s.product === "swiss-gpt" && s.hero);
+      assert.ok(sols.length >= 2, `${locale}: Swiss GPT solutions`);
+    }
+  });
+
+  it("WhatsApp prefill names the offer or article", () => {
+    const { getWhatsAppLink } = loadTs(path.join(ROOT, "src/lib/whatsapp.ts"));
+    for (const locale of LOCALES) {
+      const text = decodeURIComponent(getWhatsAppLink(locale, "Swiss GPT").split("text=")[1]);
+      assert.match(text, /Swiss GPT/, locale);
+      assert.doesNotMatch(decodeURIComponent(getWhatsAppLink(locale).split("text=")[1]), /undefined/);
+    }
+    assert.match(read("app/[locale]/layout.tsx"), /<WhatsAppButton locale=\{activeLocale\} subjects=\{whatsappSubjects\} \/>/);
+    assert.match(read("src/components/WhatsAppButton.tsx"), /getWhatsAppLink\(locale, subject\)/);
+    assert.match(read("app/[locale]/ressources/articles/[slug]/page.tsx"), /getWhatsAppLink\(locale, article\.title\)/);
+  });
+
+  it("contact form: required fields first (name, e-mail), then the optional ones", () => {
+    const src = read("src/components/ui/contact-form.tsx");
+    const at = (n) => src.indexOf(`          name="${n}"`);
+    assert.ok(at("name") < at("email") && at("email") < at("company") && at("company") < at("phone") && at("phone") < at("message"));
+    // Each FormControl (a Slot) wraps exactly one control, or the page throws
+    // React.Children.only at render (25.12.2026: a bad reorder nested fields).
+    const controls = [...src.matchAll(/<FormControl>([\s\S]*?)<\/FormControl>/g)].map((m) => m[1]);
+    assert.equal(controls.length, (src.match(/<FormControl>/g) || []).length);
+    for (const inner of controls) {
+      assert.doesNotMatch(inner, /<Form(Field|Item|Label|Message|Description)\b/, `FormControl wraps one control: ${inner.trim().slice(0, 60)}`);
+      assert.match(inner, /^\s*<([A-Za-z]+)\b[\s\S]*(\/>|<\/\1>)\s*$/, `FormControl wraps one element: ${inner.trim().slice(0, 60)}`);
+    }
+  });
+
+  it("resources: the intro covers every topic, and the evaluation template table matches its CSV columns", () => {
+    for (const locale of LOCALES) {
+      const r = JSON.parse(read(`src/translations/${locale}/ressources.json`));
+      assert.doesNotMatch(r.IntroText, /^(Articles|Artikel|Artículos|Artigos)\b.*Microsoft 365\.$/, `${locale}: intro limited to Microsoft 365`);
+      const a = r.Articles.find((x) => x.slug === "evaluer-qualite-assistants-ia-tests-scoring-regression");
+      const m = a.content.match(/```[a-z]*\n([^\n`]+)\n```\n\n(\|[^\n]+\|)\n/);
+      assert.ok(m, `${locale}: template block`);
+      const csv = m[1].split(",").length;
+      const cols = m[2].split("|").length - 2;
+      assert.equal(cols, csv, `${locale}: table has ${cols} columns, CSV ${csv}`);
+    }
+  });
+
+  it("chat-managed website: a contact action right under the prices", () => {
+    const src = read("app/[locale]/products/chat-website/page.tsx");
+    const pricing = src.indexOf("{/* Pricing */}");
+    const faq = src.indexOf("{/* FAQ */}");
+    const cta = src.indexOf('cta="product_pricing_contact_chat_website"');
+    assert.ok(pricing > 0 && cta > pricing && cta < faq, "pricing CTA between the prices and the FAQ");
   });
 });

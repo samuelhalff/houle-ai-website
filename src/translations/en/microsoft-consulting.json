@@ -202,6 +202,10 @@
             {
                 "Question": "Can SharePoint do more than store files?",
                 "Answer": "Yes, SharePoint can structure information, automate business processes, improve collaboration and create modern intranets, all configured to your needs and governance best practices."
+            },
+            {
+                "Question": "Is Microsoft 365 compliant with Swiss data protection laws for sensitive professions?",
+                "Answer": "It depends on permitted uses, the contract and the configuration. We first identify excluded files, authorised users and connected services. Have the scope reviewed before testing with real data."
             }
         ]
     },

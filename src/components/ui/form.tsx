@@ -51,10 +51,11 @@ const useFormField = () => {
     throw new Error("useFormField should be used within <FormField>");
   }
 
-  const { id } = itemContext;
+  const { id, hasDescription } = itemContext;
 
   return {
     id,
+    hasDescription: Boolean(hasDescription),
     name: fieldContext.name,
     formItemId: `${id}-form-item`,
     formDescriptionId: `${id}-form-item-description`,
@@ -65,17 +66,19 @@ const useFormField = () => {
 
 type FormItemContextValue = {
   id: string;
+  /** The item renders a FormDescription: only then may the control point to it. */
+  hasDescription?: boolean;
 };
 
 const FormItemContext = React.createContext<FormItemContextValue>(
   {} as FormItemContextValue
 );
 
-function FormItem({ className, ...props }: React.ComponentProps<"div">) {
+function FormItem({ className, hasDescription, ...props }: React.ComponentProps<"div"> & { hasDescription?: boolean }) {
   const id = React.useId();
 
   return (
-    <FormItemContext.Provider value={{ id }}>
+    <FormItemContext.Provider value={{ id, hasDescription }}>
       <div
         data-slot="form-item"
         className={cn("grid gap-2", className)}
@@ -103,18 +106,17 @@ function FormLabel({
 }
 
 function FormControl({ ...props }: React.ComponentProps<typeof Slot>) {
-  const { error, formItemId, formDescriptionId, formMessageId } =
+  const { error, formItemId, formDescriptionId, formMessageId, hasDescription } =
     useFormField();
+  // Only ids that exist in the page: the description when the item has one,
+  // the error message while it is shown.
+  const describedBy = [hasDescription ? formDescriptionId : "", error ? formMessageId : ""].filter(Boolean).join(" ");
 
   return (
     <Slot
       data-slot="form-control"
       id={formItemId}
-      aria-describedby={
-        !error
-          ? `${formDescriptionId}`
-          : `${formDescriptionId} ${formMessageId}`
-      }
+      aria-describedby={describedBy || undefined}
       aria-invalid={!!error}
       {...props}
     />

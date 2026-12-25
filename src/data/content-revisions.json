@@ -52,35 +52,35 @@
       "namespaces": [
         "faq"
       ],
-      "hash": "2249f6f9f5f4e7c6"
+      "hash": "b68d4bab10313ba8"
     },
     "ns:ai-consulting": {
       "date": "2026-12-25",
       "namespaces": [
         "ai-consulting"
       ],
-      "hash": "d43bb4483c831fb0"
+      "hash": "bce105b6c46a49c8"
     },
     "ns:microsoft-consulting": {
       "date": "2026-12-25",
       "namespaces": [
         "microsoft-consulting"
       ],
-      "hash": "c757d2f3a20c7c69"
+      "hash": "a512bf51faf3ae8a"
     },
     "ns:ai-agents": {
       "date": "2026-12-25",
       "namespaces": [
         "ai-agents"
       ],
-      "hash": "e10d9042eb3fa6d0"
+      "hash": "d2148dd92339f934"
     },
     "ns:word-addin": {
       "date": "2026-12-25",
       "namespaces": [
         "word-addin"
       ],
-      "hash": "31a7a1a25367c4f8"
+      "hash": "e16a89c3a08bf300"
     },
     "ns:outlook-addin": {
       "date": "2026-12-25",
@@ -94,7 +94,7 @@
       "namespaces": [
         "swiss-gpt"
       ],
-      "hash": "e2b377aeff7a2b3b"
+      "hash": "1a90be54239313b9"
     },
     "ns:chat-website": {
       "date": "2026-10-27",

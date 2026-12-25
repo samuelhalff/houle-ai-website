@@ -68,6 +68,15 @@ function checkHtml(html) {
       }
     }
   }
+  // aria-describedby / aria-labelledby must name ids present in the page (after2 scorings, 25.12.2026).
+  const ids = new Set([...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]));
+  for (const m of body.matchAll(/aria-(describedby|labelledby)="([^"]*)"/g)) {
+    for (const ref of m[2].split(/\s+/).filter(Boolean)) if (!ids.has(ref)) problems.push(`aria-${m[1]} points to missing id "${ref}"`);
+  }
+  // One interactive element per action: no <button> inside a link.
+  for (const m of body.matchAll(/<a\b[^>]*>([\s\S]*?)<\/a>/gi)) {
+    if (/<button\b/i.test(m[1])) problems.push(`<button> nested in a link: ${m[0].slice(0, 100)}`);
+  }
   return problems;
 }
 

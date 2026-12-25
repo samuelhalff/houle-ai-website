@@ -2,7 +2,7 @@
     "Hero": {
         "Badge": "AI agents, hosting chosen per project",
         "Title": "Specialised AI agents for your business",
-        "Description": "AI agents that carry out business tasks end to end — reading documents, data entry, drafting, follow-up — with human validation at every sensitive step. Hosting is chosen per project, including in Switzerland."
+        "Description": "AI agents that carry out business tasks end to end — reading documents, data entry, drafting, follow-up — with human approval before any action with real-world effect. Hosting is chosen per project, including in Switzerland."
     },
     "Answer": "An AI agent is software that pursues a goal autonomously: it perceives a situation (an incoming email, an invoice, a form), reasons about what needs to be done, acts using your tools (Microsoft 365, your ERP, your in-house GPT) and submits the result to a person for validation. Hosting is chosen per project (Azure in Switzerland, a Swiss cloud or your own servers) and every decision remains traceable and supervised.",
     "How": {
@@ -87,7 +87,7 @@
             },
             {
                 "Question": "How does human validation work in an AI agent?",
-                "Answer": "Before any action with real-world effect, a team member reviews and approves what the agent proposes. The agent acts, the human decides: you keep control and final responsibility."
+                "Answer": "Before any action with real-world effect, a team member reviews and approves what the agent proposes. The agent proposes, the human decides: you keep control and final responsibility."
             },
             {
                 "Question": "Which tools can an AI agent use within my company?",
@@ -99,7 +99,11 @@
             },
             {
                 "Question": "How does an AI agent perceive a situation and decide what to do?",
-                "Answer": "The agent receives an input (email, PDF, form), extracts the key information, breaks the goal into steps according to your business rules, then executes actions through your connected tools."
+                "Answer": "The agent receives an input (email, PDF, form), extracts the key information, breaks the goal into steps according to your business rules, then prepares the actions in your connected tools; those with real-world effect run only after a team member approves them."
+            },
+            {
+                "Question": "Can we integrate with non-Microsoft systems?",
+                "Answer": "Yes. Our solutions connect to third-party systems through APIs, webhooks and data connectors: ERP, CRM, accounting software, business tools. In a Microsoft environment, Azure Logic Apps provides many ready-made connectors; elsewhere, we develop the connectors needed."
             }
         ]
     }

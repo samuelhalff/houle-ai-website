@@ -5,7 +5,7 @@
         "Description": "Hier geht es um den Teamchat von houle.ai in Genf. Er ist ein eigenständiges Angebot und von SwissGPT von AlpineAI zu unterscheiden. Wir prüfen mit Ihnen die Modellwahl, Zugriffsrechte und Hostingmöglichkeiten in der Schweiz."
     },
     "Features": {
-        "Title": "Worauf darf der Chat zugreifen?",
+        "Title": "Vier Einstellungen, die vor dem ersten Test festzulegen sind",
         "Description": "Wählen Sie für den ersten Test einen fiktiven Fall und Quellen, die das Team einsehen darf.",
         "Models": {
             "Title": "Modellwahl",
@@ -132,7 +132,30 @@
             {
                 "Question": "Ist Support auf Deutsch aus der Schweiz verfügbar?",
                 "Answer": "Das Genfer Team bietet Support auf Deutsch, Französisch und Englisch. Die Supportvereinbarung regelt Zeiten und Reaktionsfristen."
+            },
+            {
+                "Question": "Können wir unser eigenes Azure-Abonnement anstelle Ihres verwenden?",
+                "Answer": "Ja. Sie können alles in Ihrem eigenen Azure-Tenant hosten oder uns das Hosting in einer für das Projekt gewählten Region überlassen, auch in der Schweiz. Bei Open-Source-Modellen kann der Betrieb auch auf Ihren eigenen Servern oder bei einem Schweizer Hoster Ihrer Wahl erfolgen. In jedem Fall behält Ihre IT-Abteilung den Überblick über Ressourcen, Kosten und Datenflüsse."
+            },
+            {
+                "Question": "Was ist mit mehrsprachiger Unterstützung?",
+                "Answer": "Unsere Lösungen unterstützen mehrere Sprachen standardmäßig. Die von uns verwendeten KI-Modelle handhaben Französisch, Deutsch, Italienisch, Englisch und andere Sprachen fließend. Schweizer mehrsprachige Unternehmen profitieren besonders davon, da dasselbe Tool Teams bedienen kann, die in verschiedenen Sprachen arbeiten, ohne separate Bereitstellungen oder Konfigurationen zu erfordern."
+            },
+            {
+                "Question": "Welche Sicherheitszertifizierungen haben Sie?",
+                "Answer": "Die Zertifizierungen hängen von der gewählten Infrastruktur ab. Auf Azure verfügt die Plattform über die Zertifizierungen von Microsoft, etwa ISO 27001 und SOC 2; bei einem Schweizer Hoster oder auf Ihren eigenen Servern gelten dessen oder Ihre eigenen, und wir prüfen sie gemeinsam mit Ihnen. Für regulierte Branchen liefern wir die technische Dokumentation, die Audit-Trails und die Beschreibung der Massnahmen, die Ihre Compliance-Verantwortlichen für ihre eigene Beurteilung brauchen."
+            },
+            {
+                "Question": "Können Mitarbeiter ChatGPT oder Claude sicher mit Firmendaten verwenden?",
+                "Answer": "Verwenden Sie nur freigegebene Konten und Datenarten. Prüfen Sie Vertrag, Aufbewahrung und verbundene Werkzeuge. Nutzen Sie im Zweifel ein fiktives Beispiel."
+            },
+            {
+                "Question": "Was ist mit dem Berufsgeheimnis für Anwälte und andere regulierte Berufe?",
+                "Answer": "Beginnen Sie mit fiktiven Unterlagen. Lassen Sie bei Berufsgeheimnissen Zugriffe, Unterauftragnehmer, Protokolle und Löschbedingungen vorab von der Mandatsleitung und der Rechtsberatung prüfen."
             }
         ]
+    },
+    "UseCases": {
+        "Title": "Anwendungsbeispiele für Swiss GPT"
     }
 }
