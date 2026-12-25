@@ -23,13 +23,18 @@ const ROOT = path.resolve(__dirname, "..");
 const FILE = path.join(ROOT, "src", "data", "content-revisions.json");
 const LOCALES = ["fr", "en", "de", "es", "pt"];
 
-function contentHash(namespaces) {
+/**
+ * Hash of the namespaces' text in the five locales; with `section`, only that
+ * top-level key (one legal document of the "legal" namespace, for example).
+ */
+function contentHash(namespaces, section) {
   const { fillCommercialDeep } = loadTs(path.join(ROOT, "src", "data", "commercial-facts.ts"));
   const h = crypto.createHash("sha256");
   for (const ns of namespaces) {
     for (const locale of LOCALES) {
       const file = path.join(ROOT, "src", "translations", locale, `${ns}.json`);
-      const data = fillCommercialDeep(JSON.parse(fs.readFileSync(file, "utf8")));
+      const all = JSON.parse(fs.readFileSync(file, "utf8"));
+      const data = fillCommercialDeep(section ? all[section] ?? null : all);
       h.update(`${ns}/${locale}\n${JSON.stringify(data)}\n`);
     }
   }
@@ -40,7 +45,7 @@ function contentHash(namespaces) {
 function staleRecords(data = JSON.parse(fs.readFileSync(FILE, "utf8"))) {
   return Object.entries(data.records)
     .filter(([, r]) => r.namespaces)
-    .map(([id, r]) => ({ id, record: r, hash: contentHash(r.namespaces) }))
+    .map(([id, r]) => ({ id, record: r, hash: contentHash(r.namespaces, r.section) }))
     .filter((x) => x.hash !== x.record.hash);
 }
 

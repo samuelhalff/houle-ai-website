@@ -20,9 +20,32 @@
       "date": "2026-12-05",
       "source": "app/[locale]/contact/page.tsx, contact.json"
     },
-    "page:/legal": {
-      "date": "2026-10-26",
-      "source": "app/[locale]/legal/*, legal.json"
+    "legal:terms": {
+      "date": "2026-12-24",
+      "namespaces": [
+        "legal"
+      ],
+      "section": "Terms",
+      "source": "legal.json Terms: text moved from terms/page.tsx and translated into fr/de/es/pt (9c791bc, 24.12.2026); English wording unchanged since 2025-11-24",
+      "hash": "36b00f41c1648205"
+    },
+    "legal:privacy": {
+      "date": "2026-12-24",
+      "namespaces": [
+        "legal"
+      ],
+      "section": "Privacy",
+      "source": "legal.json Privacy: attribution stops after « Refuser » (28d9619, 24.12.2026)",
+      "hash": "9aa7755e04ce43cb"
+    },
+    "legal:cookies": {
+      "date": "2026-11-23",
+      "namespaces": [
+        "legal"
+      ],
+      "section": "Cookies",
+      "source": "legal.json Cookies: consent default and PostHog (6f08d4e, 07e348a, 23.11.2026)",
+      "hash": "87d91baf6dcb58f4"
     },
     "ns:faq": {
       "date": "2026-12-24",
@@ -116,13 +139,13 @@
       "ns:solutions"
     ],
     "/legal/terms": [
-      "page:/legal"
+      "legal:terms"
     ],
     "/legal/privacy": [
-      "page:/legal"
+      "legal:privacy"
     ],
     "/legal/cookies": [
-      "page:/legal"
+      "legal:cookies"
     ],
     "/services/ai-consulting": [
       "ns:ai-consulting",

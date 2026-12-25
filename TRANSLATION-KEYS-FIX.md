@@ -224,7 +224,7 @@ New namespace in all locales (`fr`, `en`, `de`, `es`, `pt`), rendered by `app/[l
 
 | Key | Description |
 |-----|-------------|
-| `LastUpdated` | "Last updated: {date}" label; the date comes from `PRIVACY_LAST_UPDATED` in `app/[locale]/legal/constants.ts` |
+| `LastUpdated` | "Last updated: {date}" label; the date comes from the document's record in `src/data/content-revisions.json` (`legal:terms`, `legal:privacy`, `legal:cookies`) |
 | `Privacy.{MetaTitle,MetaDescription,Title,Subtitle}` | Privacy policy metadata and header |
 | `Privacy.Sections[].{Title,Blocks[]}` | Privacy policy sections |
 | `Cookies.{MetaTitle,MetaDescription,Title,Subtitle}` | Cookies policy metadata and header |
@@ -241,7 +241,7 @@ Block types: `p` (`text`), `h3` (`text`), `ul` (`items[]`), `box` (`heading?`, `
 | `Terms.{MetaTitle,MetaDescription,Title,Subtitle}` | Terms of service metadata and header |
 | `Terms.Sections[].{Title,Blocks[]}` | Thirteen sections; new block type `ol` (`items[]`) for the ordered dispute-resolution steps |
 
-Dates are per document in `app/[locale]/legal/constants.ts` (`TERMS_LAST_UPDATED`, `PRIVACY_LAST_UPDATED`, `COOKIES_LAST_UPDATED`). Changed values (Dec 2026): `Privacy.Sections[3]` second paragraph (attribution erased after « Refuser », nothing sent), `PRIVACY_LAST_UPDATED` 2026-12-24. Guard: `src/lib/legal-pages.test.ts`.
+Dates are per document in `src/data/content-revisions.json` (records `legal:terms`, `legal:privacy`, `legal:cookies`, each hashing its own section of `legal.json`); the same date is shown on the page and used as the sitemap lastmod. A text change without a new date fails `npm run test:revisions` (`node scripts/content-revisions.js --write` stamps it). Changed values (Dec 2026): `Privacy.Sections[3]` second paragraph (attribution erased after « Refuser », nothing sent), `legal:privacy` 2026-12-24. Guards: `src/lib/legal-pages.test.ts`, `scripts/content-revisions.test.js`.
 
 ## Contact form copy (Dec 2026)
 

@@ -2,7 +2,7 @@ import { type Metadata } from "next";
 import { Separator } from "@/src/components/ui/separator";
 import { getTranslationsRecord, isValidLocale, type Locale } from "@/src/lib/i18n";
 import { getPageMetadata } from "@/src/lib/metadata";
-import { COOKIES_LAST_UPDATED, PRIVACY_LAST_UPDATED, TERMS_LAST_UPDATED } from "./constants";
+import { recordRevision } from "@/src/data/content-revisions";
 
 /**
  * Terms, privacy and cookies policies are stored as structured blocks in the
@@ -29,11 +29,14 @@ const ROUTES: Record<LegalDocumentKey, string> = {
   Cookies: "/legal/cookies",
 };
 
-/** Date of the last change of each document's content. */
-const LAST_UPDATED: Record<LegalDocumentKey, string> = {
-  Terms: TERMS_LAST_UPDATED,
-  Privacy: PRIVACY_LAST_UPDATED,
-  Cookies: COOKIES_LAST_UPDATED,
+/**
+ * Revision record of each document (src/data/content-revisions.json): the
+ * same date is shown on the page and used as the sitemap lastmod.
+ */
+export const LEGAL_RECORDS: Record<LegalDocumentKey, string> = {
+  Terms: "legal:terms",
+  Privacy: "legal:privacy",
+  Cookies: "legal:cookies",
 };
 
 type LegalDocumentContent = {
@@ -185,7 +188,7 @@ export async function LegalDocument({
         <h1 className="text-4xl font-semibold tracking-tight mb-3">{doc.Title}</h1>
         <p className="text-base text-muted-foreground mb-2">{doc.Subtitle}</p>
         <p className="text-xs text-muted-foreground">
-          {lastUpdated.replace("{date}", formatDate(LAST_UPDATED[documentKey], locale))}
+          {lastUpdated.replace("{date}", formatDate(recordRevision(LEGAL_RECORDS[documentKey]), locale))}
         </p>
         <Separator className="mt-8" />
       </div>

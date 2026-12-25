@@ -92,6 +92,27 @@ describe("content revision dates", () => {
     for (const p of listed) assert.ok(revisions.pageRevision(p), `${p} has no content record`);
   });
 
+  it("each legal document has its own hashed record, shown on the page and used as lastmod", () => {
+    const docs = { Terms: "/legal/terms", Privacy: "/legal/privacy", Cookies: "/legal/cookies" };
+    const ids = new Set();
+    for (const [section, route] of Object.entries(docs)) {
+      const ids_ = data.pages[route];
+      assert.equal(ids_.length, 1, `${route}: one record`);
+      const record = data.records[ids_[0]];
+      assert.equal(record.section, section, `${route}: record of its own document`);
+      assert.deepEqual(record.namespaces, ["legal"]);
+      assert.ok(record.hash, `${route}: text hashed, a change without a new date fails`);
+      ids.add(ids_[0]);
+    }
+    assert.equal(ids.size, 3, "no record shared between legal documents");
+    const src = read("app/[locale]/legal/LegalDocument.tsx");
+    assert.match(src, /recordRevision\(LEGAL_RECORDS\[documentKey\]\)/, "displayed date comes from the record");
+    for (const [section, route] of Object.entries(docs)) {
+      assert.match(src, new RegExp(`${section}: "${data.pages[route][0]}"`), `${section} shows its sitemap record`);
+    }
+    assert.equal(fs.existsSync(path.join(ROOT, "app/[locale]/legal/constants.ts")), false, "no second source of legal dates");
+  });
+
   it("date-bearing outputs never read the clock", () => {
     for (const file of [
       "app/sitemap.xml/route.ts",

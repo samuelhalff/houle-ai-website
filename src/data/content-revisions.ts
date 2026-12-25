@@ -8,7 +8,7 @@
  */
 import data from "./content-revisions.json";
 
-type RevisionRecord = { date: string; namespaces?: string[]; hash?: string; source?: string };
+type RevisionRecord = { date: string; namespaces?: string[]; section?: string; hash?: string; source?: string };
 const RECORDS = data.records as Record<string, RevisionRecord>;
 const PAGES = data.pages as Record<string, string[]>;
 
