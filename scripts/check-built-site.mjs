@@ -13,8 +13,9 @@
  * - the visible FAQ equals its FAQPage JSON-LD, at most one per page
  * - no aggregateRating or review in any JSON-LD (no rating default)
  *   (scripts/lib/faq-html.mjs);
- * - the products hub and the menus/footer list every catalogue entry
- *   (src/lib/catalogue.ts).
+ * - the products hub (main content), the header navigation and the footer
+ *   each list every catalogue entry (src/lib/catalogue.ts,
+ *   scripts/lib/catalogue-links.mjs).
  *
  * Usage (TypeScript catalogue, hence the loader):
  *   npm run -s standalone:prepare
@@ -24,6 +25,7 @@ import { spawn } from "node:child_process";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { extractJsonLd, faqProblems } from "./lib/faq-html.mjs";
+import { missingCatalogueLinks } from "./lib/catalogue-links.mjs";
 import { CATALOGUE, PRODUCTS } from "../src/lib/catalogue.ts";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -202,16 +204,16 @@ async function main() {
 
     for (const p of faqProblems(html)) problem(url, `FAQ: ${p}`);
 
-    // Hubs and menus generated from the catalogue.
+    // Hubs and menus generated from the catalogue, each region on its own
+    // (a footer link never hides a product missing from the hub or the menu).
     if (pageLocale && own === `/${pageLocale}/products/`) {
-      for (const entry of PRODUCTS) {
-        if (!html.includes(`href="/${pageLocale}${entry.path}"`)) problem(url, `products hub misses ${entry.path}`);
+      for (const m of missingCatalogueLinks(html, pageLocale, PRODUCTS, ["main"])) {
+        problem(url, `products hub (main content) misses ${m.path}`);
       }
     }
     if (pageLocale && own === `/${pageLocale}/`) {
-      for (const entry of CATALOGUE) {
-        const count = html.split(`href="/${pageLocale}${entry.path}"`).length - 1;
-        if (count < 1) problem(url, `menus/footer miss ${entry.path}`);
+      for (const m of missingCatalogueLinks(html, pageLocale, CATALOGUE, ["navigation", "footer"])) {
+        problem(url, `${m.region} misses ${m.path}`);
       }
     }
   });
