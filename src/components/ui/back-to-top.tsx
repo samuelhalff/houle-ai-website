@@ -2,7 +2,9 @@
 
 import { useEffect, useState } from "react";
 
-export default function BackToTop({ threshold = 600 }: { threshold?: number }) {
+const labels = { fr: "Haut de page", en: "Back to top", de: "Nach oben", es: "Volver arriba", pt: "Voltar ao topo" };
+
+export default function BackToTop({ threshold = 600, locale }: { threshold?: number; locale: keyof typeof labels }) {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
@@ -15,10 +17,12 @@ export default function BackToTop({ threshold = 600 }: { threshold?: number }) {
   return (
     <button
       type="button"
-      aria-label="Back to top"
-      onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-      className={`fixed right-4 bottom-4 z-30 rounded-full border bg-background/80 backdrop-blur px-3 py-2 shadow-md transition-all hover:shadow-lg active:scale-95 data-[state=open]:animate-in ${
-        visible ? "opacity-100" : "opacity-0 pointer-events-none"
+      aria-label={labels[locale]}
+      aria-hidden={!visible}
+      tabIndex={visible ? 0 : -1}
+      onClick={() => window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" })}
+      className={`dock-above-right z-30 rounded-full border bg-background/80 backdrop-blur px-3 py-2 shadow-md transition-all hover:shadow-lg active:scale-95 data-[state=open]:animate-in ${
+        visible ? "opacity-100" : "invisible opacity-0 pointer-events-none"
       }`}
     >
       <svg

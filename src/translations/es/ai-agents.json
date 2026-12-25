@@ -48,7 +48,13 @@
         "Eyebrow": "Casos de uso",
         "Title": "Agentes para procesos concretos",
         "Description": "Cada agente está diseñado para un proceso de negocio preciso. Descubra los casos de uso más solicitados por las empresas de servicios suizas.",
-        "AllLink": "Ver todas las soluciones"
+        "AllLink": "Ver todas las soluciones",
+        "Groups": {
+          "finance": "Finanzas y administración",
+          "documents": "Documentos, contratos y cumplimiento",
+          "customers": "Clientes y ventas",
+          "internal": "Equipos internos e investigación"
+        }
     },
     "CTA": {
         "Title": "Ponga un agente de IA a trabajar",
@@ -94,6 +100,10 @@
             {
                 "Question": "¿Cómo percibe un agente IA una situación y decide qué hacer?",
                 "Answer": "El agente recibe una entrada (correo, PDF, formulario), extrae la información clave, divide el objetivo en pasos según sus reglas de negocio y ejecuta las acciones a través de sus herramientas conectadas."
+            },
+            {
+                "Question": "¿Podemos integrar con sistemas que no son de Microsoft?",
+                "Answer": "Sí. Nuestras soluciones se conectan a sistemas de terceros mediante API, webhooks y conectores de datos: ERP, CRM, software contable, herramientas de negocio. En un entorno Microsoft, Azure Logic Apps ofrece numerosos conectores listos para usar; en otros entornos, desarrollamos los conectores necesarios."
             }
         ]
     }

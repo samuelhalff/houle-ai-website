@@ -12,9 +12,10 @@ Full text of every public page in French and English, as Markdown: [llms-full.tx
 
 - AI consulting: discovery workshop, use-case selection, model and hosting choice (proprietary or open source), measured pilot, production, governance.
 - Case and document triage: an AI model sorts incoming cases into those that meet the client's own rules for a simple path and the few that need human review. Rules and thresholds are set by the client, not by the model.
+- Ongoing engagement for a Swiss hospital.
 - Open-source models hosted in Switzerland: self-hosted or in a Swiss cloud. For each project houle documents where inference runs, where data is stored, who has access and what is logged.
 - Microsoft 365 expertise: Azure, Power Automate, SharePoint, Power BI, SPFx. One competence among others.
-- Ready-to-use products for teams working in Microsoft 365: AI add-ins for Outlook and Word, AI agents, and Swiss GPT, a private GPT platform.
+- Ready-to-use products for teams working in Microsoft 365: AI add-ins for Outlook and Word, AI agents hosted on Azure in Switzerland, and Swiss GPT, a private GPT platform. The managed service is hosted exclusively on Microsoft Azure Switzerland with complete data sovereignty. Customers can use their own Azure tenant or deploy open-source models on their own servers or with another Swiss host.
 
 houle does not claim certifications or turnkey compliance. Hosting in Switzerland simplifies a client's own legal analysis; it does not replace it.
 
@@ -22,14 +23,15 @@ houle does not claim certifications or turnkey compliance. Hosting in Switzerlan
 
 - [AI consulting](https://houle.ai/en/services/ai-consulting/): the flagship service, from workshop to production and governance.
 - [Microsoft consulting](https://houle.ai/en/services/microsoft-consulting/): Microsoft 365, Power Platform and Azure.
-- [Contact](https://houle.ai/en/contact/): book a first call.
+- [Contact](https://houle.ai/en/contact/): Free first call.
 
 ## Products
 
 - [AI agents](https://houle.ai/en/products/ai-agents/)
 - [Swiss GPT](https://houle.ai/en/products/swiss-gpt/)
-- [AI for Outlook](https://houle.ai/en/products/outlook-addin/)
-- [AI for Word](https://houle.ai/en/products/word-addin/)
+- [AI for Outlook](https://houle.ai/en/products/outlook-addin/) with Swiss hosting and zero data retention.
+- [AI for Word](https://houle.ai/en/products/word-addin/) with a Swiss-hosted GPT and complete data control.
+- [Chat-managed website](https://houle.ai/en/products/chat-website/): we build the site, then you change it by writing to ChatGPT or Claude; every change is checked before it goes live.
 - [Solutions by use case](https://houle.ai/en/solutions/)
 
 ## Cornerstone articles
@@ -43,11 +45,31 @@ Illustrative scenarios (no named client, no invented figures) and a decision gui
 - [KYC files and AML alerts: AI triage of complete files and those that need an analyst](https://houle.ai/en/ressources/articles/tri-ia-dossiers-kyc-alertes-lba/)
 - [All resources](https://houle.ai/en/ressources/)
 
+## Published prices
+
+[Chat-managed website](https://houle.ai/en/products/chat-website/), prices revised 2026-10-27:
+
+Three plans, in Swiss francs, excluding VAT. A one-off setup, then a monthly subscription. Your ChatGPT or Claude subscription is separate: you pay it directly to the provider.
+
+- **Essential**: CHF 990 setup, then CHF 29 per month. Up to 3 pages, a design adapted from one of our templates, one language, and changes by chat. Or no setup fee: CHF 79 per month with a 24-month commitment.
+- **Pro (Recommended)**: CHF 1'900 setup, then CHF 49 per month. Custom design, up to 5 pages, careful SEO, and changes by chat.
+- **Premium**: CHF 3'900 setup, then CHF 149 per month. Everything in Pro, plus your Google Business Profile set up, one SEO article per month and a monthly report. You can also ask us to make changes for you.
+
+Every monthly fee includes Swiss hosting, SSL certificate, backups, automatic checks before each publication, updates and up to 30 minutes of help from us each month.
+
+Free preview: we show you a mock-up of your new site before you commit.
+
+Options: Each additional language: CHF 400. Online menu or booking, logo: on request.
+
+With an accounting mandate at Ark Fiduciaire, the setup is free and the first 6 months of subscription are offered.
+
+AI consulting, AI agents, Swiss GPT and the Office add-ins have no published price: the scope and price are set per project.
+
 ## Company
 
 - Legal entity: West Bay SA, Chemin du Pré-Roset 19, 1294 Genthod (Geneva), Switzerland
 - Email: contact@houle.ai
-- Areas served: Geneva, Lausanne and the rest of Switzerland
+- Areas served: Geneva, Lausanne, Zürich, Bern and the rest of Switzerland
 
 ## Related sites
 

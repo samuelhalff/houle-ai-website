@@ -1,0 +1,32 @@
+{
+  "Offer": {
+    "QuoteBasis": "No published price: we set the scope and price of each project with you, before any commitment.",
+    "NextStep": "Next step: a first conversation to describe your process, your volumes and your constraints.",
+    "ChatPrice": "Essential plan: {chat.essential.setup} setup then {chat.essential.monthly} per month, or {chat.essential.alt.monthly} per month over {chat.essential.alt.months} months with no setup fee. Excluding VAT.",
+    "ChatNextStep": "Next step: we show you a free mock-up of your site before you commit.",
+    "PilotTitle": "Have a case in mind for a pilot?",
+    "PilotText": "Tell us about the process and the rules involved. We will tell you whether a measured pilot makes sense and what it would cover.",
+    "PilotButton": "Discuss a pilot",
+    "Button": "Discuss your project",
+    "PilotNextStep": "Next step: a first conversation about the process and the rules involved. We then tell you whether a measured pilot makes sense and what it would cover."
+  },
+  "Context": {
+    "Label": "Your enquiry is about",
+    "Hint": "Taken from the page you were reading. You can change or clear it."
+  },
+  "Intents": {
+    "ai-consulting": "AI consulting",
+    "microsoft-consulting": "Microsoft 365 consulting",
+    "ai-agents": "AI agents",
+    "swiss-gpt": "Swiss GPT",
+    "chat-website": "Chat-managed website",
+    "word-addin": "AI for Word",
+    "outlook-addin": "AI for Outlook",
+    "ai-pilot": "AI consulting: measured pilot"
+  },
+  "Hosting": {
+    "Short": "Hosting chosen per project, including in Switzerland",
+    "Title": "Hosting chosen per project",
+    "Statement": "Azure in Switzerland, a Swiss cloud or your own servers: hosting is chosen according to your data. For each project we document where the model and the data run and who can access them."
+  }
+}

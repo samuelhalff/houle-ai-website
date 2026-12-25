@@ -1,7 +1,11 @@
+import QuoteWorkflow from "@/src/components/site/quote-workflow";
 import Link from "next/link";
 import TrackedLink from "@/src/components/ui/tracked-link";
 import StickyMobileCta from "@/src/components/StickyMobileCta";
-import FAQ from "@/src/components/FAQ";
+import ContactCta from "@/src/components/site/contact-cta";
+import { contactHref } from "@/src/data/contact-intents";
+import { formatRevision, recordRevision } from "@/src/data/content-revisions";
+import PageFaq from "@/src/components/seo/PageFaq";
 import { getTranslations, type Locale } from "@/src/lib/i18n";
 import { getPageMetadata } from "@/src/lib/metadata";
 import { Metadata } from "next";
@@ -26,7 +30,7 @@ export default async function HomePage(
   const nonce = await getCspNonce();
 
   const faqT = await getTranslations(locale as Locale, "faq");
-  const faqItems = Array.from({ length: 25 })
+  const faqItems = Array.from({ length: 10 })
     .map((_, i) => i + 1)
     .filter((i) => {
       const q = faqT(`Question${i}`) as string;
@@ -37,25 +41,8 @@ export default async function HomePage(
       question: faqT(`Question${i}`) as string,
       answer: faqT(`Answer${i}`) as string,
     }));
-  const faqLastUpdatedDate = new Intl.DateTimeFormat(locale, {
-    day: "2-digit",
-    month: "2-digit",
-    year: "numeric",
-    timeZone: "UTC",
-  }).format(new Date());
-
-  const faqJsonLd =
-    faqItems.length > 0
-      ? {
-          "@context": "https://schema.org",
-          "@type": "FAQPage",
-          mainEntity: faqItems.map((item) => ({
-            "@type": "Question",
-            name: item.question,
-            acceptedAnswer: { "@type": "Answer", text: item.answer },
-          })),
-        }
-      : null;
+  // Date of the FAQ's last substantive revision, not of the build.
+  const faqLastUpdatedDate = formatRevision(locale, recordRevision("ns:faq"));
 
   const copy = {
     en: {
@@ -64,7 +51,7 @@ export default async function HomePage(
       headline:
         "The right AI model for each case.",
       subtext:
-        "In Geneva, we help law firms, accounting firms and businesses use AI in Word and Outlook. We test a task with your team and decide which data the model can process and when to use Swiss hosting.",
+        "From Geneva, we help law firms, accounting firms and businesses choose an AI model and automate work across their tools. We test one task with your team, from drafting in Word or Outlook to handling requests with an AI agent, and agree on data access and Swiss hosting needs.",
       ctaPrimary:
         "Discuss a project",
       ctaSecondary:
@@ -75,14 +62,10 @@ export default async function HomePage(
         { label: "Models", value: "Vendor-neutral", sub: "Microsoft, OpenAI, Anthropic, Mistral or open source (Llama, Mistral, Qwen, Gemma): the choice follows the case, not a vendor contract." },
         { label: "Hosting", value: "In Switzerland", sub: "When your data requires it, the model runs on your own infrastructure or in a Swiss cloud. Data and inference stay in the country." },
         { label: "Method", value: "Human control", sub: "Your teams set the rules and validate what matters. Every decision leaves a trace." },
+        { label: "Team", value: "Geneva & Lausanne", sub: "A local consulting team guiding you from concept to production." },
       ],
       trustEyebrow:
         "Built for Swiss teams",
-      trust: [
-        { title: "No imposed model", description: "The recommendation starts from your data, your constraints and your budget." },
-        { title: "Swiss hosting when needed", description: "Open-source models on your infrastructure or in a Swiss cloud, when professional or medical secrecy calls for it." },
-        { title: "Geneva & Lausanne", description: "A local consulting team guiding you from concept to production." },
-      ],
       productsEyebrow:
         "Products",
       productsTitle:
@@ -146,7 +129,7 @@ export default async function HomePage(
       headline:
         "Le bon modèle d'IA pour chaque cas.",
       subtext:
-        "À Genève, nous aidons les avocats, les fiduciaires et les entreprises à utiliser l’IA dans Word et Outlook. Nous testons une tâche avec votre équipe et précisons quelles données le modèle peut traiter et quand choisir un hébergement en Suisse.",
+        "Depuis Genève, nous aidons les avocats, les fiduciaires et les entreprises à choisir leur modèle d’IA et à automatiser leurs processus. De la rédaction dans Word ou Outlook au traitement des demandes par un agent IA, nous testons une tâche avec vous et précisons quelles données traiter et quand choisir un hébergement en Suisse.",
       ctaPrimary:
         "Parler de mon projet",
       ctaSecondary:
@@ -157,14 +140,10 @@ export default async function HomePage(
         { label: "Modèles", value: "Indépendant", sub: "Microsoft, OpenAI, Anthropic, Mistral ou open source (Llama, Mistral, Qwen, Gemma) : le choix suit le cas, pas un contrat éditeur." },
         { label: "Hébergement", value: "En Suisse", sub: "Quand vos données l'exigent, le modèle tourne sur votre infrastructure ou dans un cloud suisse. Données et inférence restent dans le pays." },
         { label: "Méthode", value: "Contrôle humain", sub: "Vos équipes fixent les règles et valident ce qui compte. Chaque décision laisse une trace." },
+        { label: "Équipe", value: "Genève & Lausanne", sub: "Une équipe de conseil locale, du concept jusqu'à la production." },
       ],
       trustEyebrow:
         "Pensé pour les équipes suisses",
-      trust: [
-        { title: "Aucun modèle imposé", description: "La recommandation part de vos données, de vos contraintes et de votre budget." },
-        { title: "Hébergement suisse si nécessaire", description: "Des modèles open source sur votre infrastructure ou dans un cloud suisse, quand le secret professionnel ou médical l'impose." },
-        { title: "Genève & Lausanne", description: "Une équipe de conseil locale, du concept jusqu'à la production." },
-      ],
       productsEyebrow:
         "Produits",
       productsTitle:
@@ -228,7 +207,7 @@ export default async function HomePage(
       headline:
         "Das richtige KI-Modell für jeden Fall.",
       subtext:
-        "Unser Genfer Team unterstützt Anwaltskanzleien, Treuhandfirmen und Unternehmen beim Einsatz von KI in Word und Outlook. Wir prüfen mit Ihnen an einem Beispiel, welche Daten das Modell verarbeiten darf und wann sich ein Hosting in der Schweiz empfiehlt.",
+        "Von Genf aus helfen wir Anwaltskanzleien, Treuhandfirmen und Unternehmen, KI-Modelle auszuwählen und Abläufe zu automatisieren. Wir testen mit Ihnen eine Aufgabe in Word oder Outlook oder lassen einen KI-Agenten Anfragen bearbeiten. Gemeinsam klären wir, welche Daten er nutzen darf und wann Schweizer Hosting sinnvoll ist.",
       ctaPrimary:
         "Projekt besprechen",
       ctaSecondary:
@@ -239,14 +218,10 @@ export default async function HomePage(
         { label: "Modelle", value: "Herstellerneutral", sub: "Microsoft, OpenAI, Anthropic, Mistral oder Open Source (Llama, Mistral, Qwen, Gemma): Die Wahl folgt dem Fall, nicht einem Herstellervertrag." },
         { label: "Hosting", value: "In der Schweiz", sub: "Wenn Ihre Daten es verlangen, läuft das Modell auf Ihrer Infrastruktur oder in einer Schweizer Cloud. Daten und Inferenz bleiben im Land." },
         { label: "Methode", value: "Menschliche Kontrolle", sub: "Ihre Teams legen die Regeln fest und prüfen, was zählt. Jede Entscheidung hinterlässt eine Spur." },
+        { label: "Team", value: "Genf & Lausanne", sub: "Ein lokales Beratungsteam vom Konzept bis zur Produktion." },
       ],
       trustEyebrow:
         "Für Schweizer Teams gebaut",
-      trust: [
-        { title: "Kein vorgegebenes Modell", description: "Die Empfehlung geht von Ihren Daten, Ihren Vorgaben und Ihrem Budget aus." },
-        { title: "Schweizer Hosting bei Bedarf", description: "Open-Source-Modelle auf Ihrer Infrastruktur oder in einer Schweizer Cloud, wenn Berufs- oder Arztgeheimnis es verlangen." },
-        { title: "Genf & Lausanne", description: "Ein lokales Beratungsteam vom Konzept bis zur Produktion." },
-      ],
       productsEyebrow:
         "Produkte",
       productsTitle:
@@ -310,7 +285,7 @@ export default async function HomePage(
       headline:
         "El modelo de IA adecuado para cada caso.",
       subtext:
-        "Desde Ginebra ayudamos a despachos de abogados, asesorías contables y empresas a usar la IA en Word y Outlook. Probamos una tarea con su equipo y definimos qué datos puede tratar el modelo y cuándo conviene alojarlo en Suiza.",
+        "Desde Ginebra ayudamos a despachos de abogados, asesorías contables y empresas a elegir modelos de IA y automatizar procesos. Probamos una tarea con su equipo, desde redactar en Word u Outlook hasta gestionar solicitudes con un agente de IA. Acordamos qué datos puede tratar y cuándo alojarlos en Suiza.",
       ctaPrimary:
         "Consultar un proyecto",
       ctaSecondary:
@@ -321,14 +296,10 @@ export default async function HomePage(
         { label: "Modelos", value: "Independiente", sub: "Microsoft, OpenAI, Anthropic, Mistral o código abierto (Llama, Mistral, Qwen, Gemma): la elección sigue al caso, no a un contrato con un proveedor." },
         { label: "Alojamiento", value: "En Suiza", sub: "Cuando tus datos lo exigen, el modelo funciona en tu infraestructura o en una nube suiza. Los datos y la inferencia se quedan en el país." },
         { label: "Método", value: "Control humano", sub: "Tus equipos fijan las reglas y validan lo que importa. Cada decisión deja rastro." },
+        { label: "Equipo", value: "Ginebra y Lausana", sub: "Un equipo de consultoría local, del concepto a la producción." },
       ],
       trustEyebrow:
         "Diseñado para equipos suizos",
-      trust: [
-        { title: "Ningún modelo impuesto", description: "La recomendación parte de tus datos, tus restricciones y tu presupuesto." },
-        { title: "Alojamiento suizo si hace falta", description: "Modelos de código abierto en tu infraestructura o en una nube suiza, cuando el secreto profesional o médico lo exige." },
-        { title: "Ginebra y Lausana", description: "Un equipo de consultoría local, del concepto a la producción." },
-      ],
       productsEyebrow:
         "Productos",
       productsTitle:
@@ -392,7 +363,7 @@ export default async function HomePage(
       headline:
         "O modelo de IA certo para cada caso.",
       subtext:
-        "A partir de Genebra, ajudamos sociedades de advogados, gabinetes de contabilidade e empresas a usar IA no Word e no Outlook. Testamos uma tarefa com a sua equipa e definimos que dados o modelo pode tratar e quando optar por alojamento na Suíça.",
+        "A partir de Genebra, ajudamos escritórios de advogados, gabinetes de contabilidade e empresas a escolher modelos de IA e a automatizar processos. Testamos uma tarefa com a sua equipa, desde a redação no Word ou no Outlook até ao tratamento de pedidos por um agente de IA. Definimos que dados pode tratar e quando optar pelo alojamento na Suíça.",
       ctaPrimary:
         "Falar do meu projeto",
       ctaSecondary:
@@ -403,14 +374,10 @@ export default async function HomePage(
         { label: "Modelos", value: "Independente", sub: "Microsoft, OpenAI, Anthropic, Mistral ou código aberto (Llama, Mistral, Qwen, Gemma): a escolha segue o caso, não um contrato com um fornecedor." },
         { label: "Hospedagem", value: "Na Suíça", sub: "Quando os seus dados exigem, o modelo roda na sua infraestrutura ou numa nuvem suíça. Dados e inferência ficam no país." },
         { label: "Método", value: "Controle humano", sub: "As suas equipes definem as regras e validam o que importa. Cada decisão deixa um registro." },
+        { label: "Equipe", value: "Genebra e Lausanne", sub: "Uma equipe de consultoria local, do conceito à produção." },
       ],
       trustEyebrow:
         "Feito para equipes suíças",
-      trust: [
-        { title: "Nenhum modelo imposto", description: "A recomendação parte dos seus dados, das suas restrições e do seu orçamento." },
-        { title: "Hospedagem suíça quando necessário", description: "Modelos de código aberto na sua infraestrutura ou numa nuvem suíça, quando o sigilo profissional ou médico o exige." },
-        { title: "Genebra e Lausanne", description: "Uma equipe de consultoria local, do conceito à produção." },
-      ],
       productsEyebrow:
         "Produtos",
       productsTitle:
@@ -478,101 +445,70 @@ export default async function HomePage(
 
   return (
     <div className="w-full">
-      {faqJsonLd && (
-        <script
-          type="application/ld+json"
-          nonce={nonce}
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
-        />
-      )}
-
       {/* ── Hero ─────────────────────────────────────────────────────── */}
       <section className="abstract-background relative w-full bg-background px-5 pb-16 pt-6 sm:px-8 sm:pb-20 sm:pt-18 lg:pt-24">
-        <div className="mx-auto w-full max-w-[1200px]">
-          <Reveal from="bottom">
+        <div className="mx-auto w-full max-w-[1200px] grid items-center gap-10 lg:grid-cols-[1.4fr_1fr] lg:gap-14">
+          <div className="min-w-0">
             <p className="text-[0.68rem] font-semibold uppercase tracking-[0.26em] text-brand-hover dark:text-brand">
               {t.eyebrow}
             </p>
-            <h1 className="mt-2 max-w-[16ch] text-balance text-4xl sm:mt-4 sm:text-5xl font-semibold leading-[0.98] tracking-tight text-foreground sm:text-6xl md:text-7xl lg:text-8xl">
+            <h1 className="mt-2 max-w-[16ch] text-balance text-4xl sm:mt-4 font-semibold leading-[1.03] tracking-tight text-foreground sm:text-6xl lg:text-7xl xl:text-[5rem]">
               {t.headline}
             </h1>
             <p className="site-hero-description mt-3 max-w-[52ch] text-base leading-7 text-muted-foreground sm:mt-8 sm:text-xl sm:leading-8">
               {heroIntro}
             </p>
-            <div className="mt-4 flex sm:mt-10 w-full flex-col items-stretch gap-3 sm:w-auto sm:flex-row sm:items-center">
-              <TrackedLink id="home-hero-cta" cta="home_hero_contact" href={`${localePrefix}/contact/`} className="w-full sm:w-auto" prefetch={false}>
-                <Button
-                  size="lg"
-                  variant="brand"
-                  className="btn-main-cta w-full rounded-full px-6 text-base sm:w-auto"
-                >
-                  <span>{t.ctaPrimary}</span>
-                </Button>
-              </TrackedLink>
-              <TrackedLink cta="home_hero_ai_consulting" href={`${localePrefix}/services/ai-consulting/`} className="w-full sm:w-auto" prefetch={false}>
-                <Button
-                  size="lg"
-                  variant="secondary"
-                  className="btn-secondary-cta w-full rounded-full px-6 text-base sm:w-auto"
-                >
-                  <span>{t.ctaSecondary}</span>
-                </Button>
-              </TrackedLink>
+            <div className="mt-4 flex sm:mt-10 w-full flex-col items-stretch gap-3 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center">
+              <ContactCta locale={locale} id="home-hero-cta" cta="home_hero_contact" variant="brand" className="w-full px-6 sm:w-auto">
+                {t.ctaPrimary}
+              </ContactCta>
+              <Button asChild size="lg" variant="secondary" className="btn-secondary-cta w-full rounded-full px-6 text-base sm:w-auto">
+                <TrackedLink cta="home_hero_ai_consulting" href={`${localePrefix}/services/ai-consulting/`} prefetch={false}>
+                  {t.ctaSecondary}
+                </TrackedLink>
+              </Button>
             </div>
             {heroRest && (
-              <p className="site-hero-description mt-8 max-w-[52ch] text-base leading-7 text-muted-foreground sm:text-lg">
+              <p className="mt-8 max-w-[52ch] text-base leading-7 text-muted-foreground sm:text-lg">
                 {heroRest}
               </p>
             )}
-
-            {/* Facts band */}
-            <div className="mt-16 grid grid-cols-1 gap-8 border-t border-border/50 pt-10 sm:grid-cols-3 sm:gap-10">
-              {t.facts.map((fact) => (
-                <div key={fact.label} className="flex flex-col gap-2">
-                  <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground/60">
-                    {fact.label}
-                  </p>
-                  <p className="text-[28px] font-semibold leading-none tracking-[-0.025em] text-foreground sm:text-[32px]">
-                    {fact.value}
-                  </p>
-                  <p className="text-[13.5px] leading-[1.55] text-muted-foreground">
-                    {fact.sub}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </Reveal>
+          </div>
+          <QuoteWorkflow locale={locale} />
         </div>
       </section>
 
       <StickyMobileCta
-        href={`${localePrefix}/contact/`}
+        href={contactHref(locale)}
         label={t.ctaPrimary}
         cta="home_sticky_contact"
         targetId="home-hero-cta"
       />
 
-      {/* ── Trust band ───────────────────────────────────────────────── */}
+      {/* ── Trust band (single strip: the facts that qualify the offer) ── */}
       <section
         id="trust"
-        className="mx-auto w-full max-w-[1200px] border-y border-border/50 px-5 py-8 sm:px-8 sm:py-10"
+        className="w-full px-5 sm:px-8"
         aria-labelledby="trust-title"
       >
-        <div className="grid items-start gap-8 sm:grid-cols-[auto_repeat(3,1fr)] sm:items-center sm:gap-10">
-          <p
+        <div className="mx-auto w-full max-w-[1200px] border-y border-border/50 py-10 sm:py-12">
+          <h2
             id="trust-title"
-            className="font-mono text-[10px] uppercase leading-5 tracking-[0.14em] text-muted-foreground/70 sm:max-w-[100px]"
+            className="font-mono text-[10px] font-normal uppercase leading-5 tracking-[0.14em] text-muted-foreground"
           >
             {t.trustEyebrow}
-          </p>
-          <ul className="col-span-3 grid grid-cols-1 gap-6 sm:grid-cols-3 sm:gap-8">
-            {t.trust.map((item) => (
-              <li key={item.title} className="flex flex-col gap-1.5">
-                <p className="text-[17px] font-semibold leading-tight tracking-[-0.02em] text-foreground">
-                  {item.title}
+          </h2>
+          <ul className="mt-6 grid grid-cols-1 gap-8 sm:grid-cols-2 sm:gap-10 lg:grid-cols-4">
+            {t.facts.map((fact) => (
+              <li key={fact.label} className="flex flex-col gap-2">
+                <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">
+                  {fact.label}
                 </p>
-                <p className="text-[13px] leading-[1.55] text-muted-foreground">
-                  {item.description}
+                <p className="text-[24px] font-semibold leading-tight tracking-[-0.025em] text-foreground sm:text-[28px]">
+                  {fact.value}
+                </p>
+                <p className="text-[13.5px] leading-[1.55] text-muted-foreground">
+                  {fact.sub}
                 </p>
               </li>
             ))}
@@ -623,9 +559,9 @@ export default async function HomePage(
                   <p className="text-[0.68rem] font-semibold uppercase tracking-[0.2em] text-brand-hover dark:text-brand">
                     {card.label}
                   </p>
-                  <h2 className="mt-2 text-xl font-semibold tracking-tight text-foreground">
+                  <h3 className="mt-2 text-xl font-semibold tracking-tight text-foreground">
                     {card.title}
-                  </h2>
+                  </h3>
                   <p className="mt-3 flex-1 text-sm leading-7 text-muted-foreground">
                     {card.body}
                   </p>
@@ -679,9 +615,9 @@ export default async function HomePage(
                   <p className="text-[0.68rem] font-semibold uppercase tracking-[0.2em] text-brand-hover dark:text-brand">
                     {card.label}
                   </p>
-                  <h2 className="mt-2 text-xl font-semibold tracking-tight text-foreground">
+                  <h3 className="mt-2 text-xl font-semibold tracking-tight text-foreground">
                     {card.title}
-                  </h2>
+                  </h3>
                   <p className="mt-3 flex-1 text-sm leading-7 text-muted-foreground">
                     {card.body}
                   </p>
@@ -712,9 +648,9 @@ export default async function HomePage(
                 />
               </div>
               <div className="space-y-5 rounded-[24px] bg-surface-tint/45 p-6 shadow-sm">
-                <p className="text-sm leading-7 text-foreground/80">{t.whyP1}</p>
-                <p className="text-sm leading-7 text-foreground/80">{t.whyP2}</p>
-                <p className="text-sm leading-7 text-foreground/80">{t.whyP3}</p>
+                <p className="text-sm leading-7 text-foreground-secondary">{t.whyP1}</p>
+                <p className="text-sm leading-7 text-foreground-secondary">{t.whyP2}</p>
+                <p className="text-sm leading-7 text-foreground-secondary">{t.whyP3}</p>
               </div>
             </div>
           </Reveal>
@@ -729,18 +665,13 @@ export default async function HomePage(
               <h2 className="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
                 {t.ctaTitle}
               </h2>
-              <p className="mx-auto mt-4 max-w-[48ch] text-base text-foreground/70">
+              <p className="mx-auto mt-4 max-w-[48ch] text-base text-foreground-secondary">
                 {t.ctaBody}
               </p>
               <div className="mt-8 flex justify-center">
-                <TrackedLink cta="home_bottom_contact" href={`${localePrefix}/contact/`} prefetch={false}>
-                  <Button
-                    size="lg"
-                    className="btn-main-cta rounded-full bg-foreground px-8 text-base text-background"
-                  >
-                    <span>{t.ctaPrimary}</span>
-                  </Button>
-                </TrackedLink>
+                <ContactCta locale={locale} cta="home_bottom_contact">
+                  {t.ctaPrimary}
+                </ContactCta>
               </div>
             </div>
           </Reveal>
@@ -748,19 +679,14 @@ export default async function HomePage(
       </section>
 
       {/* ── FAQ ──────────────────────────────────────────────────────── */}
-      {faqItems.length > 0 && (
-        <section className="px-5 pb-20 sm:px-8">
-          <div className="mx-auto w-full max-w-[1200px]">
-            <FAQ
-              title={faqT("Title") as string}
-              subtitle={faqT("Subtitle") as string}
-              lastUpdated={faqT("LastUpdated") as string}
-              lastUpdatedDate={faqLastUpdatedDate}
-              items={faqItems}
-            />
-          </div>
-        </section>
-      )}
+      <PageFaq
+        nonce={nonce}
+        columns
+        title={faqT("Title") as string}
+        subtitle={faqT("Subtitle") as string}
+        lastUpdated={`${faqT("LastUpdated") as string} ${faqLastUpdatedDate}`}
+        items={faqItems}
+      />
     </div>
   );
 }

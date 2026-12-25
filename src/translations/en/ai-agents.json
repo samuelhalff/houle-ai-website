@@ -48,7 +48,13 @@
         "Eyebrow": "Use cases",
         "Title": "Agents for real-world processes",
         "Description": "Each agent is designed for a specific business process. Explore the use cases most in demand among Swiss professional services firms.",
-        "AllLink": "See all solutions"
+        "AllLink": "See all solutions",
+        "Groups": {
+          "finance": "Finance and administration",
+          "documents": "Documents, contracts and compliance",
+          "customers": "Customers and sales",
+          "internal": "Internal teams and research"
+        }
     },
     "CTA": {
         "Title": "Put an AI agent to work",
@@ -94,6 +100,10 @@
             {
                 "Question": "How does an AI agent perceive a situation and decide what to do?",
                 "Answer": "The agent receives an input (email, PDF, form), extracts the key information, breaks the goal into steps according to your business rules, then executes actions through your connected tools."
+            },
+            {
+                "Question": "Can we integrate with non-Microsoft systems?",
+                "Answer": "Yes. Our solutions connect to third-party systems through APIs, webhooks and data connectors: ERP, CRM, accounting software, business tools. In a Microsoft environment, Azure Logic Apps provides many ready-made connectors; elsewhere, we develop the connectors needed."
             }
         ]
     }

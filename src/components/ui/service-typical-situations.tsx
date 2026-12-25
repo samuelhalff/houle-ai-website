@@ -48,7 +48,7 @@ const ServiceTypicalSituations = async ({
           {title}
         </h2>
         {disclaimer ? (
-          <p className="mb-8 max-w-3xl text-sm italic leading-7 text-foreground/75">
+          <p className="mb-8 max-w-3xl text-sm italic leading-7 text-foreground-secondary">
             {disclaimer}
           </p>
         ) : null}

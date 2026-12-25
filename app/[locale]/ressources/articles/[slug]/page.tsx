@@ -1,7 +1,11 @@
+import { articleGuide, guideLabels } from "@/src/lib/article-guides";
+import { ogImageFor } from "@/src/lib/public-pages";
+import { siteLogoImageObject } from "@/src/lib/site-logo";
 import { notFound } from "next/navigation";
 import ReactMarkdown from "react-markdown";
-import type { Components } from "react-markdown";
+import type { Options as MarkdownOptions } from "react-markdown";
 import remarkGfm from "remark-gfm";
+import { rehypeArticleA11y } from "@/src/lib/markdownA11y";
 import ContactSection from "../components/ContactSection";
 import { getPageMetadata } from "@/src/lib/metadata";
 import { getTranslations, isValidLocale, type Locale } from "@/src/lib/i18n";
@@ -35,16 +39,6 @@ import {
 
 type Params = { params: Promise<{ slug: string; locale: string }> };
 
-const markdownComponents: Components = {
-  table({ node: _node, className, ...props }) {
-    return (
-      <div className="my-6 overflow-x-auto">
-        <table className={["w-full", className].filter(Boolean).join(" ")} {...props} />
-      </div>
-    );
-  },
-};
-
 export default async function ArticlePage(props: Params) {
   const params = await props.params;
   const nonce = await getCspNonce();
@@ -66,6 +60,24 @@ export default async function ArticlePage(props: Params) {
   }
   const article = localArticle ?? frArticle;
   if (!article) return notFound();
+
+  // Accessible names for task-list checkboxes, scrollable tables and code blocks.
+  const articleBody = stripLeadingTitleH1(article.content ?? "", article.title);
+  const guide = articleGuide(params.slug, articleBody, locale);
+  const labels = guideLabels[locale];
+  const rehypePlugins: MarkdownOptions["rehypePlugins"] = [
+    [
+      rehypeArticleA11y,
+      {
+        headings: guide?.headings,
+        scrollHint: labels.scroll,
+        tableLabel: ressources.TableRegion || "Table",
+        codeLabel: ressources.CodeRegion || "Code",
+        // Both article halves share one counter so region names stay unique.
+        counter: { table: 0, code: 0 },
+      },
+    ],
+  ];
 
   const references: ArticleReference[] = Array.isArray(article.references)
     ? article.references
@@ -89,29 +101,21 @@ export default async function ArticlePage(props: Params) {
         name: ressources.IntroTitle || "Resources",
         item: `${baseUrl}/${locale}/ressources/`,
       },
+      // No "Articles" level: /ressources/articles/ is not a listed page, the hub is /ressources/.
       {
         "@type": "ListItem",
         position: 3,
-        name: ressources.ArticlesTitle || "Articles",
-        item: `${baseUrl}/${locale}/ressources/articles/`,
-      },
-      {
-        "@type": "ListItem",
-        position: 4,
         name: article.title,
         item: articleUrl,
       },
     ],
   } as const;
-  const imageUrl = article.image
-    ? `${baseUrl}/assets/${article.image.replace(/^\/?assets\//, "")}`
-    : `${baseUrl}/assets/og/og-${locale}.webp`;
-  // The page renders its own H1; drop a leading "# Title" from the Markdown.
-  const articleBody = stripLeadingTitleH1(article.content ?? "", article.title);
+  const shareImage = await ogImageFor(locale, `/ressources/articles/${params.slug}`);
+  const imageUrl = new URL(shareImage ?? `/assets/og/og-${locale}.webp`, baseUrl).href;
   const reading = estimateReadingTime(articleBody);
   const { first: articleFirstHalf, second: articleSecondHalf } =
     splitArticleAtMidpoint(articleBody);
-  const categoryLabel = getResourceCategoryLabel(article.category);
+  const categoryLabel = getResourceCategoryLabel(article.category, locale);
   const tags = Array.isArray(article.tags) ? article.tags : [];
 
   const articleJsonLd = {
@@ -122,7 +126,7 @@ export default async function ArticlePage(props: Params) {
     author: {
       "@type": "Organization",
       "@id": `${baseUrl}/#organization`,
-      name: "houle",
+      name: "houle.ai",
     },
     datePublished: article.date,
     url: articleUrl,
@@ -134,13 +138,8 @@ export default async function ArticlePage(props: Params) {
     publisher: {
       "@type": "Organization",
       "@id": `${baseUrl}/#organization`,
-      name: "houle",
-      logo: {
-        "@type": "ImageObject",
-        url: `${baseUrl}/favicon.png`,
-        width: 512,
-        height: 512,
-      },
+      name: "houle.ai",
+      logo: siteLogoImageObject(),
       url: baseUrl,
     },
     ...(article.updated ? { dateModified: article.updated } : {}),
@@ -161,12 +160,12 @@ export default async function ArticlePage(props: Params) {
   } as const;
 
   return (
-    <main className="max-w-3xl mx-auto px-5 py-12 sm:px-6 mt-8">
+    <div className="max-w-3xl mx-auto px-5 py-12 sm:px-6 mt-8">
       <Defer rootMargin="300px" idle={200}>
         <ReadingProgress targetSelector="#article-content" />
       </Defer>
       <Defer rootMargin="300px" idle={200}>
-        <BackToTop />
+        <BackToTop locale={locale} />
       </Defer>
       <script
         type="application/ld+json"
@@ -187,12 +186,9 @@ export default async function ArticlePage(props: Params) {
             segment: "ressources",
             label: ressources.IntroShort || "Resources",
           },
-          {
-            segment: "articles",
-            label: ressources.ArticlesShort || "Articles",
-          },
           { segment: params.slug, label: article.title },
         ]}
+        skipSegments={["articles"]}
         maxLabelChars={56}
         hideRootWhenDuplicate={false}
       />
@@ -200,8 +196,27 @@ export default async function ArticlePage(props: Params) {
         {article.title}
       </h1>
       {/* Feature image intentionally not displayed to keep layout compact */}
-      <p className="text-lg mb-8 leading-8 text-foreground/75">{article.description}</p>
+      <p className="site-hero-description text-lg mb-5 leading-8 text-foreground-secondary">{article.description}</p>
 
+      {guide && (
+        <nav aria-label={labels.contents} className="mb-6 border-l-2 border-brand pl-4 text-sm">
+          <div className="flex flex-wrap items-center gap-x-5 font-medium text-brand-hover dark:text-brand">
+            <a className="py-2 underline underline-offset-4" href="#template">{guide.label}</a>
+            <a className="py-2 underline underline-offset-4" href="#checklist">{guide.checklist}</a>
+            <a className="py-2 font-semibold underline underline-offset-4" download={guide.filename} href={guide.href}>
+              {labels.download} ({guide.filename.endsWith(".csv") ? "CSV" : "TXT"})
+            </a>
+          </div>
+          <details>
+            <summary className="cursor-pointer py-2 font-medium">{labels.contents}</summary>
+            <ol className="list-decimal space-y-2 pl-5">
+              {guide.headings.map(({ id, title }) => (
+                <li key={id}><a className="underline underline-offset-4" href={`#${id}`}>{title}</a></li>
+              ))}
+            </ol>
+          </details>
+        </nav>
+      )}
       <div className="text-sm mb-6 space-y-1 text-muted-foreground border-b border-border pb-6">
         <p>
           {ressources.By} <span className="font-medium text-foreground">{article.author}</span>
@@ -230,7 +245,7 @@ export default async function ArticlePage(props: Params) {
           idle={250}
           placeholder={<div className="h-[36px] w-64 rounded-md bg-muted/40" />}
         >
-          <ShareButtons url={articleUrl} title={article.title} />
+          <ShareButtons url={articleUrl} title={article.title} locale={locale} />
         </Defer>
       </div>
 
@@ -238,7 +253,7 @@ export default async function ArticlePage(props: Params) {
         id="article-content"
         className="prose prose-lg dark:prose-invert max-w-none"
       >
-        <ReactMarkdown remarkPlugins={[remarkGfm]} components={markdownComponents}>
+        <ReactMarkdown remarkPlugins={[remarkGfm]} rehypePlugins={rehypePlugins}>
           {articleFirstHalf}
         </ReactMarkdown>
 
@@ -277,7 +292,7 @@ export default async function ArticlePage(props: Params) {
           })()}
 
         {articleSecondHalf && (
-          <ReactMarkdown remarkPlugins={[remarkGfm]} components={markdownComponents}>
+          <ReactMarkdown remarkPlugins={[remarkGfm]} rehypePlugins={rehypePlugins}>
             {articleSecondHalf}
           </ReactMarkdown>
         )}
@@ -293,7 +308,7 @@ export default async function ArticlePage(props: Params) {
       {references.length > 0 && (
         <section className="mt-10">
           <h2 className="text-xl font-semibold mb-2">
-            {ressources.References}
+            {ressources.References || "Sources"}
           </h2>
           <ul className="list-disc pl-6">
             {references.map((ref) => {
@@ -341,7 +356,7 @@ export default async function ArticlePage(props: Params) {
             secondary={
               whatsappLabel
                 ? {
-                    href: getWhatsAppLink(locale),
+                    href: getWhatsAppLink(locale, article.title),
                     label: whatsappLabel,
                     channel: "whatsapp",
                     placement: "article_end",
@@ -351,7 +366,7 @@ export default async function ArticlePage(props: Params) {
           />
         );
       })()}
-    </main>
+    </div>
   );
 }
 
@@ -398,6 +413,12 @@ export async function generateMetadata(props: Params) {
     // Title and description come from getPageMetadata: metaTitle and
     // metaDescription when written, sized for the SERP otherwise.
     ...meta,
+    openGraph: {
+      ...meta.openGraph,
+      type: "article",
+      publishedTime: article.date,
+      modifiedTime: article.updated,
+    },
     robots: {
       index: true,
       follow: true,

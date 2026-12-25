@@ -18,7 +18,7 @@
         },
         "Act": {
             "Title": "Über Werkzeuge handeln",
-            "Description": "Der Agent führt die Aktionen aus, indem er angebundene Werkzeuge aufruft: in SharePoint suchen, in Ihr ERP schreiben, ein Word-Dokument erstellen, einen E-Mail-Entwurf versenden. Er erfindet nichts: Er nutzt Ihre realen Systeme."
+            "Description": "Der Agent führt die Aktionen aus, indem er angebundene Werkzeuge aufruft: in SharePoint suchen, in Ihr ERP schreiben, ein Word-Dokument erstellen, einen E-Mail-Entwurf vorbereiten. Er erfindet nichts: Er nutzt Ihre realen Systeme."
         },
         "Review": {
             "Title": "Menschliche Freigabe",
@@ -48,7 +48,13 @@
         "Eyebrow": "Anwendungsfälle",
         "Title": "Agenten für konkrete Prozesse",
         "Description": "Jeder Agent ist für einen bestimmten Geschäftsprozess konzipiert. Entdecken Sie die von Schweizer Dienstleistungsunternehmen am häufigsten nachgefragten Anwendungsfälle.",
-        "AllLink": "Alle Lösungen ansehen"
+        "AllLink": "Alle Lösungen ansehen",
+        "Groups": {
+          "finance": "Finanzen und Administration",
+          "documents": "Dokumente, Verträge und Compliance",
+          "customers": "Kunden und Vertrieb",
+          "internal": "Interne Teams und Recherche"
+        }
     },
     "CTA": {
         "Title": "Setzen Sie einen KI-Agenten ein",
@@ -94,6 +100,10 @@
             {
                 "Question": "Wie nimmt ein KI-Agent eine Situation wahr und entscheidet, was zu tun ist?",
                 "Answer": "Der Agent empfängt eine Eingabe (E-Mail, PDF, Formular), extrahiert die wichtigsten Informationen, unterteilt das Ziel gemäß Ihren Geschäftsregeln in Schritte und führt dann Aktionen über Ihre verbundenen Systeme aus."
+            },
+            {
+                "Question": "Können wir mit Nicht-Microsoft-Systemen integrieren?",
+                "Answer": "Ja. Unsere Lösungen werden über APIs, Webhooks und Datenkonnektoren mit Drittsystemen verbunden: ERP, CRM, Buchhaltungssoftware, Fachanwendungen. In einer Microsoft-Umgebung stellt Azure Logic Apps viele fertige Konnektoren bereit; anderswo entwickeln wir die nötigen Konnektoren."
             }
         ]
     }

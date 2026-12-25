@@ -1,5 +1,6 @@
 "use client";
 
+import { navUi } from "@/src/components/navigation/nav-labels";
 import Logo from "@/src/components/site/Logo";
 import Link from "next/link";
 import TrackedLink from "@/src/components/ui/tracked-link";
@@ -68,7 +69,7 @@ export default function NavbarClient({
 
           {/* Desktop nav */}
           <div className="hidden min-w-0 flex-1 md:block">
-            <nav aria-label="Primary">
+            <nav aria-label={navUi(locale).primary}>
               <ul className="flex min-w-0 items-center justify-end gap-1">
                 <li>
                   <Link

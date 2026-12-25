@@ -74,10 +74,9 @@ export default function RelatedArticles({
       typeof raw["RelatedArticles"] === "string"
         ? (raw["RelatedArticles"] as string)
         : "Related articles",
-    ReadMore:
-      typeof raw["ReadMore"] === "string"
-        ? (raw["ReadMore"] as string)
-        : "Read more",
+    // Existing key in every locale (ressources.json); the former "ReadMore"
+    // key never existed, so every language showed the English fallback.
+    ReadMore: String(raw["ReadArticle"] ?? ""),
   };
   const all: ArticleMeta[] = translations.Articles;
   const current = all.find((a) => a.slug === currentSlug);
@@ -97,7 +96,7 @@ export default function RelatedArticles({
   return (
     <section className="mt-16" aria-labelledby="related-articles-heading">
       <h2 id="related-articles-heading" className="text-2xl font-semibold mb-6">
-        {translations.RelatedArticles || "Related articles"}
+        {translations.RelatedArticles}
       </h2>
       <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {related.map((r) => (
@@ -107,7 +106,7 @@ export default function RelatedArticles({
           >
             <h3 className="font-medium text-lg mb-2">
               <Link
-                href={`/${locale}/ressources/articles/${r.slug}`}
+                href={`/${locale}/ressources/articles/${r.slug}/`}
                 className="hover:underline focus:outline-none focus:ring-2 focus:ring-primary rounded-sm"
               >
                 {r.title}
@@ -120,13 +119,11 @@ export default function RelatedArticles({
             )}
             <div className="mt-3">
               <Link
-                href={`/${locale}/ressources/articles/${r.slug}`}
+                href={`/${locale}/ressources/articles/${r.slug}/`}
+                aria-label={`${translations.ReadMore} — ${r.title}`}
                 className="text-primary text-sm font-medium hover:underline"
-                aria-label={`${translations.ReadMore || "Read more"}: ${
-                  r.title
-                }`}
               >
-                {(translations.ReadMore || "Read more") + `: ${r.title}`}
+                {translations.ReadMore} <span aria-hidden="true">→</span>
               </Link>
             </div>
           </article>

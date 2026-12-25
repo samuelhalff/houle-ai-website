@@ -87,17 +87,16 @@
             }
         },
         "UseCases": {
-            "Title": "Proyectos de clientes y escenarios tipo",
-            "Intro": "Proyectos de clientes anonimizados y escenarios representativos, descritos sin nombres ni resultados cifrados.",
+            "Title": "Ejemplos y guía de decisión",
+            "Intro": "Un proyecto en curso, escenarios tipo y una guía para elegir el modelo.",
             "Cases": [
                 {
-                    "Title": "Gran institución médica suiza: siniestros menores de RC",
-                    "Slug": "tri-ia-cas-bagatelle-rc-institution-medicale",
-                    "Summary": "Proyecto de cliente. Para el servicio jurídico de una gran institución médica suiza, un modelo alojado en Suiza clasifica los siniestros menores de responsabilidad civil (objetos perdidos, objetos dañados, lesiones dentales), verifica que los expedientes estén completos y prepara los acuses de recibo y un borrador de respuesta. Un jurista valida cada respuesta."
+                    "Title": "Salud",
+                    "Summary": "Proyecto de cliente. Proyecto en curso para un hospital suizo."
                 },
                 {
                     "Title": "Escuela internacional: revisión de seguridad de una plataforma de IA",
-                    "Summary": "Proyecto de cliente. Para una escuela internacional en Suiza, revisión del código, la arquitectura Azure, las integraciones y la capa de IA de una plataforma desarrollada internamente que contiene datos de alumnos: análisis automatizado, revisión manual de las zonas sensibles (autenticación, autorizaciones, secretos, IA) y, después, informe y taller con la dirección."
+                    "Summary": "Escenario tipo. Para una escuela internacional en Suiza, revisión del código, la arquitectura Azure, las integraciones y la capa de IA de una plataforma desarrollada internamente que contiene datos de alumnos: análisis automatizado, revisión manual de las zonas sensibles (autenticación, autorizaciones, secretos, IA) y, después, informe y taller con la dirección."
                 },
                 {
                     "Title": "Código abierto alojado en Suiza o suscripción estadounidense",
@@ -153,23 +152,23 @@
             "PillarLabel": "Guía de referencia"
         },
         "Benefits": {
-            "Title": "Ventajas para su empresa",
+            "Title": "Qué medir en el piloto",
             "Items": [
                 {
-                    "Title": "Ganancia de productividad",
-                    "Desc": "Automatice las tareas repetitivas y permita que sus equipos se concentren en actividades de alto valor."
+                    "Title": "Tiempo de tramitación",
+                    "Desc": "Compare el tiempo por expediente antes y durante el piloto, incluida la revisión."
                 },
                 {
-                    "Title": "Reducción de costos",
-                    "Desc": "Disminuya sus costos operativos optimizando sus procesos y reduciendo los errores manuales."
+                    "Title": "Coste por expediente",
+                    "Desc": "Calcule el coste por expediente, incluidas las correcciones y las tarifas del modelo."
                 },
                 {
-                    "Title": "Mejor toma de decisiones",
-                    "Desc": "Base sus decisiones en análisis de datos profundos en lugar de solo la intuición."
+                    "Title": "Errores y casos derivados",
+                    "Desc": "Registre los errores y los casos derivados al equipo. Acuerde un umbral aceptable antes de la prueba."
                 },
                 {
-                    "Title": "Ventaja competitiva",
-                    "Desc": "Adopte las tecnologías que marcarán la diferencia frente a sus competidores en los próximos años."
+                    "Title": "Tiempo de respuesta",
+                    "Desc": "Compare los tiempos de respuesta al cliente con los del proceso actual antes de decidir si implantar la solución."
                 }
             ]
         },
@@ -224,7 +223,7 @@
             },
             {
                 "Question": "¿Qué significa concretamente 'alojado en Suiza' para un proyecto de IA?",
-                "Answer": "Para cada proyecto, dejamos por escrito dónde se ejecuta la inferencia, dónde se almacenan los datos, quién tiene acceso y qué se registra."
+                "Answer": "Para cada proyecto, precisamos por escrito cuatro puntos: dónde se ejecuta el modelo (máquinas situadas en Suiza, las suyas o las de un proveedor de alojamiento suizo), dónde se almacenan los datos (documentos, índices y resultados en esa misma infraestructura), quién tiene acceso (una lista restringida de personas designadas) y qué se registra (las decisiones y los accesos, sin conservar más contenido del necesario). Con un modelo de código abierto autoalojado, los textos tratados no se transmiten al proveedor del modelo. Esto no sustituye su propio análisis jurídico, pero lo simplifica."
             },
             {
                 "Question": "¿Cómo se desarrolla un proyecto de consultoría IA desde el descubrimiento hasta la producción?",
@@ -232,12 +231,35 @@
             },
             {
                 "Question": "¿Cuándo es preferible un modelo de código abierto alojado en Suiza?",
-                "Answer": "Un modelo de código abierto resulta ventajoso cuando los datos están cubiertos por secreto profesional o médico, cuando la tarea es repetitiva y bien definida, o cuando los volúmenes hacen costosa la facturación por uso."
+                "Answer": "Sobre todo en cuatro situaciones: sus datos están cubiertos por un secreto profesional o médico; la tarea es repetitiva y está bien definida, como la clasificación o la extracción; sus volúmenes hacen costosa la facturación por uso; o no quiere depender de un solo proveedor. En cambio, para usos variados, volúmenes pequeños o un equipo sin competencias de explotación, un servicio gestionado suele seguir siendo más sencillo. Detallamos esta elección en la guía de decisión publicada en nuestros recursos."
             },
             {
                 "Question": "¿Qué ocurre si la IA no es la solución adecuada para un caso de uso?",
                 "Answer": "Lo decimos claramente. Nuestro trabajo incluye descartar los casos en que un error sería demasiado costoso, donde la regla no puede escribirse o donde una hoja de cálculo es suficiente."
+            },
+            {
+                "Question": "¿Qué sucede si la IA genera información incorrecta?",
+                "Answer": "Los modelos de IA pueden cometer errores, por eso diseñamos soluciones con salvaguardas apropiadas. Los flujos de trabajo críticos incluyen pasos de revisión humana. Implementamos puntuación de confianza, citación de fuentes y puntos de validación. Para dominios sensibles como contenido legal o financiero, recomendamos la IA como asistente de expertos en lugar de reemplazo, con decisiones finales siempre tomadas por profesionales cualificados."
+            },
+            {
+                "Question": "¿Cómo manejan las actualizaciones y nuevas versiones de modelos de IA?",
+                "Answer": "Para nuestras soluciones gestionadas, seguimos las nuevas versiones de los modelos y las probamos en sus casos antes de ponerlas en servicio. Para los despliegues en su entorno, ya se trate de un tenant de Azure o de un modelo de código abierto autoalojado, es usted quien decide el momento: una versión no cambia sin su acuerdo, y realizamos las actualizaciones en ventanas de mantenimiento planificadas."
+            },
+            {
+                "Question": "¿Qué soporte continuo proporcionan después de la implementación?",
+                "Answer": "Ofrecemos paquetes de soporte flexibles desde soporte básico por correo electrónico hasta gestión de cuenta dedicada. Los acuerdos típicos incluyen revisiones mensuales, correcciones de errores prioritarias, mejoras de funciones y monitoreo proactivo. Para sistemas críticos, proporcionamos soporte respaldado por SLA con tiempos de respuesta definidos y procedimientos de escalación."
+            },
+            {
+                "Question": "¿Son sus soluciones compatibles con requisitos gubernamentales y del sector público?",
+                "Answer": "Los requisitos dependen de la licitación. Podemos revisar el pliego e identificar qué debe demostrarse antes de la prueba, como la accesibilidad, los idiomas y el lugar de tratamiento."
+            },
+            {
+                "Question": "¿Cómo afecta la ley europea de IA (AI Act) a nuestro uso de la IA?",
+                "Answer": "Para el análisis jurídico, detalle el uso, las personas afectadas, los países de implantación y las decisiones en las que puede influir el sistema. Su asesor podrá determinar las normas aplicables."
             }
         ]
+    },
+    "CTA": {
+        "Button": "Hablar de su proyecto de IA"
     }
 }

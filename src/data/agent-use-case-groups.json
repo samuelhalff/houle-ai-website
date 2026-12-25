@@ -1,0 +1,9 @@
+{
+  "_comment": "Groups the ai-agents solutions on /products/ai-agents/ by business problem. Every solution with product \"ai-agents\" must appear exactly once (scripts/a11y-guards.test.js). Labels: ai-agents.json UseCases.Groups.<id>.",
+  "groups": [
+    { "id": "finance", "slugs": ["accounting-automation", "payroll-automation", "invoice-processing"] },
+    { "id": "documents", "slugs": ["mailroom-automation", "document-data-extraction", "contract-review", "compliance-kyc-monitoring"] },
+    { "id": "customers", "slugs": ["customer-email-triage", "lead-qualification", "quote-proposal-generation"] },
+    { "id": "internal", "slugs": ["hr-onboarding", "it-helpdesk-agent", "meeting-notes-agent", "research-agent"] }
+  ]
+}

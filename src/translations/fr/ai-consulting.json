@@ -87,17 +87,16 @@
             }
         },
         "UseCases": {
-            "Title": "Projets clients et scénarios types",
-            "Intro": "Projets clients anonymisés et scénarios représentatifs, décrits sans nom ni résultat chiffré.",
+            "Title": "Cas concrets et guide de décision",
+            "Intro": "Un mandat en cours, des scénarios types et un guide pour choisir votre modèle.",
             "Cases": [
                 {
-                    "Title": "Grande institution médicale suisse : petits sinistres RC",
-                    "Slug": "tri-ia-cas-bagatelle-rc-institution-medicale",
-                    "Summary": "Projet client. Pour le service juridique d'une grande institution médicale suisse, un modèle hébergé en Suisse classe les cas bagatelle de responsabilité civile (objets perdus, objets endommagés, lésions dentaires), vérifie la complétude des dossiers, prépare les accusés de réception et un projet de réponse. Un juriste valide chaque réponse."
+                    "Title": "Santé",
+                    "Summary": "Projet client. Mandat en cours pour un établissement hospitalier suisse."
                 },
                 {
                     "Title": "École internationale : revue de sécurité d'une plateforme IA",
-                    "Summary": "Projet client. Pour une école internationale en Suisse, revue du code, de l'architecture Azure, des intégrations et de la couche IA d'une plateforme développée en interne qui contient des données d'élèves : analyse automatisée, revue manuelle des zones sensibles (authentification, autorisations, secrets, IA), puis rapport et atelier avec la direction."
+                    "Summary": "Scénario type. Pour une école internationale en Suisse, revue du code, de l'architecture Azure, des intégrations et de la couche IA d'une plateforme développée en interne qui contient des données d'élèves : analyse automatisée, revue manuelle des zones sensibles (authentification, autorisations, secrets, IA), puis rapport et atelier avec la direction."
                 },
                 {
                     "Title": "Open source hébergé en Suisse ou abonnement américain",
@@ -153,23 +152,23 @@
             "PillarLabel": "Guide de référence"
         },
         "Benefits": {
-            "Title": "Les avantages pour votre entreprise",
+            "Title": "Ce que le pilote permet de vérifier",
             "Items": [
                 {
-                    "Title": "Gain de productivité",
-                    "Desc": "Automatisez les tâches répétitives et permettez à vos équipes de se concentrer sur des activités à forte valeur ajoutée."
+                    "Title": "Temps de traitement",
+                    "Desc": "Comparez le temps par dossier avant et pendant le pilote, relecture comprise."
                 },
                 {
-                    "Title": "Réduction des coûts",
-                    "Desc": "Diminuez vos coûts opérationnels en optimisant vos processus et en réduisant les erreurs manuelles."
+                    "Title": "Coût par dossier",
+                    "Desc": "Calculez le coût par dossier en incluant les corrections et les frais du modèle."
                 },
                 {
-                    "Title": "Meilleure prise de décision",
-                    "Desc": "Basez vos décisions sur des analyses de données approfondies plutôt que sur l'intuition seule."
+                    "Title": "Erreurs et reprises",
+                    "Desc": "Relevez les erreurs et les dossiers que l’équipe doit reprendre. Fixez un seuil acceptable avant le test."
                 },
                 {
-                    "Title": "Avantage concurrentiel",
-                    "Desc": "Adoptez les technologies qui feront la différence face à vos concurrents dans les années à venir."
+                    "Title": "Délai de réponse",
+                    "Desc": "Comparez le délai de réponse au client à celui du processus actuel avant de décider du déploiement."
                 }
             ]
         },
@@ -224,7 +223,7 @@
             },
             {
                 "Question": "Que signifie concrètement « hébergé en Suisse » pour un projet IA ?",
-                "Answer": "Nous fixons par écrit l'emplacement de l'inférence, la localisation des données, la liste des personnes ayant accès et ce qui est journalisé, pour chaque projet."
+                "Answer": "Pour chaque projet, nous précisons par écrit quatre points : où tourne le modèle (des machines situées en Suisse, les vôtres ou celles d'un hébergeur suisse), où sont stockées les données (documents, index et résultats sur cette même infrastructure), qui y a accès (une liste restreinte de personnes désignées) et ce qui est journalisé (les décisions et les accès, sans conserver plus de contenu que nécessaire). Avec un modèle open source auto-hébergé, les textes traités ne sont pas transmis à l'éditeur du modèle. Cela ne remplace pas votre propre analyse juridique, mais la simplifie."
             },
             {
                 "Question": "Comment se déroule un projet de conseil IA, de la découverte à la production ?",
@@ -232,12 +231,35 @@
             },
             {
                 "Question": "Dans quelles situations un modèle open source hébergé en Suisse est-il préférable ?",
-                "Answer": "Un modèle open source devient intéressant quand les données sont couvertes par un secret professionnel ou médical, quand la tâche est répétitive et bien définie, ou quand les volumes rendent la facturation à l'usage coûteuse."
+                "Answer": "Surtout dans quatre situations : vos données sont couvertes par un secret professionnel ou médical ; la tâche est répétitive et bien définie, comme le tri ou l'extraction ; vos volumes rendent la facturation à l'usage coûteuse ; ou vous ne voulez pas dépendre d'un seul fournisseur. À l'inverse, pour des usages variés, de petits volumes ou une équipe sans compétences d'exploitation, un service géré reste souvent plus simple. Nous détaillons ce choix dans le guide de décision publié dans nos ressources."
             },
             {
                 "Question": "Que se passe-t-il si l'IA n'est pas la bonne solution pour un cas d'usage ?",
                 "Answer": "Nous le disons. Notre travail inclut d'écarter les cas où une erreur coûterait trop cher, dont la règle ne peut pas être écrite ou pour lesquels un tableur suffit."
+            },
+            {
+                "Question": "Que se passe-t-il si l'IA génère des informations incorrectes ?",
+                "Answer": "Les modèles IA peuvent faire des erreurs, c'est pourquoi nous concevons des solutions avec des garde-fous appropriés. Les workflows critiques incluent des étapes de révision humaine. Nous implémentons du scoring de confiance, de la citation de sources et des points de validation. Pour les domaines sensibles comme le contenu juridique ou financier, nous recommandons l'IA comme assistant d'experts plutôt que remplacement, les décisions finales étant toujours prises par des professionnels qualifiés."
+            },
+            {
+                "Question": "Comment gérez-vous les mises à jour et nouvelles versions de modèles IA ?",
+                "Answer": "Pour nos solutions gérées, nous suivons les nouvelles versions de modèles et les testons sur vos cas avant de les mettre en service. Pour les déploiements dans votre environnement, qu'il s'agisse d'un tenant Azure ou d'un modèle open source auto-hébergé, c'est vous qui décidez du moment : une version ne change pas sans votre accord, et nous réalisons les mises à jour dans des fenêtres de maintenance planifiées."
+            },
+            {
+                "Question": "Quel support continu fournissez-vous après l'implémentation ?",
+                "Answer": "Nous proposons des forfaits de support flexibles allant du support email de base à la gestion de compte dédiée. Les arrangements typiques incluent des points mensuels, des corrections de bugs prioritaires, des améliorations de fonctionnalités et un monitoring proactif. Pour les systèmes critiques, nous fournissons un support avec SLA et des temps de réponse définis et des procédures d'escalade."
+            },
+            {
+                "Question": "Vos solutions sont-elles compatibles avec les exigences du secteur public et gouvernemental ?",
+                "Answer": "Les exigences varient selon le marché. Nous pouvons examiner votre cahier des charges et relever les points à démontrer avant un pilote, notamment l’accessibilité, les langues et le lieu de traitement."
+            },
+            {
+                "Question": "Comment l'AI Act européen affecte-t-il notre utilisation de l'IA ?",
+                "Answer": "Pour préparer une analyse juridique, décrivez l’usage prévu, les personnes concernées, les pays de déploiement et les décisions que le système peut influencer. Votre conseil pourra déterminer quelles règles s’appliquent à ce cas."
             }
         ]
+    },
+    "CTA": {
+        "Button": "Discuter de votre projet IA"
     }
 }

@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useMemo } from "react";
+import { shortenAtWord } from "@/src/lib/shortenAtWord";
 
 interface Crumb {
   label: string;
@@ -15,10 +16,12 @@ interface BreadcrumbsProps {
   rootLabel?: string;
   /** Optional override labels for specific path segments */
   segments?: { segment: string; label?: string }[];
+  /** Path segments not shown as a crumb (their URL is not a listed page), e.g. "articles". */
+  skipSegments?: string[];
   className?: string;
   /** When true, if first crumb label === rootLabel, the root link is hidden to avoid duplication. */
   hideRootWhenDuplicate?: boolean;
-  /** Max characters per crumb label before truncating with ellipsis. 0 or undefined disables truncation. */
+  /** Max characters per crumb label; longer labels are shortened at a word boundary. 0 or undefined disables it. */
   maxLabelChars?: number;
 }
 
@@ -34,6 +37,7 @@ export default function Breadcrumbs({
   baseLabel = "Home",
   rootLabel = "Home",
   segments,
+  skipSegments,
   className,
   hideRootWhenDuplicate = true,
   maxLabelChars = 38,
@@ -58,6 +62,7 @@ export default function Breadcrumbs({
 
     dynamicParts.forEach((part, idx) => {
       cumulative += `/${part}`;
+      if (skipSegments?.includes(part) && idx < dynamicParts.length - 1) return;
       const override = segments?.find((s) => s.segment === part)?.label;
       acc.push({
         label:
@@ -67,7 +72,7 @@ export default function Breadcrumbs({
       });
     });
     return acc;
-  }, [pathname, segments, baseLabel]);
+  }, [pathname, segments, baseLabel, skipSegments]);
 
   if (crumbs.length === 0) return null;
 
@@ -75,52 +80,58 @@ export default function Breadcrumbs({
   const rootHref = `/${localeFromFirst}/`;
   const showRoot = !hideRootWhenDuplicate || crumbs[0].label !== rootLabel;
 
+  // On small screens only the parent page is shown, as a full readable link:
+  // a truncated trail cut words in half and hid where "back" leads.
+  const parent =
+    crumbs.length >= 2
+      ? crumbs[crumbs.length - 2]
+      : showRoot
+        ? { label: rootLabel, href: rootHref }
+        : null;
+  const linkClass =
+    "rounded-sm underline-offset-4 hover:underline focus:outline-none focus:ring-2 focus:ring-primary";
+
   return (
     <nav aria-label="Breadcrumb" className={className}>
-      <ol
-        className="flex items-center gap-1 text-sm text-muted-foreground overflow-x-auto whitespace-nowrap scrollbar-thin scrollbar-thumb-muted-foreground/30 scrollbar-track-transparent px-1 sm:flex-wrap sm:overflow-visible sm:whitespace-normal"
-        style={{ WebkitOverflowScrolling: "touch" }}
-      >
+      {parent && (
+        <p className="text-sm text-muted-foreground sm:hidden">
+          <Link href={parent.href} className={`inline-flex items-baseline gap-1.5 ${linkClass}`}>
+            <span aria-hidden="true">←</span>
+            <span>{parent.label}</span>
+          </Link>
+        </p>
+      )}
+      <ol className="hidden flex-wrap items-center gap-x-1 gap-y-1 text-sm text-muted-foreground sm:flex">
         {showRoot && (
-          <li className="min-w-0 max-w-[10rem]">
-            <Link
-              href={rootHref}
-              className="hover:underline focus:outline-none focus:ring-2 focus:ring-primary rounded-sm block truncate"
-              title={rootLabel}
-            >
+          <li>
+            <Link href={rootHref} className={linkClass}>
               {rootLabel}
             </Link>
           </li>
         )}
         {crumbs.map((c, i) => {
           const full = c.label;
-          const truncated =
-            maxLabelChars && maxLabelChars > 0 && full.length > maxLabelChars
-              ? full.slice(0, maxLabelChars - 1) + "…"
-              : full;
+          const shown = shortenAtWord(full, maxLabelChars ?? 0);
           return (
-            <li
-              key={c.href}
-              className="flex items-center gap-1 min-w-0 max-w-[12rem]"
-            >
+            <li key={c.href} className="flex min-w-0 items-center gap-1">
               {(showRoot || i > 0) && (
-                <span className="select-none text-muted-foreground/60">/</span>
+                <span aria-hidden="true" className="select-none text-muted-foreground">/</span>
               )}
               {i === crumbs.length - 1 ? (
                 <span
                   aria-current="page"
-                  className="font-medium text-foreground block truncate"
-                  title={full}
+                  className="font-medium text-foreground"
+                  title={shown !== full ? full : undefined}
                 >
-                  {truncated}
+                  {shown}
                 </span>
               ) : (
                 <Link
                   href={c.href}
-                  className="hover:underline focus:outline-none focus:ring-2 focus:ring-primary rounded-sm block truncate"
-                  title={full}
+                  className={linkClass}
+                  title={shown !== full ? full : undefined}
                 >
-                  {truncated}
+                  {shown}
                 </Link>
               )}
             </li>

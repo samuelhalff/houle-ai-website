@@ -7,6 +7,8 @@ import {
   CONSENT_KEY,
   normaliseStoredConsent,
   readStoredConsentValue,
+  rememberConsentChoice,
+  saveConsentChoice,
   updateConsentMode,
   type StoredConsent,
 } from "@/src/lib/consent-mode";
@@ -32,25 +34,16 @@ function getStoredConsent(): ConsentValue | null {
   return readStoredConsentValue();
 }
 
+/** Memory first (holds when storage is blocked), then cookie and localStorage. */
 function setConsent(value: ConsentValue) {
-  // Set cookie first (always works)
-  const maxAge = 60 * 60 * 24 * 365; // 365 days
-  try {
-    document.cookie = `${CONSENT_KEY}=${value}; Path=/; Max-Age=${maxAge}; SameSite=Lax`;
-  } catch {}
-
-  // Try localStorage as primary storage
-  try {
-    localStorage.setItem(CONSENT_KEY, value);
-  } catch {
-    // localStorage blocked (private browsing mode) - cookie fallback is already set
-  }
+  saveConsentChoice(value);
 }
 
 export default function CookieConsent({ locale = "fr", labels }: Props) {
   const [consent, setConsentState] = useState<ConsentValue | null>(null);
   const dialogRef = useRef<HTMLDivElement | null>(null);
   const manageBtnRef = useRef<HTMLButtonElement | null>(null);
+  const opener = useRef<HTMLElement | null>(null);
 
   const focusWithoutScroll = (el: HTMLElement | null) => {
     if (!el) return;
@@ -76,13 +69,17 @@ export default function CookieConsent({ locale = "fr", labels }: Props) {
     } else {
       setConsentState(stored);
     }
-    const handler = () => setConsentState(null);
+    const handler = () => {
+      opener.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+      setConsentState(null);
+    };
     // Choice made in another tab: apply it here too (Consent Mode, banner,
     // and listeners such as GTM loading and attribution storage).
     const onStorage = (e: StorageEvent) => {
       if (e.key !== CONSENT_KEY) return;
       const value = getStoredConsent();
       if (!value) return;
+      rememberConsentChoice(normaliseStoredConsent(value));
       setConsentState(value);
       updateConsentMode(normaliseStoredConsent(value) ?? "refused");
       try {
@@ -142,6 +139,16 @@ export default function CookieConsent({ locale = "fr", labels }: Props) {
     }
   }, [consent]);
 
+  const restoreFocus = () => {
+    const previous = opener.current;
+    opener.current = null;
+    setTimeout(() => {
+      // On narrow screens the footer link replaces the floating settings button.
+      const target = previous?.isConnected ? previous : manageBtnRef.current;
+      if (target?.getClientRects().length) focusWithoutScroll(target);
+    }, 0);
+  };
+
   const accept = () => {
     setConsent("accepted");
     setConsentState("accepted");
@@ -151,8 +158,7 @@ export default function CookieConsent({ locale = "fr", labels }: Props) {
       );
     } catch {}
     updateConsentMode("accepted");
-    // Return focus to manage button for a11y
-    setTimeout(() => focusWithoutScroll(manageBtnRef.current), 0);
+    restoreFocus();
   };
   const enableMinimal = () => {
     setConsent("minimal");
@@ -163,7 +169,7 @@ export default function CookieConsent({ locale = "fr", labels }: Props) {
       );
     } catch {}
     updateConsentMode("refused");
-    setTimeout(() => focusWithoutScroll(manageBtnRef.current), 0);
+    restoreFocus();
   };
 
   const legalCookiesHref = `/${locale}/legal/cookies/`;
@@ -182,7 +188,7 @@ export default function CookieConsent({ locale = "fr", labels }: Props) {
               window.dispatchEvent(new CustomEvent("open-cookie-settings"));
             } catch {}
           }}
-          className="group fixed bottom-3 left-3 z-40 inline-flex size-11 items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background sm:bottom-5 sm:left-5"
+          className="dock-left group z-40 inline-flex size-11 items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
           data-cookie-manage="true"
           aria-label={labels.Manage}
         >
@@ -243,7 +249,7 @@ export default function CookieConsent({ locale = "fr", labels }: Props) {
                 <button
                   type="button"
                   onClick={accept}
-                  className="inline-flex flex-1 items-center justify-center rounded-md bg-primary px-3 py-1.5 text-sm text-primary-foreground hover:opacity-90 sm:flex-none sm:py-2"
+                  className="inline-flex flex-1 items-center justify-center rounded-md bg-primary px-3 py-1.5 text-sm text-primary-foreground hover:bg-primary/90 sm:flex-none sm:py-2"
                 >
                   {fullLabel}
                 </button>

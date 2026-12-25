@@ -18,7 +18,7 @@
         },
         "Act": {
             "Title": "Atuar através de ferramentas",
-            "Description": "O agente executa as ações invocando ferramentas ligadas: pesquisar no SharePoint, escrever no seu ERP, gerar um documento Word, enviar um rascunho de e-mail. Não inventa nada: utiliza os seus sistemas reais."
+            "Description": "O agente executa as ações invocando ferramentas ligadas: pesquisar no SharePoint, escrever no seu ERP, gerar um documento Word, preparar um rascunho de e-mail. Não inventa nada: utiliza os seus sistemas reais."
         },
         "Review": {
             "Title": "Validação humana",
@@ -48,7 +48,13 @@
         "Eyebrow": "Casos de utilização",
         "Title": "Agentes para processos concretos",
         "Description": "Cada agente foi concebido para um processo de negócio específico. Descubra os casos de utilização mais procurados pelas empresas de serviços suíças.",
-        "AllLink": "Ver todas as soluções"
+        "AllLink": "Ver todas as soluções",
+        "Groups": {
+          "finance": "Finanças e administração",
+          "documents": "Documentos, contratos e conformidade",
+          "customers": "Clientes e vendas",
+          "internal": "Equipas internas e investigação"
+        }
     },
     "CTA": {
         "Title": "Coloque um agente de IA a trabalhar",
@@ -94,6 +100,10 @@
             {
                 "Question": "Como percebe um agente IA uma situação e decide o que fazer?",
                 "Answer": "O agente recebe uma entrada (e-mail, PDF, formulário), extrai as informações-chave, divide o objetivo em etapas de acordo com as suas regras de negócio e executa as ações através das suas ferramentas ligadas."
+            },
+            {
+                "Question": "Podemos integrar com sistemas que não são da Microsoft?",
+                "Answer": "Sim. Nossas soluções se conectam a sistemas de terceiros por API, webhooks e conectores de dados: ERP, CRM, softwares contábeis, ferramentas de negócio. Em um ambiente Microsoft, o Azure Logic Apps oferece muitos conectores prontos para uso; fora dele, desenvolvemos os conectores necessários."
             }
         ]
     }

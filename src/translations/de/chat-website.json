@@ -81,35 +81,35 @@
     "Recommended": "Empfohlen",
     "Essential": {
       "Name": "Essential",
-      "Setup": "CHF 990 Einrichtung",
-      "Monthly": "danach CHF 29 pro Monat",
+      "Setup": "{chat.essential.setup} Einrichtung",
+      "Monthly": "danach {chat.essential.monthly} pro Monat",
       "Includes": "Bis zu 3 Seiten, ein Design auf Basis einer unserer Vorlagen, eine Sprache und Änderungen per Chat.",
-      "Alt": "Oder ohne Einrichtungsgebühr: CHF 79 pro Monat bei 24 Monaten Laufzeit."
+      "Alt": "Oder ohne Einrichtungsgebühr: {chat.essential.alt.monthly} pro Monat bei {chat.essential.alt.months} Monaten Laufzeit."
     },
     "Pro": {
       "Name": "Pro",
-      "Setup": "CHF 1'900 Einrichtung",
-      "Monthly": "danach CHF 49 pro Monat",
+      "Setup": "{chat.pro.setup} Einrichtung",
+      "Monthly": "danach {chat.pro.monthly} pro Monat",
       "Includes": "Individuelles Design, bis zu 5 Seiten, sorgfältiges SEO und Änderungen per Chat."
     },
     "Premium": {
       "Name": "Premium",
-      "Setup": "CHF 3'900 Einrichtung",
-      "Monthly": "danach CHF 149 pro Monat",
+      "Setup": "{chat.premium.setup} Einrichtung",
+      "Monthly": "danach {chat.premium.monthly} pro Monat",
       "Includes": "Alles aus Pro, dazu die Einrichtung Ihres Google-Unternehmensprofils, ein SEO-Artikel pro Monat und ein monatlicher Bericht. Auf Wunsch nehmen wir Änderungen auch für Sie vor."
     },
     "Options": {
       "Title": "Optionen",
-      "Text": "Jede weitere Sprache: CHF 400. Online-Speisekarte oder -Reservierung, Logo: auf Anfrage."
+      "Text": "Jede weitere Sprache: {chat.extraLanguage}. Online-Speisekarte oder -Reservierung, Logo: auf Anfrage."
     },
     "Preview": "Kostenlose Vorschau: Wir zeigen Ihnen einen Entwurf Ihrer neuen Website, bevor Sie sich festlegen.",
     "Ark": {
       "Before": "Mit einem Buchhaltungsmandat bei ",
       "Link": "Ark Fiduciaire",
-      "After": " ist die Einrichtung kostenlos und die ersten 6 Monate Abo sind geschenkt."
+      "After": " ist die Einrichtung kostenlos und die ersten {chat.ark.freeMonths} Monate Abo sind geschenkt."
     },
     "Subscription": "Ihr ChatGPT- oder Claude-Abo ist separat: Sie bezahlen es direkt beim Anbieter.",
-    "MonthlyIncludes": "Jedes Monatsabo umfasst Schweizer Hosting, SSL-Zertifikat, Backups, automatische Prüfungen vor jeder Veröffentlichung, Updates und bis zu 30 Minuten Hilfe von uns pro Monat."
+    "MonthlyIncludes": "Jedes Monatsabo umfasst Schweizer Hosting, SSL-Zertifikat, Backups, automatische Prüfungen vor jeder Veröffentlichung, Updates und bis zu {chat.helpMinutes} Minuten Hilfe von uns pro Monat."
   },
   "Faq": {
     "Title": "Häufige Fragen",
@@ -135,7 +135,7 @@
     },
     "Q6": {
       "Question": "Gibt es ein Angebot für Kunden von Ark Fiduciaire?",
-      "Answer": "Ja. Mit einem Buchhaltungsmandat bei Ark Fiduciaire ist die Einrichtung kostenlos und die ersten 6 Monate Abo sind geschenkt."
+      "Answer": "Ja. Mit einem Buchhaltungsmandat bei Ark Fiduciaire ist die Einrichtung kostenlos und die ersten {chat.ark.freeMonths} Monate Abo sind geschenkt."
     }
   },
   "CTA": {

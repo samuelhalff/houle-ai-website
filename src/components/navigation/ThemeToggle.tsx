@@ -1,4 +1,5 @@
 "use client";
+import { useNavUi } from "@/src/components/navigation/ui-labels";
 import { useTheme } from "next-themes";
 
 function ListItem({
@@ -22,6 +23,7 @@ function ListItem({
 
 export default function ThemeToggle() {
   const { setTheme } = useTheme();
+  const ui = useNavUi();
 
   return (
     <div className="theme-toggle group relative">
@@ -55,7 +57,7 @@ export default function ThemeToggle() {
         >
           <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
         </svg>
-        <span className="sr-only">Toggle theme</span>
+        <span className="sr-only">{ui.toggleTheme}</span>
         <svg
           className="relative top-px ml-1 size-3 transition duration-300 group-hover:rotate-180 group-focus-within:rotate-180"
           viewBox="0 0 24 24"
@@ -73,9 +75,9 @@ export default function ThemeToggle() {
         className="invisible absolute right-0 top-full z-50 mt-1.5 min-w-36 overflow-hidden rounded-md border bg-popover p-2 text-popover-foreground opacity-0 shadow transition-opacity duration-150 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100"
         role="menu"
       >
-        <ListItem onClick={() => setTheme("light")}>Light</ListItem>
-        <ListItem onClick={() => setTheme("dark")}>Dark</ListItem>
-        <ListItem onClick={() => setTheme("system")}>System</ListItem>
+        <ListItem onClick={() => setTheme("light")}>{ui.light}</ListItem>
+        <ListItem onClick={() => setTheme("dark")}>{ui.dark}</ListItem>
+        <ListItem onClick={() => setTheme("system")}>{ui.system}</ListItem>
       </div>
     </div>
   );

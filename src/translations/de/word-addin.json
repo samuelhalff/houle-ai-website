@@ -67,7 +67,6 @@
     "CTA": {
         "Title": "Bereit, Ihren Word-Workflow zu transformieren?",
         "Description": "Kontaktieren Sie uns, um zu erfahren, wie unser KI-Assistent Ihren Dokumentenerstellungsprozess verbessern kann.",
-        "Demo": "Demo anfordern",
         "Contact": "Loslegen"
     },
     "Demo": {
@@ -105,6 +104,10 @@
             {
                 "Question": "Können die KI-Funktionen des Word-Add-ins pro Team angepasst werden?",
                 "Answer": "Ja, eine Administrationskonsole ermöglicht es, KI-Agenten zu konfigurieren, Prompts zu verwalten und Funktionen nach Benutzer oder Team zu steuern."
+            },
+            {
+                "Question": "Funktionieren Ihre Lösungen offline oder benötigen sie eine konstante Internetverbindung?",
+                "Answer": "Unsere Office-Add-Ins benötigen eine Internetverbindung, um auf KI-Modelle zuzugreifen, da sie mit in der Schweiz gehosteten GPT-Servern kommunizieren. Die Microsoft 365-Apps selbst funktionieren jedoch offline, und Ihre Dokumente bleiben zugänglich. Wir gestalten Lösungen, die intermittierende Konnektivität elegant handhaben, mit klarem Benutzer-Feedback, wenn KI-Funktionen nicht verfügbar sind."
             }
         ]
     }

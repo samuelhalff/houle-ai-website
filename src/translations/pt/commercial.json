@@ -1,0 +1,32 @@
+{
+  "Offer": {
+    "QuoteBasis": "Sem preço publicado: definimos consigo o âmbito e o preço de cada projeto antes de qualquer compromisso.",
+    "NextStep": "Próximo passo: uma primeira conversa para descrever o seu processo, os seus volumes e as suas restrições.",
+    "ChatPrice": "Plano Essencial: {chat.essential.setup} de criação e depois {chat.essential.monthly} por mês, ou {chat.essential.alt.monthly} por mês durante {chat.essential.alt.months} meses sem criação. Sem IVA.",
+    "ChatNextStep": "Próximo passo: mostramos-lhe uma maqueta gratuita do seu site antes de se comprometer.",
+    "PilotTitle": "Tem um caso em mente para um piloto?",
+    "PilotText": "Descreva-nos o processo e as regras em causa. Dir-lhe-emos se um piloto medido faz sentido e o que abrangeria.",
+    "PilotButton": "Falar de um piloto",
+    "Button": "Falar do seu projeto",
+    "PilotNextStep": "Próximo passo: uma primeira conversa sobre o processo e as regras em causa. Depois dizemos-lhe se um piloto medido faz sentido e o que abrangeria."
+  },
+  "Context": {
+    "Label": "O seu pedido diz respeito a",
+    "Hint": "Retirado da página que estava a ler. Pode alterá-lo ou apagá-lo."
+  },
+  "Intents": {
+    "ai-consulting": "Consultoria em IA",
+    "microsoft-consulting": "Consultoria Microsoft 365",
+    "ai-agents": "Agentes de IA",
+    "swiss-gpt": "Swiss GPT",
+    "chat-website": "Site gerido por chat",
+    "word-addin": "IA para Word",
+    "outlook-addin": "IA para Outlook",
+    "ai-pilot": "Consultoria em IA: piloto medido"
+  },
+  "Hosting": {
+    "Short": "Alojamento escolhido por projeto, incluindo na Suíça",
+    "Title": "Alojamento escolhido por projeto",
+    "Statement": "Azure na Suíça, uma cloud suíça ou os seus próprios servidores: o alojamento escolhe-se de acordo com os seus dados. Em cada projeto documentamos onde funcionam o modelo e os dados, e quem tem acesso."
+  }
+}

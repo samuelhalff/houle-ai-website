@@ -38,7 +38,7 @@
         },
         "Azure": {
             "Title": "Infrastructure et services cloud Azure",
-            "Intro": "Au-delà des outils de productivité Microsoft 365, Azure offre une plateforme cloud complète pour héberger vos applications, gérer vos données et automatiser vos processus métier. Nos solutions Azure sont hébergées dans les centres de données suisses (Switzerland North), garantissant la conformité avec la LPD suisse et le RGPD pour les entreprises genevoises qui nécessitent la résidence des données en Suisse.",
+            "Intro": "Au-delà des outils de productivité Microsoft 365, Azure offre une plateforme cloud complète pour héberger vos applications, gérer vos données et automatiser vos processus métier. Nos solutions Azure sont hébergées dans les centres de données suisses (Switzerland North) pour les entreprises genevoises qui doivent conserver leurs données en Suisse. La conformité à la LPD suisse et, le cas échéant, au RGPD dépend des flux de données, des droits d’accès et des contrats propres à chaque déploiement.",
             "Functions": {
                 "Title": "Azure Functions : informatique serverless",
                 "Text": "Azure Functions permet d'exécuter du code événementiel sans gérer d'infrastructure serveur. Nous utilisons ce service pour créer des microservices réactifs qui se déclenchent en réponse à des événements : téléchargement de fichiers dans SharePoint, messages dans une file d'attente, requêtes HTTP, ou déclencheurs Power Automate. Cette architecture serverless réduit les coûts car vous ne payez que pour le temps d'exécution réel, et elle scale automatiquement selon la charge. C'est idéal pour les traitements de données, les intégrations API, et les workflows d'automatisation métier."
@@ -57,7 +57,7 @@
             },
             "Security": {
                 "Title": "Sécurité et identité Azure",
-                "Text": "Azure Active Directory (Azure AD) est le socle d'identité pour tous vos services cloud et applications. Nous configurons l'authentification multifacteur, l'accès conditionnel basé sur les risques, et la gouvernance des identités. Azure Key Vault protège vos secrets, certificats et clés de chiffrement. Azure Security Center surveille en continu vos ressources pour détecter les menaces et recommander des améliorations de sécurité. Ces services assurent la conformité avec les exigences réglementaires suisses."
+                "Text": "Azure Active Directory (Azure AD) est le socle d'identité pour tous vos services cloud et applications. Nous configurons l'authentification multifacteur, l'accès conditionnel basé sur les risques, et la gouvernance des identités. Azure Key Vault protège vos secrets, certificats et clés de chiffrement. Azure Security Center surveille en continu vos ressources pour détecter les menaces et recommander des améliorations de sécurité. Selon leur configuration, ces services vous aident à respecter les exigences réglementaires suisses."
             },
             "DevOps": {
                 "Title": "Azure DevOps et automatisation",
@@ -189,7 +189,7 @@
             },
             {
                 "Question": "Les solutions Azure sont-elles hébergées en Suisse ?",
-                "Answer": "Oui, nos solutions Azure sont hébergées dans les centres de données suisses (Switzerland North), garantissant la conformité avec la LPD suisse et le RGPD pour les entreprises qui nécessitent la résidence des données en Suisse."
+                "Answer": "Oui, nos solutions Azure sont hébergées dans les centres de données suisses (Switzerland North). La conformité à la LPD suisse et, le cas échéant, au RGPD dépend des flux de données, des droits d’accès et des contrats propres à chaque déploiement."
             },
             {
                 "Question": "Comment Power BI se connecte-t-il aux données existantes de l'entreprise ?",
@@ -202,7 +202,14 @@
             {
                 "Question": "SharePoint peut-il faire plus que stocker des fichiers ?",
                 "Answer": "Oui, SharePoint permet de structurer les informations, d'automatiser les processus métier, de faciliter la collaboration et de créer des intranets modernes, le tout selon vos besoins et les bonnes pratiques de gouvernance."
+            },
+            {
+                "Question": "Microsoft 365 est-il conforme aux lois suisses sur la protection des données pour les professions sensibles ?",
+                "Answer": "La réponse dépend des usages autorisés, du contrat et de la configuration. Pour un cabinet, nous commençons par repérer les dossiers à exclure, les personnes habilitées et les services connectés. Faites valider le périmètre avant tout essai sur des données réelles."
             }
         ]
+    },
+    "CTA": {
+        "Button": "Planifier une consultation"
     }
 }

@@ -4,41 +4,15 @@ import { localizePath } from "@/src/lib/paths";
 import { hreflangFor } from "@/src/lib/hreflang";
 import { getArticles, getValidLocalesForSlug } from "@/src/lib/articles";
 import { getTranslationsRecord } from "@/src/lib/i18n";
+import { lastmodFor, listingDateOf, type PathEntry } from "@/src/lib/sitemap-dates";
 
 const BASE = "https://houle.ai";
 const canonicalLocale: Locale = "fr";
-// CI checks out a shallow clone, so git dates are not available at build
-// time. Static, service, product and solution pages carry the date of their
-// last content change below: bump the entry when a page changes meaningfully
-// (a build date would mark every URL as modified on each deploy, and IndexNow
-// pings the URLs whose lastmod changed). Articles use `updated` or `date`.
-const STATIC_LASTMOD: Record<string, string> = {
-  "/": "2026-10-24",
-  "/services": "2026-10-28",
-  "/products": "2026-10-28",
-  "/ressources": "2026-10-28",
-  "/contact": "2026-10-26",
-  "/solutions": "2026-07-24",
-  "/legal/terms": "2026-10-26",
-  "/legal/privacy": "2026-10-26",
-  "/legal/cookies": "2026-10-26",
-  "/services/ai-consulting": "2026-10-28",
-  "/services/microsoft-consulting": "2026-10-28",
-  "/products/ai-agents": "2026-10-28",
-  "/products/word-addin": "2026-10-28",
-  "/products/outlook-addin": "2026-10-30",
-  "/products/swiss-gpt": "2026-10-28",
-  "/products/chat-website": "2026-10-27",
-};
-// Solution pages share one content file (solutions.json).
-const SOLUTIONS_LASTMOD = "2026-07-24";
-
-function lastmodFor(entry: PathEntry): string | undefined {
-  if (entry.path.startsWith("/ressources/articles/")) return entry.updated || entry.date;
-  if (entry.path.startsWith("/solutions/")) return SOLUTIONS_LASTMOD;
-  return STATIC_LASTMOD[entry.path];
-}
-
+// Page dates come from the content records in src/data/content-revisions.json
+// (dated when their text changes, checked by scripts/content-revisions.test.js),
+// never from the build date: a build date would mark every URL as modified on
+// each deploy, and IndexNow pings the URLs whose lastmod changed. Articles use
+// `updated` or `date`.
 function getPlaceholderLocales(): Set<string> {
   const raw = process.env.PLACEHOLDER_LOCALES || "";
   return new Set(
@@ -93,12 +67,6 @@ function buildSolutionEntries(): PathEntry[] {
     .map((slug) => ({ path: `/solutions/${slug}` }));
 }
 
-type PathEntry = {
-  path: string;
-  date?: string;
-  updated?: string;
-  locales?: Locale[];
-};
 
 function escapeXml(s: string) {
   return s
@@ -111,17 +79,25 @@ function escapeXml(s: string) {
 
 async function buildArticleEntries(sitemapLocales: Locale[]): Promise<PathEntry[]> {
   const canonicalArticles = await getArticles(canonicalLocale);
+  const byLang = new Map<Locale, Awaited<ReturnType<typeof getArticles>>>();
+  for (const locale of sitemapLocales) byLang.set(locale, await getArticles(locale));
   const entries: PathEntry[] = [];
 
   for (const article of canonicalArticles) {
     const validLocales = (await getValidLocalesForSlug(article.slug)).filter((locale) =>
       sitemapLocales.includes(locale),
     );
+    const byLocale: PathEntry["byLocale"] = {};
+    for (const locale of validLocales) {
+      const translated = (byLang.get(locale) || []).find((a) => a.slug === article.slug);
+      if (translated) byLocale[locale] = { date: translated.date, updated: translated.updated };
+    }
     entries.push({
       path: `/ressources/articles/${article.slug}`,
       date: article.date,
       updated: article.updated,
       locales: validLocales,
+      byLocale,
     });
   }
 
@@ -149,7 +125,7 @@ export async function GET() {
       const basePath = p === "/" ? "" : p;
       const localized = basePath ? localizePath(basePath, locale) : "";
       const loc = `${BASE}/${locale}${localized}/`;
-      const lastmodValue = lastmodFor(pObj);
+      const lastmodValue = lastmodFor(pObj, listingDateOf(articleEntries, locale), locale);
       const lastmodTag = lastmodValue
         ? `\n    <lastmod>${escapeXml(lastmodValue)}</lastmod>`
         : "";

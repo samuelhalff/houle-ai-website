@@ -26,7 +26,7 @@
         },
         "/products": {
             "title": "AI products: M365 add-ins, Swiss-hosted AI, websites",
-            "description": "Word and Outlook add-ins, AI models run on Swiss cloud providers (e.g. claims triage for a medical institution) and websites you update by chat.",
+            "description": "Word and Outlook add-ins, Swiss cloud AI and websites you edit by chat. Ongoing engagement for a Swiss hospital.",
             "keywords": "word ai add-in, outlook ai assistant, swiss gpt, microsoft 365 ai products, office add-ins switzerland"
         },
         "/products/ai-agents": {
@@ -51,7 +51,7 @@
         },
         "/products/swiss-gpt": {
             "title": "Swiss GPT: Private ChatGPT Alternative for Companies",
-            "description": "AI team chat from houle.ai. Test a fictional case with your team and review source documents, access rights and options for hosting in Switzerland.",
+            "description": "Private AI chat managed by houle.ai, hosted on Microsoft Azure in Switzerland. Check access rights and sources with a fictional case.",
             "keywords": "swiss gpt, enterprise gpt switzerland, private gpt platform, swiss data sovereignty"
         },
         "/solutions": {

@@ -3,6 +3,7 @@ import { Providers } from "@/src/components/providers";
 import { Metadata, Viewport } from "next";
 import {
   generateOrganizationStructuredData,
+  generateLocalBusinessStructuredData,
   generateEnterpriseGPTServiceStructuredData,
   generateSwissAIIntegrationStructuredData,
 } from "@/src/lib/metadata";
@@ -68,6 +69,15 @@ export const viewport: Viewport = {
   ],
 };
 
+/** Skip link text in the page language (was English everywhere). */
+const SKIP_LINK = {
+  fr: "Aller au contenu",
+  en: "Skip to content",
+  de: "Zum Inhalt springen",
+  es: "Ir al contenido",
+  pt: "Ir para o conteúdo",
+} as const;
+
 export default async function RootLayout({
   children,
 }: {
@@ -97,8 +107,8 @@ export default async function RootLayout({
   } as const;
 
   const orgJsonLd = generateOrganizationStructuredData();
-  const enterpriseGPTJsonLd = generateEnterpriseGPTServiceStructuredData();
-  const swissAIJsonLd = generateSwissAIIntegrationStructuredData();
+  const enterpriseGPTJsonLd = generateEnterpriseGPTServiceStructuredData(currentLocale);
+  const swissAIJsonLd = generateSwissAIIntegrationStructuredData(currentLocale);
   const webSiteJsonLd = {
     "@context": "https://schema.org",
     "@type": "WebSite",
@@ -114,94 +124,11 @@ export default async function RootLayout({
     inLanguage: ["en", "fr", "de", "es", "pt"],
     speakable: {
       "@type": "SpeakableSpecification",
-      cssSelector: ["h1", ".site-hero-description", "article p:first-of-type"],
+      cssSelector: ["main h1", "main .site-hero-description"],
     },
   } as const;
 
-  const localBusinessJsonLd = {
-    "@context": "https://schema.org",
-    "@type": ["LocalBusiness", "ProfessionalService"],
-    "@id": "https://houle.ai/#localbusiness",
-    name: "houle.ai",
-    alternateName: "houle",
-    description:
-      "houle is an independent Geneva AI consulting and integration firm that chooses the right model for each use case, including models hosted in Switzerland when professional secrecy or data requirements call for it.",
-    url: "https://houle.ai",
-    logo: "https://houle.ai/assets/logo.svg",
-    image: "https://houle.ai/assets/og/og-en.webp",
-    email: "contact@houle.ai",
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: "Chemin du Pré-Roset 19",
-      addressLocality: "Genthod",
-      addressRegion: "Geneva",
-      postalCode: "1294",
-      addressCountry: "CH",
-    },
-    geo: {
-      "@type": "GeoCoordinates",
-      latitude: 46.2667,
-      longitude: 6.1569,
-    },
-    openingHoursSpecification: {
-      "@type": "OpeningHoursSpecification",
-      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-      opens: "09:00",
-      closes: "18:00",
-    },
-    areaServed: [
-      { "@type": "City", name: "Geneva" },
-      { "@type": "City", name: "Lausanne" },
-      { "@type": "City", name: "Zürich" },
-      { "@type": "Country", name: "Switzerland" },
-    ],
-    hasOfferCatalog: {
-      "@type": "OfferCatalog",
-      name: "AI Consulting and Integration Services",
-      itemListElement: [
-        {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: "AI Consulting Geneva",
-            description: "Vendor-neutral AI consulting: use-case selection, model choice including open-source models hosted in Switzerland, pilot and production",
-          },
-        },
-        {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: "Microsoft 365 Consulting",
-            description: "Power Automate, SharePoint, Power BI, and SPFx expertise",
-          },
-        },
-        {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "SoftwareApplication",
-            name: "Swiss GPT",
-            description: "Enterprise GPT platform hosted on Microsoft Azure Switzerland",
-          },
-        },
-      ],
-    },
-    sameAs: ["https://www.linkedin.com/company/houle-ai/"],
-    parentOrganization: {
-      "@type": "Corporation",
-      name: "West Bay SA",
-      legalName: "West Bay SA",
-      sameAs: ["https://www.zefix.ch/fr/search/entity/list/firm/3858"],
-      taxID: "CHE-107.892.984",
-      address: {
-        "@type": "PostalAddress",
-        streetAddress: "Chemin du Pré-Roset 19",
-        addressLocality: "Genthod",
-        addressRegion: "Geneva",
-        postalCode: "1294",
-        addressCountry: "CH",
-      },
-    },
-  } as const;
+  const localBusinessJsonLd = generateLocalBusinessStructuredData();
 
   return (
     <html
@@ -233,7 +160,7 @@ export default async function RootLayout({
           href="#main-content"
           className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[999] focus:w-auto focus:h-auto focus:px-5 focus:py-3 focus:rounded-lg bg-primary text-primary-foreground focus:shadow-xl"
         >
-          Skip to content
+          {SKIP_LINK[currentLocale as keyof typeof SKIP_LINK] ?? SKIP_LINK.fr}
         </a>
 
         {/* ✅ All inline JSON-LD scripts keep the same nonce */}

@@ -1392,7 +1392,7 @@
             "title": "Assistant de connaissances d'entreprise avec Swiss GPT",
             "description": "Swiss GPT interroge la base documentaire de votre entreprise et répond à vos collaborateurs à partir de vos propres contenus."
         },
-        "answer": "L'assistant de connaissances de houle.ai repose sur Swiss GPT, qui interroge la base documentaire de votre entreprise et répond aux questions de vos collaborateurs à partir de vos propres contenus, avec ses sources. Swiss GPT est hébergé sur Azure en Suisse, de sorte que vos documents et vos échanges restent dans le périmètre suisse. Chaque réponse renvoie aux documents utilisés pour que vos équipes puissent les vérifier.",
+        "answer": "L'assistant de connaissances de houle.ai repose sur Swiss GPT, qui interroge la base documentaire de votre entreprise et répond aux questions de vos collaborateurs à partir de vos propres contenus, avec ses sources. La version de Swiss GPT gérée par houle.ai est hébergée sur Azure en Suisse, de sorte que vos documents et vos échanges restent dans le périmètre suisse. Chaque réponse renvoie aux documents utilisés pour que vos équipes puissent les vérifier.",
         "how": [
             {
                 "title": "Connexion de vos sources",
@@ -1426,7 +1426,7 @@
             },
             {
                 "title": "Hébergement suisse",
-                "description": "Swiss GPT hébergé sur Azure en Suisse ; vos documents restent dans le périmètre suisse."
+                "description": "Le service géré par houle.ai est hébergé sur Azure en Suisse. Vos documents restent dans le périmètre suisse."
             }
         ],
         "benefits": [
@@ -1454,7 +1454,7 @@
             },
             {
                 "q": "Où sont hébergés nos documents ?",
-                "a": "Sur Azure en Suisse. Vos documents et vos échanges restent dans le périmètre suisse et n'alimentent pas de modèle public."
+                "a": "Le service géré par houle.ai est hébergé sur Azure en Suisse. Vos documents et vos échanges restent dans le périmètre suisse et n'alimentent pas de modèle public."
             }
         ],
         "cta": {
@@ -1469,7 +1469,7 @@
             "title": "Chat IA sécurisé pour l'entreprise avec Swiss GPT",
             "description": "Swiss GPT offre à vos collaborateurs un assistant conversationnel hébergé en Suisse, sans que vos échanges ne quittent le périmètre suisse."
         },
-        "answer": "Le chat sécurisé de houle.ai repose sur Swiss GPT, un assistant conversationnel pour l'entreprise dont les échanges sont hébergés sur Azure en Suisse et restent dans le périmètre suisse. Vos collaborateurs y rédigent, résument, traduisent et analysent en toute confidentialité, sans exposer vos données à des services grand public. Vos conversations ne servent pas à entraîner de modèle public.",
+        "answer": "Le chat sécurisé de houle.ai repose sur Swiss GPT, un assistant conversationnel pour l’entreprise. Avec le service géré par houle.ai, vos échanges sont hébergés sur Azure en Suisse et restent dans le périmètre suisse. Vos collaborateurs y rédigent, résument, traduisent et analysent en toute confidentialité, sans exposer vos données à des services grand public. Vos conversations ne servent pas à entraîner de modèle public.",
         "how": [
             {
                 "title": "Accès sécurisé",
@@ -1481,7 +1481,7 @@
             },
             {
                 "title": "Traitement en Suisse",
-                "description": "Les échanges sont traités sur Azure en Suisse et restent dans le périmètre suisse."
+                "description": "Le service géré par houle.ai traite vos échanges sur Azure en Suisse. Ils restent dans le périmètre suisse."
             },
             {
                 "title": "Utilisation quotidienne",
@@ -1503,7 +1503,7 @@
             },
             {
                 "title": "Hébergement suisse",
-                "description": "Swiss GPT hébergé sur Azure en Suisse ; vos conversations restent dans le périmètre suisse."
+                "description": "Le service géré par houle.ai est hébergé sur Azure en Suisse. Vos conversations restent dans le périmètre suisse."
             }
         ],
         "benefits": [
@@ -1523,7 +1523,7 @@
         "faq": [
             {
                 "q": "En quoi Swiss GPT diffère-t-il d'un chat IA grand public ?",
-                "a": "Swiss GPT est hébergé sur Azure en Suisse et vos échanges restent dans le périmètre suisse, sans alimenter de modèle public. Vos données d'entreprise ne sont pas exposées à un service grand public."
+                "a": "La version de Swiss GPT gérée par houle.ai est hébergée sur Azure en Suisse et vos échanges restent dans le périmètre suisse, sans alimenter de modèle public. Vos données d'entreprise ne sont pas exposées à un service grand public."
             },
             {
                 "q": "Mes collaborateurs peuvent-ils l'utiliser au quotidien ?",

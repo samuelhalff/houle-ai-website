@@ -2,6 +2,29 @@
 
 This document tracks translation keys added or modified in the repository.
 
+## Namespace: commercial (commercial.json, new, 24.12.2026)
+
+Shared commercial journey copy: offer notes beside the first contact action of
+each offer page, the AI consulting pilot action, and the editable "your enquiry
+is about" field of the contact form (src/data/contact-intents.ts). Amounts are
+registry tokens (`{chat.*}`, src/data/commercial-facts.ts), never numbers.
+
+| Key | Description |
+|-----|-------------|
+| `Offer.QuoteBasis` | No published price: scope and price set per project before any commitment |
+| `Offer.NextStep` | Next step after the contact action (first conversation) |
+| `Offer.ChatPrice` | Chat-managed website Essential price, both payment options, VAT note (tokens) |
+| `Offer.ChatNextStep` | Free mock-up before commitment |
+| `Offer.PilotTitle`, `Offer.PilotText`, `Offer.PilotButton` | AI consulting block after the measured-pilot step |
+| `Context.Label`, `Context.Hint` | Contact form field prefilled from `?sujet=` |
+| `Intents.<intent>` | Label of each intent: ai-consulting, ai-pilot, microsoft-consulting, ai-agents, swiss-gpt, chat-website, word-addin, outlook-addin |
+| `Offer.Button` | Label of the offer pages' contact action (25.12.2026, replaces `CTA.Demo` of swiss-gpt, word-addin, outlook-addin): the action opens the contact form, never a demo |
+| `Offer.PilotNextStep` | Next step for the `ai-pilot` intent (25.12.2026); which next step each intent shows: `INTENT_NEXT_STEP` in src/data/contact-intents.ts |
+| `Hosting.Title`, `Hosting.Statement` | Hosting options for consulting projects. Managed agents and solutions describe their Azure Switzerland deployments in their own features and FAQs. |
+| `Hosting.Short` | Short form of the same statement |
+
+All five locales (fr, en, de, es, pt) carry every key; guards: scripts/commercial-journey.test.js, scripts/commercial-facts.test.js.
+
 ## Namespace: resources (ressources.json)
 
 ### Banner Section
@@ -193,7 +216,7 @@ Added in all locales (`fr`, `en`, `de`, `es`, `pt`):
 | `ai-consulting:Presentation.UseCases.PillarLabel`, `microsoft-consulting:Presentation.UseCases.PillarLabel` | Label of the reference guide card (`src/lib/serviceArticles.ts`, `service-pillar-card.tsx`) |
 | `<service>:Presentation.TypicalSituations.{Title,Disclaimer,SituationLabel,WhatWeDoLabel,Cases[].Situation,Cases[].WhatWeDo}` | Fictional typical situations block (`service-typical-situations.tsx`) on both service pages |
 
-Reworded: `Presentation.UseCases` / `Presentation.RealCases` titles, intros and summaries (typical scenarios, no client names or figures). Removed: `contact:Contact.Phone` (unused placeholder). Renamed (fr): `microsoft-consulting:IntegrationFlows.TeamsSharePointApprovals` → `TeamsSharePoint`.
+Reworded: `Presentation.UseCases` / `Presentation.RealCases` titles, intros and summaries (ongoing anonymous hospital engagement, school scenario, other examples and decision guides without names or figures). Removed: `contact:Contact.Phone` (unused placeholder). Renamed (fr): `microsoft-consulting:IntegrationFlows.TeamsSharePointApprovals` → `TeamsSharePoint`.
 
 ## Cookie banner translated, Consent Mode regional defaults (Oct 2026)
 
@@ -205,13 +228,28 @@ New namespace in all locales (`fr`, `en`, `de`, `es`, `pt`), rendered by `app/[l
 
 | Key | Description |
 |-----|-------------|
-| `LastUpdated` | "Last updated: {date}" label; the date comes from `PRIVACY_LAST_UPDATED` in `app/[locale]/legal/constants.ts` |
+| `LastUpdated` | "Last updated: {date}" label; the date comes from the document's record in `src/data/content-revisions.json` (`legal:terms`, `legal:privacy`, `legal:cookies`) |
 | `Privacy.{MetaTitle,MetaDescription,Title,Subtitle}` | Privacy policy metadata and header |
 | `Privacy.Sections[].{Title,Blocks[]}` | Privacy policy sections |
 | `Cookies.{MetaTitle,MetaDescription,Title,Subtitle}` | Cookies policy metadata and header |
 | `Cookies.Sections[].{Title,Blocks[]}` | Cookies policy sections |
 
 Block types: `p` (`text`), `h3` (`text`), `ul` (`items[]`), `box` (`heading?`, `lines?[]`, `items?[]`, `note?`), `rights` (`items[].{label,text}`), `links` (`heading`, `items[].{label,href}`). `scripts/validate-translations.js` fails the build when a locale's `legal.json` structure (sections, block types, list lengths, `href`s) differs from `en`. The privacy policy states that the Google Analytics identifier is added to a message unless the visitor refused analytics.
+
+## Namespace: legal (legal.json) — terms of service translated (Dec 2026)
+
+`/legal/terms` was hard-coded English in every locale, with a static English title and no canonical or hreflang. It is now rendered by `LegalDocument` like the two policies, with route-specific canonical and alternates (`getPageMetadata`). The text is a faithful translation of the former English page (no change of substance; `TERMS_LAST_UPDATED` stays 2025-11-24).
+
+| Key | Description |
+|-----|-------------|
+| `Terms.{MetaTitle,MetaDescription,Title,Subtitle}` | Terms of service metadata and header |
+| `Terms.Sections[].{Title,Blocks[]}` | Thirteen sections; new block type `ol` (`items[]`) for the ordered dispute-resolution steps |
+
+Dates are per document in `src/data/content-revisions.json` (records `legal:terms`, `legal:privacy`, `legal:cookies`, each hashing its own section of `legal.json`); the same date is shown on the page and used as the sitemap lastmod. A text change without a new date fails `npm run test:revisions` (`node scripts/content-revisions.js --write` stamps it). Changed values (Dec 2026): `Privacy.Sections[3]` second paragraph (attribution erased after « Refuser », nothing sent), `legal:privacy` 2026-12-24. Guards: `src/lib/legal-pages.test.ts`, `scripts/content-revisions.test.js`.
+
+## Contact form copy (Dec 2026)
+
+Hard-coded per locale in `app/[locale]/contact/page.tsx` (not a JSON namespace): new `labels.messageHint` (500-character limit), `result.{successTitle,successBody,sendAnother,errorBody}` (persistent result region, replaces `toasts`), `errors.maxLength` now states the limit, `attributionNotice` now starts with "unless you refused cookies". Share buttons (`src/components/ui/ShareButtons.tsx`, `SHARE_LABELS`) carry their own five-locale labels; related articles use the existing `ressources:ReadArticle`.
 
 ## Same opt-out rule for every country (Nov 2026)
 
@@ -301,9 +339,32 @@ Top-level key `LastUpdated` in `src/translations/<locale>/ressources.json`, used
 | es | Actualizado el |
 | pt | Atualizado em |
 
+### Article references heading and scrollable regions (`References`, `TableRegion`, `CodeRegion` keys)
+
+Top-level keys in `src/translations/<locale>/ressources.json`, used by `app/[locale]/ressources/articles/[slug]/page.tsx`. `References` is the H2 above the source list (the heading rendered empty before, axe "empty-heading"). `TableRegion` and `CodeRegion` name the keyboard-focusable scroll regions that `src/lib/markdownA11y.js` puts around Markdown tables and code blocks.
+
+| Locale | References | TableRegion | CodeRegion |
+|--------|------------|-------------|------------|
+| en | Sources | Table, scrolls horizontally | Code example |
+| fr | Sources | Tableau, défilement horizontal | Exemple de code |
+| de | Quellen | Tabelle, horizontal scrollbar | Codebeispiel |
+| es | Fuentes | Tabla con desplazamiento horizontal | Ejemplo de código |
+| pt | Fontes | Tabela com rolagem horizontal | Exemplo de código |
+
+### AI-agent use-case groups (`UseCases.Groups.<id>` in `ai-agents.json`)
+
+Headings of the grouped use-case list on `app/[locale]/products/ai-agents/page.tsx`. The slugs of each group live in `src/data/agent-use-case-groups.json`; `scripts/ui-guards.test.js` checks that every `ai-agents` solution is in exactly one group and that each label exists in the five locales.
+
+| id | en | fr | de | es | pt |
+|----|----|----|----|----|----|
+| finance | Finance and administration | Finance et administration | Finanzen und Administration | Finanzas y administración | Finanças e administração |
+| documents | Documents, contracts and compliance | Documents, contrats et conformité | Dokumente, Verträge und Compliance | Documentos, contratos y cumplimiento | Documentos, contratos e conformidade |
+| customers | Customers and sales | Clients et ventes | Kunden und Vertrieb | Clientes y ventas | Clientes e vendas |
+| internal | Internal teams and research | Équipes internes et recherche | Interne Teams und Recherche | Equipos internos e investigación | Equipas internas e investigação |
+
 ### Page FAQ (`Faq` key) and article FAQ (`faq` field)
 
-`Faq` in `src/translations/<locale>/{ai-agents,word-addin,outlook-addin,swiss-gpt,ai-consulting,microsoft-consulting,contact}.json`, shape `{ "Title": "...", "Items": [ { "Question": "...", "Answer": "..." } ] }` (3 to 6 items). Rendered by `src/components/seo/PageFaq.tsx`, which outputs the visible block (H2 title, H3 questions) and the FAQPage JSON-LD from the same strings.
+`Faq` in `src/translations/<locale>/{ai-agents,word-addin,outlook-addin,swiss-gpt,ai-consulting,microsoft-consulting,contact}.json`, shape `{ "Title": "...", "Items": [ { "Question": "...", "Answer": "..." } ] }` (3 to 12 items since 25.12.2026: the specialist questions moved off the home page live there). Rendered by `src/components/seo/PageFaq.tsx`, which outputs the visible block (H2 title, H3 questions) and the FAQPage JSON-LD from the same strings.
 
 Each article in `ressources.json` has a `faq` array `[ { "q": "...", "a": "..." } ]` (3 to 5 items) shown under the article with the existing `FAQ.Title` heading. Former `## FAQ` sections of the Markdown moved into this field. The article workflows (`scripts/ai-ressources-update.js`, `scripts/lib/articleRefresh.js`) generate and translate it.
 
@@ -316,3 +377,28 @@ Each article in `ressources.json` has a `faq` array `[ { "q": "...", "a": "..." 
 | pt | Perguntas frequentes |
 
 Checked by `src/lib/faq-content.test.ts` (counts, JSON-LD = visible text, no dashes or Markdown, U+202F in French).
+
+### Pass 3 (25.12.2026)
+
+- Home FAQ (`faq.json`): `Question1`–`Question10` / `Answer1`–`Answer10` (buying questions only; `app/[locale]/page.tsx` reads 10). The other 15 questions moved to the `Faq.Items` of `swiss-gpt`, `ai-consulting`, `ai-agents`, `word-addin` and `microsoft-consulting` (two replaced the shorter answers of the same questions on `ai-consulting`). Guard: `src/lib/faq-content.test.ts`.
+- `ai-consulting.json` and `microsoft-consulting.json`: `CTA.Button`, label of the contact buttons that were hard-coded per locale in the page (`ctaBtn`).
+
+| Locale | `ai-consulting` `CTA.Button` | `microsoft-consulting` `CTA.Button` |
+|--------|------------------------------|-------------------------------------|
+| en | Discuss Your AI Project | Schedule Consultation |
+| fr | Discuter de votre projet IA | Planifier une consultation |
+| de | Ihr KI-Projekt besprechen | Beratung vereinbaren |
+| es | Hablar de su proyecto de IA | Programar consulta |
+| pt | Discutir seu projeto de IA | Agendar consulta |
+
+- `swiss-gpt.json`: `UseCases.Title`, heading of the links to the Swiss GPT solution pages.
+
+| Locale | `UseCases.Title` |
+|--------|------------------|
+| en | Swiss GPT use cases |
+| fr | Exemples d'usage de Swiss GPT |
+| de | Anwendungsbeispiele für Swiss GPT |
+| es | Ejemplos de uso de Swiss GPT |
+| pt | Exemplos de utilização do Swiss GPT |
+
+The labels of the AI agents and Swiss GPT contact buttons now come from `commercial.json` `Offer.Button`. Every contact button label is resolved in every locale by `scripts/commercial-journey.test.js` (no « démo »).

@@ -82,12 +82,17 @@ jobs:
 
       # Blocking since 2026-10-01 (green on a fresh checkout). houle.ai's
       # artifact carries the router for ridger.ch too, so nothing that fails
-      # these gates should reach the shared host.
-      - name: TypeScript type check (blocking)
-        run: npm run typecheck
+      # these gates should reach the shared host. The whole `npm test` suite
+      # runs (package.json "test"): typecheck, unit tests (consent and
+      # attribution, contact submission with Formspark mocked, FAQ), link
+      # fixer and catalogue regions, structured data, commercial facts,
+      # unsupported claims, contact journey, revision dates, UI and
+      # accessibility guards, CI gates. Run with the PostHog env above.
+      - name: Tests (blocking)
+        run: npm test
 
-      - name: Fast safety checks (structured data guardrails)
-        run: npm run test:structured-data
+      - name: Translations (blocking)
+        run: npm run validate:translations
 
       - name: Check malformed internal markdown links (blocking)
         run: node scripts/fix-article-internal-links.js --check
@@ -104,6 +109,29 @@ jobs:
         env:
           NODE_OPTIONS: --max_old_space_size=4096
         run: npm run build
+
+      # One standalone server for both checks, on PRs and before any deploy.
+      # Crawl (scripts/check-built-site.mjs): every sitemap URL 200 without
+      # redirect, every internal link 200, reciprocal hreflang, valid schema
+      # assets, FAQ = FAQPage, hub content, navigation and footer complete.
+      # Accessibility of the served HTML (scripts/check-built-a11y.js): one
+      # <main>, no empty heading, named inputs, focusable scroll regions,
+      # hero preloads scoped by media query.
+      - name: Crawl and accessibility check of the built site (blocking)
+        env:
+          CHECK_BASE: http://127.0.0.1:5219
+        run: |
+          npm run -s standalone:prepare
+          (cd .next/standalone && PORT=5219 HOSTNAME=127.0.0.1 NODE_ENV=production exec node server.js) > standalone-check.log 2>&1 &
+          SERVER_PID=$!
+          trap 'kill "$SERVER_PID" 2>/dev/null || true' EXIT
+          for i in $(seq 1 90); do
+            curl -fsS -o /dev/null "$CHECK_BASE/robots.txt" && break
+            if ! kill -0 "$SERVER_PID" 2>/dev/null; then cat standalone-check.log; exit 1; fi
+            sleep 1
+          done
+          npm run -s check:site -- --base "$CHECK_BASE"
+          npm run -s check:built-a11y -- "$CHECK_BASE"
 
       - name: Prepare artifact
         run: bash scripts/prepare-artifact.sh

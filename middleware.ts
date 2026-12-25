@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { locales } from "./src/lib/i18n-locales";
+import { pickLocale } from "./src/lib/accept-language";
 
 // Behind the tenant proxy, request.url carries the internal server identity
 // (localhost:PORT); every externally visible redirect must use the public
@@ -315,31 +316,14 @@ export function middleware(request: NextRequest) {
 }
 
 function getLocale(request: NextRequest): string {
-  // Check the accept-language header
-  const acceptLanguage = request.headers.get("accept-language");
-
-  if (acceptLanguage) {
-    // Parse the accept-language header to find the best match
-    const languages = acceptLanguage
-      .split(",")
-      .map((lang) => lang.split(";")[0].trim())
-      .map((lang) => lang.split("-")[0]); // Get main language code
-
-    for (const lang of languages) {
-      if (locales.includes(lang as any)) {
-        return lang;
-      }
-    }
-  }
-
-  // Default to French
-  return "fr";
+  // Quality weights and exclusions honoured, French fallback (src/lib/accept-language.ts).
+  return pickLocale(request.headers.get("accept-language"), locales);
 }
 
 export const config = {
   // Skip only internal/static paths that should not be internationalized
   // Allow `ressources` and other content routes to be redirected to /<locale>/...
   matcher: [
-    "/((?!_next|api|assets|\\.well-known|favicon.ico|favicon.png|favicon.svg|apple-touch-icon.png|site.webmanifest|manifest.webmanifest|robots.txt|feed.xml|sitemap|sitemap.xml|sitemap_index.xml|browserconfig.xml|BingSiteAuth.xml|.*.txt).*)",
+    "/((?!_next|api|assets|\\.well-known|favicon.ico|favicon.png|favicon.svg|apple-touch-icon.png|site.webmanifest|manifest.webmanifest|robots.txt|feed.xml|sitemap|sitemap.xml|sitemap_index.xml|browserconfig.xml|BingSiteAuth.xml|.*.txt|.*\\.png|.*\\.ico|.*\\.svg|.*\\.webp|.*\\.avif).*)",
   ],
 };

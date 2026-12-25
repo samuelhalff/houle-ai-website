@@ -68,7 +68,39 @@ function fixMalformedInternalMarkdownLinks(text) {
   return out === before ? text : out;
 }
 
-function fixRessourcesJson(json, slug = null) {
+// Pages that never existed on houle.ai: the link is removed, its text kept.
+const NO_PAGE = /^(?:\/(?:fr|en|de|es|pt))?\/(?:team|about|partners)\/?(?:#.*)?$/;
+// houle.ai sections that need the locale prefix the router expects.
+const NEEDS_PREFIX = /^\/(?:contact|solutions|ressources|products|services\/(?:ai-consulting|microsoft-consulting)|legal\/(?:privacy|terms|cookies))(?=\/|[?#]|$)/;
+
+/**
+ * Internal links in the locale's own form: prefixed, trailing slash (the
+ * router answers other forms with a redirect), no link to pages that do not
+ * exist, and no "Ark Fiduciaire" label pointing at houle.ai itself.
+ */
+function fixLocaleLinks(text, locale) {
+  if (typeof text !== "string" || !text) return text;
+  return text.replace(/\[([^\]\n]*)\]\(([^)\s]+)\)/g, (whole, label, target) => {
+    const host = /^https?:\/\/(?:www\.)?houle\.ai/.exec(target);
+    if (!host && !target.startsWith("/")) return whole;
+    let p = host ? target.slice(host[0].length) || "/" : target;
+    if (/^ark fiduciaire$/i.test(label.trim()) && /^\/(?:fr|en|de|es|pt)\/?$/.test(p)) return label;
+    if (NO_PAGE.test(p)) return label;
+    if (NEEDS_PREFIX.test(p)) p = `/${locale}${p}`;
+    // The bare root redirects to /fr/: point to the home page of the article's language.
+    if (p === "/" || /^\/[#?]/.test(p)) p = `/${locale}/${p.slice(1)}`;
+    if (!/^\/(?:fr|en|de|es|pt)(?:\/|$)/.test(p)) return whole;
+    // Only the pathname is normalised; the query string (e.g. ?sujet=, the
+    // contact intent) and the fragment are kept as written.
+    const [, pathPart, query = "", hash = ""] = /^([^?#]*)(\?[^#]*)?(#.*)?$/.exec(p);
+    const last = pathPart.split("/").pop() || "";
+    const fixedPath = pathPart.endsWith("/") || last.includes(".") ? pathPart : `${pathPart}/`;
+    const next = (host ? host[0] : "") + fixedPath + query + hash;
+    return next === target ? whole : `[${label}](${next})`;
+  });
+}
+
+function fixRessourcesJson(json, slug = null, locale = "fr") {
   if (!json || !Array.isArray(json.Articles)) return { json, changes: 0 };
   let changes = 0;
 
@@ -76,9 +108,16 @@ function fixRessourcesJson(json, slug = null) {
     if (slug && article.slug !== slug) continue;
     for (const key of ["title", "description", "content"]) {
       if (typeof article[key] !== "string") continue;
-      const fixed = fixMalformedInternalMarkdownLinks(article[key]);
+      const fixed = fixLocaleLinks(fixMalformedInternalMarkdownLinks(article[key]), locale);
       if (fixed !== article[key]) {
         article[key] = fixed;
+        changes++;
+      }
+    }
+    for (const item of Array.isArray(article.faq) ? article.faq : []) {
+      const fixed = fixLocaleLinks(item.a, locale);
+      if (fixed !== item.a) {
+        item.a = fixed;
         changes++;
       }
     }
@@ -102,7 +141,7 @@ function main() {
     const filePath = path.join(ROOT, locale, "ressources.json");
     if (!fs.existsSync(filePath)) continue;
     const json = loadJson(filePath);
-    const { json: fixedJson, changes } = fixRessourcesJson(json, slug);
+    const { json: fixedJson, changes } = fixRessourcesJson(json, slug, locale);
     if (changes > 0) {
       totalChanges += changes;
       changedFiles.push(`src/translations/${locale}/ressources.json`);
@@ -129,4 +168,6 @@ function main() {
   if (check) process.exit(1);
 }
 
-main();
+if (require.main === module) main();
+
+module.exports = { fixLocaleLinks, fixMalformedInternalMarkdownLinks };

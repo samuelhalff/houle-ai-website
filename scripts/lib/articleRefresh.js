@@ -11,6 +11,7 @@
 
 const fs = require("fs");
 const path = require("path");
+const { articleScaffolding } = require("./seoScaffolding");
 
 // Fields a refresh is allowed to regenerate on the FR article. Everything else
 // (slug, date, category, author, image, tags, topicId, topicFamily, backlog and
@@ -391,6 +392,8 @@ function validateArticleMetadata(articles) {
   const errors = [];
   for (const a of articles) {
     const id = a.slug || "(no slug)";
+    // Prompt scaffolding (search intent, keyword lists) never reaches a page.
+    for (const p of articleScaffolding(a)) errors.push(`${id}: SEO scaffolding in ${p}`);
     if (a.updated === undefined) continue;
     if (!ISO_DATE_RE.test(String(a.updated))) errors.push(`${id}: updated is not YYYY-MM-DD`);
     else if (a.date && String(a.updated) < String(a.date)) {

@@ -1,0 +1,182 @@
+{
+  "records": {
+    "page:/": {
+      "date": "2026-12-25",
+      "source": "app/[locale]/page.tsx (inline copy)"
+    },
+    "page:/services": {
+      "date": "2026-12-25",
+      "source": "app/[locale]/services/page.tsx"
+    },
+    "page:/products": {
+      "date": "2026-12-25",
+      "source": "app/[locale]/products/page.tsx"
+    },
+    "page:/ressources": {
+      "date": "2026-12-25",
+      "source": "app/[locale]/ressources/page.tsx"
+    },
+    "page:/contact": {
+      "date": "2026-12-25",
+      "source": "app/[locale]/contact/page.tsx, contact.json"
+    },
+    "legal:terms": {
+      "date": "2026-12-24",
+      "namespaces": [
+        "legal"
+      ],
+      "section": "Terms",
+      "source": "legal.json Terms: text moved from terms/page.tsx and translated into fr/de/es/pt (9c791bc, 24.12.2026); English wording unchanged since 2025-11-24",
+      "hash": "36b00f41c1648205"
+    },
+    "legal:privacy": {
+      "date": "2026-12-24",
+      "namespaces": [
+        "legal"
+      ],
+      "section": "Privacy",
+      "source": "legal.json Privacy: attribution stops after « Refuser » (28d9619, 24.12.2026)",
+      "hash": "9aa7755e04ce43cb"
+    },
+    "legal:cookies": {
+      "date": "2026-12-25",
+      "namespaces": [
+        "legal"
+      ],
+      "section": "Cookies",
+      "source": "legal.json Cookies: consent default and PostHog (6f08d4e, 07e348a, 23.11.2026)",
+      "hash": "097083ff0e7875eb"
+    },
+    "ns:faq": {
+      "date": "2026-12-25",
+      "namespaces": [
+        "faq"
+      ],
+      "hash": "547f8165d13dba2e"
+    },
+    "ns:ai-consulting": {
+      "date": "2026-12-25",
+      "namespaces": [
+        "ai-consulting"
+      ],
+      "hash": "ff21beeb4cb27ecb"
+    },
+    "ns:microsoft-consulting": {
+      "date": "2026-12-25",
+      "namespaces": [
+        "microsoft-consulting"
+      ],
+      "hash": "0010ae139c471be2"
+    },
+    "ns:ai-agents": {
+      "date": "2026-12-25",
+      "namespaces": [
+        "ai-agents"
+      ],
+      "hash": "51b5b9ab2f4a1927"
+    },
+    "ns:word-addin": {
+      "date": "2026-12-25",
+      "namespaces": [
+        "word-addin"
+      ],
+      "hash": "e9f56e8b19f85e7f"
+    },
+    "ns:outlook-addin": {
+      "date": "2026-12-25",
+      "namespaces": [
+        "outlook-addin"
+      ],
+      "hash": "ade8bf2f2681638d"
+    },
+    "ns:swiss-gpt": {
+      "date": "2026-12-25",
+      "namespaces": [
+        "swiss-gpt"
+      ],
+      "hash": "f138ebdbabd3d248"
+    },
+    "ns:chat-website": {
+      "date": "2026-10-27",
+      "namespaces": [
+        "chat-website"
+      ],
+      "hash": "790c05f53d22e5ab"
+    },
+    "ns:commercial": {
+      "date": "2026-12-25",
+      "namespaces": [
+        "commercial"
+      ],
+      "hash": "a7f308594a8c41aa"
+    },
+    "ns:solutions": {
+      "date": "2026-12-25",
+      "namespaces": [
+        "solutions"
+      ],
+      "hash": "f4958a8fc2d17968"
+    }
+  },
+  "pages": {
+    "/": [
+      "page:/",
+      "ns:faq"
+    ],
+    "/services": [
+      "page:/services"
+    ],
+    "/products": [
+      "page:/products"
+    ],
+    "/ressources": [
+      "page:/ressources"
+    ],
+    "/contact": [
+      "page:/contact"
+    ],
+    "/solutions": [
+      "ns:solutions"
+    ],
+    "/legal/terms": [
+      "legal:terms"
+    ],
+    "/legal/privacy": [
+      "legal:privacy"
+    ],
+    "/legal/cookies": [
+      "legal:cookies"
+    ],
+    "/services/ai-consulting": [
+      "ns:ai-consulting",
+      "ns:commercial"
+    ],
+    "/services/microsoft-consulting": [
+      "ns:microsoft-consulting",
+      "ns:commercial"
+    ],
+    "/products/ai-agents": [
+      "ns:ai-agents",
+      "ns:commercial"
+    ],
+    "/products/word-addin": [
+      "ns:word-addin",
+      "ns:commercial"
+    ],
+    "/products/outlook-addin": [
+      "ns:outlook-addin",
+      "ns:commercial"
+    ],
+    "/products/swiss-gpt": [
+      "ns:swiss-gpt",
+      "ns:commercial"
+    ],
+    "/products/chat-website": [
+      "ns:chat-website",
+      "ns:commercial"
+    ],
+    "/solutions/*": [
+      "ns:solutions"
+    ]
+  }
+}

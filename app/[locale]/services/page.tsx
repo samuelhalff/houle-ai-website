@@ -1,7 +1,8 @@
+import ContactCta from "@/src/components/site/contact-cta";
 import React from "react";
 import { Metadata } from "next";
 import Link from "next/link";
-import { type Locale } from "@/src/lib/i18n";
+import { getTranslations, type Locale } from "@/src/lib/i18n";
 import { getCspNonce } from "@/src/lib/csp";
 import { generateMetadataForPage } from "@/src/lib/metadata";
 import StructuredData from "@/src/components/seo/StructuredData";
@@ -20,6 +21,7 @@ export async function generateMetadata(
 
 export default async function ServicesPage(props: { params: Promise<{ locale: string }> }) {
   const { locale } = await props.params;
+  const tc = await getTranslations(locale as Locale, "commercial");
   const nonce = await getCspNonce();
   const baseUrl = "https://houle.ai";
   const localePrefix = `/${locale}`;
@@ -59,7 +61,7 @@ export default async function ServicesPage(props: { params: Promise<{ locale: st
   const services = [
     {
       href: `${localePrefix}/services/ai-consulting/`,
-      eyebrow: locale === "fr" ? "IA" : locale === "de" ? "KI" : "AI",
+      eyebrow: locale === "fr" ? "IA" : locale === "de" ? "KI" : locale === "en" ? "AI" : "IA",
       title:
         locale === "fr" ? "Conseil en IA"
         : locale === "de" ? "KI-Beratung"
@@ -122,7 +124,7 @@ export default async function ServicesPage(props: { params: Promise<{ locale: st
 
       <div className="mx-auto max-w-[1200px] px-5 sm:px-8">
         <Reveal>
-          <div className="grid gap-5 pb-20 sm:grid-cols-2">
+          <div className="grid gap-5 pb-8 sm:grid-cols-2">
             {services.map((service, i) => (
               <Link
                 key={service.href}
@@ -149,6 +151,10 @@ export default async function ServicesPage(props: { params: Promise<{ locale: st
             ))}
           </div>
         </Reveal>
+        <div className="mb-16 flex flex-wrap items-center justify-between gap-5 border-t pt-8">
+          <p className="max-w-[58ch] text-foreground-secondary">{tc("Offer.NextStep") as string}</p>
+          <ContactCta locale={locale} cta="services_project_contact">{tc("Offer.Button") as string}</ContactCta>
+        </div>
       </div>
     </div>
   );

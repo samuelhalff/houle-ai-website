@@ -67,7 +67,6 @@
     "CTA": {
         "Title": "Pronto para transformar seu fluxo de trabalho no Word?",
         "Description": "Entre em contato para saber como nosso assistente de IA pode melhorar seu processo de criação de documentos.",
-        "Demo": "Solicitar demonstração",
         "Contact": "Começar"
     },
     "Demo": {
@@ -105,6 +104,10 @@
             {
                 "Question": "As funcionalidades IA do add-in do Word podem ser personalizadas por equipa?",
                 "Answer": "Sim, uma consola de administração permite configurar agentes IA, gerir prompts e controlar funcionalidades por utilizador ou equipa."
+            },
+            {
+                "Question": "Suas soluções funcionam offline ou requerem conexão constante à internet?",
+                "Answer": "Nossos complementos do Office requerem conectividade à internet para acessar modelos de IA, pois se comunicam com servidores GPT hospedados na Suíça. No entanto, os aplicativos Microsoft 365 funcionam offline e seus documentos permanecem acessíveis. Projetamos soluções que lidam com conectividade intermitente de forma elegante, com feedback claro ao usuário quando recursos de IA não estão disponíveis."
             }
         ]
     }

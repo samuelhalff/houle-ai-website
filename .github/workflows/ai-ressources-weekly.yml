@@ -153,6 +153,9 @@ jobs:
       - name: Validate latest article (length, locale parity, lead path)
         run: npm run validate:latest-article
 
+      - name: Block SEO scaffolding (search intent, keyword lists)
+        run: node scripts/check-seo-scaffolding.js
+
       - name: Commit and push changes
         run: |
           git config --local user.email "41898282+github-actions[bot]@users.noreply.github.com"

@@ -18,7 +18,7 @@
         },
         "Act": {
             "Title": "Agir via des outils",
-            "Description": "L'agent exécute les actions en appelant des outils connectés : rechercher dans SharePoint, écrire dans votre ERP, générer un document Word, envoyer un brouillon d'e-mail. Il n'invente rien : il utilise vos systèmes réels."
+            "Description": "L'agent exécute les actions en appelant des outils connectés : rechercher dans SharePoint, écrire dans votre ERP, générer un document Word, préparer un brouillon d'e-mail. Il n'invente rien : il utilise vos systèmes réels."
         },
         "Review": {
             "Title": "Validation humaine",
@@ -48,7 +48,13 @@
         "Eyebrow": "Cas d'usage",
         "Title": "Des agents pour des processus concrets",
         "Description": "Chaque agent est conçu pour un processus métier précis. Découvrez les cas d'usage les plus demandés par les entreprises de services suisses.",
-        "AllLink": "Voir toutes les solutions"
+        "AllLink": "Voir toutes les solutions",
+        "Groups": {
+          "finance": "Finance et administration",
+          "documents": "Documents, contrats et conformité",
+          "customers": "Clients et ventes",
+          "internal": "Équipes internes et recherche"
+        }
     },
     "CTA": {
         "Title": "Mettez un agent IA au travail",
@@ -89,11 +95,15 @@
             },
             {
                 "Question": "Quels processus métier peut-on automatiser avec un agent IA ?",
-                "Answer": "Parmi les cas les plus demandés : traitement de factures fournisseurs, tri des e-mails clients, revue de contrats, onboarding de collaborateurs, comptes rendus de réunion et qualification de leads."
+                "Answer": "Parmi les cas les plus demandés : traitement de factures fournisseurs, tri des e-mails clients, revue de contrats, accueil des nouveaux collaborateurs, comptes rendus de réunion et qualification des demandes commerciales."
             },
             {
                 "Question": "Comment un agent IA perçoit-il une situation et décide-t-il quoi faire ?",
                 "Answer": "L'agent reçoit une entrée (e-mail, PDF, formulaire), en extrait les informations clés, décompose l'objectif en étapes selon vos règles métier, puis exécute les actions via vos outils connectés."
+            },
+            {
+                "Question": "Pouvons-nous intégrer avec des systèmes non-Microsoft ?",
+                "Answer": "Oui. Nos solutions se connectent à des systèmes tiers par API, webhooks et connecteurs de données : ERP, CRM, logiciels comptables, outils métier. Dans un environnement Microsoft, Azure Logic Apps fournit de nombreux connecteurs prêts à l'emploi ; ailleurs, nous développons les connecteurs nécessaires."
             }
         ]
     }

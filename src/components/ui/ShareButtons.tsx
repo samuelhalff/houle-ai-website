@@ -5,9 +5,76 @@ type Props = {
   url: string;
   title?: string;
   className?: string;
+  locale?: string;
 };
 
-export default function ShareButtons({ url, title, className }: Props) {
+type ShareLabels = {
+  group: string;
+  linkedin: string;
+  x: string;
+  whatsapp: string;
+  email: string;
+  emailText: string;
+  copy: string;
+  copied: string;
+};
+
+/** Accessible names and visible text, one set per site language. */
+export const SHARE_LABELS: Record<"fr" | "en" | "de" | "es" | "pt", ShareLabels> = {
+  fr: {
+    group: "Partager cet article",
+    linkedin: "Partager sur LinkedIn",
+    x: "Partager sur X",
+    whatsapp: "Partager sur WhatsApp",
+    email: "Partager par e-mail",
+    emailText: "E-mail",
+    copy: "Copier le lien",
+    copied: "Lien copié",
+  },
+  en: {
+    group: "Share this article",
+    linkedin: "Share on LinkedIn",
+    x: "Share on X",
+    whatsapp: "Share on WhatsApp",
+    email: "Share by email",
+    emailText: "Email",
+    copy: "Copy link",
+    copied: "Link copied",
+  },
+  de: {
+    group: "Artikel teilen",
+    linkedin: "Auf LinkedIn teilen",
+    x: "Auf X teilen",
+    whatsapp: "Auf WhatsApp teilen",
+    email: "Per E-Mail teilen",
+    emailText: "E-Mail",
+    copy: "Link kopieren",
+    copied: "Link kopiert",
+  },
+  es: {
+    group: "Compartir este artículo",
+    linkedin: "Compartir en LinkedIn",
+    x: "Compartir en X",
+    whatsapp: "Compartir en WhatsApp",
+    email: "Compartir por correo electrónico",
+    emailText: "Correo",
+    copy: "Copiar el enlace",
+    copied: "Enlace copiado",
+  },
+  pt: {
+    group: "Partilhar este artigo",
+    linkedin: "Partilhar no LinkedIn",
+    x: "Partilhar no X",
+    whatsapp: "Partilhar no WhatsApp",
+    email: "Partilhar por e-mail",
+    emailText: "E-mail",
+    copy: "Copiar a ligação",
+    copied: "Ligação copiada",
+  },
+};
+
+export default function ShareButtons({ url, title, className, locale }: Props) {
+  const t = SHARE_LABELS[(locale as keyof typeof SHARE_LABELS) || "fr"] ?? SHARE_LABELS.fr;
   const [copied, setCopied] = React.useState(false);
   const encodedUrl = encodeURIComponent(url);
   const encodedTitle = encodeURIComponent(title || "");
@@ -32,15 +99,16 @@ export default function ShareButtons({ url, title, className }: Props) {
 
   return (
     <div
+      role="group"
       className={"flex flex-wrap items-center gap-2 " + (className || "")}
-      aria-label="Share this article"
+      aria-label={t.group}
     >
       <a
         className={baseBtn}
         href={links.linkedin}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label="Share on LinkedIn"
+        aria-label={t.linkedin}
       >
         <svg
           className="h-4 w-4"
@@ -57,7 +125,7 @@ export default function ShareButtons({ url, title, className }: Props) {
         href={links.twitter}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label="Share on X"
+        aria-label={t.x}
       >
         <svg
           className="h-4 w-4"
@@ -74,7 +142,7 @@ export default function ShareButtons({ url, title, className }: Props) {
         href={links.whatsapp}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label="Share on WhatsApp"
+        aria-label={t.whatsapp}
       >
         <svg
           className="h-4 w-4"
@@ -86,7 +154,7 @@ export default function ShareButtons({ url, title, className }: Props) {
         </svg>
         WhatsApp
       </a>
-      <a className={baseBtn} href={links.mailto} aria-label="Share via email">
+      <a className={baseBtn} href={links.mailto} aria-label={t.email}>
         <svg
           className="h-4 w-4"
           viewBox="0 0 24 24"
@@ -100,14 +168,12 @@ export default function ShareButtons({ url, title, className }: Props) {
           <path d="M4 4h16v16H4z" />
           <path d="m22 6-10 7L2 6" />
         </svg>
-        Email
+        {t.emailText}
       </a>
       <button
         type="button"
         className={baseBtn}
         onClick={copyLink}
-        aria-live="polite"
-        aria-label="Copy link"
       >
         <svg
           className="h-4 w-4"
@@ -123,7 +189,7 @@ export default function ShareButtons({ url, title, className }: Props) {
           <path d="m15 9 2-2a5 5 0 1 1 0 7l-2-2" />
           <path d="M8 12h8" />
         </svg>
-        {copied ? "Copied" : "Copy link"}
+        <span aria-live="polite">{copied ? t.copied : t.copy}</span>
       </button>
     </div>
   );

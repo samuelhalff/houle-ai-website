@@ -10,8 +10,10 @@ import { hasEffectiveConsent } from "@/src/lib/consent-mode";
 
 /**
  * Keeps the first-party lead attribution (src/lib/attribution.ts) up to date
- * across client-side navigation. Session storage is used only under effective
- * consent (granted unless the visitor refused).
+ * across client-side navigation, only under effective consent (granted unless
+ * the visitor refused). A refusal, in this tab or another one (the banner
+ * re-dispatches cookie-consent-changed on the storage event), wipes memory
+ * and storage at once.
  */
 export default function AttributionTracker() {
   const pathname = usePathname();
@@ -21,8 +23,12 @@ export default function AttributionTracker() {
   }, [pathname]);
 
   useEffect(() => {
-    const onChange = () =>
-      syncAttributionStorage(hasEffectiveConsent());
+    const onChange = () => {
+      const consented = hasEffectiveConsent();
+      syncAttributionStorage(consented);
+      // Accepted after a refusal: start again from the current page.
+      if (consented) recordAttributionPage(window.location.pathname, true);
+    };
     window.addEventListener("cookie-consent-changed", onChange);
     return () => window.removeEventListener("cookie-consent-changed", onChange);
   }, []);

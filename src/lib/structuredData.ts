@@ -2,7 +2,29 @@
  * Structured Data (JSON-LD) builder utilities.
  * Keep objects small & serialisable – we only assemble plain JSON here.
  * All functions return POJOs ready to be stringified.
+ * Commercial facts (prices, hosting wording, address, areas served) come from
+ * src/data/commercial-facts.ts.
  */
+import { CHAT_WEBSITE_SUMMARY, COMPANY, CURRENCY, HOSTING, VAT_INCLUDED, type ChatTierView } from "../data/commercial-facts";
+import { SITE_LOGO, siteLogoImageObject } from "./site-logo";
+
+/** Areas served, from the registry: cities, then the country. */
+export function areaServedSchema() {
+  return [
+    ...COMPANY.areasServed.cities.map((name) => ({ "@type": "City", name })),
+    { "@type": "Country", name: COMPANY.areasServed.country },
+  ];
+}
+
+/** Areas served as plain names (Service.areaServed). */
+export function areaServedNames(): string[] {
+  return [...COMPANY.areasServed.cities, COMPANY.areasServed.country];
+}
+
+/** Registered address of West Bay SA (not a service location). */
+export function registeredAddressSchema() {
+  return { "@type": "PostalAddress", ...COMPANY.registeredAddress };
+}
 
 export interface FAQEntry {
   question: string;
@@ -94,7 +116,14 @@ export interface BreadcrumbItem {
   item: string; // absolute URL
 }
 
+const homeNames = { fr: "Accueil", en: "Home", de: "Startseite", es: "Inicio", pt: "Início" };
+
 export function buildBreadcrumbList(items: BreadcrumbItem[]) {
+  const first = items[0]?.item;
+  const root = first?.match(/^(https:\/\/houle\.ai\/(fr|en|de|es|pt)\/)/);
+  if (root && first !== root[1]) {
+    items = [{ name: homeNames[root[2] as keyof typeof homeNames], item: root[1] }, ...items];
+  }
   return {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
@@ -159,15 +188,24 @@ export function buildServiceSchema(cfg: ServiceSchemaConfig) {
   return {
     "@context": "https://schema.org",
     "@type": "Service",
+    "@id": `${cfg.url}#service`,
     name: cfg.name,
     description: cfg.description,
     ...(cfg.serviceType ? { serviceType: cfg.serviceType } : {}),
+    ...(cfg.serviceType === "Consulting" ? {
+      availableChannel: {
+        "@type": "ServiceChannel",
+        serviceUrl: cfg.url,
+        availableLanguage: ["fr", "en", "de"],
+      },
+    } : {}),
     url: cfg.url,
     ...(cfg.areaServed ? { areaServed: cfg.areaServed } : {}),
     ...(cfg.provider
       ? {
           provider: {
             "@type": "Organization",
+            ...(cfg.provider.url === "https://houle.ai" ? { "@id": "https://houle.ai/#organization" } : {}),
             name: cfg.provider.name,
             ...(cfg.provider.url ? { url: cfg.provider.url } : {}),
             ...(cfg.provider.logo ? { logo: cfg.provider.logo } : {}),
@@ -282,55 +320,22 @@ export function buildOrganizationSchema() {
       url: "https://ark-fid.ch/fr/team/samuel-halff/",
       sameAs: ["https://www.linkedin.com/in/samuelhalff"],
     },
-    taxID: "CHE-107.892.984",
+    taxID: COMPANY.uid,
     alternateName: ["Houle", "houle"],
     url: "https://houle.ai",
-    logo: {
-      "@type": "ImageObject",
-      url: "https://houle.ai/assets/logo.svg",
-      width: "512",
-      height: "512",
-    },
-    image: "https://houle.ai/assets/logo.svg",
-    email: "contact@houle.ai",
+    logo: siteLogoImageObject(),
+    image: SITE_LOGO.url,
+    email: COMPANY.email,
     description:
       "houle is an independent Geneva AI consulting and integration firm that chooses the right model for each use case, including models hosted in Switzerland when professional secrecy or data requirements call for it.",
-    foundingDate: "2024",
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: "Chemin du Pré-Roset 19",
-      addressLocality: "Genthod",
-      addressRegion: "Geneva",
-      postalCode: "1294",
-      addressCountry: "CH",
-    },
+    foundingDate: COMPANY.foundingDate,
+    address: registeredAddressSchema(),
     geo: {
       "@type": "GeoCoordinates",
       latitude: 46.2667,
       longitude: 6.1569,
     },
-    areaServed: [
-      {
-        "@type": "City",
-        name: "Geneva",
-      },
-      {
-        "@type": "City",
-        name: "Lausanne",
-      },
-      {
-        "@type": "City",
-        name: "Zürich",
-      },
-      {
-        "@type": "City",
-        name: "Bern",
-      },
-      {
-        "@type": "Country",
-        name: "Switzerland",
-      },
-    ],
+    areaServed: areaServedSchema(),
     sameAs: ["https://www.linkedin.com/company/houle-ai/"],
     knowsAbout: [
       "Artificial Intelligence",
@@ -372,8 +377,7 @@ export function buildOrganizationSchema() {
               itemOffered: {
                 "@type": "SoftwareApplication",
                 name: "Swiss GPT",
-                description:
-                  "Enterprise GPT platform hosted in Switzerland with Azure",
+                description: HOSTING.swissGptDescription,
                 applicationCategory: "BusinessApplication",
               },
             },
@@ -393,6 +397,22 @@ export function buildOrganizationSchema() {
                 name: "AI for Outlook",
                 description: "AI-powered add-in for Microsoft Outlook",
                 applicationCategory: "BusinessApplication",
+              },
+            },
+            {
+              "@type": "Offer",
+              itemOffered: {
+                "@type": "Service",
+                name: "AI agents",
+                description: HOSTING.agentsDescription,
+              },
+            },
+            {
+              "@type": "Offer",
+              itemOffered: {
+                "@type": "Service",
+                name: "Chat-managed website",
+                description: CHAT_WEBSITE_SUMMARY,
               },
             },
           ],
@@ -428,79 +448,62 @@ export function buildOrganizationSchema() {
       name: "West Bay SA",
       legalName: "West Bay SA",
       sameAs: ["https://www.zefix.ch/fr/search/entity/list/firm/3858"],
-      address: {
-        "@type": "PostalAddress",
-        addressLocality: "Genthod",
-        addressRegion: "Geneva",
-        postalCode: "1294",
-        addressCountry: "CH",
-      },
+      address: registeredAddressSchema(),
     },
   } as const;
 }
 
 /**
- * Enterprise GPT Solutions service schema with Swiss trust signals
+ * Chat-managed website: Service with one Offer per tier (setup + monthly
+ * fee) and one per alternative payment arrangement. Amounts come from the
+ * registry; names and descriptions from the visible localized copy.
  */
-export function buildEnterpriseGPTServiceSchema() {
+export function buildChatWebsiteServiceSchema(cfg: { name: string; description: string; url: string; tiers: ChatTierView[]; conditions?: string }) {
+  // Conditions shown next to the price (e.g. the separate ChatGPT/Claude subscription).
+  const withConditions = (text: string) => (cfg.conditions ? `${text} ${cfg.conditions}` : text);
+  const price = (name: string, amount: number, monthly: boolean) => ({
+    "@type": monthly ? "UnitPriceSpecification" : "PriceSpecification",
+    name,
+    price: amount,
+    priceCurrency: CURRENCY,
+    ...(monthly ? { unitCode: "MON" } : {}),
+    valueAddedTaxIncluded: VAT_INCLUDED,
+  });
+  const offers = cfg.tiers.flatMap((v) => {
+    const main = {
+      "@type": "Offer",
+      name: `${cfg.name}: ${v.name}`,
+      description: withConditions(v.includes),
+      url: cfg.url,
+      priceCurrency: CURRENCY,
+      priceSpecification: [price(v.setup, v.tier.setupChf, false), price(v.monthly, v.tier.monthlyChf, true)],
+    };
+    const alt = v.tier.alternative;
+    if (!alt || !v.alternative) return [main];
+    return [
+      main,
+      {
+        "@type": "Offer",
+        name: `${cfg.name}: ${v.name} (${alt.commitmentMonths} × ${CURRENCY} ${alt.monthlyChf})`,
+        description: withConditions(`${v.includes} ${v.alternative}`),
+        url: cfg.url,
+        priceCurrency: CURRENCY,
+        priceSpecification: [price(v.alternative, alt.monthlyChf, true)],
+        eligibleDuration: { "@type": "QuantitativeValue", value: alt.commitmentMonths, unitCode: "MON" },
+      },
+    ];
+  });
   return {
-    "@context": "https://schema.org",
-    "@type": "Service",
-    "@id": "https://houle.ai/#enterprise-gpt-service",
-    name: "Enterprise GPT Solutions",
-    description:
-      "Private GPT platform for enterprises, hosted exclusively on Microsoft Azure Switzerland. Features include document analysis, email automation, and custom AI workflows with complete data sovereignty.",
-    serviceType: [
-      "Enterprise AI Platform",
-      "Data Sovereignty",
-      "nLPD/GDPR Compliance",
-      "Swiss Azure Hosting",
-    ],
-    url: "https://houle.ai/en/products/swiss-gpt/",
-    provider: {
-      "@type": "Organization",
-      "@id": "https://houle.ai/#organization",
-      name: "houle.ai",
-      legalName: "West Bay SA",
-    },
-    areaServed: {
-      "@type": "Country",
-      name: "Switzerland",
-    },
-    availableChannel: {
-      "@type": "ServiceChannel",
-      serviceUrl: "https://houle.ai/en/contact/",
-      serviceType: "Consultation",
-    },
-    termsOfService: "https://houle.ai/en/legal/terms/",
-    category: "Business Technology Services",
-    audience: {
-      "@type": "Audience",
-      audienceType: "Enterprise",
-    },
-    hasOfferCatalog: {
-      "@type": "OfferCatalog",
-      name: "Enterprise GPT Features",
-      itemListElement: [
-        {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: "Swiss-Hosted GPT",
-            description: "Large Language Model hosted on Azure Switzerland datacenter",
-          },
-        },
-        {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: "Document Intelligence",
-            description: "AI-powered document analysis with human-in-the-loop validation",
-          },
-        },
-      ],
-    },
-  } as const;
+    ...buildServiceSchema({
+      name: cfg.name,
+      description: cfg.description,
+      serviceType: "Website design and hosting",
+      url: cfg.url,
+      areaServed: areaServedNames(),
+      provider: { name: "houle.ai", url: "https://houle.ai", logo: SITE_LOGO.url },
+    }),
+    offers,
+  };
 }
 
 /**
@@ -529,13 +532,7 @@ export function buildSwissAIIntegrationServiceSchema() {
       name: "houle.ai",
       legalName: "West Bay SA",
     },
-    areaServed: [
-      { "@type": "Country", name: "Switzerland" },
-      { "@type": "City", name: "Geneva" },
-      { "@type": "City", name: "Lausanne" },
-      { "@type": "City", name: "Zürich" },
-      { "@type": "City", name: "Bern" },
-    ],
+    areaServed: areaServedSchema(),
     availableChannel: {
       "@type": "ServiceChannel",
       serviceUrl: "https://houle.ai/en/contact/",
@@ -551,30 +548,5 @@ export function buildSwissAIIntegrationServiceSchema() {
       "Operational Efficiency",
       "Enterprise AI Governance",
     ],
-  } as const;
-}
-
-export function buildProfessionalServiceSchema(
-  serviceUrl: string,
-  serviceName: string,
-  serviceDescription: string
-) {
-  return {
-    "@context": "https://schema.org",
-    "@type": "ProfessionalService",
-    "@id": `${serviceUrl}#service`,
-    name: serviceName,
-    description: serviceDescription,
-    url: serviceUrl,
-    provider: {
-      "@type": "Organization",
-      "@id": "https://houle.ai/#organization",
-      name: "houle.ai",
-    },
-    areaServed: {
-      "@type": "Country",
-      name: "Switzerland",
-    },
-    availableLanguage: ["fr", "en", "de"],
   } as const;
 }

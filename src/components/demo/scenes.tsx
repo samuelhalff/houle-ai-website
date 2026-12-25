@@ -31,7 +31,7 @@ export function OutlookDemo({ labels: l }: L) {
         <>
           <p className="text-sm font-semibold text-foreground">{l.MailSubject}</p>
           <p className="text-xs text-muted-foreground">Claire Berger · Atelier Morel</p>
-          <p className="mt-2 text-xs leading-5 text-foreground/80">{l.MailBody}</p>
+          <p className="mt-2 text-xs leading-5 text-foreground-secondary">{l.MailBody}</p>
           <div className={`mt-3 rounded-lg border p-3 ${hl(flash(5400, 10800))}`}>
             <p className="text-[10px] uppercase tracking-wider text-muted-foreground">{l.ReplyTitle}</p>
             <p className="mt-1 whitespace-pre-line text-xs leading-5 text-foreground">

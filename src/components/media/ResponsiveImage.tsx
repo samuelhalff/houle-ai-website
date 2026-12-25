@@ -1,4 +1,4 @@
-import Image, { ImageProps } from "next/image";
+import Image, { getImageProps, ImageProps } from "next/image";
 import React from "react";
 
 export type ResponsiveImageProps = Omit<ImageProps, "src"> & {
@@ -10,12 +10,18 @@ export type ResponsiveImageProps = Omit<ImageProps, "src"> & {
   pictureClassName?: string;
 };
 
+const MOBILE_MEDIA = "(max-width: 639px)";
+const DESKTOP_MEDIA = "(min-width: 640px)";
+
 /**
  * Server-friendly responsive image that swaps source at Tailwind's `sm` breakpoint.
  *
- * - Uses a <picture> element with media queries so only the matching source loads.
- * - Falls back to Next.js <Image> for optimization and placeholders.
- * - Pass usual <Image> props (fill/width/height/priority/placeholder/sizes/...).
+ * Art-directed variants go through `getImageProps`, so both sources are
+ * optimised and the browser downloads exactly one of them. `priority` must
+ * not reach next/image here: its automatic preload always points at the
+ * desktop file, which made mobile visitors download both variants. Instead
+ * the image is fetched eagerly with high priority, and each variant gets a
+ * media-scoped preload so only the matching one is requested.
  */
 export default function ResponsiveImage({
   mobileSrc,
@@ -23,25 +29,57 @@ export default function ResponsiveImage({
   alt,
   pictureClassName,
   className,
+  priority,
   ...imageProps
 }: ResponsiveImageProps) {
-  // If both sources are the same, render a single Next.js Image so optimization
-  // (responsive sizing, format, quality) is applied. Using <picture> with <source>
-  // bypasses Next.js optimization for those <source> URLs.
   if (!mobileSrc || mobileSrc === desktopSrc) {
     return (
-      <Image alt={alt} src={desktopSrc} className={className} {...imageProps} />
+      <Image
+        alt={alt}
+        src={desktopSrc}
+        className={className}
+        priority={priority}
+        {...imageProps}
+      />
     );
   }
 
-  // Art-directed variant: keep <picture> for different sources per breakpoint.
-  // Note: <source> elements are not optimized by Next.js. Prefer identical
-  // sources with a single <Image> whenever possible.
+  const common = {
+    alt,
+    ...imageProps,
+    ...(priority ? { loading: "eager" as const, fetchPriority: "high" as const } : {}),
+  };
+  const {
+    props: { srcSet: mobileSrcSet, sizes: mobileSizes },
+  } = getImageProps({ ...common, src: mobileSrc });
+  const { props: desktop } = getImageProps({ ...common, src: desktopSrc });
+
   return (
-    <picture className={pictureClassName}>
-      <source media="(max-width: 639px)" srcSet={mobileSrc} />
-      <source media="(min-width: 640px)" srcSet={desktopSrc} />
-      <Image alt={alt} src={desktopSrc} className={className} {...imageProps} />
-    </picture>
+    <>
+      {priority ? (
+        <>
+          <link
+            rel="preload"
+            as="image"
+            media={MOBILE_MEDIA}
+            imageSrcSet={mobileSrcSet}
+            imageSizes={mobileSizes}
+            fetchPriority="high"
+          />
+          <link
+            rel="preload"
+            as="image"
+            media={DESKTOP_MEDIA}
+            imageSrcSet={desktop.srcSet}
+            imageSizes={desktop.sizes}
+            fetchPriority="high"
+          />
+        </>
+      ) : null}
+      <picture className={pictureClassName}>
+        <source media={MOBILE_MEDIA} srcSet={mobileSrcSet} sizes={mobileSizes} />
+        <img {...desktop} alt={alt} className={className} />
+      </picture>
+    </>
   );
 }

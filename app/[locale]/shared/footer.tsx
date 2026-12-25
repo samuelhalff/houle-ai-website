@@ -6,6 +6,7 @@ import { getWhatsAppContent, getWhatsAppLink } from "@/src/lib/whatsapp";
 import { isLocale, type Locale } from "@/src/lib/i18n-locales";
 import ContactChannelLink from "@/src/components/ui/contact-channel-link";
 import CookieSettingsLink from "@/src/components/CookieSettingsLink";
+import { PRODUCTS, SERVICES } from "@/src/lib/catalogue";
 
 export default function Footer({ locale }: { locale?: string }) {
   const localePrefix = locale ? `/${locale}` : "/en";
@@ -15,14 +16,9 @@ export default function Footer({ locale }: { locale?: string }) {
 
   const labels = {
     en: {
+      brand: "A brand of West Bay SA, Genthod (Geneva)",
       products: "Products",
-      outlookAddin: "AI for Outlook",
-      wordAddin: "AI for Word",
-      swissGpt: "Swiss GPT",
-      chatWebsite: "Chat-managed website",
       services: "Services",
-      aiConsulting: "AI Consulting",
-      microsoftConsulting: "Microsoft Consulting",
       resources: "Resources",
       company: "Company",
       home: "Home",
@@ -35,14 +31,9 @@ export default function Footer({ locale }: { locale?: string }) {
       tagline: "Independent AI consulting. The right model for each case, hosted in Switzerland when it matters.",
     },
     fr: {
+      brand: "Une marque de West Bay SA, Genthod (Genève)",
       products: "Produits",
-      outlookAddin: "IA pour Outlook",
-      wordAddin: "IA pour Word",
-      swissGpt: "Swiss GPT",
-      chatWebsite: "Site web géré par chat",
       services: "Services",
-      aiConsulting: "Conseil IA",
-      microsoftConsulting: "Conseil Microsoft",
       resources: "Ressources",
       company: "Entreprise",
       home: "Accueil",
@@ -55,14 +46,9 @@ export default function Footer({ locale }: { locale?: string }) {
       tagline: "Conseil IA indépendant. Le bon modèle pour chaque cas, hébergé en Suisse quand il le faut.",
     },
     de: {
+      brand: "Eine Marke der West Bay SA, Genthod (Genf)",
       products: "Produkte",
-      outlookAddin: "KI für Outlook",
-      wordAddin: "KI für Word",
-      swissGpt: "Swiss GPT",
-      chatWebsite: "Website mit Chat-Pflege",
       services: "Dienstleistungen",
-      aiConsulting: "KI-Beratung",
-      microsoftConsulting: "Microsoft-Beratung",
       resources: "Ressourcen",
       company: "Unternehmen",
       home: "Startseite",
@@ -75,14 +61,9 @@ export default function Footer({ locale }: { locale?: string }) {
       tagline: "Unabhängige KI-Beratung. Das richtige Modell für jeden Fall, in der Schweiz gehostet, wenn es darauf ankommt.",
     },
     es: {
+      brand: "Una marca de West Bay SA, Genthod (Ginebra)",
       products: "Productos",
-      outlookAddin: "IA para Outlook",
-      wordAddin: "IA para Word",
-      swissGpt: "Swiss GPT",
-      chatWebsite: "Sitio web por chat",
       services: "Servicios",
-      aiConsulting: "Consultoría IA",
-      microsoftConsulting: "Consultoría Microsoft",
       resources: "Recursos",
       company: "Empresa",
       home: "Inicio",
@@ -95,14 +76,9 @@ export default function Footer({ locale }: { locale?: string }) {
       tagline: "Consultoría de IA independiente. El modelo adecuado para cada caso, alojado en Suiza cuando hace falta.",
     },
     pt: {
+      brand: "Uma marca da West Bay SA, Genthod (Genebra)",
       products: "Produtos",
-      outlookAddin: "IA para Outlook",
-      wordAddin: "IA para Word",
-      swissGpt: "Swiss GPT",
-      chatWebsite: "Site gerido por chat",
       services: "Serviços",
-      aiConsulting: "Consultoria IA",
-      microsoftConsulting: "Consultoria Microsoft",
       resources: "Recursos",
       company: "Empresa",
       home: "Início",
@@ -149,7 +125,6 @@ export default function Footer({ locale }: { locale?: string }) {
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
-              aria-label={whatsapp.floatingAriaLabel}
             >
               <WhatsAppIcon className="size-4 text-[#25d366]" />
               {whatsapp.footerLabel}
@@ -159,7 +134,6 @@ export default function Footer({ locale }: { locale?: string }) {
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
-              aria-label="Follow houle on LinkedIn"
             >
               <svg className="h-4 w-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
@@ -173,26 +147,13 @@ export default function Footer({ locale }: { locale?: string }) {
         <nav aria-label={t.products} className="min-w-0">
           <p className={sectionHeadingClass}>{t.products}</p>
           <ul className="mt-5 space-y-3">
-            <li>
-              <Link href={`${localePrefix}/products/outlook-addin/`} className={linkClass} prefetch={false}>
-                {t.outlookAddin}
-              </Link>
-            </li>
-            <li>
-              <Link href={`${localePrefix}/products/word-addin/`} className={linkClass} prefetch={false}>
-                {t.wordAddin}
-              </Link>
-            </li>
-            <li>
-              <Link href={`${localePrefix}/products/swiss-gpt/`} className={linkClass} prefetch={false}>
-                {t.swissGpt}
-              </Link>
-            </li>
-            <li>
-              <Link href={`${localePrefix}/products/chat-website/`} className={linkClass} prefetch={false}>
-                {t.chatWebsite}
-              </Link>
-            </li>
+            {PRODUCTS.map((entry) => (
+              <li key={entry.id}>
+                <Link href={`${localePrefix}${entry.path}`} className={linkClass} prefetch={false}>
+                  {entry.title[activeLocale]}
+                </Link>
+              </li>
+            ))}
           </ul>
         </nav>
 
@@ -200,16 +161,13 @@ export default function Footer({ locale }: { locale?: string }) {
         <nav aria-label={t.services} className="min-w-0">
           <p className={sectionHeadingClass}>{t.services}</p>
           <ul className="mt-5 space-y-3">
-            <li>
-              <Link href={`${localePrefix}/services/ai-consulting/`} className={linkClass} prefetch={false}>
-                {t.aiConsulting}
-              </Link>
-            </li>
-            <li>
-              <Link href={`${localePrefix}/services/microsoft-consulting/`} className={linkClass} prefetch={false}>
-                {t.microsoftConsulting}
-              </Link>
-            </li>
+            {SERVICES.map((entry) => (
+              <li key={entry.id}>
+                <Link href={`${localePrefix}${entry.path}`} className={linkClass} prefetch={false}>
+                  {entry.title[activeLocale]}
+                </Link>
+              </li>
+            ))}
           </ul>
         </nav>
 
@@ -267,7 +225,7 @@ export default function Footer({ locale }: { locale?: string }) {
       <div className="mx-auto flex max-w-[1200px] flex-col-reverse items-center justify-between gap-x-2 gap-y-5 px-5 py-8 sm:flex-row sm:px-8">
         <span className="w-full text-center text-sm text-muted-foreground xs:text-start">
           © <span suppressHydrationWarning>{new Date().getFullYear()}</span>{" "}
-          houle — A brand of West Bay SA, Genthod (Genève)
+          houle · {t.brand}
         </span>
       </div>
     </footer>

@@ -2,15 +2,15 @@
 
 import posthog from "@/src/lib/posthog-lazy";
 import { getAttribution } from "@/src/lib/attribution";
-import { AI_SOURCE_KEY, gaClientIdFromCookies, isInternalTraffic, readConsentChoice } from "@/src/lib/consent-mode";
+import { gateMeasurement } from "@/src/lib/measurement-gate";
+import { AI_SOURCE_KEY, gaClientIdFromCookies, hasEffectiveConsent, isInternalTraffic, readConsentChoice } from "@/src/lib/consent-mode";
 
 /**
  * Safe GA4 event helper.
  *
  * gtag is defined for every visitor by the Consent Mode bootstrap in
- * app/layout.tsx. Whether an event sets cookies or goes out as a cookieless
- * ping is decided by the consent state (regional default or the visitor's
- * choice), not here.
+ * app/layout.tsx. After « Refuser » nothing is sent to Google (no cookieless
+ * ping, no GTM event); PostHog keeps its memory-only, replay-free mode.
  *
  * Never let analytics break product flows: this must not throw.
  */
@@ -34,16 +34,20 @@ const posthogEvents = new Set([
 export function trackEvent(name: string, params?: AnalyticsParams) {
   // Internal device (?interne=1, see consent-mode.ts): nothing is sent.
   if (isInternalTraffic()) return;
-  if (name === "generate_lead") {
-    params = { ...leadContext(), ...params };
-    mirrorToGtm(name, params);
-  }
   try {
     if (typeof window === "undefined") return;
-    if (posthogConfigured && posthogEvents.has(name)) posthog.capture(name, params);
+    // Consent read now, when the event leaves (src/lib/measurement-gate.ts).
+    const consented = hasEffectiveConsent();
+    const merged = name === "generate_lead" && consented ? { ...leadContext(), ...params } : params;
+    const gated = gateMeasurement(merged, consented);
+    // PostHog after « Refuser »: memory persistence, no replay, no attribution (posthog-lazy).
+    if (posthogConfigured && posthogEvents.has(name)) posthog.capture(name, gated.params);
+    // « Refuser »: nothing at all to Google (no GA cookieless ping, no GTM event).
+    if (readConsentChoice() === "refused") return;
+    if (name === "generate_lead") mirrorToGtm(name, gated.params);
     const gtag = (window as { gtag?: (...args: unknown[]) => void }).gtag;
     if (typeof gtag !== "function") return;
-    gtag("event", name, { transport_type: "beacon", ...params });
+    gtag("event", name, { transport_type: "beacon", ...gated.params });
   } catch {
     // Analytics must never surface errors to users.
   }
@@ -54,10 +58,12 @@ export function trackEvent(name: string, params?: AnalyticsParams) {
  * kept for the session (src/lib/attribution.ts) and the AI assistant that
  * sent the visitor (ai_source, set by the consent bootstrap). Prefixed names,
  * GA4 reserves source/medium/campaign for its own campaign handling.
+ * Empty after « Refuser »: consent is read again when the event is built.
  */
 export function leadContext(): AnalyticsParams {
   const out: AnalyticsParams = {};
   try {
+    if (!hasEffectiveConsent()) return out;
     const utm = getAttribution()?.utm;
     if (utm) {
       if (utm.source) out.lead_utm_source = utm.source;

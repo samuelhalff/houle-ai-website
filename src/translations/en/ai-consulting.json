@@ -87,17 +87,16 @@
             }
         },
         "UseCases": {
-            "Title": "Client projects and typical scenarios",
-            "Intro": "Anonymised client projects and representative scenarios, described without names or quantified results.",
+            "Title": "Examples and decision guide",
+            "Intro": "An ongoing engagement, illustrative scenarios and a guide to choosing a model.",
             "Cases": [
                 {
-                    "Title": "Major Swiss medical institution: minor liability claims",
-                    "Slug": "tri-ia-cas-bagatelle-rc-institution-medicale",
-                    "Summary": "Client project. For the legal department of a major Swiss medical institution, a model hosted in Switzerland classifies minor liability claims (lost items, damaged items, dental injuries), checks that files are complete, prepares acknowledgements and a draft reply. A lawyer validates every reply."
+                    "Title": "Healthcare",
+                    "Summary": "Client project. Ongoing engagement for a Swiss hospital."
                 },
                 {
                     "Title": "International school: security review of an AI platform",
-                    "Summary": "Client project. For an international school in Switzerland, a review of the code, Azure architecture, integrations and AI layer of an in-house platform holding student data: automated analysis, manual review of sensitive areas (authentication, authorisation, secrets, AI), then a report and a workshop with leadership."
+                    "Summary": "Illustrative scenario. For an international school in Switzerland, a review of the code, Azure architecture, integrations and AI layer of an in-house platform holding student data: automated analysis, manual review of sensitive areas (authentication, authorisation, secrets, AI), then a report and a workshop with leadership."
                 },
                 {
                     "Title": "Open source hosted in Switzerland or a US subscription",
@@ -153,23 +152,23 @@
             "PillarLabel": "Reference guide"
         },
         "Benefits": {
-            "Title": "Benefits for your business",
+            "Title": "What to measure in a pilot",
             "Items": [
                 {
-                    "Title": "Productivity gains",
-                    "Desc": "Automate repetitive tasks and allow your teams to focus on high-value activities."
+                    "Title": "Processing time",
+                    "Desc": "Compare time per case before and during the pilot, including review."
                 },
                 {
-                    "Title": "Cost reduction",
-                    "Desc": "Lower your operational costs by optimizing your processes and reducing manual errors."
+                    "Title": "Cost per case",
+                    "Desc": "Calculate the cost per case, including corrections and model fees."
                 },
                 {
-                    "Title": "Better decision making",
-                    "Desc": "Base your decisions on in-depth data analysis rather than intuition alone."
+                    "Title": "Errors and escalations",
+                    "Desc": "Track errors and cases escalated to the team. Agree on an acceptable threshold before testing."
                 },
                 {
-                    "Title": "Competitive advantage",
-                    "Desc": "Adopt the technologies that will make the difference against your competitors in the years to come."
+                    "Title": "Response time",
+                    "Desc": "Compare customer response times with the current process before deciding whether to roll out."
                 }
             ]
         },
@@ -224,7 +223,7 @@
             },
             {
                 "Question": "What does 'hosted in Switzerland' mean in practice for an AI project?",
-                "Answer": "For each project, we put in writing where inference runs, where data is stored, who has access, and what is logged."
+                "Answer": "For each project, we set four points in writing: where the model runs (machines located in Switzerland, either yours or those of a Swiss host), where the data is stored (documents, indexes and results on that same infrastructure), who has access (a restricted list of named people) and what is logged (decisions and accesses, without keeping more content than necessary). With a self-hosted open-source model, the texts processed are not sent to the model's vendor. This does not replace your own legal analysis, but it simplifies it."
             },
             {
                 "Question": "How does an AI consulting project unfold from discovery to production?",
@@ -232,12 +231,35 @@
             },
             {
                 "Question": "When is an open-source model hosted in Switzerland preferable?",
-                "Answer": "An open-source model becomes the right choice when data is covered by professional or medical secrecy, when the task is repetitive and well-defined, or when volumes make usage-based billing expensive."
+                "Answer": "Mainly in four situations: your data is covered by professional or medical secrecy; the task is repetitive and well defined, such as sorting or extraction; your volumes make pay-per-use billing expensive; or you do not want to depend on a single supplier. Conversely, for varied uses, small volumes or a team without operations skills, a managed service is often simpler. We detail this choice in the decision guide published in our resources."
             },
             {
                 "Question": "What happens if AI is not the right solution for a use case?",
                 "Answer": "We say so. Our work includes ruling out cases where an error would be too costly, where the rule cannot be written, or where a spreadsheet is enough."
+            },
+            {
+                "Question": "What happens if the AI generates incorrect information?",
+                "Answer": "AI models can make mistakes, which is why we design solutions with appropriate safeguards. Critical workflows include human review steps. We implement confidence scoring, source citation, and validation checkpoints. For sensitive domains like legal or financial content, we recommend AI as an assistant to experts rather than a replacement, with final decisions always made by qualified professionals."
+            },
+            {
+                "Question": "How do you handle updates and new AI model versions?",
+                "Answer": "For our managed solutions, we follow new model versions and test them on your cases before putting them into service. For deployments in your own environment, whether an Azure tenant or a self-hosted open-source model, you decide the timing: a version does not change without your agreement, and we carry out updates in planned maintenance windows."
+            },
+            {
+                "Question": "What ongoing support do you provide after implementation?",
+                "Answer": "We offer flexible support packages from basic email support to dedicated account management. Typical arrangements include monthly check-ins, priority bug fixes, feature enhancements, and proactive monitoring. For mission-critical systems, we provide SLA-backed support with defined response times and escalation procedures."
+            },
+            {
+                "Question": "Are your solutions compatible with government and public sector requirements?",
+                "Answer": "Requirements vary by tender. We can review your specifications and identify what needs to be demonstrated before a pilot, including accessibility, languages and processing location."
+            },
+            {
+                "Question": "How does the EU AI Act affect our use of AI?",
+                "Answer": "For a legal review, describe the intended use, people affected, countries of deployment and decisions the system could influence. Your counsel can then assess which rules apply."
             }
         ]
+    },
+    "CTA": {
+        "Button": "Discuss Your AI Project"
     }
 }

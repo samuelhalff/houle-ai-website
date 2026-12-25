@@ -18,6 +18,8 @@
  * (the browser does not know Google's IP region).
  */
 
+import { stripAttributionProps } from "./measurement-gate";
+
 export const CONSENT_KEY = "cookieConsent";
 
 /** Values written by current and older banner versions. */
@@ -182,12 +184,167 @@ export function readStoredConsentValue(): StoredConsent | null {
   return pickStoredConsent(localValue, cookieValue, cookiesEnabled);
 }
 
+/**
+ * Choice made in this document, kept in memory (window.__consentChoice) so it
+ * holds even where the browser can store neither cookies nor localStorage:
+ * a « Refuser » that cannot be persisted must still stop measurement until
+ * the page is closed.
+ */
+type ConsentMemory = { __consentChoice?: ConsentChoice };
+
+export function rememberConsentChoice(choice: ConsentChoice | null) {
+  if (typeof window === "undefined") return;
+  try {
+    const w = window as unknown as ConsentMemory;
+    if (choice) w.__consentChoice = choice;
+    else delete w.__consentChoice;
+  } catch {}
+}
+
+function rememberedConsentChoice(): ConsentChoice | null {
+  if (typeof window === "undefined") return null;
+  try {
+    const value = (window as unknown as ConsentMemory).__consentChoice;
+    return value === "accepted" || value === "refused" ? value : null;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Current choice: a refusal made in this document always wins; otherwise the
+ * stored choice (which also reflects another tab), otherwise the choice made
+ * in this document, otherwise none (the default applies).
+ */
 export function readConsentChoice(): ConsentChoice | null {
-  return normaliseStoredConsent(readStoredConsentValue());
+  const remembered = rememberedConsentChoice();
+  if (remembered === "refused") return "refused";
+  return normaliseStoredConsent(readStoredConsentValue()) ?? remembered;
+}
+
+/**
+ * Records the visitor's choice: in memory first (always works), then the
+ * cookie (12 months, cookies policy) and the localStorage mirror.
+ */
+export function saveConsentChoice(value: StoredConsent) {
+  rememberConsentChoice(normaliseStoredConsent(value));
+  if (typeof window === "undefined") return;
+  const maxAge = 60 * 60 * 24 * 365;
+  try {
+    document.cookie = `${CONSENT_KEY}=${value}; Path=/; Max-Age=${maxAge}; SameSite=Lax`;
+  } catch {}
+  try {
+    window.localStorage.setItem(CONSENT_KEY, value);
+  } catch {
+    // localStorage blocked (private browsing): cookie and memory remain.
+  }
+}
+
+/**
+ * « Refuser » before gtag.js/gtm.js have loaded: the commands still waiting in
+ * a layer must not carry the landing campaign. Rewrites them in place: the
+ * config gets the page path only (no query, no fragment) and an empty
+ * referrer; config, set and event parameters lose every attribution
+ * parameter (measurement-gate); plain layer objects lose those keys too.
+ * Already-processed entries are rewritten harmlessly.
+ */
+export function scrubQueuedMeasurement(layer: unknown[] | undefined, page: string) {
+  if (!Array.isArray(layer)) return;
+  for (let i = 0; i < layer.length; i++) {
+    const entry = layer[i] as Record<string | number, unknown> | null;
+    if (!entry || typeof entry !== "object") continue;
+    const isCommand = typeof (entry as { length?: unknown }).length === "number" && typeof entry[0] === "string";
+    if (isCommand) {
+      const command = entry[0];
+      const last = Number((entry as { length: number }).length) - 1;
+      const params = entry[last];
+      if (last < 1 || !params || typeof params !== "object" || Array.isArray(params)) continue;
+      if (command === "config") {
+        entry[last] = { ...stripAttributionProps(params as Record<string, unknown>), page_location: page, page_referrer: "" };
+      } else if (command === "set" || command === "event") {
+        entry[last] = stripAttributionProps(params as Record<string, unknown>);
+      }
+    } else if (!Array.isArray(entry)) {
+      // Plain layer object (GTM lead events, ai_source…): same sanitizer, in place.
+      const clean = stripAttributionProps(entry as Record<string, unknown>);
+      for (const key of Object.keys(entry)) delete entry[key];
+      Object.assign(entry, clean);
+    }
+  }
+}
+
+/**
+ * « Refuser »: no AI referral, and (defence in depth, Google receives nothing
+ * after a refusal) queued and live page context without campaign data.
+ */
+export function forgetCampaignContext() {
+  forgetAiSource();
+  if (typeof window === "undefined") return;
+  try {
+    const w = window as unknown as { dataLayer?: unknown[]; gtmDataLayer?: unknown[] };
+    const page = `${window.location.origin}${window.location.pathname}`;
+    scrubQueuedMeasurement(w.dataLayer, page);
+    scrubQueuedMeasurement(w.gtmDataLayer, page);
+  } catch {}
+  try {
+    const gtag = (window as unknown as { gtag?: (...args: unknown[]) => void }).gtag;
+    if (typeof gtag === "function") {
+      gtag("set", { page_location: `${window.location.origin}${window.location.pathname}`, page_referrer: "" });
+    }
+  } catch {}
+}
+
+/**
+ * « Refuser »: forgets the AI-assistant referral (window.__aiSource, the
+ * ai_source session entry and the GA/GTM parameters set by the bootstrap).
+ */
+export function forgetAiSource() {
+  if (typeof window === "undefined") return;
+  const w = window as unknown as {
+    __aiSource?: string;
+    gtag?: (...args: unknown[]) => void;
+    gtmDataLayer?: unknown[];
+  };
+  let had = false;
+  try {
+    had = Boolean(w.__aiSource);
+    delete w.__aiSource;
+  } catch {}
+  try {
+    window.sessionStorage.removeItem(AI_SOURCE_KEY);
+  } catch {}
+  if (!had) return;
+  try {
+    if (typeof w.gtag === "function") {
+      w.gtag("set", "user_properties", { ai_source: null });
+      w.gtag("set", { ai_source: null });
+    }
+    if (Array.isArray(w.gtmDataLayer)) w.gtmDataLayer.push({ ai_source: undefined });
+  } catch {}
+}
+
+/**
+ * « Refuser » stops Google measurement entirely (default chosen 25.12.2026,
+ * DECISIONS.md): no cookieless pings. The flag keeps gtag.js/gtm.js from
+ * loading when they have not loaded yet; GA's own opt-out property
+ * (window["ga-disable-<id>"]) silences a library that is already running.
+ * Accepting again clears both and loads the libraries if they were held back.
+ */
+export function setGoogleMeasurementRefused(refused: boolean) {
+  try {
+    if (typeof window === "undefined") return;
+    const w = window as unknown as Record<string, unknown>;
+    w.__mesureRefusee = refused;
+    if (typeof w.__gaId === "string") w[`ga-disable-${w.__gaId}`] = refused;
+    if (!refused && typeof w.__chargerMesure === "function") (w.__chargerMesure as () => void)();
+  } catch {
+    // Analytics must never surface errors to users.
+  }
 }
 
 /** Sends a Consent Mode update for all four v2 keys. Never throws. */
 export function updateConsentMode(choice: ConsentChoice) {
+  setGoogleMeasurementRefused(choice === "refused");
   try {
     if (typeof window === "undefined") return;
     const gtag = (window as { gtag?: (...args: unknown[]) => void }).gtag;
@@ -299,7 +456,9 @@ export function isPostHogBlocked(): boolean {
  * event: the defaults (CONSENT_DEFAULT_RULES, most specific region first),
  * then the stored choice as an update, the AI-assistant referrer as
  * ai_source, then gtag.js (GA4) and gtm.js are injected after the load event,
- * in idle time, whatever the consent: Consent Mode governs what the tags do.
+ * in idle time, unless the visitor refused (then neither loads and GA's
+ * opt-out property is set: no cookieless pings). Consent Mode governs what
+ * the tags do for everyone else.
  *
  * GTM runs on its own layer (GTM_DATA_LAYER); the same consent defaults and
  * the stored choice are pushed there too, before gtm.js.
@@ -332,34 +491,50 @@ export function buildConsentBootstrap(measurementId: string, gtmId?: string): st
     "both('set','ads_data_redaction',true);",
     // Same rule as pickStoredConsent: the cookie wins, localStorage only
     // counts where cookies cannot be stored.
-    "var c=null,l=null,k=null,ce=true;",
+    // rd() is read again just before gtag.js/gtm.js load: a refusal made in
+    // another tab meanwhile still stops them.
     "function ok(v){return v==='accepted'||v==='minimal'||v==='declined';}",
+    "function rd(){var c=null,l=null,ce=true;",
     `try{l=window.localStorage.getItem(${key});}catch(e){}`,
     `try{var m=document.cookie.match(/(?:^|; )${CONSENT_KEY}=([^;]*)/);if(m)c=m[1];}catch(e){}`,
     "try{ce=navigator.cookieEnabled!==false;}catch(e){}",
-    "if(ok(k)){c=k;}else if(!ok(c)){c=(!ce&&ok(l))?l:null;}",
+    "if(!ok(c)){c=(!ce&&ok(l))?l:null;}return c;}",
+    "var c=rd();",
+    // « Refuser » stored: GA's opt-out property is set and gtag.js/gtm.js
+    // never load (no cookieless pings); setGoogleMeasurementRefused keeps
+    // both in step with later choices in this document.
+    `window.__gaId=${id};`,
+    "var rf=c==='minimal'||c==='declined';window.__mesureRefusee=rf;",
+    `if(rf){window['ga-disable-'+${id}]=true;}`,
     `if(c==='accepted'){both('consent','update',${JSON.stringify(granted)});}`,
     `else if(c==='minimal'||c==='declined'){both('consent','update',${JSON.stringify(denied)});}`,
-    // Client-side consent (same rule as hasEffectiveConsent) only decides
-    // whether ai_source may be kept in sessionStorage.
+    // Client-side consent (same rule as hasEffectiveConsent) decides whether
+    // the AI-assistant referral is detected and kept at all.
     `var okc=c==='accepted'||(c===null&&${JSON.stringify(defaultGrantedClientSide())});`,
     // AI assistant referrer (fixed label only) as event param + user property.
     `var A=${JSON.stringify(AI_SOURCES)};`,
     "function mh(h){h=(h||'').toLowerCase().replace(/^www\\./,'');if(!h)return null;for(var i=0;i<A.length;i++){if(h===A[i][0]||h.slice(-A[i][0].length-1)==='.'+A[i][0])return A[i][1];}return null;}",
-    `var ai=null;try{ai=window.sessionStorage.getItem(${JSON.stringify(AI_SOURCE_KEY)});}catch(e){}`,
+    // Detected and kept only under effective consent; after a refusal any
+    // leftover session entry is removed.
+    "var ai=null;",
+    `if(okc){try{ai=window.sessionStorage.getItem(${JSON.stringify(AI_SOURCE_KEY)});}catch(e){}`,
     "if(!ai){var rh='';try{rh=new URL(document.referrer).hostname;}catch(e){}ai=mh(rh);",
     "if(!ai){var us='';try{us=(new URLSearchParams(location.search).get('utm_source')||'').toLowerCase();}catch(e){}ai=mh(us);if(!ai){for(var j=0;j<A.length;j++){if(A[j][1]===us){ai=us;break;}}}}",
-    `if(ai&&okc){try{window.sessionStorage.setItem(${JSON.stringify(AI_SOURCE_KEY)},ai);}catch(e){}}}`,
+    `if(ai){try{window.sessionStorage.setItem(${JSON.stringify(AI_SOURCE_KEY)},ai);}catch(e){}}}`,
+    `}else{try{window.sessionStorage.removeItem(${JSON.stringify(AI_SOURCE_KEY)});}catch(e){}}`,
     "if(ai){window.__aiSource=ai;gtag('set','user_properties',{ai_source:ai});gtag('set',{ai_source:ai});g.push({ai_source:ai});}",
     "gtag('js',new Date());",
-    `gtag('config',${id},{page_location:location.href,page_referrer:document.referrer});`,
+    // After « Refuser » the configuration carries no campaign URL or referrer:
+    // page path only (no query string, no fragment), empty referrer.
+    `gtag('config',${id},okc?{page_location:location.href,page_referrer:document.referrer}:{page_location:location.origin+location.pathname,page_referrer:''});`,
     // gtag.js and gtm.js wait for the first interaction (or 15 s after load),
     // then idle time (3 s at most): the consent defaults and the js/config calls above are already
     // queued and are read when the libraries arrive. The nonce is read now,
     // document.currentScript is gone once this script has run.
     "var cs=document.currentScript,nn=cs&&cs.nonce;",
     "function add(src){var s=document.createElement('script');s.async=true;s.src=src;if(nn)s.nonce=nn;(document.head||document.documentElement).appendChild(s);}",
-    "function ld(){if(window.__mesureInterne)return;",
+    "var done=false;function ld(){var nw=rd();if(nw==='minimal'||nw==='declined'){window.__mesureRefusee=true;window['ga-disable-'+window.__gaId]=true;}",
+    "if(done||window.__mesureInterne||window.__mesureRefusee)return;done=true;",
     `add('https://www.googletagmanager.com/gtag/js?id='+encodeURIComponent(${id}));`,
     ...(gtm
       ? [
@@ -369,6 +544,9 @@ export function buildConsentBootstrap(measurementId: string, gtmId?: string): st
       : []),
     "}",
     "var gone=false,tm=null,EV=['pointerdown','keydown','touchstart','scroll'];",
+    // Acceptance after a refusal in this document: load now if the deferred
+    // load already passed while the refusal held the libraries back.
+    "window.__chargerMesure=function(){if(gone)ld();};",
     "function idle(){if(gone)return;gone=true;for(var q=0;q<EV.length;q++){window.removeEventListener(EV[q],idle);}if(tm)clearTimeout(tm);if(typeof window.requestIdleCallback==='function'){window.requestIdleCallback(ld,{timeout:3000});}else{setTimeout(ld,1);}}",
     "function arm(){tm=setTimeout(idle,15000);}",
     // Internal device (?interne=1): gtag.js and gtm.js never load.

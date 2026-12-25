@@ -54,29 +54,26 @@ const ContactSection = ({
       <div className="max-w-2xl mx-auto">
         <MessageCircleIcon className="w-10 h-10 text-brand mx-auto mb-5" />
         <h3 className="text-xl font-semibold tracking-tight text-foreground mb-3">{title}</h3>
-        <p className="mb-7 text-sm leading-7 text-foreground/70">{description}</p>
+        <p className="mb-7 text-sm leading-7 text-foreground-secondary">{description}</p>
         <div className="flex flex-col items-center justify-center gap-3 sm:flex-row">
-          <TrackedLink
-            href={`${localePrefix}/contact/`}
-            prefetch={false}
-            cta={primaryCta}
-          >
-            <Button size="lg" className="btn-main-cta rounded-full bg-foreground px-8 text-background">
+          {/* One interactive element per action: the link takes the button styles (asChild). */}
+          <Button asChild size="lg" className="btn-main-cta rounded-full bg-foreground px-8 text-background">
+            <TrackedLink href={`${localePrefix}/contact/`} prefetch={false} cta={primaryCta}>
               <span>{buttonText}</span>
-            </Button>
-          </TrackedLink>
+            </TrackedLink>
+          </Button>
           {secondary?.href && secondary.label ? (
-            <ContactChannelLink
-              href={secondary.href}
-              channel={secondary.channel}
-              placement={secondary.placement}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <Button size="lg" variant="outline" className="rounded-full px-8">
+            <Button asChild size="lg" variant="outline" className="rounded-full px-8">
+              <ContactChannelLink
+                href={secondary.href}
+                channel={secondary.channel}
+                placement={secondary.placement}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
                 <span>{secondary.label}</span>
-              </Button>
-            </ContactChannelLink>
+              </ContactChannelLink>
+            </Button>
           ) : null}
         </div>
       </div>

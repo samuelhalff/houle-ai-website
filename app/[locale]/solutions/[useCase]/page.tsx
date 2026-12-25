@@ -9,13 +9,13 @@ import {
   buildBreadcrumbList,
   buildServiceSchema,
   buildOrganizationSchema,
-  buildFAQPage,
 } from "@/src/lib/structuredData";
 import PageHero from "@/src/components/site/page-hero";
 import SectionHeading from "@/src/components/site/section-heading";
 import Reveal from "@/src/components/motion/reveal";
 import { Button } from "@/src/components/ui/button";
-import FAQ from "@/src/components/FAQ";
+import PageFaq from "@/src/components/seo/PageFaq";
+import { formatRevision, pageRevision, recordRevision } from "@/src/data/content-revisions";
 
 export const runtime = "nodejs";
 export const revalidate = false;
@@ -110,9 +110,6 @@ const SolutionPage = async (props: {
     provider: { name: "houle.ai", url: baseUrl },
   });
 
-  const faqJsonLd = buildFAQPage(
-    solution.faq.map((f) => ({ question: f.q, answer: f.a })),
-  );
 
   return (
     <div>
@@ -121,7 +118,6 @@ const SolutionPage = async (props: {
         data={[
           breadcrumbJsonLd,
           serviceJsonLd,
-          faqJsonLd,
           buildOrganizationSchema(),
         ]}
       />
@@ -135,11 +131,11 @@ const SolutionPage = async (props: {
             description={solution.hero.description}
           >
             <div className="flex flex-wrap items-center justify-start gap-4">
-              <Link href={`${localePrefix}/contact/`} prefetch={false}>
-                <Button size="lg" className="btn-main-cta rounded-full bg-foreground px-8 text-base text-background">
+              <Button asChild size="lg" className="btn-main-cta rounded-full bg-foreground px-8 text-base text-background">
+                <Link href={`${localePrefix}/contact/`} prefetch={false}>
                   <span>{labels.cta}</span>
-                </Button>
-              </Link>
+                </Link>
+              </Button>
               <Link
                 href={productHref}
                 prefetch={false}
@@ -155,7 +151,7 @@ const SolutionPage = async (props: {
       {/* Answer-first paragraph */}
       <section className="mx-auto max-w-[1200px] px-5 py-12 sm:px-8">
         <Reveal>
-          <p className="max-w-[70ch] text-lg leading-8 text-foreground/80">
+          <p className="max-w-[70ch] text-lg leading-8 text-foreground-secondary">
             {solution.answer}
           </p>
         </Reveal>
@@ -235,10 +231,10 @@ const SolutionPage = async (props: {
       </section>
 
       {/* FAQ */}
-      <FAQ
+      <PageFaq
+        nonce={nonce}
         title={labels.faqTitle}
-        lastUpdated={labels.lastUpdated}
-        lastUpdatedDate={labels.lastUpdatedDate}
+        lastUpdated={`${labels.lastUpdated} ${formatRevision(locale, pageRevision(`/solutions/${useCase}`) ?? recordRevision("ns:solutions"), "month")}`}
         items={solution.faq.map((f) => ({ question: f.q, answer: f.a }))}
       />
 
@@ -249,15 +245,15 @@ const SolutionPage = async (props: {
             <h2 className="text-2xl font-semibold tracking-tight text-foreground">
               {solution.cta.title}
             </h2>
-            <p className="mx-auto mt-4 max-w-[48ch] text-base text-foreground/70">
+            <p className="mx-auto mt-4 max-w-[48ch] text-base text-foreground-secondary">
               {solution.cta.description}
             </p>
             <div className="mt-8 flex justify-center">
-              <Link href={`${localePrefix}/contact/`} prefetch={false}>
-                <Button size="lg" className="btn-main-cta rounded-full bg-foreground px-8 text-base text-background">
+              <Button asChild size="lg" className="btn-main-cta rounded-full bg-foreground px-8 text-base text-background">
+                <Link href={`${localePrefix}/contact/`} prefetch={false}>
                   <span>{labels.cta}</span>
-                </Button>
-              </Link>
+                </Link>
+              </Button>
             </div>
           </div>
         </Reveal>
@@ -281,7 +277,6 @@ function uiLabels(locale: Locale) {
         benefitsTitle: "Pourquoi les entreprises suisses l'adoptent",
         faqTitle: "Questions fréquentes",
         lastUpdated: "Dernière mise à jour :",
-        lastUpdatedDate: "juillet 2026",
       };
     case "de":
       return {
@@ -296,7 +291,6 @@ function uiLabels(locale: Locale) {
         benefitsTitle: "Warum Schweizer Unternehmen darauf setzen",
         faqTitle: "Häufig gestellte Fragen",
         lastUpdated: "Zuletzt aktualisiert:",
-        lastUpdatedDate: "Juli 2026",
       };
     case "es":
       return {
@@ -311,7 +305,6 @@ function uiLabels(locale: Locale) {
         benefitsTitle: "Por qué las empresas suizas lo adoptan",
         faqTitle: "Preguntas frecuentes",
         lastUpdated: "Última actualización:",
-        lastUpdatedDate: "julio de 2026",
       };
     case "pt":
       return {
@@ -326,7 +319,6 @@ function uiLabels(locale: Locale) {
         benefitsTitle: "Por que as empresas suíças adotam",
         faqTitle: "Perguntas frequentes",
         lastUpdated: "Última atualização:",
-        lastUpdatedDate: "julho de 2026",
       };
     default:
       return {
@@ -341,7 +333,6 @@ function uiLabels(locale: Locale) {
         benefitsTitle: "Why Swiss businesses adopt it",
         faqTitle: "Frequently Asked Questions",
         lastUpdated: "Last updated:",
-        lastUpdatedDate: "July 2026",
       };
   }
 }

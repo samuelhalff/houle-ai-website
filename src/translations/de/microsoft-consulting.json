@@ -38,7 +38,7 @@
         },
         "Azure": {
             "Title": "Azure Cloud-Infrastruktur und -Dienste",
-            "Intro": "Über die Microsoft 365-Produktivitätswerkzeuge hinaus bietet Azure eine vollständige Cloud-Plattform zum Hosten Ihrer Anwendungen, zur Verwaltung Ihrer Daten und zur Automatisierung Ihrer Geschäftsprozesse. Unsere Azure-Lösungen werden in Schweizer Rechenzentren (Switzerland North) gehostet und gewährleisten die Einhaltung des Schweizer DSG und der DSGVO für Genfer Unternehmen, die eine Datenresidenz in der Schweiz benötigen.",
+            "Intro": "Über die Microsoft 365-Produktivitätswerkzeuge hinaus bietet Azure eine vollständige Cloud-Plattform zum Hosten Ihrer Anwendungen, zur Verwaltung Ihrer Daten und zur Automatisierung Ihrer Geschäftsprozesse. Unsere Azure-Lösungen für Genfer Unternehmen mit Anforderungen an die Datenhaltung in der Schweiz werden in Schweizer Rechenzentren (Switzerland North) gehostet. Ob die Vorgaben des Schweizer DSG und gegebenenfalls der DSGVO erfüllt sind, hängt bei jeder Bereitstellung von den Datenflüssen, Zugriffsrechten und Verträgen ab.",
             "Functions": {
                 "Title": "Azure Functions: Serverless Computing",
                 "Text": "Azure Functions ermöglicht die Ausführung ereignisgesteuerter Code ohne Verwaltung von Serverinfrastruktur. Wir nutzen diesen Service, um reaktive Microservices zu erstellen, die auf Ereignisse reagieren: Datei-Uploads in SharePoint, Nachrichten in Warteschlangen, HTTP-Anfragen oder Power Automate-Trigger. Diese Serverless-Architektur reduziert die Kosten, da Sie nur für die tatsächliche Ausführungszeit zahlen, und sie skaliert automatisch je nach Last. Ideal für Datenverarbeitung, API-Integrationen und Business-Automatisierung."
@@ -57,7 +57,7 @@
             },
             "Security": {
                 "Title": "Azure Sicherheit und Identität",
-                "Text": "Azure Active Directory (Azure AD) ist die Identitätsgrundlage für alle Ihre Cloud-Dienste und Anwendungen. Wir konfigurieren Multi-Faktor-Authentifizierung, risikobasierter bedingter Zugriff und Identitäts-Governance. Azure Key Vault schützt Ihre Geheimnisse, Zertifikate und Verschlüsselungsschlüssel. Azure Security Center überwacht kontinuierlich Ihre Ressourcen, um Bedrohungen zu erkennen und Sicherheitsverbesserungen zu empfehlen. Diese Dienste gewährleisten die Einhaltung der Schweizer Regulierungsanforderungen."
+                "Text": "Azure Active Directory (Azure AD) ist die Identitätsgrundlage für alle Ihre Cloud-Dienste und Anwendungen. Wir konfigurieren Multi-Faktor-Authentifizierung, risikobasierter bedingter Zugriff und Identitäts-Governance. Azure Key Vault schützt Ihre Geheimnisse, Zertifikate und Verschlüsselungsschlüssel. Azure Security Center überwacht kontinuierlich Ihre Ressourcen, um Bedrohungen zu erkennen und Sicherheitsverbesserungen zu empfehlen. Je nach Konfiguration helfen Ihnen diese Dienste, die Schweizer Vorschriften einzuhalten."
             },
             "DevOps": {
                 "Title": "Azure DevOps und Automatisierung",
@@ -189,7 +189,7 @@
             },
             {
                 "Question": "Werden Azure-Lösungen in der Schweiz gehostet?",
-                "Answer": "Ja, unsere Azure-Lösungen werden in Schweizer Rechenzentren (Switzerland North) gehostet und gewährleisten die Konformität mit dem Schweizer DSG und der DSGVO für Unternehmen, die eine Datenhaltung in der Schweiz benötigen."
+                "Answer": "Ja, unsere Azure-Lösungen werden in Schweizer Rechenzentren (Switzerland North) gehostet. Ob die Vorgaben des Schweizer DSG und gegebenenfalls der DSGVO erfüllt sind, hängt bei jeder Bereitstellung von den Datenflüssen, Zugriffsrechten und Verträgen ab."
             },
             {
                 "Question": "Wie verbindet sich Power BI mit vorhandenen Unternehmensdaten?",
@@ -202,7 +202,14 @@
             {
                 "Question": "Kann SharePoint mehr als nur Dateien speichern?",
                 "Answer": "Ja, SharePoint kann Informationen strukturieren, Geschäftsprozesse automatisieren, die Zusammenarbeit verbessern und moderne Intranets erstellen, alles nach Ihren Anforderungen und Governance-Best-Practices konfiguriert."
+            },
+            {
+                "Question": "Ist Microsoft 365 konform mit Schweizer Datenschutzgesetzen für sensible Berufe?",
+                "Answer": "Das hängt von Nutzung, Vertrag und Konfiguration ab. Wir klären zuerst, welche Akten ausgeschlossen sind, wer Zugriff hat und welche Dienste verbunden sind. Lassen Sie den Umfang vor Tests mit echten Daten prüfen."
             }
         ]
+    },
+    "CTA": {
+        "Button": "Beratung vereinbaren"
     }
 }

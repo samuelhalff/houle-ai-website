@@ -189,7 +189,7 @@
             },
             {
                 "Question": "Are Azure solutions hosted in Switzerland?",
-                "Answer": "Yes, our Azure solutions are hosted in Swiss data centres (Switzerland North), ensuring compliance with Swiss nLPD and GDPR for companies that require data residency in Switzerland."
+                "Answer": "Yes, our Azure solutions are hosted in Swiss data centres (Switzerland North). Compliance with the Swiss FADP and, where applicable, the GDPR depends on the data flows, access controls and contracts for each deployment."
             },
             {
                 "Question": "How does Power BI connect to existing company data?",
@@ -202,7 +202,14 @@
             {
                 "Question": "Can SharePoint do more than store files?",
                 "Answer": "Yes, SharePoint can structure information, automate business processes, improve collaboration and create modern intranets, all configured to your needs and governance best practices."
+            },
+            {
+                "Question": "Is Microsoft 365 compliant with Swiss data protection laws for sensitive professions?",
+                "Answer": "It depends on permitted uses, the contract and the configuration. We first identify excluded files, authorised users and connected services. Have the scope reviewed before testing with real data."
             }
         ]
+    },
+    "CTA": {
+        "Button": "Schedule Consultation"
     }
 }

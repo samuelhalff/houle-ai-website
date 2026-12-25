@@ -1,8 +1,11 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import fs from "node:fs";
 import vm from "node:vm";
 
 import {
+  scrubQueuedMeasurement,
+  setGoogleMeasurementRefused,
   CONSENT_DEFAULT_RULES,
   buildConsentBootstrap,
   detectAiSource,
@@ -67,7 +70,12 @@ function runBootstrap(opts: {
     navigator: { cookieEnabled: opts.cookiesEnabled !== false },
     setTimeout: (fn: () => void) => timers.push(fn),
     clearTimeout: () => {},
-    location: { search: opts.search || "" },
+    location: {
+      search: opts.search || "",
+      origin: "https://houle.ai",
+      pathname: "/fr/",
+      href: `https://houle.ai/fr/${opts.search || ""}`,
+    },
     URL,
     URLSearchParams,
     Date,
@@ -79,6 +87,9 @@ function runBootstrap(opts: {
     getItem: (k: string) => (k in session ? session[k] : null),
     setItem: (k: string, v: string) => {
       session[k] = String(v);
+    },
+    removeItem: (k: string) => {
+      delete session[k];
     },
   };
   sandbox.window.dataLayer = dataLayer;
@@ -216,7 +227,11 @@ test("bootstrap sets ai_source as event param and user property before config", 
   assert.equal(kept.win.__aiSource, "claude");
   const refused = runBootstrap({ referrer: "https://claude.ai/", cookie: "cookieConsent=minimal" });
   assert.equal(refused.session.ai_source, undefined, "no storage after a refusal");
-  assert.equal(refused.win.__aiSource, "claude");
+  assert.equal(refused.win.__aiSource, undefined, "no referral detection after a refusal");
+  assert.equal(refused.calls.some((c) => c[0] === "set" && c[1] === "user_properties"), false);
+  const leftover = runBootstrap({ referrer: "https://claude.ai/", cookie: "cookieConsent=minimal", session: { ai_source: "chatgpt" } });
+  assert.equal(leftover.session.ai_source, undefined, "a leftover session entry is removed after a refusal");
+  assert.equal(leftover.win.__aiSource, undefined);
   const none = runBootstrap({ referrer: "https://www.google.com/" });
   assert.equal(none.calls.some((c) => c[0] === "set" && c[1] === "user_properties"), false);
 });
@@ -360,4 +375,110 @@ test("bootstrap: ?interne=1 counts even without storage, and a flag set before t
   late.fireInteraction();
   late.flushIdle();
   assert.equal(late.scripts.length, 0);
+});
+
+test("bootstrap config after « Refuser »: page path only, no campaign query, no referrer", () => {
+  const search = "?utm_source=chatgpt.com&utm_campaign=x&gclid=abc";
+  const config = (run: { calls: unknown[][] }) => run.calls.find((c) => c[0] === "config")![2] as Record<string, string>;
+  const refused = runBootstrap({ search, referrer: "https://chatgpt.com/c/1", cookie: "cookieConsent=minimal" });
+  assert.deepEqual(config(refused), { page_location: "https://houle.ai/fr/", page_referrer: "" });
+  const granted = runBootstrap({ search, referrer: "https://chatgpt.com/c/1" });
+  assert.deepEqual(config(granted), { page_location: `https://houle.ai/fr/${search}`, page_referrer: "https://chatgpt.com/c/1" });
+});
+
+test("refusal before gtag.js/gtm.js load: queued commands lose the landing campaign and referrer", () => {
+  const search = "?utm_source=chatgpt.com&utm_campaign=x&gclid=abc";
+  const run = runBootstrap({ search, referrer: "https://chatgpt.com/c/1", gtmId: "GTM-ABCD123", readyState: "loading", hold: true });
+  assert.equal(run.scripts.length, 0, "libraries not loaded yet");
+  const live = run.win.dataLayer as ArrayLike<unknown>[];
+  const gtm = run.win.gtmDataLayer as unknown[];
+  const before = live.map((e) => Array.from(e));
+  assert.equal((before.find((c) => c[0] === "config")![2] as Record<string, string>).page_location, `https://houle.ai/fr/${search}`);
+  assert.ok(gtm.some((e) => e && typeof e === "object" && "ai_source" in (e as object)));
+
+  scrubQueuedMeasurement(live as unknown[], "https://houle.ai/fr/");
+  scrubQueuedMeasurement(gtm, "https://houle.ai/fr/");
+
+  const after = live.map((e) => Array.from(e));
+  assert.deepEqual(after.find((c) => c[0] === "config")![2], { page_location: "https://houle.ai/fr/", page_referrer: "" });
+  const text = JSON.stringify(after) + JSON.stringify(gtm.filter((e) => !(e && typeof e === "object" && "length" in (e as object))));
+  for (const leak of ["utm_", "gclid", "chatgpt", "ai_source", "?"]) assert.equal(text.includes(leak), false, `${leak} still queued in ${text}`);
+  // Consent and js commands are untouched.
+  assert.deepEqual(after.map((c) => c[0]), before.map((c) => c[0]));
+});
+
+// Default of 25.12.2026 (DECISIONS.md): after « Refuser », Google receives no
+// hit at all, not even a cookieless ping. Ignoring the banner still counts as
+// acceptance (23.11.2026), so an undecided visitor loads both libraries.
+for (const legacy of ["minimal", "declined"]) {
+  test(`stored refusal ("${legacy}"): neither gtag.js nor gtm.js loads and GA's opt-out is set`, () => {
+    const run = runBootstrap({ cookie: `cookieConsent=${legacy}`, gtmId: "GTM-ABCD123" });
+    assert.deepEqual(run.scripts, []);
+    assert.equal(run.win["ga-disable-G-TEST1234"], true);
+    assert.equal(run.win.__mesureRefusee, true);
+  });
+}
+
+test("undecided or accepted visitor: both libraries load, no opt-out", () => {
+  for (const cookie of ["", "cookieConsent=accepted"]) {
+    const run = runBootstrap({ cookie, gtmId: "GTM-ABCD123" });
+    assert.equal(run.scripts.length, 2, cookie || "undecided");
+    assert.notEqual(run.win["ga-disable-G-TEST1234"], true);
+  }
+});
+
+test("« Refuser » before the deferred load: the libraries never load; « Accepter » later loads them", () => {
+  const run = runBootstrap({ gtmId: "GTM-ABCD123", hold: true });
+  const g = globalThis as Record<string, unknown>;
+  const saved = g.window;
+  g.window = run.win;
+  try {
+    setGoogleMeasurementRefused(true);
+    assert.equal(run.win["ga-disable-G-TEST1234"], true);
+    run.fireLoad();
+    run.fireInteraction();
+    run.flushIdle();
+    assert.equal(run.scripts.length, 0, "no Google script after « Refuser »");
+    setGoogleMeasurementRefused(false);
+    assert.equal(run.win["ga-disable-G-TEST1234"], false);
+    assert.equal(run.scripts.length, 2, "accepting again loads them");
+  } finally {
+    g.window = saved;
+  }
+});
+
+test("a refusal stored by another tab before the deferred load: the libraries never load", () => {
+  // Cookies blocked: the choice lives in localStorage, which another tab can change.
+  const run = runBootstrap({ gtmId: "GTM-ABCD123", hold: true, cookiesEnabled: false });
+  run.local.cookieConsent = "minimal";
+  run.fireLoad();
+  run.fireInteraction();
+  run.flushIdle();
+  assert.equal(run.scripts.length, 0, "no Google script once a refusal is stored");
+  assert.equal(run.win["ga-disable-G-TEST1234"], true);
+});
+
+test("« Refuser » after the libraries loaded: GA's opt-out property silences gtag.js", () => {
+  const run = runBootstrap({ gtmId: "GTM-ABCD123" });
+  assert.equal(run.scripts.length, 2);
+  const g = globalThis as Record<string, unknown>;
+  const saved = g.window;
+  g.window = run.win;
+  try {
+    setGoogleMeasurementRefused(true);
+    assert.equal(run.win["ga-disable-G-TEST1234"], true);
+  } finally {
+    g.window = saved;
+  }
+});
+
+test("privacy and cookie policies say Google receives nothing after « Refuser » (5 languages)", () => {
+  for (const locale of ["fr", "en", "de", "es", "pt"]) {
+    const text = fs.readFileSync(`src/translations/${locale}/legal.json`, "utf8");
+    assert.doesNotMatch(text, /\bpings?\b/i, `${locale}: legal text still describes cookieless pings after a refusal`);
+    assert.match(text, /Consent Mode/, locale);
+    // A refusal cannot unload a Google Tag Manager already running in the page: the policy says so.
+    const nextLoad = { fr: /prochain chargement complet/, en: /next full page load/, de: /nächsten vollständigen Laden/, es: /siguiente carga completa/, pt: /próximo carregamento completo/ }[locale]!;
+    assert.match(text, nextLoad, `${locale}: limit of a refusal made after Google Tag Manager loaded`);
+  }
 });

@@ -8,6 +8,7 @@ import StructuredData from "@/src/components/seo/StructuredData";
 import { buildBreadcrumbList } from "@/src/lib/structuredData";
 import PageHero from "@/src/components/site/page-hero";
 import Reveal from "@/src/components/motion/reveal";
+import { PRODUCTS } from "@/src/lib/catalogue";
 
 export const revalidate = false;
 
@@ -41,14 +42,14 @@ export default async function ProductsPage(props: { params: Promise<{ locale: st
 
   const pageIntro =
     locale === "fr"
-      ? "Des produits IA prêts à l'emploi : add-ins pour Microsoft 365, modèles d'IA exécutés chez des fournisseurs de cloud suisses pour que vos données restent en Suisse (par exemple le tri des petits sinistres RC d'une grande institution médicale suisse), et sites web que vous modifiez vous-même par chat."
+      ? "Des produits IA prêts à l'emploi : add-ins pour Microsoft 365, modèles d'IA exécutés chez des fournisseurs de cloud suisses pour que vos données restent en Suisse, et sites web que vous modifiez vous-même par chat. Mandat en cours pour un établissement hospitalier suisse."
     : locale === "de"
-      ? "Einsatzbereite KI-Produkte: Add-Ins für Microsoft 365, KI-Modelle bei Schweizer Cloud-Anbietern, damit Ihre Daten in der Schweiz bleiben (zum Beispiel die Triage kleiner Haftpflichtfälle für eine grosse Schweizer Gesundheitsinstitution), und Websites, die Sie selbst per Chat ändern."
+      ? "Einsatzbereite KI-Produkte: Add-Ins für Microsoft 365, KI-Modelle bei Schweizer Cloud-Anbietern, damit Ihre Daten in der Schweiz bleiben, und Websites, die Sie selbst per Chat ändern. Laufender Auftrag für ein Schweizer Spital."
     : locale === "es"
-      ? "Productos de IA listos para usar: complementos para Microsoft 365, modelos de IA en proveedores de nube suizos para que sus datos se queden en Suiza (por ejemplo, el triaje de pequeños siniestros de responsabilidad civil de una gran institución médica suiza) y sitios web que usted mismo edita por chat."
+      ? "Productos de IA listos para usar: complementos para Microsoft 365, modelos de IA en proveedores de nube suizos para que sus datos se queden en Suiza y sitios web que usted mismo edita por chat. Proyecto en curso para un hospital suizo."
     : locale === "pt"
-      ? "Produtos de IA prontos a usar: complementos para Microsoft 365, modelos de IA em fornecedores de cloud suíços para que os seus dados fiquem na Suíça (por exemplo, a triagem de pequenos sinistros de responsabilidade civil de uma grande instituição médica suíça) e sites que altera por chat."
-    : "Ready-to-use AI products: add-ins for Microsoft 365, AI models run on Swiss cloud providers so your data stays in Switzerland (for example, triage of minor liability claims for a large Swiss medical institution), and websites you update yourself by chat.";
+      ? "Produtos de IA prontos a usar: complementos para Microsoft 365, modelos de IA em fornecedores de cloud suíços para que os seus dados fiquem na Suíça e sites que altera por chat. Projeto em curso para um hospital suíço."
+    : "Ready-to-use AI products: add-ins for Microsoft 365, AI models run on Swiss cloud providers so your data stays in Switzerland, and websites you update yourself by chat. Ongoing engagement for a Swiss hospital.";
 
   const learnMore =
     locale === "fr" ? "En savoir plus"
@@ -57,7 +58,9 @@ export default async function ProductsPage(props: { params: Promise<{ locale: st
     : locale === "pt" ? "Saiba mais"
     : "Learn more";
 
-  const products = [
+  // Card copy for the products that have one; the list itself, its order and
+  // the names come from the catalogue (src/lib/catalogue.ts).
+  const cards = [
     {
       href: `${localePrefix}/products/word-addin/`,
       eyebrow: "Word",
@@ -104,14 +107,14 @@ export default async function ProductsPage(props: { params: Promise<{ locale: st
       title: "Swiss GPT",
       description:
         locale === "fr"
-          ? "Plateforme GPT d'entreprise hébergée en Suisse avec souveraineté complète des données. Accédez aux derniers modèles IA en toute conformité."
+          ? "Plateforme GPT d'entreprise hébergée en Suisse avec souveraineté complète des données. Accédez aux derniers modèles IA. La conformité dépend de votre déploiement."
         : locale === "de"
-          ? "In der Schweiz gehostete Unternehmens-GPT-Plattform mit vollständiger Datensouveränität. Zugriff auf die neuesten KI-Modelle in voller Compliance."
+          ? "In der Schweiz gehostete Unternehmens-GPT-Plattform mit vollständiger Datensouveränität. Nutzen Sie die neuesten KI-Modelle. Die Einhaltung der Vorschriften hängt von der konkreten Umsetzung ab."
         : locale === "es"
-          ? "Plataforma GPT empresarial alojada en Suiza con soberanía completa de datos. Acceda a los últimos modelos de IA en total conformidad."
+          ? "Plataforma GPT empresarial alojada en Suiza con soberanía completa de datos. Acceda a los últimos modelos de IA. El cumplimiento normativo depende de su implementación."
         : locale === "pt"
-          ? "Plataforma GPT empresarial hospedada na Suíça com soberania completa de dados. Acesse os modelos de IA mais recentes em total conformidade."
-        : "Enterprise GPT platform hosted in Switzerland with complete data sovereignty. Access the latest AI models in full compliance.",
+          ? "Plataforma GPT empresarial hospedada na Suíça com soberania completa de dados. Acesse os modelos de IA mais recentes. A conformidade depende da sua implementação."
+        : "Enterprise GPT platform hosted in Switzerland with complete data sovereignty. Access the latest AI models. Compliance depends on your deployment.",
     },
     {
       href: `${localePrefix}/products/chat-website/`,
@@ -134,6 +137,18 @@ export default async function ProductsPage(props: { params: Promise<{ locale: st
         : "We build your site, then you change it yourself by texting ChatGPT or Claude from your phone. Every change is checked before it goes live.",
     },
   ];
+
+  const l = locale as Locale;
+  const products = PRODUCTS.map((entry) => {
+    const href = `${localePrefix}${entry.path}`;
+    const card = cards.find((c) => c.href === href);
+    return {
+      href,
+      eyebrow: card?.eyebrow ?? entry.title[l],
+      title: entry.title[l],
+      description: card?.description ?? entry.description[l],
+    };
+  });
 
   const breadcrumbJsonLd = buildBreadcrumbList([
     { name: pageTitle, item: `${baseUrl}${localePrefix}/products/` },

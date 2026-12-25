@@ -1,6 +1,6 @@
+import { SITE_LOGO } from "@/src/lib/site-logo";
 import { Metadata } from "next";
 import Link from "next/link";
-import TrackedLink from "@/src/components/ui/tracked-link";
 import ServicePillarCard from "@/src/components/ui/service-pillar-card";
 import ServiceTypicalSituations from "@/src/components/ui/service-typical-situations";
 import { getTranslations, getTranslationsRecord, type Locale } from "@/src/lib/i18n";
@@ -12,7 +12,7 @@ import {
   buildBreadcrumbList,
   buildServiceSchema,
   buildOrganizationSchema,
-  buildProfessionalServiceSchema,
+  areaServedNames,
 } from "@/src/lib/structuredData";
 import { localizePath } from "@/src/lib/paths";
 import ResponsiveImage from "@/src/components/media/ResponsiveImage";
@@ -21,7 +21,7 @@ import { MicrosoftDemo } from "@/src/components/demo/scenes";
 import { DEMO_KEYS, demoLabels } from "@/src/components/demo/keys";
 import PageHero from "@/src/components/site/page-hero";
 import Reveal from "@/src/components/motion/reveal";
-import { Button } from "@/src/components/ui/button";
+import ContactCta, { OfferNote } from "@/src/components/site/contact-cta";
 
 export const runtime = "nodejs";
 export const revalidate = false;
@@ -40,6 +40,7 @@ const MicrosoftConsultingPage = async (props: { params: Promise<{ locale: string
   const baseUrl = "https://houle.ai";
   const localePrefix = `/${params.locale}`;
   const tService = await getTranslations(params.locale as Locale, "microsoft-consulting");
+  const tc = await getTranslations(params.locale as Locale, "commercial");
 
   const servicesLabel =
     params.locale === "fr" ? "Services"
@@ -62,12 +63,7 @@ const MicrosoftConsultingPage = async (props: { params: Promise<{ locale: string
     : params.locale === "pt" ? "Entre em contato para otimizar seu ambiente Microsoft 365."
     : "Contact us to optimize your Microsoft 365 environment.";
 
-  const ctaBtn =
-    params.locale === "fr" ? "Planifier une consultation"
-    : params.locale === "de" ? "Beratung vereinbaren"
-    : params.locale === "es" ? "Programar consulta"
-    : params.locale === "pt" ? "Agendar consulta"
-    : "Schedule Consultation";
+  const ctaBtn = tService("CTA.Button") as string;
 
   const readArticle =
     params.locale === "fr" ? "Lire l'article"
@@ -89,21 +85,15 @@ const MicrosoftConsultingPage = async (props: { params: Promise<{ locale: string
     description: (tService("Hero.Description") as string) || "Optimize your productivity with the Microsoft ecosystem.",
     serviceType: "Consulting",
     url: `${baseUrl}/${params.locale}${localizePath("/services/microsoft-consulting/", params.locale as Locale)}/`,
-    areaServed: ["Geneva", "Lausanne", "Zürich", "Switzerland"],
-    provider: { name: "houle.ai", url: baseUrl, logo: `${baseUrl}/assets/logo.svg` },
+    areaServed: areaServedNames(),
+    provider: { name: "houle.ai", url: baseUrl, logo: SITE_LOGO.url },
   });
 
   return (
     <div>
       <StructuredData
         nonce={nonce}
-        data={[breadcrumbJsonLd, serviceJsonLd, buildOrganizationSchema(),
-          buildProfessionalServiceSchema(
-            `${baseUrl}/${params.locale}${localizePath("/services/microsoft-consulting/", params.locale as Locale)}/`,
-            (tService("Hero.Title") as string) || "Microsoft consulting",
-            (tService("Hero.Description") as string) || "Optimize your productivity with the Microsoft ecosystem."
-          ),
-        ]}
+        data={[breadcrumbJsonLd, serviceJsonLd, buildOrganizationSchema()]}
       />
 
       {/* Hero */}
@@ -139,7 +129,7 @@ const MicrosoftConsultingPage = async (props: { params: Promise<{ locale: string
         {/* Introduction */}
         <Reveal>
           <section className="mb-16 max-w-4xl">
-            <p className="text-lg leading-8 text-foreground/80">
+            <p className="text-lg leading-8 text-foreground-secondary">
               {tService("Presentation.Intro") as string}
             </p>
           </section>
@@ -152,7 +142,7 @@ const MicrosoftConsultingPage = async (props: { params: Promise<{ locale: string
               <h2 className="text-2xl font-semibold tracking-tight text-foreground">
                 {tService("Presentation.Why.Title") as string}
               </h2>
-              <p className="mt-3 text-sm leading-7 text-foreground/75">
+              <p className="mt-3 text-sm leading-7 text-foreground-secondary">
                 {tService("Presentation.Why.Text") as string}
               </p>
             </div>
@@ -177,7 +167,7 @@ const MicrosoftConsultingPage = async (props: { params: Promise<{ locale: string
             <h2 className="text-2xl font-semibold tracking-tight text-foreground mb-4">
               {tService("Presentation.Integration.Title") as string}
             </h2>
-            <p className="max-w-3xl text-sm leading-7 text-foreground/75">
+            <p className="max-w-3xl text-sm leading-7 text-foreground-secondary">
               {tService("Presentation.Integration.Text") as string}
             </p>
           </section>
@@ -189,7 +179,7 @@ const MicrosoftConsultingPage = async (props: { params: Promise<{ locale: string
             <h2 className="text-2xl font-semibold tracking-tight text-foreground mb-4">
               {tService("Presentation.Training.Title") as string}
             </h2>
-            <p className="max-w-3xl text-sm leading-7 text-foreground/75">
+            <p className="max-w-3xl text-sm leading-7 text-foreground-secondary">
               {tService("Presentation.Training.Text") as string}
             </p>
           </section>
@@ -202,7 +192,7 @@ const MicrosoftConsultingPage = async (props: { params: Promise<{ locale: string
               <h2 className="mb-4 text-2xl font-semibold tracking-tight text-foreground">
                 {tService("Presentation.Azure.Title") as string}
               </h2>
-              <p className="mb-8 max-w-3xl text-sm leading-7 text-foreground/75">
+              <p className="mb-8 max-w-3xl text-sm leading-7 text-foreground-secondary">
                 {tService("Presentation.Azure.Intro") as string}
               </p>
               <div className="grid gap-4 sm:grid-cols-2">
@@ -228,7 +218,7 @@ const MicrosoftConsultingPage = async (props: { params: Promise<{ locale: string
               <h2 className="mb-4 text-2xl font-semibold tracking-tight text-foreground">
                 {tService("Presentation.IntegrationFlows.Title") as string}
               </h2>
-              <p className="mb-8 max-w-3xl text-sm leading-7 text-foreground/75">
+              <p className="mb-8 max-w-3xl text-sm leading-7 text-foreground-secondary">
                 {tService("Presentation.IntegrationFlows.Intro") as string}
               </p>
               <div className="space-y-5">
@@ -266,7 +256,7 @@ const MicrosoftConsultingPage = async (props: { params: Promise<{ locale: string
                         </svg>
                       </span>
                       <div>
-                        <h4 className="font-semibold text-foreground">{item.Title}</h4>
+                        <h3 className="font-semibold text-foreground">{item.Title}</h3>
                         <p className="mt-1 text-sm leading-6 text-muted-foreground">{item.Desc}</p>
                       </div>
                     </div>
@@ -286,7 +276,7 @@ const MicrosoftConsultingPage = async (props: { params: Promise<{ locale: string
               <h2 className="mb-4 text-2xl font-semibold tracking-tight text-foreground">
                 {tService("Presentation.RealCases.Title") as string}
               </h2>
-              <p className="mb-8 max-w-3xl text-sm leading-7 text-foreground/75">
+              <p className="mb-8 max-w-3xl text-sm leading-7 text-foreground-secondary">
                 {tService("Presentation.RealCases.Intro") as string}
               </p>
               <div className="grid gap-4 sm:grid-cols-2">
@@ -296,7 +286,7 @@ const MicrosoftConsultingPage = async (props: { params: Promise<{ locale: string
                   return cases.map((item: any, index: number) => (
                     <Link
                       key={index}
-                      href={`${localePrefix}/ressources/articles/${item.Slug}`}
+                      href={`${localePrefix}/ressources/articles/${item.Slug}/`}
                       className="group flex flex-col rounded-2xl border bg-card p-5 shadow-sm transition-all duration-300 hover:border-brand/30 hover:shadow-md"
                     >
                       <h3 className="font-semibold text-foreground group-hover:text-brand transition-colors">
@@ -324,7 +314,7 @@ const MicrosoftConsultingPage = async (props: { params: Promise<{ locale: string
               <h2 className="mb-4 text-2xl font-semibold tracking-tight text-foreground">
                 {tService("Presentation.UseCases.Title") as string}
               </h2>
-              <p className="max-w-3xl text-sm leading-7 text-foreground/75">
+              <p className="max-w-3xl text-sm leading-7 text-foreground-secondary">
                 {tService("Presentation.UseCases.Text") as string}
               </p>
             </section>
@@ -337,14 +327,13 @@ const MicrosoftConsultingPage = async (props: { params: Promise<{ locale: string
         <Reveal>
           <div className="rounded-2xl border border-brand/15 bg-brand-soft px-8 py-10 text-center sm:px-12">
             <h2 className="text-2xl font-semibold tracking-tight text-foreground">{ctaTitle}</h2>
-            <p className="mx-auto mt-3 max-w-[48ch] text-sm leading-7 text-foreground/70">{ctaBody}</p>
+            <p className="mx-auto mt-3 max-w-[48ch] text-sm leading-7 text-foreground-secondary">{ctaBody}</p>
             <div className="mt-8 flex justify-center">
-              <TrackedLink cta="service_bottom_contact_microsoft" href={`${localePrefix}/contact/`} prefetch={false}>
-                <Button size="lg" className="btn-main-cta rounded-full bg-foreground px-8 text-base text-background">
-                  <span>{ctaBtn}</span>
-                </Button>
-              </TrackedLink>
+              <ContactCta locale={params.locale} cta="service_bottom_contact_microsoft" intent="microsoft-consulting">
+                {ctaBtn}
+              </ContactCta>
             </div>
+            <OfferNote className="mx-auto mt-6 text-center" basis={tc("Offer.QuoteBasis") as string} next={tc("Offer.NextStep") as string} />
           </div>
         </Reveal>
       </div>

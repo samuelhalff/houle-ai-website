@@ -5,13 +5,18 @@
  * allowlisted utm_* values, gclid and a trail of up to 20 visited pathnames.
  * Never full URLs or query strings.
  *
- * Where it lives: in memory for every visitor (survives client-side
- * navigation, lost on reload). Mirrored to sessionStorage only while the
- * visitor has accepted cookies. It leaves the browser only when the visitor
- * submits a lead form or the assistant, with a notice next to the button.
+ * Where it lives: in memory (survives client-side navigation, lost on
+ * reload), mirrored to sessionStorage, only while the visitor has not
+ * refused (effective consent, src/lib/consent-mode.ts: granted by default,
+ * DECISIONS.md 23.11.2026). « Refuser » wipes both copies and nothing is
+ * recorded again until the visitor accepts. It leaves the browser only when
+ * the visitor submits the contact form, with a notice next to the button,
+ * and only if consent still holds at that moment (src/lib/contact-submit.ts).
  *
- * Dependency-free so it can be unit tested with `node --test`.
+ * Dependency-free (apart from consent-mode.ts) so it can be unit tested
+ * with `node --test`.
  */
+import { forgetCampaignContext } from "./consent-mode";
 
 export type AttributionUtm = {
   source: string;
@@ -154,46 +159,76 @@ function persist(consented: boolean) {
   }
 }
 
-/** Records a page view; initialises first touch on the first call. */
+/**
+ * Forgets everything: memory, the session copy, the AI-assistant referral
+ * kept by the consent bootstrap (window.__aiSource, ai_source session entry)
+ * and the campaign URL/referrer in GA's page context.
+ */
+export function clearAttribution() {
+  current = null;
+  if (typeof window === "undefined") return;
+  try {
+    window.sessionStorage.removeItem(ATTRIBUTION_STORAGE_KEY);
+  } catch {
+    // Storage blocked: nothing stored.
+  }
+  forgetCampaignContext();
+}
+
+/**
+ * Records a page view; initialises first touch on the first call. Without
+ * consent nothing is created or kept (and any leftover copy is wiped).
+ */
 export function recordAttributionPage(pathname: string, consented: boolean) {
   if (typeof window === "undefined") return;
+  if (!consented) {
+    clearAttribution();
+    return;
+  }
   try {
     if (!current) {
       let stored: Attribution | null = null;
-      if (consented) {
-        try {
-          stored = parseStoredAttribution(
-            window.sessionStorage.getItem(ATTRIBUTION_STORAGE_KEY),
-          );
-        } catch {
-          stored = null;
-        }
+      try {
+        stored = parseStoredAttribution(
+          window.sessionStorage.getItem(ATTRIBUTION_STORAGE_KEY),
+        );
+      } catch {
+        stored = null;
       }
       current = stored || createAttribution(window.location.href, document.referrer);
     }
     current = addAttributionPage(current, pathname);
-    persist(consented);
+    persist(true);
   } catch {
     // Attribution must never break navigation.
   }
 }
 
-/** Called when the cookie choice changes: write or wipe the session copy. */
+/**
+ * Called when the cookie choice changes (this tab or another one): a refusal
+ * wipes memory and storage; an acceptance writes the session copy.
+ */
 export function syncAttributionStorage(consented: boolean) {
   if (typeof window === "undefined") return;
-  persist(consented);
+  if (!consented) {
+    clearAttribution();
+    return;
+  }
+  persist(true);
 }
 
 export function getAttribution(): Attribution | null {
   return current;
 }
 
-/** Fields sent with a lead submission. */
-export function getAttributionPayload(): Attribution {
+/**
+ * Attribution for a lead submission, read at serialisation time: null
+ * without consent, whatever is still in memory.
+ */
+export function getAttributionPayload(consented: boolean): Attribution | null {
+  if (!consented) return null;
   if (current) return current;
-  if (typeof window === "undefined") {
-    return { landingPage: "", referrer: "", utm: emptyUtm(), gclid: "", pages: [] };
-  }
+  if (typeof window === "undefined") return null;
   return createAttribution(window.location.href, document.referrer);
 }
 

@@ -6,8 +6,7 @@ import { Button } from "@/src/components/ui/button";
 
 /**
  * Mobile-only CTA pinned to the bottom of the screen. Hidden until the CTA
- * with `targetId` has scrolled out of view, so the page never shows two at once. Stops
- * short of the right edge to leave room for the floating chat button.
+ * with `targetId` has scrolled out of view, so the page never shows two at once. Only shown while moving back up the page.
  */
 export default function StickyMobileCta({
   href,
@@ -26,10 +25,14 @@ export default function StickyMobileCta({
     // The hero node can be swapped after hydration (Reveal), so look it up on
     // every check instead of holding a reference.
     let frame = 0;
+    let lastY = window.scrollY;
     const check = () => {
       frame = 0;
       const target = document.getElementById(targetId);
-      setShow(!!target && target.getBoundingClientRect().bottom < 0);
+      const y = window.scrollY;
+      if (Math.abs(y - lastY) < 8) return;
+      setShow(y < lastY && !!target && target.getBoundingClientRect().bottom < 0);
+      lastY = y;
     };
     const onScroll = () => {
       if (!frame) frame = window.requestAnimationFrame(check);
@@ -45,15 +48,16 @@ export default function StickyMobileCta({
   return (
     <div
       aria-hidden={!show}
-      className={`fixed bottom-4 left-4 right-[4.5rem] z-40 transition-opacity duration-200 sm:hidden ${
-        show ? "opacity-100" : "pointer-events-none opacity-0"
+      className={`dock-center z-40 transition-opacity duration-200 sm:hidden ${
+        show ? "opacity-100" : "pointer-events-none invisible opacity-0"
       }`}
     >
-      <TrackedLink cta={cta} href={href} prefetch={false} tabIndex={show ? 0 : -1}>
-        <Button size="lg" variant="brand" className="w-full rounded-full text-base shadow-lg">
+      {/* One interactive element: the tracked link styled as a button (as ContactCta). */}
+      <Button asChild size="lg" variant="brand" className="h-auto min-h-11 w-full whitespace-normal rounded-full px-3 text-sm shadow-lg">
+        <TrackedLink cta={cta} href={href} prefetch={false} tabIndex={show ? 0 : -1}>
           <span>{label}</span>
-        </Button>
-      </TrackedLink>
+        </TrackedLink>
+      </Button>
     </div>
   );
 }

@@ -1392,7 +1392,7 @@
             "title": "Enterprise knowledge assistant with Swiss GPT",
             "description": "Swiss GPT queries your company's document base and answers your staff from your own content."
         },
-        "answer": "houle.ai's knowledge assistant is built on Swiss GPT, which queries your company's document base and answers your staff's questions from your own content, with its sources. Swiss GPT is hosted on Azure in Switzerland, so that your documents and your exchanges stay within Switzerland. Every answer points back to the documents used so that your teams can verify them.",
+        "answer": "houle.ai's knowledge assistant is built on Swiss GPT, which queries your company's document base and answers your staff's questions from your own content, with its sources. The managed Swiss GPT service is hosted on Azure in Switzerland, so that your documents and your exchanges stay within Switzerland. Every answer points back to the documents used so that your teams can verify them.",
         "how": [
             {
                 "title": "Connecting your sources",
@@ -1426,7 +1426,7 @@
             },
             {
                 "title": "Swiss hosting",
-                "description": "Swiss GPT hosted on Azure in Switzerland; your documents stay within Switzerland."
+                "description": "The managed service runs on Azure in Switzerland. Your documents stay within Switzerland."
             }
         ],
         "benefits": [
@@ -1454,7 +1454,7 @@
             },
             {
                 "q": "Where are our documents hosted?",
-                "a": "On Azure in Switzerland. Your documents and your exchanges stay within Switzerland and do not feed any public model."
+                "a": "The managed service runs on Azure in Switzerland. Your documents and your exchanges stay within Switzerland and do not feed any public model."
             }
         ],
         "cta": {
@@ -1469,7 +1469,7 @@
             "title": "Secure enterprise AI chat with Swiss GPT",
             "description": "Swiss GPT gives your staff a conversational assistant hosted in Switzerland, without your exchanges leaving Switzerland."
         },
-        "answer": "houle.ai's secure chat is built on Swiss GPT, a conversational assistant for the enterprise whose exchanges are hosted on Azure in Switzerland and stay within Switzerland. Your staff use it to write, summarise, translate and analyse in full confidentiality, without exposing your data to consumer services. Your conversations are not used to train any public model.",
+        "answer": "houle.ai's secure chat is built on Swiss GPT, a conversational assistant for the enterprise. With the managed service, your conversations are hosted on Azure in Switzerland and stay within Switzerland. Your staff use it to write, summarise, translate and analyse in full confidentiality, without exposing your data to consumer services. Your conversations are not used to train any public model.",
         "how": [
             {
                 "title": "Secure access",
@@ -1481,7 +1481,7 @@
             },
             {
                 "title": "Processing in Switzerland",
-                "description": "The exchanges are processed on Azure in Switzerland and stay within Switzerland."
+                "description": "The managed service processes your conversations on Azure in Switzerland. They stay within Switzerland."
             },
             {
                 "title": "Everyday use",
@@ -1503,7 +1503,7 @@
             },
             {
                 "title": "Swiss hosting",
-                "description": "Swiss GPT hosted on Azure in Switzerland; your conversations stay within Switzerland."
+                "description": "The managed service runs on Azure in Switzerland. Your conversations stay within Switzerland."
             }
         ],
         "benefits": [
@@ -1523,7 +1523,7 @@
         "faq": [
             {
                 "q": "How does Swiss GPT differ from a consumer AI chat?",
-                "a": "Swiss GPT is hosted on Azure in Switzerland and your exchanges stay within Switzerland, without feeding any public model. Your business data is not exposed to a consumer service."
+                "a": "The managed Swiss GPT service is hosted on Azure in Switzerland and your exchanges stay within Switzerland, without feeding any public model. Your business data is not exposed to a consumer service."
             },
             {
                 "q": "Can my staff use it day to day?",

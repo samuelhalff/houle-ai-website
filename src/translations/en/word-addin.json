@@ -67,7 +67,6 @@
     "CTA": {
         "Title": "Ready to Transform Your Word Workflow?",
         "Description": "Contact us to learn how our AI assistant can enhance your document creation process.",
-        "Demo": "Request Demo",
         "Contact": "Get Started"
     },
     "Demo": {
@@ -105,6 +104,10 @@
             {
                 "Question": "Can the AI features in the Word add-in be customised per team?",
                 "Answer": "Yes, an admin console lets you configure AI agents, manage prompts and control features by user or team."
+            },
+            {
+                "Question": "Do your solutions work offline or require constant internet connection?",
+                "Answer": "Our Office add-ins require internet connectivity to access AI models, as they communicate with Swiss-hosted GPT servers. However, Microsoft 365 apps themselves work offline, and your documents remain accessible. We design solutions to handle intermittent connectivity gracefully, with clear user feedback when AI features are unavailable."
             }
         ]
     }
