@@ -22,11 +22,13 @@ function hasClass(node, name) {
   return Array.isArray(cls) ? cls.includes(name) : typeof cls === "string" && cls.split(/\s+/).includes(name);
 }
 
-/** @param {{ tableLabel?: string, codeLabel?: string }} [options] */
+/** @param {{ tableLabel?: string, codeLabel?: string, counter?: { table: number, code: number } }} [options] */
 function rehypeArticleA11y(options = {}) {
   const tableLabel = options.tableLabel || "Table";
   const codeLabel = options.codeLabel || "Code";
 
+  // A shared counter keeps names unique when one page renders several Markdown blocks.
+  const shared = options.counter;
   let tableCount = 0;
   let codeCount = 0;
   function walk(node, taskItem) {
@@ -74,9 +76,13 @@ function rehypeArticleA11y(options = {}) {
   }
 
   return (tree) => {
-    tableCount = 0;
-    codeCount = 0;
+    tableCount = shared ? shared.table : 0;
+    codeCount = shared ? shared.code : 0;
     walk(tree, null);
+    if (shared) {
+      shared.table = tableCount;
+      shared.code = codeCount;
+    }
   };
 }
 

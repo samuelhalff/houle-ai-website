@@ -66,6 +66,8 @@ export default async function ArticlePage(props: Params) {
       {
         tableLabel: ressources.TableRegion || "Table",
         codeLabel: ressources.CodeRegion || "Code",
+        // Both article halves share one counter so region names stay unique.
+        counter: { table: 0, code: 0 },
       },
     ],
   ];

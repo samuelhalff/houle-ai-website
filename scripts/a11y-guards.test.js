@@ -116,3 +116,19 @@ test("floating WhatsApp button sits inside a named landmark", () => {
   const src = fs.readFileSync(path.join(__dirname, "../src/components/WhatsAppButton.tsx"), "utf8");
   assert.match(src, /<aside aria-label=\{copy\.floatingAriaLabel\}>\s*<a/);
 });
+
+test("article halves share one region counter", async () => {
+  const { default: Markdown } = await import("react-markdown");
+  const { default: remarkGfm } = await import("remark-gfm");
+  const React = require("react");
+  const { renderToStaticMarkup } = require("react-dom/server");
+  const counter = { table: 0, code: 0 };
+  const plugins = [[rehypeArticleA11y, { tableLabel: "T", codeLabel: "C", counter }]];
+  const md = "| a |\n| - |\n| 1 |\n";
+  const render = () => renderToStaticMarkup(React.createElement(Markdown, { remarkPlugins: [remarkGfm], rehypePlugins: plugins }, md));
+  const html = render() + render();
+  const labels = [...html.matchAll(/role="region"[^>]*aria-label="([^"]+)"/g)].map((m) => m[1]);
+  assert.deepEqual(labels, ["T 1", "T 2"]);
+  const src = fs.readFileSync(path.join(__dirname, "../app/[locale]/ressources/articles/[slug]/page.tsx"), "utf8");
+  assert.match(src, /counter: \{ table: 0, code: 0 \}/);
+});
