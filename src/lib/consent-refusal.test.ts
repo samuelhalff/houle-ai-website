@@ -34,7 +34,7 @@ import posthog, {
   setPostHogInstanceForTests,
   startPostHogAfterLoad,
 } from "./posthog-lazy.ts";
-import { gateMeasurement } from "./measurement-gate.ts";
+import { gateMeasurement, isAttributionKey, stripAttributionProps } from "./measurement-gate.ts";
 
 type Store = Map<string, string>;
 const storage = (store: Store) => ({
@@ -405,4 +405,48 @@ test("refusal before the Google scripts load: the queued config is rewritten (pa
   consentChanged();
   assert.deepEqual(Array.from(queued as ArrayLike<unknown>), ["config", "G-TEST1234", { page_location: "https://houle.ai/fr/", page_referrer: "" }]);
   assert.equal(gtmPushes.some((e) => "ai_source" in e && e.ai_source), false);
+});
+
+test("the sanitizer is generic: every click id, every referrer field, every URL query, keys included", () => {
+  for (const key of ["gclid", "fbclid", "msclkid", "ttclid", "sccid", "rdt_cid", "li_fat_id", "twclid", "dclid", "wbraid", "gbraid", "yclid", "irclickid", "click_id", "$initial_gclid", "$session_entry_rdt_cid", "page_referrer", "$referrer", "$referring_domain", "document_referrer", "utm_id", "lead_utm_source", "gad_source", "mc_cid", "intent", "ai_source", "found_via"]) {
+    assert.equal(isAttributionKey(key), true, key);
+  }
+  for (const key of ["cta", "destination", "lead_name", "form_location", "$current_url", "$pathname", "faq_question", "percent_scrolled", "$device_id", "distinct_id"]) {
+    assert.equal(isAttributionKey(key), false, key);
+  }
+  const payload = {
+    event: "$pageview",
+    properties: {
+      $current_url: "https://houle.ai/fr/?sccid=1&rdt_cid=2#x",
+      sccid: "1",
+      rdt_cid: "2",
+      yclid: "3",
+      "https://houle.ai/fr/?fbclid=k": 1,
+      nested: { list: ["https://chatgpt.com/c/1?q=x", "/fr/contact/?sujet=swiss-gpt", "plain text?"], irclickid: "z" },
+    },
+  };
+  assert.deepEqual(stripAttributionProps(payload), {
+    event: "$pageview",
+    properties: {
+      $current_url: "https://houle.ai/fr/",
+      "https://houle.ai/fr/": 1,
+      nested: { list: ["https://chatgpt.com/c/1", "/fr/contact/", "plain text?"] },
+    },
+  });
+});
+
+test("refusal before the Google scripts load: queued GTM lead objects and gtag events lose click ids, referrers and URL queries", () => {
+  const win = browser(CAMPAIGN);
+  const event = (function (..._args: unknown[]) {
+    // eslint-disable-next-line prefer-rest-params
+    return arguments;
+  })("event", "generate_lead", { lead_name: "f", page_referrer: "https://chatgpt.com/", page_location: "https://houle.ai/fr/contact/?sujet=ai-agents&fbclid=f" });
+  win.dataLayer = [event];
+  gtmPushes.push({ event: "generate_lead", fbclid: "f", sccid: "s", destination: "/fr/contact/?sujet=swiss-gpt", page_url: "https://houle.ai/fr/?rdt_cid=r" });
+  saveConsentChoice("minimal");
+  consentChanged();
+  assert.deepEqual(Array.from(event as ArrayLike<unknown>), ["event", "generate_lead", { lead_name: "f", page_location: "https://houle.ai/fr/contact/" }]);
+  assert.deepEqual(gtmPushes.find((e) => e.event === "generate_lead"), { event: "generate_lead", destination: "/fr/contact/", page_url: "https://houle.ai/fr/" });
+  // PostHog's before_send uses the same function.
+  assert.deepEqual(beforeSend({ event: "x", properties: { sccid: "1", $referrer: "r", u: "https://houle.ai/?a=1" } }), { event: "x", properties: { u: "https://houle.ai/" } });
 });

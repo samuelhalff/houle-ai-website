@@ -18,7 +18,7 @@
  * (the browser does not know Google's IP region).
  */
 
-import { ATTRIBUTION_PARAM, stripAttributionProps } from "./measurement-gate";
+import { stripAttributionProps } from "./measurement-gate";
 
 export const CONSENT_KEY = "cookieConsent";
 
@@ -265,9 +265,10 @@ export function scrubQueuedMeasurement(layer: unknown[] | undefined, page: strin
         entry[last] = stripAttributionProps(params as Record<string, unknown>);
       }
     } else if (!Array.isArray(entry)) {
-      for (const key of Object.keys(entry)) {
-        if (ATTRIBUTION_PARAM.test(key) || /^page_(location|referrer)$/.test(key)) delete entry[key];
-      }
+      // Plain layer object (GTM lead events, ai_source…): same sanitizer, in place.
+      const clean = stripAttributionProps(entry as Record<string, unknown>);
+      for (const key of Object.keys(entry)) delete entry[key];
+      Object.assign(entry, clean);
     }
   }
 }

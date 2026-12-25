@@ -16,58 +16,76 @@
  */
 export type MeasurementParams = Record<string, string | number | boolean>;
 
-/** Attribution parameters never sent after « Refuser ». */
-export const ATTRIBUTION_PARAM = /^(intent|ai_source|found_via|gclid|lead_utm_[a-z]+|utm_[a-z]+)$/;
+/**
+ * Attribution keys, recognised by shape rather than by a list of names (a
+ * leading "$" and the $initial_ / $session_entry_ copies included):
+ * - intent, AI source, « found via »;
+ * - campaign parameters: utm_*, lead_utm_*, gad_*, mc_cid/mc_eid, igshid;
+ * - any click id: *clid, *clkid, *click_id/clickid, *cid (sccid, rdt_cid,
+ *   mc_cid…), *braid (gbraid, wbraid), li_fat_id, epik;
+ * - any referrer field: *referrer*, *referring*.
+ */
+export function isAttributionKey(key: string): boolean {
+  const k = key.toLowerCase().replace(/^\$+/, "").replace(/^(initial_|session_entry_)/, "");
+  return (
+    /^(intent|ai_source|found_via|igshid|epik)$/.test(k) ||
+    /^(lead_)?utm_|^gad_|^mc_(cid|eid)$/.test(k) ||
+    /(clid|clkid|click_?id|cid|braid|fat_id)$/.test(k) ||
+    /referr?er|referring/.test(k)
+  );
+}
 
 export type GatedEvent = { params: MeasurementParams };
 
-/** URL or path value without its query string and fragment. */
-function withoutQuery(value: string): string {
-  return /^(https?:\/\/|\/)/.test(value) ? value.split(/[?#]/)[0] : value;
-}
-
-export function gateMeasurement(params: MeasurementParams | undefined, consented: boolean): GatedEvent {
-  const all = params ?? {};
-  if (consented) return { params: all };
-  const out: MeasurementParams = {};
-  for (const [key, value] of Object.entries(all)) {
-    if (ATTRIBUTION_PARAM.test(key)) continue;
-    out[key] = typeof value === "string" ? withoutQuery(value) : value;
-  }
-  return { params: out };
-}
-
 /**
- * PostHog properties set by the library itself that carry attribution:
- * referrer and referring domain, campaign and click ids, and their $initial_
- * copies.
+ * A URL (http/https, parsed) reduced to origin + path, or a site path cut
+ * before its query string and fragment; any other string unchanged.
  */
-const POSTHOG_ATTRIBUTION = /^\$?(initial_|session_entry_)?(referrer|referring_domain|utm_[a-z_]+|gclid|gad_source|gbraid|wbraid|fbclid|msclkid|dclid|li_fat_id|ttclid|twclid|mc_cid|igshid)$/;
+export function withoutQuery(value: string): string {
+  if (/^https?:\/\//i.test(value)) {
+    try {
+      const url = new URL(value);
+      return `${url.origin}${url.pathname}`;
+    } catch {
+      return value.split(/[?#]/)[0];
+    }
+  }
+  return value.startsWith("/") ? value.split(/[?#]/)[0] : value;
+}
 
 /** Plain object, from any realm (the GA layer may come from another context); not a Date or other instance. */
 const isPlainObject = (value: unknown): value is Record<string, unknown> =>
   Object.prototype.toString.call(value) === "[object Object]" && !Array.isArray(value);
 
-/** True if a value (or nested object) carries attribution or a URL query. */
+/** True if a value (or nested object, keys included) carries attribution or a URL query. */
 export function hasAttribution(value: unknown): boolean {
-  if (typeof value === "string") return /^(https?:\/\/|\/)[^?#]*[?#]/.test(value);
+  if (typeof value === "string") return withoutQuery(value) !== value;
   if (Array.isArray(value)) return value.some(hasAttribution);
   if (!isPlainObject(value)) return false;
   return Object.entries(value).some(
-    ([key, v]) => ATTRIBUTION_PARAM.test(key) || POSTHOG_ATTRIBUTION.test(key) || hasAttribution(v),
+    ([key, v]) => isAttributionKey(key) || withoutQuery(key) !== key || hasAttribution(v),
   );
 }
 
-/** Copy of PostHog properties without attribution; URLs cut to their path. Nested objects ($set…) too. */
+/**
+ * The one sanitizer used after « Refuser » (GA/GTM events and queued
+ * commands, PostHog calls and before_send): recursively drops attribution
+ * keys and cuts the query and fragment of every URL, in values and in keys.
+ * Dates and other instances (timestamps) are kept as they are.
+ */
 export function stripAttributionProps<T>(value: T): T {
   if (typeof value === "string") return withoutQuery(value) as T;
   if (Array.isArray(value)) return value.map(stripAttributionProps) as T;
-  // Dates and other instances (timestamps) are kept as they are.
   if (!isPlainObject(value)) return value;
   const out: Record<string, unknown> = {};
   for (const [key, v] of Object.entries(value)) {
-    if (ATTRIBUTION_PARAM.test(key) || POSTHOG_ATTRIBUTION.test(key)) continue;
-    out[key] = stripAttributionProps(v);
+    if (isAttributionKey(key)) continue;
+    out[withoutQuery(key)] = stripAttributionProps(v);
   }
   return out as T;
+}
+
+export function gateMeasurement(params: MeasurementParams | undefined, consented: boolean): GatedEvent {
+  const all = params ?? {};
+  return { params: consented ? all : stripAttributionProps(all) };
 }
