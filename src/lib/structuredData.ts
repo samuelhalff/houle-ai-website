@@ -136,31 +136,6 @@ export function buildBreadcrumbList(items: BreadcrumbItem[]) {
   } as const;
 }
 
-export interface OrganizationAggregateRatingConfig {
-  name: string;
-  url: string;
-  ratingValue: string;
-  reviewCount: number;
-  logo?: string;
-}
-
-export function buildOrganizationAggregateRating(
-  cfg: OrganizationAggregateRatingConfig
-) {
-  return {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    name: cfg.name,
-    url: cfg.url,
-    ...(cfg.logo ? { logo: cfg.logo } : {}),
-    aggregateRating: {
-      "@type": "AggregateRating",
-      ratingValue: cfg.ratingValue,
-      reviewCount: cfg.reviewCount,
-    },
-  } as const;
-}
-
 export function buildWebSiteSearchAction(siteUrl: string) {
   // Potential future enhancement – not wired yet.
   return {

@@ -445,7 +445,7 @@
         "faq": [
             {
                 "q": "Can I trust the agent's answers?",
-                "a": "The agent cites its sources for every answer, allowing you to verify them. It is designed to flag uncertainties rather than make things up."
+                "a": "Yes, once you check it: the agent cites its sources for every answer. It is designed to flag uncertainties rather than make things up."
             },
             {
                 "q": "Can it search our internal documents?",
@@ -1454,7 +1454,7 @@
             },
             {
                 "q": "Where are our documents hosted?",
-                "a": "The managed service runs on Azure in Switzerland. Your documents and your exchanges stay within Switzerland and do not feed any public model. An external search may send terms to another service. Use it only for public questions without client data."
+                "a": "The managed service runs on Azure in Switzerland. Your documents and your exchanges stay within Switzerland and do not feed any public model. An external search may send terms to another service, so use it only for public questions without client data."
             }
         ],
         "cta": {
@@ -1523,7 +1523,7 @@
         "faq": [
             {
                 "q": "How does Swiss GPT differ from a consumer AI chat?",
-                "a": "The managed Swiss GPT service is hosted on Azure in Switzerland and your exchanges stay within Switzerland, without feeding any public model. Your business data is not exposed to a consumer service. An external search may send terms to another service. Use it only for public questions without client data."
+                "a": "The managed Swiss GPT service is hosted on Azure in Switzerland and your exchanges stay within Switzerland, without feeding any public model. Your business data is not exposed to a consumer service. An external search may send terms to another service, so use it only for public questions without client data."
             },
             {
                 "q": "Can my staff use it day to day?",

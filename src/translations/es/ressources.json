@@ -1988,7 +1988,7 @@
       "faq": [
         {
           "q": "¿Dónde se procesan mis datos con un despliegue Azure Standard en Suiza?",
-          "a": "Con un despliegue Standard regional, las solicitudes se procesan en la geografía de Azure de su recurso, es decir, Suiza Norte (Zúrich) o Suiza Oeste (Ginebra). Los tipos de despliegue Data zone o Global pueden procesar los datos fuera de Suiza."
+          "a": "En Suiza: con un despliegue Standard regional, las solicitudes se procesan en la geografía de Azure de su recurso, Suiza Norte (Zúrich) o Suiza Oeste (Ginebra). Los tipos de despliegue Data zone o Global pueden procesar los datos fuera de Suiza."
         },
         {
           "q": "¿Obliga la nLPD a alojar los datos en Suiza?",
@@ -2688,7 +2688,7 @@
         },
         {
           "q": "¿En qué pilares se apoya una gobernanza de IA eficaz?",
-          "a": "Una gobernanza de IA eficaz se sustenta en tres pilares: principios éticos claros (equidad, transparencia, responsabilidad), controles internos con auditorías periódicas y supervisión por un comité integrado por dirección, informática, jurídico y representantes de los usuarios."
+          "a": "En tres: principios éticos claros (equidad, transparencia, responsabilidad), controles internos con auditorías periódicas y supervisión por un comité integrado por dirección, informática, jurídico y representantes de los usuarios."
         },
         {
           "q": "¿Cómo puede una pyme implantar una gobernanza de IA con recursos limitados?",
@@ -4585,7 +4585,7 @@
         },
         {
           "q": "¿Qué ocurre si el modelo comete un error?",
-          "a": "El tipo de error determina quién lo asume. Un expediente pagado por error está limitado por el umbral de importe elegido por la institución. Un daño corporal no detectado es el error prioritario a evitar, abordado mediante reglas estrictas que envían automáticamente el expediente a revisión humana. El paciente nunca asume un error del sistema."
+          "a": "El tipo de error determina quién lo asume: un expediente pagado por error está limitado por el umbral de importe elegido por la institución, y un daño corporal no detectado, el error prioritario a evitar, se aborda con reglas estrictas que envían automáticamente el expediente a revisión humana. El paciente nunca asume un error del sistema."
         },
         {
           "q": "¿Es necesario entrenar el modelo con los expedientes de la institución?",
@@ -5124,7 +5124,7 @@
         },
         {
           "q": "¿Es necesario alojar el modelo de IA en Suiza para un sitio de información regulado?",
-          "a": "No es obligatorio, pero hay que saber por dónde circulan los datos, qué hace el proveedor con ellos y poder documentarlo. Para un sitio que recibe preguntas relacionadas con la salud, un alojamiento en Suiza o en Europa simplifica esa justificación."
+          "a": "No, no es obligatorio, pero hay que saber por dónde circulan los datos, qué hace el proveedor con ellos y poder documentarlo. Para un sitio que recibe preguntas relacionadas con la salud, un alojamiento en Suiza o en Europa simplifica esa justificación."
         },
         {
           "q": "¿Cómo probar un asistente de IA antes de publicarlo en un sitio web regulado?",

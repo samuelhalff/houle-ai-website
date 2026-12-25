@@ -197,10 +197,10 @@ const MobileMenu = ({
         </div>
         <div
           className="h-[calc(100svh-64px)] md:h-[calc(100vh-64px)] overflow-y-auto pb-24 [&::-webkit-scrollbar]:w-2
-  [&::-webkit-scrollbar-track]:bg-gray-100
-  [&::-webkit-scrollbar-thumb]:bg-gray-300
-  dark:[&::-webkit-scrollbar-track]:bg-neutral-700
-  dark:[&::-webkit-scrollbar-thumb]:bg-neutral-500"
+  [&::-webkit-scrollbar-track]:bg-muted
+  [&::-webkit-scrollbar-thumb]:bg-border
+  dark:[&::-webkit-scrollbar-track]:bg-muted
+  dark:[&::-webkit-scrollbar-thumb]:bg-border"
           style={{ paddingBottom: "max(1.5rem, env(safe-area-inset-bottom))" }}
         >
           <nav aria-label={navData.labels.mobileNavigation} className="px-4 pb-10 pt-2">
