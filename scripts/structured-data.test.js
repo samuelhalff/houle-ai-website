@@ -54,6 +54,21 @@ describe("sitewide entities (default of 25.12.2026 and after2 scorings)", () => 
     }
   });
 
+  it("every reference to #organization uses its name « houle.ai »", () => {
+    const files = [];
+    const walk = (d) => { for (const e of fs.readdirSync(d, { withFileTypes: true })) { const f = path.join(d, e.name); if (e.isDirectory()) walk(f); else if (/\.(tsx?|js)$/.test(e.name) && !/\.test\./.test(e.name)) files.push(f); } };
+    walk(path.join(ROOT, "app")); walk(path.join(ROOT, "src"));
+    let refs = 0;
+    for (const f of files) {
+      const src = fs.readFileSync(f, "utf8");
+      for (const m of src.matchAll(/#organization`?,?\s*\n\s*name:\s*("[^"]*"|[A-Za-z_.]+)/g)) {
+        refs++;
+        assert.ok(m[1] === '"houle.ai"' || !m[1].startsWith('"'), `${path.relative(ROOT, f)}: #organization named ${m[1]}`);
+      }
+    }
+    assert.ok(refs >= 2, "article author and publisher found");
+  });
+
   it("sitewide service entities point to the page's language", () => {
     for (const locale of ["fr", "de", "es", "pt", "en"]) {
       const text = JSON.stringify([meta.generateEnterpriseGPTServiceStructuredData(locale), meta.generateSwissAIIntegrationStructuredData(locale)]);
@@ -89,7 +104,19 @@ describe("sitemap dates and breadcrumbs (after2 scorings, 25.12.2026)", () => {
     assert.equal(listing, "2026-12-10");
     assert.ok(dates.lastmodFor({ path: "/ressources" }, listing) >= "2026-12-10");
     assert.equal(dates.lastmodFor({ path: "/ressources/articles/c", date: "2026-10-01", updated: "2026-12-03" }), "2026-12-03");
-    assert.match(fs.readFileSync(path.join(ROOT, "app/sitemap.xml/route.ts"), "utf8"), /lastmodFor\(pObj, listingDate\)/);
+    assert.match(fs.readFileSync(path.join(ROOT, "app/sitemap.xml/route.ts"), "utf8"), /lastmodFor\(pObj, listingDateOf\(articleEntries, locale\), locale\)/);
+  });
+
+  it("each translation of an article, and each language's hub, carries its own date", () => {
+    const art = { path: "/ressources/articles/x", date: "2026-10-01", updated: "2026-11-01", locales: ["fr", "de"], byLocale: { fr: { date: "2026-10-01", updated: "2026-11-01" }, de: { date: "2026-10-01", updated: "2026-12-25" } } };
+    assert.equal(dates.lastmodFor(art, undefined, "fr"), "2026-11-01");
+    assert.equal(dates.lastmodFor(art, undefined, "de"), "2026-12-25");
+    assert.equal(dates.listingDateOf([art], "de"), "2026-12-25");
+    assert.equal(dates.listingDateOf([art], "fr"), "2026-11-01");
+    assert.equal(dates.listingDateOf([art], "es"), undefined, "an article not offered in a language does not date its hub");
+    // Real data: the sitemap dates each translation from its own record.
+    const route = fs.readFileSync(path.join(ROOT, "app/sitemap.xml/route.ts"), "utf8");
+    assert.match(route, /byLocale\[locale\] = \{ date: translated\.date, updated: translated\.updated \}/);
   });
 
   it("article breadcrumbs lead to the listed hub, not the unlisted /ressources/articles/", () => {

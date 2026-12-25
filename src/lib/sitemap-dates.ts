@@ -6,7 +6,13 @@ export type PathEntry = {
   date?: string;
   updated?: string;
   locales?: Locale[];
+  /** Articles: each translation carries its own dates. */
+  byLocale?: Partial<Record<Locale, { date?: string; updated?: string }>>;
 };
+
+function datesFor(entry: PathEntry, locale?: Locale) {
+  return (locale && entry.byLocale?.[locale]) || entry;
+}
 
 /**
  * Sitemap lastmod (app/sitemap.xml/route.ts). Page dates come from the
@@ -15,16 +21,21 @@ export type PathEntry = {
  * The resources hub lists the articles: it changes when one is published or
  * revised, so its date is the latest of its own record and of the listing.
  */
-export function lastmodFor(entry: PathEntry, listingDate?: string): string | undefined {
-  if (entry.path.startsWith("/ressources/articles/")) return entry.updated || entry.date;
+export function lastmodFor(entry: PathEntry, listingDate?: string, locale?: Locale): string | undefined {
+  if (entry.path.startsWith("/ressources/articles/")) {
+    const d = datesFor(entry, locale);
+    return d.updated || d.date;
+  }
   const own = pageRevision(entry.path);
   if (entry.path === "/ressources" && listingDate) return [own, listingDate].filter(Boolean).sort().at(-1);
   return own;
 }
 
-/** Latest publication or revision date among the listed articles. */
-export function listingDateOf(articles: PathEntry[]): string | undefined {
+/** Latest publication or revision date among the articles listed in this language. */
+export function listingDateOf(articles: PathEntry[], locale?: Locale): string | undefined {
   return articles
+    .filter((a) => !locale || !a.locales || a.locales.includes(locale))
+    .map((a) => datesFor(a, locale))
     .map((a) => a.updated || a.date)
     .filter((d): d is string => Boolean(d))
     .sort()

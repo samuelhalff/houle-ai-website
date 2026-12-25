@@ -171,7 +171,8 @@ const FIRST_PERSON = {
 const OUTCOME = /\d[\s  ]?%|\b(dix|trois|deux|ten|three|zehn|drei|diez|tres|dez|três)\s+(fois|times|mal|veces|vezes)\b|\b\d+\s*(fois|times|mal|veces|vezes|x)\b|divis(é|ée)s? par|tripl|vervielfach|verdreifach|halbiert/i;
 const ARTICLE_CLAIMS = [
   [/périmètre suisse|Swiss perimeter|within Switzerland|schweizerischen (Umfeld|Perimeter)|perímetro suizo|perímetro suíço/i, "Swiss-only processing promised in an article"],
-  [/\btripl(e|é|er|ed|ing)\b|verdreifach|triplic/i, "unsourced « tripled » outcome"],
+  // No \b after the stem: « triplé » ends on a letter JS does not count as a word character.
+  [/\btripl(?:e|é|ée|és|ées|er|ed|es|ing|ant)(?![A-Za-zÀ-ÿ])|verdreifach|triplic/i, "unsourced « tripled » outcome"],
   [/retours des clients|client feedback|Kundenfeedback|Rückmeldungen (von|der) Kunden|comentarios de (los )?clientes|feedback dos clientes/i, "unsourced client feedback"],
   [/étude récente menée auprès|recent study (of|among|conducted)|kürzlich durchgeführte Studie|estudio reciente realizado|estudo recente realizado/i, "unsourced study"],
 ];

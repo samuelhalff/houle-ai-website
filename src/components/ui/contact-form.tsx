@@ -371,7 +371,6 @@ const ContactForm: FC<ContactFormProps> = ({
                 <Textarea
                   {...field}
                   rows={8}
-                  maxLength={CONTACT_MESSAGE_MAX}
                   placeholder={strings.placeholders.message}
                   disabled={sending}
                   className={FIELD_CLASS}

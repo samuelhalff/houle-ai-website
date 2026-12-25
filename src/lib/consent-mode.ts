@@ -491,12 +491,15 @@ export function buildConsentBootstrap(measurementId: string, gtmId?: string): st
     "both('set','ads_data_redaction',true);",
     // Same rule as pickStoredConsent: the cookie wins, localStorage only
     // counts where cookies cannot be stored.
-    "var c=null,l=null,k=null,ce=true;",
+    // rd() is read again just before gtag.js/gtm.js load: a refusal made in
+    // another tab meanwhile still stops them.
     "function ok(v){return v==='accepted'||v==='minimal'||v==='declined';}",
+    "function rd(){var c=null,l=null,ce=true;",
     `try{l=window.localStorage.getItem(${key});}catch(e){}`,
     `try{var m=document.cookie.match(/(?:^|; )${CONSENT_KEY}=([^;]*)/);if(m)c=m[1];}catch(e){}`,
     "try{ce=navigator.cookieEnabled!==false;}catch(e){}",
-    "if(ok(k)){c=k;}else if(!ok(c)){c=(!ce&&ok(l))?l:null;}",
+    "if(!ok(c)){c=(!ce&&ok(l))?l:null;}return c;}",
+    "var c=rd();",
     // « Refuser » stored: GA's opt-out property is set and gtag.js/gtm.js
     // never load (no cookieless pings); setGoogleMeasurementRefused keeps
     // both in step with later choices in this document.
@@ -530,7 +533,8 @@ export function buildConsentBootstrap(measurementId: string, gtmId?: string): st
     // document.currentScript is gone once this script has run.
     "var cs=document.currentScript,nn=cs&&cs.nonce;",
     "function add(src){var s=document.createElement('script');s.async=true;s.src=src;if(nn)s.nonce=nn;(document.head||document.documentElement).appendChild(s);}",
-    "var done=false;function ld(){if(done||window.__mesureInterne||window.__mesureRefusee)return;done=true;",
+    "var done=false;function ld(){var nw=rd();if(nw==='minimal'||nw==='declined'){window.__mesureRefusee=true;window['ga-disable-'+window.__gaId]=true;}",
+    "if(done||window.__mesureInterne||window.__mesureRefusee)return;done=true;",
     `add('https://www.googletagmanager.com/gtag/js?id='+encodeURIComponent(${id}));`,
     ...(gtm
       ? [

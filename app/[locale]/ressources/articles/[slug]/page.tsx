@@ -122,7 +122,7 @@ export default async function ArticlePage(props: Params) {
     author: {
       "@type": "Organization",
       "@id": `${baseUrl}/#organization`,
-      name: "houle",
+      name: "houle.ai",
     },
     datePublished: article.date,
     url: articleUrl,
@@ -134,7 +134,7 @@ export default async function ArticlePage(props: Params) {
     publisher: {
       "@type": "Organization",
       "@id": `${baseUrl}/#organization`,
-      name: "houle",
+      name: "houle.ai",
       logo: siteLogoImageObject(),
       url: baseUrl,
     },

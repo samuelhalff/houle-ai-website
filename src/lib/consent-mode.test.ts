@@ -447,6 +447,17 @@ test("« Refuser » before the deferred load: the libraries never load; « Accep
   }
 });
 
+test("a refusal stored by another tab before the deferred load: the libraries never load", () => {
+  // Cookies blocked: the choice lives in localStorage, which another tab can change.
+  const run = runBootstrap({ gtmId: "GTM-ABCD123", hold: true, cookiesEnabled: false });
+  run.local.cookieConsent = "minimal";
+  run.fireLoad();
+  run.fireInteraction();
+  run.flushIdle();
+  assert.equal(run.scripts.length, 0, "no Google script once a refusal is stored");
+  assert.equal(run.win["ga-disable-G-TEST1234"], true);
+});
+
 test("« Refuser » after the libraries loaded: GA's opt-out property silences gtag.js", () => {
   const run = runBootstrap({ gtmId: "GTM-ABCD123" });
   assert.equal(run.scripts.length, 2);
@@ -466,5 +477,8 @@ test("privacy and cookie policies say Google receives nothing after « Refuser �
     const text = fs.readFileSync(`src/translations/${locale}/legal.json`, "utf8");
     assert.doesNotMatch(text, /\bpings?\b/i, `${locale}: legal text still describes cookieless pings after a refusal`);
     assert.match(text, /Consent Mode/, locale);
+    // A refusal cannot unload a Google Tag Manager already running in the page: the policy says so.
+    const nextLoad = { fr: /prochain chargement complet/, en: /next full page load/, de: /nächsten vollständigen Laden/, es: /siguiente carga completa/, pt: /próximo carregamento completo/ }[locale]!;
+    assert.match(text, nextLoad, `${locale}: limit of a refusal made after Google Tag Manager loaded`);
   }
 });

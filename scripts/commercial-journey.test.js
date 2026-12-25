@@ -243,6 +243,8 @@ describe("next step per intent", () => {
       for (const m of src.matchAll(/<ContactCta\b[^>]*>([\s\S]*?)<\/ContactCta>/g)) {
         const labels = labelsOf(m[1]);
         assert.ok(labels.length > 0, `${file}: unresolved contact label ${m[1].trim()}`);
+        // Plain JSX text around the expressions (« Démo {ctaBtn} ») is part of the label too.
+        labels.push(["jsx-text", m[1].replace(/\{[^}]*\}/g, " ")]);
         for (const [locale, v] of labels) {
           assert.doesNotMatch(v, DEMO, `${file} (${locale}): contact button labelled "${v}"`);
           checked++;
@@ -318,7 +320,11 @@ describe("after2 scorings (25.12.2026): consistency and usability", () => {
     assert.equal(controls.length, (src.match(/<FormControl>/g) || []).length);
     for (const inner of controls) {
       assert.doesNotMatch(inner, /<Form(Field|Item|Label|Message|Description)\b/, `FormControl wraps one control: ${inner.trim().slice(0, 60)}`);
-      assert.match(inner, /^\s*<([A-Za-z]+)\b[\s\S]*(\/>|<\/\1>)\s*$/, `FormControl wraps one element: ${inner.trim().slice(0, 60)}`);
+      // Top-level elements = tags opened at the indentation of the first one.
+      const lines = inner.split("\n").filter((l) => l.trim());
+      const indent = lines[0].match(/^\s*/)[0].length;
+      const tops = lines.filter((l) => l.match(/^\s*/)[0].length === indent && /^\s*<[A-Za-z]/.test(l));
+      assert.equal(tops.length, 1, `FormControl wraps one element: ${inner.trim().slice(0, 60)}`);
     }
   });
 

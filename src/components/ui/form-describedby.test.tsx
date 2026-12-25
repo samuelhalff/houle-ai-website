@@ -56,5 +56,8 @@ test("contact form: only the message item declares a description, and it renders
   const declared = src.match(/<FormItem hasDescription>/g) ?? [];
   const descriptions = src.match(/<FormDescription\b/g) ?? [];
   assert.equal(declared.length, descriptions.length, "one hasDescription per FormDescription");
-  assert.match(src, /maxLength=\{CONTACT_MESSAGE_MAX\}/, "message limit exposed natively");
+  // No native maxLength on the message: it would cut pasted text silently and
+  // count spaces the validation trims; the counter and the error say the limit.
+  assert.doesNotMatch(src, /maxLength=\{CONTACT_MESSAGE_MAX\}/, "no silent truncation of the message");
+  assert.match(src, /\{messageLength\}\/\{CONTACT_MESSAGE_MAX\}/, "visible counter");
 });

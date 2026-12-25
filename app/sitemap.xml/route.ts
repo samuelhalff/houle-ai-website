@@ -79,17 +79,25 @@ function escapeXml(s: string) {
 
 async function buildArticleEntries(sitemapLocales: Locale[]): Promise<PathEntry[]> {
   const canonicalArticles = await getArticles(canonicalLocale);
+  const byLang = new Map<Locale, Awaited<ReturnType<typeof getArticles>>>();
+  for (const locale of sitemapLocales) byLang.set(locale, await getArticles(locale));
   const entries: PathEntry[] = [];
 
   for (const article of canonicalArticles) {
     const validLocales = (await getValidLocalesForSlug(article.slug)).filter((locale) =>
       sitemapLocales.includes(locale),
     );
+    const byLocale: PathEntry["byLocale"] = {};
+    for (const locale of validLocales) {
+      const translated = (byLang.get(locale) || []).find((a) => a.slug === article.slug);
+      if (translated) byLocale[locale] = { date: translated.date, updated: translated.updated };
+    }
     entries.push({
       path: `/ressources/articles/${article.slug}`,
       date: article.date,
       updated: article.updated,
       locales: validLocales,
+      byLocale,
     });
   }
 
@@ -99,7 +107,6 @@ async function buildArticleEntries(sitemapLocales: Locale[]): Promise<PathEntry[
 export async function GET() {
   const sitemapLocales = getSitemapLocales();
   const articleEntries = await buildArticleEntries(sitemapLocales);
-  const listingDate = listingDateOf(articleEntries);
   const solutionEntries = buildSolutionEntries();
   const paths: PathEntry[] = [
     ...staticPaths.map((path) => ({ path })),
@@ -118,7 +125,7 @@ export async function GET() {
       const basePath = p === "/" ? "" : p;
       const localized = basePath ? localizePath(basePath, locale) : "";
       const loc = `${BASE}/${locale}${localized}/`;
-      const lastmodValue = lastmodFor(pObj, listingDate);
+      const lastmodValue = lastmodFor(pObj, listingDateOf(articleEntries, locale), locale);
       const lastmodTag = lastmodValue
         ? `\n    <lastmod>${escapeXml(lastmodValue)}</lastmod>`
         : "";
