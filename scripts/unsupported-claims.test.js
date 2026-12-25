@@ -203,6 +203,26 @@ describe("articles: scenarios and unsupported claims (pass 3)", () => {
   }
 });
 
+// Follow-up of pass 3 (25.12.2026): generic case studies stay, labelled as
+// illustrative examples in every language, without unsourced outcome figures.
+describe("articles: case studies are labelled examples without unsourced figures", () => {
+  const { caseStudyProblems, LABEL } = require("./lib/case-study-claims");
+  for (const locale of LOCALES) {
+    it(`${locale}: every case-study section is labelled; no unsourced %, amount, duration or multiplier in case studies, examples or results`, () => {
+      const problems = [];
+      for (const a of readJson(`src/translations/${locale}/ressources.json`).Articles) {
+        for (const p of caseStudyProblems(locale, a)) problems.push(`${a.slug}: ${p}`);
+        assert.doesNotMatch(a.content, /Die Zahlen sind Annahmen zur Veranschaulichung/, `${a.slug}: old German-only note`);
+      }
+      assert.deepEqual(problems.slice(0, 15), [], `${problems.length} problem(s)`);
+    });
+    it(`${locale}: the example label is used at least once (same treatment in every language)`, () => {
+      const n = readJson(`src/translations/${locale}/ressources.json`).Articles.filter((a) => a.content.includes(LABEL[locale])).length;
+      assert.ok(n >= 20, `${locale}: ${n} labelled articles`);
+    });
+  }
+});
+
 describe("article sources", () => {
   const COMMISSION = /(Selon la|According to the|Laut der|Según la|Segundo a) (Commission européenne|European Commission|Europäischen Kommission|Comisión Europea|Comissão Europeia)/;
   const CHANCELLERY = /Chancellerie fédérale|Federal Chancellery|Bundeskanzlei|Cancillería Federal|Chancelaria Federal/;
