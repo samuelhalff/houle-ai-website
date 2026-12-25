@@ -65,12 +65,7 @@ const AIConsultingPage = async (props: { params: Promise<{ locale: string }> }) 
     : params.locale === "pt" ? "Entre em contato para descobrir como a IA pode transformar sua empresa."
     : "Contact us to discover how AI can transform your business.";
 
-  const ctaBtn =
-    params.locale === "fr" ? "Discuter de votre projet IA"
-    : params.locale === "de" ? "Ihr KI-Projekt besprechen"
-    : params.locale === "es" ? "Hablar de su proyecto de IA"
-    : params.locale === "pt" ? "Discutir seu projeto de IA"
-    : "Discuss Your AI Project";
+  const ctaBtn = tService("CTA.Button") as string;
 
   const readArticle =
     params.locale === "fr" ? "Lire l'article"

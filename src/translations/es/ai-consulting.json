@@ -239,5 +239,8 @@
                 "Answer": "Lo decimos claramente. Nuestro trabajo incluye descartar los casos en que un error sería demasiado costoso, donde la regla no puede escribirse o donde una hoja de cálculo es suficiente."
             }
         ]
+    },
+    "CTA": {
+        "Button": "Hablar de su proyecto de IA"
     }
 }

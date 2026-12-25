@@ -204,5 +204,8 @@
                 "Answer": "Sim, o SharePoint pode estruturar informação, automatizar processos de negócio, facilitar a colaboração e criar intranets modernos, tudo configurado de acordo com as suas necessidades e as boas práticas de governação."
             }
         ]
+    },
+    "CTA": {
+        "Button": "Agendar consulta"
     }
 }

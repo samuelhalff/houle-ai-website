@@ -39,13 +39,13 @@
       "hash": "9aa7755e04ce43cb"
     },
     "legal:cookies": {
-      "date": "2026-11-23",
+      "date": "2026-12-25",
       "namespaces": [
         "legal"
       ],
       "section": "Cookies",
       "source": "legal.json Cookies: consent default and PostHog (6f08d4e, 07e348a, 23.11.2026)",
-      "hash": "87d91baf6dcb58f4"
+      "hash": "bd419d6498391325"
     },
     "ns:faq": {
       "date": "2026-12-25",
@@ -59,14 +59,14 @@
       "namespaces": [
         "ai-consulting"
       ],
-      "hash": "031b401be7e69cff"
+      "hash": "d43bb4483c831fb0"
     },
     "ns:microsoft-consulting": {
       "date": "2026-12-25",
       "namespaces": [
         "microsoft-consulting"
       ],
-      "hash": "fcb3b950cbbd8b69"
+      "hash": "c757d2f3a20c7c69"
     },
     "ns:ai-agents": {
       "date": "2026-12-25",

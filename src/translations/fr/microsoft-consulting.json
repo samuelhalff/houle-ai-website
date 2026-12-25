@@ -204,5 +204,8 @@
                 "Answer": "Oui, SharePoint permet de structurer les informations, d'automatiser les processus métier, de faciliter la collaboration et de créer des intranets modernes, le tout selon vos besoins et les bonnes pratiques de gouvernance."
             }
         ]
+    },
+    "CTA": {
+        "Button": "Planifier une consultation"
     }
 }

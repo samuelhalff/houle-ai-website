@@ -239,5 +239,8 @@
                 "Answer": "Nous le disons. Notre travail inclut d'écarter les cas où une erreur coûterait trop cher, dont la règle ne peut pas être écrite ou pour lesquels un tableur suffit."
             }
         ]
+    },
+    "CTA": {
+        "Button": "Discuter de votre projet IA"
     }
 }

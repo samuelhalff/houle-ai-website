@@ -224,7 +224,8 @@ describe("chat-website price conditions", () => {
     const src = fs.readFileSync(path.join(ROOT, "app/[locale]/products/chat-website/page.tsx"), "utf8");
     assert.match(src, /<OfferNote basis=\{withChatConditions\(c\("Offer\.ChatPrice"\), s\("Pricing\.Subscription"\)\)\}/);
     assert.match(src, /description=\{withChatConditions\(s\("Pricing\.Description"\), s\("Pricing\.Subscription"\)\)\}/);
-    assert.equal(src.match(/Pricing\.Subscription/g).length, 2, "Pricing.Subscription only through withChatConditions");
+    assert.match(src, /conditions: withChatConditions\("", s\("Pricing\.Subscription"\)\)/, "JSON-LD offers carry it too");
+    assert.equal(src.match(/Pricing\.Subscription/g).length, 3, "Pricing.Subscription only through withChatConditions");
   });
   it("llms-full.txt: the subscription follows the plan description, before the tiers", async () => {
     const { publicPages } = load(path.join(ROOT, "src/lib/public-pages.ts"));

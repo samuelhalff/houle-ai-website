@@ -274,8 +274,8 @@ export function scrubQueuedMeasurement(layer: unknown[] | undefined, page: strin
 }
 
 /**
- * « Refuser »: page context without campaign data for the cookieless GA
- * pings that follow (path only, empty referrer), and no AI referral.
+ * « Refuser »: no AI referral, and (defence in depth, Google receives nothing
+ * after a refusal) queued and live page context without campaign data.
  */
 export function forgetCampaignContext() {
   forgetAiSource();
@@ -323,8 +323,28 @@ export function forgetAiSource() {
   } catch {}
 }
 
+/**
+ * « Refuser » stops Google measurement entirely (default chosen 25.12.2026,
+ * DECISIONS.md): no cookieless pings. The flag keeps gtag.js/gtm.js from
+ * loading when they have not loaded yet; GA's own opt-out property
+ * (window["ga-disable-<id>"]) silences a library that is already running.
+ * Accepting again clears both and loads the libraries if they were held back.
+ */
+export function setGoogleMeasurementRefused(refused: boolean) {
+  try {
+    if (typeof window === "undefined") return;
+    const w = window as unknown as Record<string, unknown>;
+    w.__mesureRefusee = refused;
+    if (typeof w.__gaId === "string") w[`ga-disable-${w.__gaId}`] = refused;
+    if (!refused && typeof w.__chargerMesure === "function") (w.__chargerMesure as () => void)();
+  } catch {
+    // Analytics must never surface errors to users.
+  }
+}
+
 /** Sends a Consent Mode update for all four v2 keys. Never throws. */
 export function updateConsentMode(choice: ConsentChoice) {
+  setGoogleMeasurementRefused(choice === "refused");
   try {
     if (typeof window === "undefined") return;
     const gtag = (window as { gtag?: (...args: unknown[]) => void }).gtag;
@@ -436,7 +456,9 @@ export function isPostHogBlocked(): boolean {
  * event: the defaults (CONSENT_DEFAULT_RULES, most specific region first),
  * then the stored choice as an update, the AI-assistant referrer as
  * ai_source, then gtag.js (GA4) and gtm.js are injected after the load event,
- * in idle time, whatever the consent: Consent Mode governs what the tags do.
+ * in idle time, unless the visitor refused (then neither loads and GA's
+ * opt-out property is set: no cookieless pings). Consent Mode governs what
+ * the tags do for everyone else.
  *
  * GTM runs on its own layer (GTM_DATA_LAYER); the same consent defaults and
  * the stored choice are pushed there too, before gtm.js.
@@ -475,6 +497,12 @@ export function buildConsentBootstrap(measurementId: string, gtmId?: string): st
     `try{var m=document.cookie.match(/(?:^|; )${CONSENT_KEY}=([^;]*)/);if(m)c=m[1];}catch(e){}`,
     "try{ce=navigator.cookieEnabled!==false;}catch(e){}",
     "if(ok(k)){c=k;}else if(!ok(c)){c=(!ce&&ok(l))?l:null;}",
+    // « Refuser » stored: GA's opt-out property is set and gtag.js/gtm.js
+    // never load (no cookieless pings); setGoogleMeasurementRefused keeps
+    // both in step with later choices in this document.
+    `window.__gaId=${id};`,
+    "var rf=c==='minimal'||c==='declined';window.__mesureRefusee=rf;",
+    `if(rf){window['ga-disable-'+${id}]=true;}`,
     `if(c==='accepted'){both('consent','update',${JSON.stringify(granted)});}`,
     `else if(c==='minimal'||c==='declined'){both('consent','update',${JSON.stringify(denied)});}`,
     // Client-side consent (same rule as hasEffectiveConsent) decides whether
@@ -502,7 +530,7 @@ export function buildConsentBootstrap(measurementId: string, gtmId?: string): st
     // document.currentScript is gone once this script has run.
     "var cs=document.currentScript,nn=cs&&cs.nonce;",
     "function add(src){var s=document.createElement('script');s.async=true;s.src=src;if(nn)s.nonce=nn;(document.head||document.documentElement).appendChild(s);}",
-    "function ld(){if(window.__mesureInterne)return;",
+    "var done=false;function ld(){if(done||window.__mesureInterne||window.__mesureRefusee)return;done=true;",
     `add('https://www.googletagmanager.com/gtag/js?id='+encodeURIComponent(${id}));`,
     ...(gtm
       ? [
@@ -512,6 +540,9 @@ export function buildConsentBootstrap(measurementId: string, gtmId?: string): st
       : []),
     "}",
     "var gone=false,tm=null,EV=['pointerdown','keydown','touchstart','scroll'];",
+    // Acceptance after a refusal in this document: load now if the deferred
+    // load already passed while the refusal held the libraries back.
+    "window.__chargerMesure=function(){if(gone)ld();};",
     "function idle(){if(gone)return;gone=true;for(var q=0;q<EV.length;q++){window.removeEventListener(EV[q],idle);}if(tm)clearTimeout(tm);if(typeof window.requestIdleCallback==='function'){window.requestIdleCallback(ld,{timeout:3000});}else{setTimeout(ld,1);}}",
     "function arm(){tm=setTimeout(idle,15000);}",
     // Internal device (?interne=1): gtag.js and gtm.js never load.

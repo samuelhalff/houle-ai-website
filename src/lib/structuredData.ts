@@ -5,7 +5,7 @@
  * Commercial facts (prices, hosting wording, address, areas served) come from
  * src/data/commercial-facts.ts.
  */
-import { COMPANY, CURRENCY, HOSTING, VAT_INCLUDED, type ChatTierView } from "../data/commercial-facts";
+import { CHAT_WEBSITE_SUMMARY, COMPANY, CURRENCY, HOSTING, VAT_INCLUDED, type ChatTierView } from "../data/commercial-facts";
 import { SITE_LOGO, siteLogoImageObject } from "./site-logo";
 
 /** Areas served, from the registry: cities, then the country. */
@@ -252,7 +252,6 @@ export interface LocalBusinessConfig {
     latitude: number;
     longitude: number;
   };
-  openingHours?: string[];
   priceRange?: string;
   areaServed?: string[];
 }
@@ -284,7 +283,6 @@ export function buildLocalBusiness(cfg: LocalBusinessConfig) {
           },
         }
       : {}),
-    ...(cfg.openingHours ? { openingHours: cfg.openingHours } : {}),
     ...(cfg.priceRange ? { priceRange: cfg.priceRange } : {}),
     ...(cfg.areaServed ? { areaServed: cfg.areaServed } : {}),
   } as const;
@@ -383,6 +381,22 @@ export function buildOrganizationSchema() {
                 applicationCategory: "BusinessApplication",
               },
             },
+            {
+              "@type": "Offer",
+              itemOffered: {
+                "@type": "Service",
+                name: "AI agents",
+                description: HOSTING.agentsDescription,
+              },
+            },
+            {
+              "@type": "Offer",
+              itemOffered: {
+                "@type": "Service",
+                name: "Chat-managed website",
+                description: CHAT_WEBSITE_SUMMARY,
+              },
+            },
           ],
         },
         {
@@ -426,7 +440,9 @@ export function buildOrganizationSchema() {
  * fee) and one per alternative payment arrangement. Amounts come from the
  * registry; names and descriptions from the visible localized copy.
  */
-export function buildChatWebsiteServiceSchema(cfg: { name: string; description: string; url: string; tiers: ChatTierView[] }) {
+export function buildChatWebsiteServiceSchema(cfg: { name: string; description: string; url: string; tiers: ChatTierView[]; conditions?: string }) {
+  // Conditions shown next to the price (e.g. the separate ChatGPT/Claude subscription).
+  const withConditions = (text: string) => (cfg.conditions ? `${text} ${cfg.conditions}` : text);
   const price = (name: string, amount: number, monthly: boolean) => ({
     "@type": monthly ? "UnitPriceSpecification" : "PriceSpecification",
     name,
@@ -439,7 +455,7 @@ export function buildChatWebsiteServiceSchema(cfg: { name: string; description: 
     const main = {
       "@type": "Offer",
       name: `${cfg.name}: ${v.name}`,
-      description: v.includes,
+      description: withConditions(v.includes),
       url: cfg.url,
       priceCurrency: CURRENCY,
       priceSpecification: [price(v.setup, v.tier.setupChf, false), price(v.monthly, v.tier.monthlyChf, true)],
@@ -451,7 +467,7 @@ export function buildChatWebsiteServiceSchema(cfg: { name: string; description: 
       {
         "@type": "Offer",
         name: `${cfg.name}: ${v.name} (${alt.commitmentMonths} × ${CURRENCY} ${alt.monthlyChf})`,
-        description: `${v.includes} ${v.alternative}`,
+        description: withConditions(`${v.includes} ${v.alternative}`),
         url: cfg.url,
         priceCurrency: CURRENCY,
         priceSpecification: [price(v.alternative, alt.monthlyChf, true)],

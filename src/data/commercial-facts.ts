@@ -59,6 +59,12 @@ export const CHAT_WEBSITE = {
   arkAccountingClients: { setupWaived: true, freeMonths: 6 },
 } as const;
 
+/** One-line English summary for the sitewide offer catalogs (JSON-LD), built from CHAT_WEBSITE. */
+export const CHAT_WEBSITE_SUMMARY =
+  "Done-for-you website for small businesses, hosted in Switzerland; the owner then changes it by writing to ChatGPT or Claude, and every change is checked before it goes live. One-off setup fee plus a monthly subscription" +
+  (CHAT_WEBSITE.aiSubscriptionIncluded ? "." : "; the client's own ChatGPT or Claude subscription is separate, paid directly to the provider.") +
+  (CHAT_WEBSITE.freePreview ? " A mock-up is shown before any commitment." : "");
+
 /**
  * Hosting: chosen per project. No page may promise exclusive Azure
  * Switzerland hosting, complete sovereignty or compliance by hosting alone.

@@ -36,4 +36,9 @@ function loadTs(file) {
   return mod.exports;
 }
 
-module.exports = { loadTs };
+/** Replaces a module that cannot run under node:test (e.g. i18n.ts, ESM-only) with fixed exports. */
+function stubTs(file, exports) {
+  loaded.set(file, { exports });
+}
+
+module.exports = { loadTs, stubTs };

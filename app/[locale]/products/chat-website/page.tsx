@@ -70,6 +70,7 @@ const ChatWebsitePage = async (props: { params: Promise<{ locale: string }> }) =
     description: s("Hero.Description"),
     url: pageUrl,
     tiers,
+    conditions: withChatConditions("", s("Pricing.Subscription")).trim() || undefined,
   });
 
   return (

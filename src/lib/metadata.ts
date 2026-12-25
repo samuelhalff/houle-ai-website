@@ -5,7 +5,7 @@ import { Locale, locales } from "./i18n";
 import fs from "fs";
 import { join as pathJoin } from "path";
 import { buildInternalUrl } from "./paths";
-import { COMPANY, HOSTING } from "../data/commercial-facts";
+import { CHAT_WEBSITE_SUMMARY, COMPANY, HOSTING } from "../data/commercial-facts";
 import { areaServedSchema, registeredAddressSchema } from "./structuredData";
 
 const siteUrl = "https://houle.ai";
@@ -371,14 +371,16 @@ export function generateOrganizationStructuredData() {
     "@context": "https://schema.org",
     "@type": "Organization",
     "@id": `${siteUrl}/#organization`,
-    name: brand,
+    // Same facts as buildOrganizationSchema (src/lib/structuredData.ts), same @id.
+    name: "houle.ai",
     legalName: "West Bay SA",
     taxID: COMPANY.uid,
     alternateName: ["Houle", "houle"],
     description:
       "houle is an independent Geneva AI consulting and integration firm that chooses the right model for each use case, including models hosted in Switzerland when professional secrecy or data requirements call for it.",
     url: siteUrl,
-    foundingDate: "2024-01-01",
+    foundingDate: "2024",
+    email: COMPANY.email,
     slogan: "The right AI model for each case, hosted in Switzerland when it matters",
     logo: siteLogoImageObject(),
     image: SITE_LOGO.url,
@@ -443,7 +445,7 @@ export function generateOrganizationStructuredData() {
 /**
  * Generate Service structured data for Enterprise GPT Solutions
  */
-export function generateEnterpriseGPTServiceStructuredData() {
+export function generateEnterpriseGPTServiceStructuredData(locale: string = "en") {
   return {
     "@context": "https://schema.org",
     "@type": "Service",
@@ -451,7 +453,7 @@ export function generateEnterpriseGPTServiceStructuredData() {
     name: "Swiss GPT",
     description: HOSTING.swissGptDescription,
     serviceType: ["Enterprise AI Platform", "Private GPT", "Swiss-hosted AI"],
-    url: `${siteUrl}/en/products/swiss-gpt/`,
+    url: `${siteUrl}/${locale}/products/swiss-gpt/`,
     provider: {
       "@type": "Organization",
       "@id": `${siteUrl}/#organization`,
@@ -461,10 +463,10 @@ export function generateEnterpriseGPTServiceStructuredData() {
     areaServed: areaServedSchema(),
     availableChannel: {
       "@type": "ServiceChannel",
-      serviceUrl: `${siteUrl}/en/contact/`,
+      serviceUrl: `${siteUrl}/${locale}/contact/`,
       serviceType: "Consultation",
     },
-    termsOfService: `${siteUrl}/en/legal/terms/`,
+    termsOfService: `${siteUrl}/${locale}/legal/terms/`,
     category: "Business Technology Services",
     audience: {
       "@type": "Audience",
@@ -476,7 +478,7 @@ export function generateEnterpriseGPTServiceStructuredData() {
 /**
  * Generate Service structured data for Swiss AI Integration
  */
-export function generateSwissAIIntegrationStructuredData() {
+export function generateSwissAIIntegrationStructuredData(locale: string = "en") {
   return {
     "@context": "https://schema.org",
     "@type": "Service",
@@ -492,7 +494,7 @@ export function generateSwissAIIntegrationStructuredData() {
       "Data Sovereignty",
       "Microsoft 365 Integration",
     ],
-    url: `${siteUrl}/en/services/ai-consulting/`,
+    url: `${siteUrl}/${locale}/services/ai-consulting/`,
     provider: {
       "@type": "Organization",
       "@id": `${siteUrl}/#organization`,
@@ -502,7 +504,7 @@ export function generateSwissAIIntegrationStructuredData() {
     areaServed: areaServedSchema(),
     availableChannel: {
       "@type": "ServiceChannel",
-      serviceUrl: `${siteUrl}/en/contact/`,
+      serviceUrl: `${siteUrl}/${locale}/contact/`,
       serviceType: "Consultation",
     },
     category: "Professional IT Services",
@@ -542,12 +544,7 @@ export function generateLocalBusinessStructuredData() {
       latitude: 46.2667,
       longitude: 6.1569,
     },
-    openingHoursSpecification: {
-      "@type": "OpeningHoursSpecification",
-      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-      opens: "09:00",
-      closes: "18:00",
-    },
+    // No opening hours: no published source for office hours (default of 25.12.2026).
     areaServed: areaServedSchema(),
     hasOfferCatalog: {
       "@type": "OfferCatalog",
@@ -575,6 +572,22 @@ export function generateLocalBusinessStructuredData() {
             "@type": "SoftwareApplication",
             name: "Swiss GPT",
             description: HOSTING.swissGptDescription,
+          },
+        },
+        {
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Service",
+            name: "AI agents",
+            description: HOSTING.agentsDescription,
+          },
+        },
+        {
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Service",
+            name: "Chat-managed website",
+            description: CHAT_WEBSITE_SUMMARY,
           },
         },
       ],

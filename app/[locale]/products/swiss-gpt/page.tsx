@@ -38,12 +38,7 @@ const SwissGPTPage = async (props: { params: Promise<{ locale: string }> }) => {
     : params.locale === "pt" ? "Produtos"
     : "Products";
 
-  const ctaBtn =
-    params.locale === "fr" ? "Discuter de vos besoins"
-    : params.locale === "de" ? "Ihre Anforderungen besprechen"
-    : params.locale === "es" ? "Hablar de sus necesidades"
-    : params.locale === "pt" ? "Discutir suas necessidades"
-    : "Discuss Your Requirements";
+  const ctaBtn = tc("Offer.Button") as string;
 
   const breadcrumbJsonLd = buildBreadcrumbList([
     { name: productsLabel, item: `${baseUrl}${localePrefix}/products/` },

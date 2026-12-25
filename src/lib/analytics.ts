@@ -9,9 +9,8 @@ import { AI_SOURCE_KEY, gaClientIdFromCookies, hasEffectiveConsent, isInternalTr
  * Safe GA4 event helper.
  *
  * gtag is defined for every visitor by the Consent Mode bootstrap in
- * app/layout.tsx. Whether an event sets cookies or goes out as a cookieless
- * ping is decided by the consent state (regional default or the visitor's
- * choice), not here.
+ * app/layout.tsx. After « Refuser » nothing is sent to Google (no cookieless
+ * ping, no GTM event); PostHog keeps its memory-only, replay-free mode.
  *
  * Never let analytics break product flows: this must not throw.
  */
@@ -41,9 +40,11 @@ export function trackEvent(name: string, params?: AnalyticsParams) {
     const consented = hasEffectiveConsent();
     const merged = name === "generate_lead" && consented ? { ...leadContext(), ...params } : params;
     const gated = gateMeasurement(merged, consented);
-    if (name === "generate_lead") mirrorToGtm(name, gated.params);
     // PostHog after « Refuser »: memory persistence, no replay, no attribution (posthog-lazy).
     if (posthogConfigured && posthogEvents.has(name)) posthog.capture(name, gated.params);
+    // « Refuser »: nothing at all to Google (no GA cookieless ping, no GTM event).
+    if (readConsentChoice() === "refused") return;
+    if (name === "generate_lead") mirrorToGtm(name, gated.params);
     const gtag = (window as { gtag?: (...args: unknown[]) => void }).gtag;
     if (typeof gtag !== "function") return;
     gtag("event", name, { transport_type: "beacon", ...gated.params });

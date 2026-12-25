@@ -204,5 +204,8 @@
                 "Answer": "Ja, SharePoint kann Informationen strukturieren, Geschäftsprozesse automatisieren, die Zusammenarbeit verbessern und moderne Intranets erstellen, alles nach Ihren Anforderungen und Governance-Best-Practices konfiguriert."
             }
         ]
+    },
+    "CTA": {
+        "Button": "Beratung vereinbaren"
     }
 }

@@ -239,5 +239,8 @@
                 "Answer": "Dizemo-lo claramente. O nosso trabalho inclui excluir os casos em que um erro seria demasiado caro, onde a regra não pode ser escrita ou onde uma folha de cálculo é suficiente."
             }
         ]
+    },
+    "CTA": {
+        "Button": "Discutir seu projeto de IA"
     }
 }

@@ -239,5 +239,8 @@
                 "Answer": "Das sagen wir klar. Unsere Arbeit umfasst das Ausschließen von Fällen, in denen ein Fehler zu teuer wäre, die Regel nicht formuliert werden kann oder eine Tabellenkalkulation ausreicht."
             }
         ]
+    },
+    "CTA": {
+        "Button": "Ihr KI-Projekt besprechen"
     }
 }

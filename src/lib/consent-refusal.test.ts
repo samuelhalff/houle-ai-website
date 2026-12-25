@@ -7,8 +7,10 @@
  *   holds for the current document;
  * - the ?sujet= intent is reported only under consent and while the visitor
  *   kept the prefilled subject;
- * - one gate at dispatch (src/lib/measurement-gate.ts): after a refusal
- *   GA/GTM and PostHog get no intent, campaign, referral or URL query,
+ * - after a refusal GA and GTM receive nothing at all (default of
+ *   25.12.2026: no cookieless pings); one gate at dispatch
+ *   (src/lib/measurement-gate.ts): PostHog gets no intent, campaign,
+ *   referral or URL query,
  *   including when the refusal happens while the form is being sent; PostHog
  *   keeps running with memory persistence and no replay (DECISIONS.md
  *   23.11.2026), attribution-bearing queued calls are dropped;
@@ -123,6 +125,12 @@ function consentChanged() {
   for (const fn of listeners.get("cookie-consent-changed") || []) fn();
 }
 
+/** « Refuser » (default of 25.12.2026): Google gets nothing, not even a cookieless ping. */
+function assertNothingToGoogle(name: string) {
+  assert.equal(gtagCalls.some((c) => c[0] === "event" && c[1] === name), false, `GA: no ${name} after « Refuser »`);
+  assert.equal(gtmPushes.some((e) => e && (e as { event?: string }).event === name), false, `GTM: no ${name} after « Refuser »`);
+}
+
 function leadEvent(): Record<string, unknown> {
   const call = gtagCalls.find((c) => c[0] === "event" && c[1] === "generate_lead");
   assert.ok(call, "generate_lead sent to gtag");
@@ -161,10 +169,7 @@ test("refusal: both copies of the AI referral are wiped and generate_lead carrie
   assert.equal(win.__aiSource, undefined, "window.__aiSource cleared");
   assert.equal(session.has(AI_SOURCE_KEY), false, "ai_source session entry cleared");
   trackEvent("generate_lead", { lead_name: "houle_contact_form" });
-  const params = leadEvent();
-  assert.equal("ai_source" in params, false);
-  assert.deepEqual(Object.keys(params).filter((k) => k.startsWith("lead_utm_")), []);
-  assert.equal(params.lead_name, "houle_contact_form");
+  assertNothingToGoogle("generate_lead");
 });
 
 test("refusal stored by another tab, no event here: generate_lead re-checks consent", () => {
@@ -173,9 +178,7 @@ test("refusal stored by another tab, no event here: generate_lead re-checks cons
   local.set("cookieConsent", "minimal");
   (globalThis as { document: { cookie: string } }).document.cookie = "cookieConsent=minimal";
   trackEvent("generate_lead", { lead_name: "houle_contact_form" });
-  const params = leadEvent();
-  assert.equal("ai_source" in params, false);
-  assert.equal("lead_utm_source" in params, false);
+  assertNothingToGoogle("generate_lead");
 });
 
 test("storage blocked: a refusal that cannot be stored still holds for this document", async () => {
@@ -201,10 +204,7 @@ test("storage blocked: a refusal that cannot be stored still holds for this docu
     formLocation: () => "/fr/contact/",
   });
   assert.equal(await submit(typed), "success");
-  const params = leadEvent();
-  assert.equal("intent" in params, false);
-  assert.equal("ai_source" in params, false);
-  assert.equal("lead_utm_source" in params, false);
+  assertNothingToGoogle("generate_lead");
 });
 
 test("accepting again in the same document restores measurement", () => {
@@ -331,14 +331,14 @@ test("one gate at dispatch: CTA click after « Refuser » carries no ?sujet=, to
   consentChanged();
   trackEvent("cta_click", { cta: "hero", destination: "/fr/contact/?sujet=swiss-gpt#form" });
   const clicks = gtagCalls.filter((c) => c[0] === "event" && c[1] === "cta_click").map((c) => (c[2] as { destination: string }).destination);
-  assert.deepEqual(clicks, ["/fr/contact/?sujet=swiss-gpt", "/fr/contact/"], "GA: cookieless ping without the query");
+  assert.deepEqual(clicks, ["/fr/contact/?sujet=swiss-gpt"], "GA: nothing after « Refuser », not even a cookieless ping");
   assert.deepEqual(
     phCaptured.map(([e, p]) => [e, (p as { destination: string }).destination]),
     posthogConfigured ? [["cta_click", "/fr/contact/?sujet=swiss-gpt"], ["cta_click", "/fr/contact/"]] : [],
   );
 });
 
-test("withdrawal during the POST: generate_lead leaves without intent or campaign (GA, GTM, PostHog)", async () => {
+test("withdrawal during the POST: nothing to GA/GTM, PostHog without intent or campaign", async () => {
   browser(CAMPAIGN, { aiSource: "chatgpt" });
   fakePostHog();
   recordAttributionPage("/fr/contact/", hasEffectiveConsent());
@@ -362,11 +362,7 @@ test("withdrawal during the POST: generate_lead leaves without intent or campaig
   respond();
   assert.equal(await pending, "success", "Formspark delivery is unaffected");
   const banned = ["intent", "ai_source", "lead_utm_source", "lead_utm_campaign", "found_via"];
-  const params = leadEvent();
-  for (const key of banned) assert.equal(key in params, false, `GA: ${key}`);
-  const gtm = gtmPushes.find((e) => e.event === "generate_lead");
-  assert.ok(gtm, "GTM mirror");
-  for (const key of banned) assert.equal(key in gtm!, false, `GTM: ${key}`);
+  assertNothingToGoogle("generate_lead");
   const ph = phCaptured.filter(([e]) => e === "generate_lead");
   assert.equal(ph.length, posthogConfigured ? 1 : 0);
   for (const [, props] of ph) for (const key of banned) assert.equal(key in (props as object), false, `PostHog: ${key}`);
@@ -449,4 +445,14 @@ test("refusal before the Google scripts load: queued GTM lead objects and gtag e
   assert.deepEqual(gtmPushes.find((e) => e.event === "generate_lead"), { event: "generate_lead", destination: "/fr/contact/", page_url: "https://houle.ai/fr/" });
   // PostHog's before_send uses the same function.
   assert.deepEqual(beforeSend({ event: "x", properties: { sccid: "1", $referrer: "r", u: "https://houle.ai/?a=1" } }), { event: "x", properties: { u: "https://houle.ai/" } });
+});
+
+test("« Refuser » then « Accepter » in the same document: Google measurement resumes", () => {
+  browser(CAMPAIGN);
+  saveConsentChoice("minimal");
+  trackEvent("cta_click", { cta: "hero", destination: "/fr/contact/" });
+  assertNothingToGoogle("cta_click");
+  saveConsentChoice("accepted");
+  trackEvent("cta_click", { cta: "hero", destination: "/fr/contact/" });
+  assert.equal(gtagCalls.filter((c) => c[0] === "event" && c[1] === "cta_click").length, 1);
 });

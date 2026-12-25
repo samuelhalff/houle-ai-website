@@ -178,39 +178,76 @@ describe("next step per intent", () => {
     for (const s of subtitles) assert.doesNotMatch(s, PILOT, s);
   });
 
-  it("offer pages never label the contact action as a demo", () => {
-    for (const file of Object.keys(OFFER_PAGES)) {
-      const src = read(file);
-      for (const m of src.matchAll(/<ContactCta\b[^>]*>([\s\S]*?)<\/ContactCta>/g)) {
-        assert.doesNotMatch(m[1], /d[eé]mo|CTA\.Demo/i, `${file}: a contact action labelled as a demo`);
-      }
-    }
-    // Rendered labels: every translation key read inside a ContactCta, in every locale.
+  it("no contact button is labelled as a demo: every rendered label, every page, every locale", () => {
+    // Resolves what each <ContactCta> actually renders: translation calls,
+    // local variables ({ctaBtn}) and per-locale copy objects ({t.ctaPrimary}).
+    // Anything the guard cannot resolve fails, so a new label form is never skipped.
     const DEMO = /d[eé]mo/i;
-    for (const [file, intent] of Object.entries(OFFER_PAGES)) {
+    const files = [];
+    (function walk(dir) {
+      for (const e of fs.readdirSync(path.join(ROOT, dir), { withFileTypes: true })) {
+        const rel = `${dir}/${e.name}`;
+        if (e.isDirectory()) walk(rel);
+        else if (/\.tsx$/.test(e.name) && read(rel).includes("<ContactCta")) files.push(rel);
+      }
+    })("app");
+    assert.ok(files.length >= 8, `pages with ContactCta: ${files.length}`);
+    const lookup = (locale, ns, key) => {
+      const p = `src/translations/${locale}/${ns}.json`;
+      return key.split(".").reduce((o, k) => (o == null ? o : o[k]), JSON.parse(read(p)));
+    };
+    let checked = 0;
+    for (const file of files) {
       const src = read(file);
-      const pageNs = intent;
-      for (const m of src.matchAll(/<ContactCta\b[^>]*>([\s\S]*?)<\/ContactCta>/g)) {
-        for (const [, key] of m[1].matchAll(/\w+\("([A-Za-z.]+)"\)/g)) {
+      const ns = {};
+      for (const m of src.matchAll(/const (\w+) = (?:await )?getTranslations\([^,]+,\s*"([\w-]+)"\)/g)) ns[m[1]] = m[2];
+      for (const m of src.matchAll(/const (\w+) = \(key[^)]*\) =>[^;]*?\b(\w+)\(key\)/g)) if (ns[m[2]]) ns[m[1]] = ns[m[2]];
+      const labelsOf = (expr, depth = 0) => {
+        const out = [];
+        let rest = expr;
+        for (const m of expr.matchAll(/\b(\w+)\("([A-Za-z.]+)"\)/g)) {
+          assert.ok(ns[m[1]], `${file}: unknown translator ${m[1]}()`);
           for (const locale of LOCALES) {
-            const values = ["commercial", pageNs]
-              .map((ns) => {
-                const p = `src/translations/${locale}/${ns}.json`;
-                return fs.existsSync(path.join(ROOT, p)) ? key.split(".").reduce((o, k) => (o == null ? o : o[k]), JSON.parse(read(p))) : undefined;
-              })
-              .filter((v) => typeof v === "string");
-            assert.ok(values.length > 0, `${file}: ${key} missing in ${locale}`);
-            for (const v of values) assert.doesNotMatch(v, DEMO, `${locale} ${file}: label "${v}" announces a demo`);
+            const v = lookup(locale, ns[m[1]], m[2]);
+            assert.equal(typeof v, "string", `${file}: ${ns[m[1]]}:${m[2]} missing in ${locale}`);
+            out.push([locale, v]);
           }
+          rest = rest.replace(m[0], "");
+        }
+        for (const m of rest.matchAll(/"([^"]*)"|'([^']*)'|`([^`]*)`/g)) out.push(["literal", m[1] ?? m[2] ?? m[3]]);
+        rest = rest.replace(/"[^"]*"|'[^']*'|`[^`]*`/g, "");
+        for (const m of rest.matchAll(/\{\s*(\w+)\.(\w+)\s*\}/g)) {
+          const values = [...src.matchAll(new RegExp(`\\b${m[2]}:\\s*"([^"]+)"`, "g"))].map((v) => ["copy", v[1]]);
+          assert.ok(values.length >= LOCALES.length, `${file}: ${m[1]}.${m[2]} has ${values.length} values`);
+          out.push(...values);
+          rest = rest.replace(m[0], "");
+        }
+        for (const m of rest.matchAll(/\{\s*(\w+)\s*\}/g)) {
+          assert.ok(depth < 3, `${file}: label ${m[1]} nested too deep`);
+          const def = src.match(new RegExp(`const ${m[1]}\\s*=([\\s\\S]*?);\\n`));
+          assert.ok(def, `${file}: cannot resolve the label {${m[1]}}`);
+          const inner = labelsOf(def[1], depth + 1);
+          assert.ok(inner.length > 0, `${file}: {${m[1]}} resolves to no label`);
+          out.push(...inner);
+          rest = rest.replace(m[0], "");
+        }
+        return out;
+      };
+      for (const m of src.matchAll(/<ContactCta\b[^>]*>([\s\S]*?)<\/ContactCta>/g)) {
+        const labels = labelsOf(m[1]);
+        assert.ok(labels.length > 0, `${file}: unresolved contact label ${m[1].trim()}`);
+        for (const [locale, v] of labels) {
+          assert.doesNotMatch(v, DEMO, `${file} (${locale}): contact button labelled "${v}"`);
+          checked++;
         }
       }
     }
+    assert.ok(checked >= 60, `labels checked: ${checked}`);
     for (const locale of LOCALES) {
-      for (const ns of ["swiss-gpt", "word-addin", "outlook-addin", "ai-agents"]) {
-        const cta = JSON.parse(read(`src/translations/${locale}/${ns}.json`)).CTA ?? {};
-        assert.equal(cta.Demo, undefined, `${locale}/${ns}: CTA.Demo`);
+      for (const n of ["swiss-gpt", "word-addin", "outlook-addin", "ai-agents"]) {
+        const cta = JSON.parse(read(`src/translations/${locale}/${n}.json`)).CTA ?? {};
+        assert.equal(cta.Demo, undefined, `${locale}/${n}: CTA.Demo`);
       }
-      assert.ok(JSON.parse(read(`src/translations/${locale}/commercial.json`)).Offer.Button, `${locale}: Offer.Button`);
     }
   });
 

@@ -239,5 +239,8 @@
                 "Answer": "We say so. Our work includes ruling out cases where an error would be too costly, where the rule cannot be written, or where a spreadsheet is enough."
             }
         ]
+    },
+    "CTA": {
+        "Button": "Discuss Your AI Project"
     }
 }

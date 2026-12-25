@@ -1,9 +1,11 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import fs from "node:fs";
 import vm from "node:vm";
 
 import {
   scrubQueuedMeasurement,
+  setGoogleMeasurementRefused,
   CONSENT_DEFAULT_RULES,
   buildConsentBootstrap,
   detectAiSource,
@@ -403,4 +405,66 @@ test("refusal before gtag.js/gtm.js load: queued commands lose the landing campa
   for (const leak of ["utm_", "gclid", "chatgpt", "ai_source", "?"]) assert.equal(text.includes(leak), false, `${leak} still queued in ${text}`);
   // Consent and js commands are untouched.
   assert.deepEqual(after.map((c) => c[0]), before.map((c) => c[0]));
+});
+
+// Default of 25.12.2026 (DECISIONS.md): after « Refuser », Google receives no
+// hit at all, not even a cookieless ping. Ignoring the banner still counts as
+// acceptance (23.11.2026), so an undecided visitor loads both libraries.
+for (const legacy of ["minimal", "declined"]) {
+  test(`stored refusal ("${legacy}"): neither gtag.js nor gtm.js loads and GA's opt-out is set`, () => {
+    const run = runBootstrap({ cookie: `cookieConsent=${legacy}`, gtmId: "GTM-ABCD123" });
+    assert.deepEqual(run.scripts, []);
+    assert.equal(run.win["ga-disable-G-TEST1234"], true);
+    assert.equal(run.win.__mesureRefusee, true);
+  });
+}
+
+test("undecided or accepted visitor: both libraries load, no opt-out", () => {
+  for (const cookie of ["", "cookieConsent=accepted"]) {
+    const run = runBootstrap({ cookie, gtmId: "GTM-ABCD123" });
+    assert.equal(run.scripts.length, 2, cookie || "undecided");
+    assert.notEqual(run.win["ga-disable-G-TEST1234"], true);
+  }
+});
+
+test("« Refuser » before the deferred load: the libraries never load; « Accepter » later loads them", () => {
+  const run = runBootstrap({ gtmId: "GTM-ABCD123", hold: true });
+  const g = globalThis as Record<string, unknown>;
+  const saved = g.window;
+  g.window = run.win;
+  try {
+    setGoogleMeasurementRefused(true);
+    assert.equal(run.win["ga-disable-G-TEST1234"], true);
+    run.fireLoad();
+    run.fireInteraction();
+    run.flushIdle();
+    assert.equal(run.scripts.length, 0, "no Google script after « Refuser »");
+    setGoogleMeasurementRefused(false);
+    assert.equal(run.win["ga-disable-G-TEST1234"], false);
+    assert.equal(run.scripts.length, 2, "accepting again loads them");
+  } finally {
+    g.window = saved;
+  }
+});
+
+test("« Refuser » after the libraries loaded: GA's opt-out property silences gtag.js", () => {
+  const run = runBootstrap({ gtmId: "GTM-ABCD123" });
+  assert.equal(run.scripts.length, 2);
+  const g = globalThis as Record<string, unknown>;
+  const saved = g.window;
+  g.window = run.win;
+  try {
+    setGoogleMeasurementRefused(true);
+    assert.equal(run.win["ga-disable-G-TEST1234"], true);
+  } finally {
+    g.window = saved;
+  }
+});
+
+test("privacy and cookie policies say Google receives nothing after « Refuser » (5 languages)", () => {
+  for (const locale of ["fr", "en", "de", "es", "pt"]) {
+    const text = fs.readFileSync(`src/translations/${locale}/legal.json`, "utf8");
+    assert.doesNotMatch(text, /\bpings?\b/i, `${locale}: legal text still describes cookieless pings after a refusal`);
+    assert.match(text, /Consent Mode/, locale);
+  }
 });

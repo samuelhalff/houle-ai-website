@@ -107,8 +107,8 @@ export default async function RootLayout({
   } as const;
 
   const orgJsonLd = generateOrganizationStructuredData();
-  const enterpriseGPTJsonLd = generateEnterpriseGPTServiceStructuredData();
-  const swissAIJsonLd = generateSwissAIIntegrationStructuredData();
+  const enterpriseGPTJsonLd = generateEnterpriseGPTServiceStructuredData(currentLocale);
+  const swissAIJsonLd = generateSwissAIIntegrationStructuredData(currentLocale);
   const webSiteJsonLd = {
     "@context": "https://schema.org",
     "@type": "WebSite",

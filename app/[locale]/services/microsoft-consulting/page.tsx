@@ -64,12 +64,7 @@ const MicrosoftConsultingPage = async (props: { params: Promise<{ locale: string
     : params.locale === "pt" ? "Entre em contato para otimizar seu ambiente Microsoft 365."
     : "Contact us to optimize your Microsoft 365 environment.";
 
-  const ctaBtn =
-    params.locale === "fr" ? "Planifier une consultation"
-    : params.locale === "de" ? "Beratung vereinbaren"
-    : params.locale === "es" ? "Programar consulta"
-    : params.locale === "pt" ? "Agendar consulta"
-    : "Schedule Consultation";
+  const ctaBtn = tService("CTA.Button") as string;
 
   const readArticle =
     params.locale === "fr" ? "Lire l'article"

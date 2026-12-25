@@ -4,10 +4,11 @@
  * moment (hasEffectiveConsent; DECISIONS.md 23.11.2026: granted until
  * « Refuser »).
  *
- * Under refusal the event still leaves, without any attribution: no intent,
- * AI source, campaign, click id or « found via » answer, and URLs cut to
- * their path (no query string, no fragment):
- * - GA4/GTM: Consent Mode (denied) turns it into a cookieless ping;
+ * Under refusal nothing goes to Google (trackEvent stops before gtag and the
+ * GTM layer, gtag.js/gtm.js are not loaded or opted out); PostHog still
+ * receives the event, without any attribution: no intent, AI source,
+ * campaign, click id or « found via » answer, and URLs cut to their path
+ * (no query string, no fragment):
  * - PostHog: memory persistence, no replay (DECISIONS.md 23.11.2026);
  *   posthog-lazy applies stripAttributionProps to its automatic events too
  *   (before_send) and drops attribution-bearing queued calls.
