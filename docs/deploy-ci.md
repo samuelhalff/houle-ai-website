@@ -19,7 +19,7 @@ Same file in all three Node repos (houle-ai-website, ridger.ch, ark-fid.ch). Las
 | --- | --- | --- | --- | --- |
 | Triggers | push main (app/src/public/scripts/config paths), PR build-only, dispatch | same | same | push main, dispatch, daily 05:15 cron |
 | Build | Node 20, `next build` standalone → `prepare-artifact.sh` (ships router) | Node 20, standalone + `tenant-entry.js` | Node 20, standalone | Node 20, static export |
-| Gates before deploy (all blocking) | typecheck, structured-data test, markdown-link check | article guardrails, markdown links, `seo:check` (offline source check), Turnstile key present; `next build` type-checks | article guardrails, markdown links, Turnstile key present; `next build` type-checks | lint, typecheck, tests, deploy-script tests, content validator |
+| Gates before deploy (all blocking) | typecheck, structured-data test, `test:unit`, content and UI guards (`test:commercial`, `test:claims`, `test:journey`, `test:revisions`, `test:ui-guards`, `validate:translations`), markdown-link check, then on the built standalone server: crawl (`check:site`) and accessibility check (`check:built-a11y`), see below | article guardrails, markdown links, `seo:check` (offline source check), Turnstile key present; `next build` type-checks | article guardrails, markdown links, Turnstile key present; `next build` type-checks | lint, typecheck, tests, deploy-script tests, content validator |
 | Transport | rsync ×3 retry, `--partial --checksum` | same | same | FTPS, sha256 manifest, incremental |
 | Env/secrets to server | GitHub secrets → `shared/.env` over **SFTP** (whole file, `chmod 600`, mode logged) | same (SFTP, whole file, `chmod 600`, mode logged) | GitHub secrets merged into `shared/.env` over **SFTP** (fetch, merge, upload, read back; see below) | build-time vars only |
 | Activation | one ssh exec: extract to `releases/.staging-TS`, atomic `mv`, `ln -sfn current`; router notices BUILD_ID and cycles houle | same script; router cycles ridger | same script + HTTPS kill endpoint → supervisor respawn (ssh restart script as fallback) | per-file tmp + rename |
@@ -30,6 +30,15 @@ Same file in all three Node repos (houle-ai-website, ridger.ch, ark-fid.ch). Las
 | Retention | 4 releases (previous never pruned) | 3 (previous never pruned) | 4 (previous never pruned) | n/a |
 | Concurrency | `production-deploy`, not cancellable; PRs own cancellable group | same | same | `deploy-production`, not cancellable |
 | Timeouts | job 30 min; verify 8, rollback 8 | job 30 min; verify 8, rollback 8 | job 30 min; restart 3, verify 5, rollback 12 | job 15 min |
+
+## Built-site gates (houle.ai)
+
+After `next build`, one step starts the standalone server (`.next/standalone/server.js` on 127.0.0.1:5219, after `standalone:prepare`) and runs both checks against it; the server is stopped when the step ends. Both block PRs and deploys.
+
+- `npm run check:site -- --base http://127.0.0.1:5219` (`scripts/check-built-site.mjs`): every sitemap URL answers 200 without redirect, with a self canonical and reciprocal hreflang; every internal link answers 200 in the page's language; JSON-LD parses, its logos and images exist, no rating or review; the visible FAQ equals its FAQPage; the products hub (main content), the header navigation and the footer each list every catalogue entry.
+- `npm run check:built-a11y -- http://127.0.0.1:5219` (`scripts/check-built-a11y.js`): on every sitemap page, exactly one `<main>`, no empty heading, every visible input named, scroll regions focusable, consulting hero preloads scoped by a media query; a page that does not answer 200 fails.
+
+Guard: `scripts/ci-gates.test.js` (in `test:ui-guards`) fails if the workflow stops running either check on the shared server, or if this section loses a gate.
 
 ## Automatic rollback (houle.ai · ridger.ch · ark-fid.ch)
 
@@ -79,6 +88,11 @@ The cleanup loop `ls -1t | tail -n +5 | while …; [ -d "$rel" ] && … rm …; 
 - ridger/houle: `shared/.env` is `chmod 600` in the SFTP upload (was `0644` on ridger); the step logs the `ls -l` line and warns when the mode is not confirmed.
 - all three: Monitor Maintenance waits about 10 min and only redeploys when the site is still down and ssh/SFTP is reachable (see above). The host maintenance window of 2026-10-01 05:57 UTC had produced failed redeploys on both hosts.
 - switzerlandresidency: `actions/checkout` and `actions/setup-node` on v6, like the other repos.
+
+## Applied 2026-12-25
+
+- houle: blocking content and UI guards before the build (unit tests, commercial facts, unsupported claims, contact journey, revision dates, UI and accessibility source guards, translations).
+- houle: blocking crawl and accessibility check of the built standalone server, one shared server (see "Built-site gates").
 
 ## Recommendations (not applied)
 

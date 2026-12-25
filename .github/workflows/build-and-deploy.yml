@@ -115,12 +115,28 @@ jobs:
           NODE_OPTIONS: --max_old_space_size=4096
         run: npm run build
 
-      # Blocking crawl of the built standalone server, on PRs and before any
-      # deploy: every sitemap URL 200 without redirect, every internal link
-      # 200, reciprocal hreflang, valid schema assets, FAQ = FAQPage, hubs
-      # and menus complete (scripts/check-built-site.mjs).
-      - name: Crawl the built site (blocking)
-        run: npm run -s check:site
+      # One standalone server for both checks, on PRs and before any deploy.
+      # Crawl (scripts/check-built-site.mjs): every sitemap URL 200 without
+      # redirect, every internal link 200, reciprocal hreflang, valid schema
+      # assets, FAQ = FAQPage, hub content, navigation and footer complete.
+      # Accessibility of the served HTML (scripts/check-built-a11y.js): one
+      # <main>, no empty heading, named inputs, focusable scroll regions,
+      # hero preloads scoped by media query.
+      - name: Crawl and accessibility check of the built site (blocking)
+        env:
+          CHECK_BASE: http://127.0.0.1:5219
+        run: |
+          npm run -s standalone:prepare
+          (cd .next/standalone && PORT=5219 HOSTNAME=127.0.0.1 NODE_ENV=production exec node server.js) > standalone-check.log 2>&1 &
+          SERVER_PID=$!
+          trap 'kill "$SERVER_PID" 2>/dev/null || true' EXIT
+          for i in $(seq 1 90); do
+            curl -fsS -o /dev/null "$CHECK_BASE/robots.txt" && break
+            if ! kill -0 "$SERVER_PID" 2>/dev/null; then cat standalone-check.log; exit 1; fi
+            sleep 1
+          done
+          npm run -s check:site -- --base "$CHECK_BASE"
+          npm run -s check:built-a11y -- "$CHECK_BASE"
 
       - name: Prepare artifact
         run: bash scripts/prepare-artifact.sh

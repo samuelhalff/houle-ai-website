@@ -105,8 +105,13 @@ async function main() {
       while (queue.length) {
         const p = queue.shift();
         const res = await fetch(`${base}${p}`, { headers: { cookie: "cookieConsent=accepted" } });
-        if (!res.ok) continue;
         count += 1;
+        if (!res.ok) {
+          // A sitemap page that cannot be fetched is a failure, never skipped.
+          console.error(`✗ ${p}: HTTP ${res.status}`);
+          failures += 1;
+          continue;
+        }
         failures += report(p, await res.text());
       }
     };
