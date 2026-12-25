@@ -42,7 +42,8 @@ export function trackEvent(name: string, params?: AnalyticsParams) {
     const merged = name === "generate_lead" && consented ? { ...leadContext(), ...params } : params;
     const gated = gateMeasurement(merged, consented);
     if (name === "generate_lead") mirrorToGtm(name, gated.params);
-    if (gated.posthog && posthogConfigured && posthogEvents.has(name)) posthog.capture(name, gated.params);
+    // PostHog after « Refuser »: memory persistence, no replay, no attribution (posthog-lazy).
+    if (posthogConfigured && posthogEvents.has(name)) posthog.capture(name, gated.params);
     const gtag = (window as { gtag?: (...args: unknown[]) => void }).gtag;
     if (typeof gtag !== "function") return;
     gtag("event", name, { transport_type: "beacon", ...gated.params });

@@ -8,9 +8,10 @@
  * - the ?sujet= intent is reported only under consent and while the visitor
  *   kept the prefilled subject;
  * - one gate at dispatch (src/lib/measurement-gate.ts): after a refusal
- *   PostHog receives nothing (queue discarded, before_send drops events),
- *   and GA/GTM get no intent, campaign, referral or URL query, including when
- *   the refusal happens while the form is being sent;
+ *   GA/GTM and PostHog get no intent, campaign, referral or URL query,
+ *   including when the refusal happens while the form is being sent; PostHog
+ *   keeps running with memory persistence and no replay (DECISIONS.md
+ *   23.11.2026), attribution-bearing queued calls are dropped;
  * - the deferred PostHog loader drops its landing snapshot on refusal.
  * Events are intercepted exactly as gtag, the GTM layer and the PostHog
  * client receive them. Runs with and without the workflow's PostHog env.
@@ -53,6 +54,8 @@ let local: Store;
 let gtagCalls: unknown[][];
 let gtmPushes: Record<string, unknown>[];
 let phCaptured: [string, unknown][];
+let phConfig: Record<string, unknown>[];
+let phRecording: string[];
 let listeners: Map<string, (() => void)[]>;
 const posthogConfigured = Boolean(process.env.NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN && process.env.NEXT_PUBLIC_POSTHOG_HOST);
 
@@ -65,10 +68,10 @@ function fakePostHog() {
     identify: noop,
     reset: noop,
     captureException: noop,
-    set_config: noop,
-    startSessionRecording: noop,
-    stopSessionRecording: noop,
-    sessionRecordingStarted: () => false,
+    set_config: (config: Record<string, unknown>) => void phConfig.push(config),
+    startSessionRecording: () => void phRecording.push("start"),
+    stopSessionRecording: () => void phRecording.push("stop"),
+    sessionRecordingStarted: () => phRecording.at(-1) === "start",
   });
 }
 
@@ -134,6 +137,8 @@ beforeEach(() => {
   gtagCalls = [];
   gtmPushes = [];
   phCaptured = [];
+  phConfig = [];
+  phRecording = [];
   resetAttributionForTests();
   resetPostHogForTests();
 });
@@ -261,34 +266,64 @@ test("PostHog: the pending landing snapshot is discarded when the visitor refuse
   assert.match(lazy, /landingPageview\(landing, window\.location\.href, hasEffectiveConsent\(\)\)/, "consent re-checked before the replay");
 });
 
-test("PostHog: queued calls are discarded on withdrawal and nothing is queued or loaded after it", () => {
+test("PostHog: on withdrawal only attribution-bearing queued calls are dropped; later calls are queued without attribution", () => {
   browser("https://houle.ai/fr/");
-  posthog.capture("cta_click", { cta: "x" });
-  assert.equal(pendingQueueForTests().length, 1);
+  posthog.capture("cta_click", { cta: "x", destination: "/fr/contact/?sujet=swiss-gpt" });
+  posthog.capture("faq_open", { faq_question: "Où ?" });
+  posthog.capture("generate_lead", { lead_name: "f", intent: "swiss-gpt" });
+  assert.equal(pendingQueueForTests().length, 3);
   saveConsentChoice("minimal");
   consentChanged();
-  assert.equal(pendingQueueForTests().length, 0, "pending calls discarded");
-  posthog.capture("cta_click", { cta: "y" });
-  assert.equal(pendingQueueForTests().length, 0, "nothing queued after the refusal");
+  assert.deepEqual(pendingQueueForTests().map(([, args]) => args[0]), ["faq_open"], "attribution-bearing calls dropped");
+  posthog.capture("cta_click", { cta: "y", destination: "/fr/contact/?sujet=ai-agents#f", utm_source: "x" });
+  assert.deepEqual(pendingQueueForTests().at(-1)![1], ["cta_click", { cta: "y", destination: "/fr/contact/" }]);
   resetPostHogForTests();
   startPostHogAfterLoad();
-  assert.equal(pendingLandingForTests(), null, "PostHog does not start after a refusal");
+  assert.equal(pendingLandingForTests(), null, "no landing snapshot after a refusal");
 });
 
-test("PostHog: a loaded client receives nothing after « Refuser », automatic events included", () => {
+test("PostHog after « Refuser »: memory persistence, no replay, events without attribution", () => {
   browser("https://houle.ai/fr/");
   fakePostHog();
-  posthog.capture("cta_click", { cta: "before" });
-  assert.deepEqual(beforeSend({ event: "$autocapture" }), { event: "$autocapture" });
+  posthog.capture("cta_click", { cta: "before", destination: "/fr/contact/?sujet=swiss-gpt" });
   saveConsentChoice("minimal");
   consentChanged();
-  posthog.capture("cta_click", { cta: "after" });
-  assert.deepEqual(phCaptured.map(([, p]) => (p as { cta: string }).cta), ["before"]);
-  assert.equal(beforeSend({ event: "$autocapture" }), null, "before_send drops automatic events");
-  assert.equal(beforeSend({ event: "$pageview" }), null);
+  assert.deepEqual(phConfig.at(-1), { persistence: "memory" }, "memory persistence");
+  assert.notEqual(phRecording.at(-1), "start", "no replay");
+  posthog.capture("cta_click", { cta: "after", destination: "/fr/contact/?sujet=swiss-gpt", gclid: "g" });
+  assert.deepEqual(phCaptured, [
+    ["cta_click", { cta: "before", destination: "/fr/contact/?sujet=swiss-gpt" }],
+    ["cta_click", { cta: "after", destination: "/fr/contact/" }],
+  ]);
+  // Automatic events (pageviews, autocapture) are stripped in before_send.
+  const timestamp = new Date(0);
+  const automatic = {
+    event: "$pageview",
+    timestamp,
+    properties: {
+      $current_url: "https://houle.ai/fr/?utm_source=chatgpt.com&gclid=abc",
+      $pathname: "/fr/",
+      $referrer: "https://chatgpt.com/",
+      $referring_domain: "chatgpt.com",
+      utm_source: "chatgpt.com",
+      gclid: "abc",
+      $session_entry_referrer: "https://chatgpt.com/",
+      $session_entry_url: "https://houle.ai/fr/?utm_source=chatgpt.com",
+    },
+    $set_once: { $initial_referrer: "https://chatgpt.com/", $initial_utm_source: "chatgpt.com", $initial_current_url: "https://houle.ai/fr/?utm_source=x" },
+  };
+  assert.deepEqual(beforeSend(automatic), {
+    event: "$pageview",
+    timestamp,
+    properties: { $current_url: "https://houle.ai/fr/", $pathname: "/fr/", $session_entry_url: "https://houle.ai/fr/" },
+    $set_once: { $initial_current_url: "https://houle.ai/fr/" },
+  });
+  assert.equal(beforeSend(automatic)!.timestamp, timestamp, "timestamps kept as they are");
+  saveConsentChoice("accepted");
+  assert.deepEqual(beforeSend(automatic), automatic, "full event under consent");
 });
 
-test("one gate at dispatch: CTA click after « Refuser » carries no ?sujet= and never reaches PostHog", () => {
+test("one gate at dispatch: CTA click after « Refuser » carries no ?sujet=, to GA or PostHog", () => {
   browser("https://houle.ai/fr/products/swiss-gpt/");
   fakePostHog();
   trackEvent("cta_click", { cta: "hero", destination: "/fr/contact/?sujet=swiss-gpt" });
@@ -297,14 +332,13 @@ test("one gate at dispatch: CTA click after « Refuser » carries no ?sujet= and
   trackEvent("cta_click", { cta: "hero", destination: "/fr/contact/?sujet=swiss-gpt#form" });
   const clicks = gtagCalls.filter((c) => c[0] === "event" && c[1] === "cta_click").map((c) => (c[2] as { destination: string }).destination);
   assert.deepEqual(clicks, ["/fr/contact/?sujet=swiss-gpt", "/fr/contact/"], "GA: cookieless ping without the query");
-  // PostHog only gets the click made before the refusal (when the env configures it).
   assert.deepEqual(
     phCaptured.map(([e, p]) => [e, (p as { destination: string }).destination]),
-    posthogConfigured ? [["cta_click", "/fr/contact/?sujet=swiss-gpt"]] : [],
+    posthogConfigured ? [["cta_click", "/fr/contact/?sujet=swiss-gpt"], ["cta_click", "/fr/contact/"]] : [],
   );
 });
 
-test("withdrawal during the POST: generate_lead leaves without intent or campaign, PostHog gets nothing", async () => {
+test("withdrawal during the POST: generate_lead leaves without intent or campaign (GA, GTM, PostHog)", async () => {
   browser(CAMPAIGN, { aiSource: "chatgpt" });
   fakePostHog();
   recordAttributionPage("/fr/contact/", hasEffectiveConsent());
@@ -327,22 +361,22 @@ test("withdrawal during the POST: generate_lead leaves without intent or campaig
   consentChanged();
   respond();
   assert.equal(await pending, "success", "Formspark delivery is unaffected");
+  const banned = ["intent", "ai_source", "lead_utm_source", "lead_utm_campaign", "found_via"];
   const params = leadEvent();
-  for (const key of ["intent", "ai_source", "lead_utm_source", "lead_utm_campaign", "found_via"]) {
-    assert.equal(key in params, false, `GA: ${key}`);
-  }
+  for (const key of banned) assert.equal(key in params, false, `GA: ${key}`);
   const gtm = gtmPushes.find((e) => e.event === "generate_lead");
   assert.ok(gtm, "GTM mirror");
-  for (const key of ["intent", "ai_source", "lead_utm_source", "found_via"]) assert.equal(key in gtm!, false, `GTM: ${key}`);
-  assert.deepEqual(phCaptured, [], "PostHog: nothing");
+  for (const key of banned) assert.equal(key in gtm!, false, `GTM: ${key}`);
+  const ph = phCaptured.filter(([e]) => e === "generate_lead");
+  assert.equal(ph.length, posthogConfigured ? 1 : 0);
+  for (const [, props] of ph) for (const key of banned) assert.equal(key in (props as object), false, `PostHog: ${key}`);
 });
 
 test("the gate strips every attribution parameter and URL query under refusal only", () => {
   const params = { cta: "x", destination: "https://houle.ai/fr/contact/?sujet=a#b", intent: "a", ai_source: "chatgpt", lead_utm_source: "g", found_via: "google", gclid: "c", value: 1 };
-  assert.deepEqual(gateMeasurement(params, true), { params, posthog: true });
+  assert.deepEqual(gateMeasurement(params, true), { params });
   assert.deepEqual(gateMeasurement(params, false), {
     params: { cta: "x", destination: "https://houle.ai/fr/contact/", value: 1 },
-    posthog: false,
   });
 });
 
