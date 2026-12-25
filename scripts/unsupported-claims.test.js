@@ -207,6 +207,13 @@ describe("articles: scenarios and unsupported claims (pass 3)", () => {
 // illustrative examples in every language, without unsourced outcome figures.
 describe("articles: case studies are labelled examples without unsourced figures", () => {
   const { caseStudyProblems, LABEL } = require("./lib/case-study-claims");
+  it("a results-achieved heading under the illustrative label fails, an indicators heading passes", () => {
+    const body = (h) => `## Cas pratique : PME genevoise\n\n${LABEL.fr}\n\nUne PME trie ses courriels.\n\n### ${h}\n\n- Temps de tri : à mesurer`;
+    for (const h of ["Résultats obtenus", "Résultats", "Résultats après 1 an"]) assert.equal(caseStudyProblems("fr", { content: body(h) }).length, 1, h);
+    assert.deepEqual(caseStudyProblems("fr", { content: body("Indicateurs à mesurer") }), []);
+    const en = `## Case Study: A Successful Implementation\n\n${LABEL.en}\n\nText.\n\n### Results Achieved\n\nTo be measured.`;
+    assert.equal(caseStudyProblems("en", { content: en }).length, 2);
+  });
   for (const locale of LOCALES) {
     it(`${locale}: every case-study section is labelled; no unsourced %, amount, duration or multiplier in case studies, examples or results`, () => {
       const problems = [];
@@ -219,6 +226,49 @@ describe("articles: case studies are labelled examples without unsourced figures
     it(`${locale}: the example label is used at least once (same treatment in every language)`, () => {
       const n = readJson(`src/translations/${locale}/ressources.json`).Articles.filter((a) => a.content.includes(LABEL[locale])).length;
       assert.ok(n >= 20, `${locale}: ${n} labelled articles`);
+    });
+  }
+});
+
+describe("articles: Markdown tables are well formed", () => {
+  // GFM drops or pads cells silently when the header, separator and rows
+  // disagree; a mismatch is always an editing slip (pass 3 review, 25.12.2026).
+  const cells = (line) => line.trim().replace(/^\|/, "").replace(/(?<!\\)\|$/, "").split(/(?<!\\)\|/).length;
+  const SEPARATOR = /^\s*\|?\s*:?-+:?\s*(\|\s*:?-+:?\s*)*\|?\s*$/;
+  function tableProblems(content) {
+    const problems = [];
+    const lines = content.split("\n");
+    let fenced = false;
+    for (let i = 0; i < lines.length; i++) {
+      if (/^\s*(```|~~~)/.test(lines[i])) fenced = !fenced;
+      if (fenced || !lines[i].includes("|") || !SEPARATOR.test(lines[i + 1] || "") || !lines[i + 1].includes("-")) continue;
+      const width = cells(lines[i]);
+      if (cells(lines[i + 1]) !== width) problems.push(`line ${i + 2}: separator has ${cells(lines[i + 1])} columns, header ${width}`);
+      let j = i + 2;
+      for (; j < lines.length && lines[j].trim().startsWith("|"); j++) {
+        if (cells(lines[j]) !== width) problems.push(`line ${j + 1}: row has ${cells(lines[j])} columns, header ${width}: ${lines[j].slice(0, 80)}`);
+      }
+      i = j - 1;
+    }
+    return problems;
+  }
+
+  it("the check catches a short separator and a long row", () => {
+    assert.equal(tableProblems("| a | b | c |\n|---|---|\n| 1 | 2 | 3 |").length, 1);
+    assert.equal(tableProblems("| a | b |\n|---|---|\n| 1 | 2 | 3 |").length, 1);
+    assert.equal(tableProblems("| a | b |\n|:--|--:|\n| 1 \\| x | 2 |").length, 0);
+  });
+
+  for (const locale of LOCALES) {
+    it(`${locale}: every table has as many columns in its separator and rows as in its header`, () => {
+      const bad = [];
+      let tables = 0;
+      for (const a of readJson(`src/translations/${locale}/ressources.json`).Articles) {
+        tables += (String(a.content).match(/\n\s*\|?\s*:?-{3,}/g) || []).length;
+        for (const p of tableProblems(String(a.content))) bad.push(`${a.slug} ${p}`);
+      }
+      assert.ok(tables > 50, `${locale}: only ${tables} tables found, the scan is broken`);
+      assert.deepEqual(bad, []);
     });
   }
 });

@@ -36,6 +36,24 @@ const OTHER = {
   pt: /^(tabela\s*:\s*)?exemplos?\b|^(\d+\.\s*)*(resultados?|exemplos?\b)|exemplo (numérico|de cálculo)|cálculo do roi/i,
 };
 
+// Headings that present results as achieved; not allowed in a section
+// labelled as an illustrative example (pass 3 review, 25.12.2026).
+const RESULT_CLAIM = {
+  fr: /^(\d+\.\s*)*([a-z]?\d*\s*:\s*)?(tableau\s*:\s*)?résultats?\b(?!\s+(à mesurer|attendus?))|résultats? obtenus/i,
+  en: /^(\d+\.\s*)*(table\s*:\s*)?results?\b(?!\s+(to measure|expected))|results? achieved|achieved (results|benefits)/i,
+  de: /^(\d+\.\s*)*(tabelle\s*:\s*)?ergebnisse?\b|erzielte/i,
+  es: /^(\d+\.\s*)*(tabla\s*:\s*)?resultados?\b(?!\s+(a medir|esperados?))|(resultados|beneficios) obtenidos/i,
+  pt: /^(\d+\.\s*)*(tabela\s*:\s*)?resultados?\b(?!\s+(a medir|esperados?))|(resultados|benefícios) obtidos/i,
+};
+// A case-study heading must not announce a success it cannot show.
+const SUCCESS = {
+  fr: /réussites?\b|réussie?s?\b|succès/i,
+  en: /\bsuccess(ful)?\b/i,
+  de: /\berfolg(e|reich\w*)?\b/i,
+  es: /\béxitos?\b|exitos[ao]s?/i,
+  pt: /\bsucesso\b|bem-sucedid/i,
+};
+
 const N = String.raw`\d[\d'’.,   ]*`;
 const UNIT_TIME = String.raw`(heures?|jours?|semaines?|mois|ans|hours?|days?|weeks?|months?|years?|Stunden|Tage[n]?|Wochen|Monate[n]?|Jahre[n]?|horas?|días|dias|semanas|meses|anos|años|h\b|min\b|minutes?|Minuten|minutos)`;
 const FIGURE = new RegExp(
@@ -74,19 +92,24 @@ function sections(content) {
   return heads.map((h, k) => {
     let end = lines.length;
     for (const n of heads.slice(k + 1)) if (n.level <= h.level) { end = n.i; break; }
-    return { ...h, body: lines.slice(h.i + 1, end).join("\n") };
+    return { ...h, end, body: lines.slice(h.i + 1, end).join("\n") };
   });
 }
 
 function caseStudyProblems(locale, article) {
   const problems = [];
   const all = sections(article.content || "");
+  const labelled = (s, enclosing) => [s, ...enclosing].some((e) => e.body.includes(LABEL[locale]));
   all.forEach((s, k) => {
     const isCase = CASE[locale].test(s.title);
-    if (!isCase && !OTHER[locale].test(s.title)) return;
     // The label may sit in the section or in a section that encloses it.
-    const enclosing = all.slice(0, k).filter((e) => e.level < s.level && e.body.includes(s.body));
+    const enclosing = all.slice(0, k).filter((e) => e.level < s.level && e.end >= s.end);
+    if (!isCase && !OTHER[locale].test(s.title)) {
+      if (labelled(s, enclosing) && RESULT_CLAIM[locale].test(s.title)) problems.push(`« ${s.title} »: heading presents results as achieved in an illustrative example`);
+      return;
+    }
     if (isCase && ![s, ...enclosing].some((e) => e.body.includes(LABEL[locale]))) problems.push(`« ${s.title} »: label missing`);
+    if (labelled(s, enclosing) && (RESULT_CLAIM[locale].test(s.title) || (isCase && SUCCESS[locale].test(s.title)))) problems.push(`« ${s.title} »: heading presents results as achieved in an illustrative example`);
     for (const para of s.body.split(/\n\s*\n/)) {
       if (SOURCED.test(para)) continue;
       for (const line of para.split("\n")) {
@@ -98,7 +121,7 @@ function caseStudyProblems(locale, article) {
   return problems;
 }
 
-module.exports = { LABEL, CASE, OTHER, FIGURE, sections, caseStudyProblems };
+module.exports = { LABEL, CASE, OTHER, FIGURE, RESULT_CLAIM, SUCCESS, sections, caseStudyProblems };
 
 if (require.main === module) {
   // --file <locale> <content.md>: check one edited article body.
