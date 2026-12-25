@@ -32,7 +32,7 @@ const FORBIDDEN = [
   [/ROI (supérieur|above|über|superior)/i, "unsourced ROI"],
   // Pass 2 (25.12.2026): absolute guarantees and unsourced generalisations.
   [/confidentialité absolue|absolute confidentiality|absoluter? Vertraulichkeit|confidencialidad absoluta|máxima confidencialidad|confidencialidad garantizada|confidencialidade absoluta|total confidencialidade/i, "absolute confidentiality promise"],
-  [/La plupart des projets (d'|d’)?IA|Most AI projects|Die meisten KI-Projekte|La mayoría de los proyectos de IA|A maioria dos projetos de IA/i, "unsourced prevalence claim"],
+  [/La plupart des projets (d'|d’)?IA|Most AI projects|Die meisten KI-Projekte|La mayoría de los proyectos de IA|A maioria dos projetos de IA|projet (d'|d’)?IA se joue rarement|AI projects? rarely|KI-Projekte? (hängt|hängen|scheitert|scheitern) selten|proyectos? de IA rara vez|projetos? de IA raramente/i, "unsourced prevalence claim"],
   [/(cas( d'usage)?|use cases) les plus demandés|les cas les plus demandés|most (requested|in demand)|am häufigsten nachgefragt|gefragtesten|más solicitados|más demandados|mais procurados|mais solicitados/i, "unsourced demand ranking"],
 ];
 /**
@@ -44,12 +44,12 @@ const FORBIDDEN = [
  * Switzerland), so they are not held to the per-project wording.
  */
 const FORBIDDEN_COMMERCIAL = [
-  [/[Ss]ur Azure en Suisse|[Oo]n Azure in Switzerland|in der Schweiz auf Azure|auf Azure in der Schweiz|en Azure en Suiza|[Nn]o Azure na Suíça/, "unconditional Azure Switzerland hosting"],
+  [/\b[Ss]ur Azure en Suisse|\b[Oo]n Azure in Switzerland|[Ii]n der Schweiz auf Azure|[Aa]uf Azure in der Schweiz|\ben Azure en Suiza|\b[Nn]o Azure na Suíça/, "unconditional Azure Switzerland hosting"],
   [/périmètre suisse|within Switzerland|Swiss perimeter|schweizerischen (Umfeld|Perimeter)|perímetro suizo|perímetro suíço/i, "unconditional Swiss data residency"],
   [/Agents IA (spécialisés )?hébergés en Suisse|Plateforme (GPT|IA) hébergée en Suisse|Swiss-[Hh]osted (AI (agents|[Pp]latform)|GPT|specialised)|AI [Aa]gents [Hh]osted in Switzerland|In der Schweiz gehostete (KI-Agenten|KI-Plattform)|KI-Agenten, in der Schweiz gehostet|Agentes de IA (especializados )?(alojados|hospedados) (en Suiza|na Suíça)|Plataforma (GPT|de IA) (alojada|hospedada) (en Suiza|na Suíça)|serveurs GPT hébergés|GPT servers|GPT-Servern|servidores GPT/, "unconditional product hosting label"],
   [/contrôle total des données|complete data control|control total de datos|controle total de dados|zéro rétention|zero data retention|Null-Datenaufbewahrung|cero retención|retenção zero/i, "total control or zero retention promise"],
   [/assurent la conformité avec les exigences|gewährleisten die Einhaltung der Schweizer|garantizan el cumplimiento de los requisitos|garantem a conformidade com os requisitos|garantissant la conformité avec la LPD|ensuring compliance with Swiss nLPD|gewährleisten die (Einhaltung|Konformität)|garantizando (el cumplimiento|la conformidad) de la LPD|garantindo a conformidade com a LPD/i, "compliance by hosting"],
-  [/appel gratuit|consultation IA gratuite|Free first call|free AI (consultation|strategy call)|Erstes Gespräch gratis|kostenlose(s|n)? (strategisches )?KI-(Gespräch|Beratung)|Primera llamada (gratis|gratuita)|llamada estratégica de IA gratuita|consulta ia gratuita|Primeiro contato grátis|conversa estratégica gratuita|consulta de ia gratuita/i, "free first call not stated on the visible pages"],
+  [/appel gratuit|appel stratégique IA gratuit|appels? (stratégiques? )?(IA )?gratuits?|consultation IA gratuite|Free first call|free AI (consultation|strategy call)|Erstes Gespräch gratis|kostenlose(s|n)? (strategisches )?KI-(Gespräch|Beratung)|Primera llamada (gratis|gratuita)|llamada estratégica de IA gratuita|consulta ia gratuita|Primeiro contato grátis|conversa estratégica gratuita|consulta de ia gratuita/i, "free first call not stated on the visible pages"],
 ];
 /** Articles rewritten as representative examples: no outcome percentage at all. */
 const NO_PERCENT_SLUGS = [

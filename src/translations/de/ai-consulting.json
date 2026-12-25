@@ -4,7 +4,7 @@
         "Description": "Eine von Anbietern unabhängige KI-Beratung, vom Discovery-Workshop bis zum Produktivbetrieb. Wir wählen mit Ihnen die Anwendungsfälle, die sich lohnen, und das passende Modell, auch Open-Source-Modelle, die in der Schweiz gehostet sind."
     },
     "Presentation": {
-        "Intro": "Ein KI-Projekt hängt selten allein von der Wahl des Modells ab: Es braucht auch einen gut gewählten Anwendungsfall und Regeln, die von Anfang an feststehen. Unsere Arbeit beginnt deshalb bei Ihren Prozessen: wo die Zeit verloren geht, welche Entscheidungen sich wiederholen, welche Daten im Spiel sind. Die Wahl des Modells folgt danach und ist an keinen Anbieter gebunden.",
+        "Intro": "Mit Ihnen wählen wir zuerst den Anwendungsfall und legen die Regeln fest. Unsere Arbeit beginnt bei Ihren Prozessen: wo die Zeit verloren geht, welche Entscheidungen sich wiederholen, welche Daten im Spiel sind. Die Wahl des Modells folgt danach und ist an keinen Anbieter gebunden.",
         "Why": {
             "Title": "Warum eine unabhängige Beratung",
             "Text": "Ein Modell von OpenAI auf Azure, ein Modell von Anthropic oder Mistral oder ein Open-Source-Modell wie Llama, Qwen oder Gemma haben weder dieselben Stärken noch dieselben Kosten noch dieselben Folgen für Ihre Daten. Ein Integrator, der an einen einzigen Anbieter gebunden ist, wird Ihnen seine Plattform vorschlagen. Wir vergleichen die Optionen anhand Ihres Falls und mit Ihren Dokumenten, und wir sagen Ihnen auch, wenn KI nicht die richtige Antwort ist."

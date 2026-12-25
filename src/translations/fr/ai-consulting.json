@@ -4,7 +4,7 @@
         "Description": "Un conseil IA indépendant des éditeurs, de l'atelier de découverte à la mise en production. Nous choisissons avec vous les cas d'usage qui valent la peine et le modèle adapté, y compris des modèles open source hébergés en Suisse."
     },
     "Presentation": {
-        "Intro": "Un projet IA se joue rarement sur le seul choix du modèle : il faut aussi un cas d'usage bien choisi et des règles fixées dès le départ. Notre travail commence donc par vos processus : où part le temps, quelles décisions se répètent, quelles données sont en jeu. Le choix du modèle vient ensuite, et il n'est lié à aucun éditeur.",
+        "Intro": "Avec vous, nous choisissons d'abord le cas d'usage et fixons les règles. Notre travail commence par vos processus : où part le temps, quelles décisions se répètent, quelles données sont en jeu. Le choix du modèle vient ensuite, et il n'est lié à aucun éditeur.",
         "Why": {
             "Title": "Pourquoi un conseil indépendant",
             "Text": "Un modèle d'OpenAI sur Azure, un modèle d'Anthropic ou de Mistral, ou un modèle open source comme Llama, Qwen ou Gemma n'ont ni les mêmes forces, ni les mêmes coûts, ni les mêmes conséquences pour vos données. Un intégrateur lié à un seul éditeur vous proposera sa plateforme. Nous comparons les options sur votre cas, avec vos documents, et nous vous disons aussi quand l'IA n'est pas la bonne réponse."

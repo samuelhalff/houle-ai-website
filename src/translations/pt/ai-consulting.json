@@ -4,7 +4,7 @@
         "Description": "Uma consultoria de IA independente dos fornecedores, do workshop de descoberta à entrada em produção. Escolhemos com você os casos de uso que valem a pena e o modelo adequado, incluindo modelos de código aberto hospedados na Suíça."
     },
     "Presentation": {
-        "Intro": "Um projeto de IA raramente depende só da escolha do modelo: precisa também de um caso de uso bem escolhido e de regras definidas desde o início. Nosso trabalho começa, portanto, pelos seus processos: onde o tempo é gasto, quais decisões se repetem, quais dados estão em jogo. A escolha do modelo vem depois, e não está ligada a nenhum fornecedor.",
+        "Intro": "Consigo, escolhemos primeiro o caso de uso e definimos as regras. O nosso trabalho começa pelos seus processos: onde o tempo é gasto, quais decisões se repetem, quais dados estão em jogo. A escolha do modelo vem depois, e não está ligada a nenhum fornecedor.",
         "Why": {
             "Title": "Por que uma consultoria independente",
             "Text": "Um modelo da OpenAI no Azure, um modelo da Anthropic ou da Mistral, ou um modelo de código aberto como Llama, Qwen ou Gemma não têm os mesmos pontos fortes, nem os mesmos custos, nem as mesmas consequências para os seus dados. Um integrador ligado a um único fornecedor vai propor a plataforma dele. Nós comparamos as opções no seu caso, com os seus documentos, e também dizemos quando a IA não é a resposta certa."

@@ -185,6 +185,26 @@ describe("next step per intent", () => {
         assert.doesNotMatch(m[1], /d[eé]mo|CTA\.Demo/i, `${file}: a contact action labelled as a demo`);
       }
     }
+    // Rendered labels: every translation key read inside a ContactCta, in every locale.
+    const DEMO = /d[eé]mo/i;
+    for (const [file, intent] of Object.entries(OFFER_PAGES)) {
+      const src = read(file);
+      const pageNs = intent;
+      for (const m of src.matchAll(/<ContactCta\b[^>]*>([\s\S]*?)<\/ContactCta>/g)) {
+        for (const [, key] of m[1].matchAll(/\w+\("([A-Za-z.]+)"\)/g)) {
+          for (const locale of LOCALES) {
+            const values = ["commercial", pageNs]
+              .map((ns) => {
+                const p = `src/translations/${locale}/${ns}.json`;
+                return fs.existsSync(path.join(ROOT, p)) ? key.split(".").reduce((o, k) => (o == null ? o : o[k]), JSON.parse(read(p))) : undefined;
+              })
+              .filter((v) => typeof v === "string");
+            assert.ok(values.length > 0, `${file}: ${key} missing in ${locale}`);
+            for (const v of values) assert.doesNotMatch(v, DEMO, `${locale} ${file}: label "${v}" announces a demo`);
+          }
+        }
+      }
+    }
     for (const locale of LOCALES) {
       for (const ns of ["swiss-gpt", "word-addin", "outlook-addin", "ai-agents"]) {
         const cta = JSON.parse(read(`src/translations/${locale}/${ns}.json`)).CTA ?? {};
