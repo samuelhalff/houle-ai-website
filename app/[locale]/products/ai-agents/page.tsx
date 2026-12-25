@@ -113,7 +113,7 @@ const AIAgentsPage = async (props: { params: Promise<{ locale: string }> }) => {
               <OfferNote basis={tc("Offer.QuoteBasis") as string} next={tc("Offer.NextStep") as string} />
             </div>
             <nav aria-label={t("Hero.Title") as string} className="mt-3 flex flex-wrap gap-x-5 text-sm text-brand-hover dark:text-brand">
-              <a href="#quote-workflow" className="py-3 underline underline-offset-4">{t("How.Title") as string}</a>
+              <a href="#how" className="py-3 underline underline-offset-4">{t("How.Title") as string}</a>
               <a href="#use-cases" className="py-3 underline underline-offset-4">{t("UseCases.Title") as string}</a>
             </nav>
           </PageHero>
@@ -141,7 +141,7 @@ const AIAgentsPage = async (props: { params: Promise<{ locale: string }> }) => {
       </section>
 
       {/* How AI agents work */}
-      <section className="bg-surface-tint/40 px-5 py-16 sm:px-8">
+      <section id="how" className="bg-surface-tint/40 px-5 py-16 sm:px-8">
         <div className="mx-auto max-w-[1200px]">
           <Reveal>
             <SectionHeading

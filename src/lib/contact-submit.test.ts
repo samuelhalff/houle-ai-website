@@ -273,6 +273,13 @@ test("the form uses the guarded submitter, one result region and waits for hydra
   assert.doesNotMatch(src, /form\.reset\([^)]*\);\s*\n\s*setStatus\("error"\)/);
 });
 
+test("a validation load failure blocks submission on a registered field", () => {
+  const form = fs.readFileSync(path.join(process.cwd(), "src/components/ui/contact-form.tsx"), "utf8");
+  // React Hook Form deletes root errors before checking whether to submit.
+  const field = form.match(/errors:\s*\{\s*(\w+):\s*\{\s*type:\s*"load"/)?.[1];
+  assert.ok(field && field !== "root" && form.includes('name="' + field + '"'));
+});
+
 test("the subject's language comes from the contact page's locale, not from <html lang>", () => {
   const form = fs.readFileSync(path.join(process.cwd(), "src/components/ui/contact-form.tsx"), "utf8");
   assert.doesNotMatch(form, /documentElement\.lang/, "the root layout's lang can lag after client navigation");

@@ -164,7 +164,8 @@ const ContactForm: FC<ContactFormProps> = ({
         validate ??= (await import("@/src/lib/contact-validation")).contactResolver(strings.errors);
       } catch {
         setStatus("error");
-        return { values: {}, errors: { root: { type: "load" } } };
+        // handleSubmit clears root errors. Keep focus near the retry alert.
+        return { values: {}, errors: { consent: { type: "load" } } };
       }
       return validate(...args);
     };
@@ -489,12 +490,13 @@ const ContactForm: FC<ContactFormProps> = ({
         <FormField
           control={form.control}
           name="consent"
-          render={({ field }) => (
+          render={({ field, fieldState }) => (
             <FormItem className="flex flex-col">
               <div className="flex flex-row content-center justify-items-start items-center gap-3">
                 <FormControl>
                   <input
                     type="checkbox"
+                    {...(fieldState.error?.type === "load" && { "aria-describedby": "contact-error" })}
                     ref={field.ref}
                     onBlur={field.onBlur}
                     checked={field.value}
@@ -532,6 +534,7 @@ const ContactForm: FC<ContactFormProps> = ({
         </div>
         {status === "error" ? (
           <div
+            id="contact-error"
             role="alert"
             className="rounded-md border border-destructive/60 px-4 py-3 text-sm text-foreground"
             data-contact-result="error"

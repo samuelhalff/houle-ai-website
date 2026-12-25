@@ -324,6 +324,14 @@ describe("after2 scorings (25.12.2026): consistency and usability", () => {
     }
   });
 
+  it("the AI agents hero links to the four-step explanation", () => {
+    const page = read("app/[locale]/products/ai-agents/page.tsx");
+    assert.match(page, /<a href="#how"[^>]*>\{t\("How\.Title"\)/);
+    const section = page.match(/<section id="how"[^>]*>([\s\S]*?)<\/section>/)?.[1] ?? "";
+    assert.match(section, /t\("How\.Title"\)/);
+    assert.match(section, /"Perceive", "Reason", "Act", "Review"/);
+  });
+
   it("the quote case and both templates can be reached in every language", () => {
     const { QUOTE_CASE_SLUG } = loadTs(path.join(ROOT, "src/data/evidence.ts"));
     const { filterRedirectedArticles } = loadTs(path.join(ROOT, "src/lib/redirectedArticles.ts"));
