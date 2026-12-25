@@ -82,22 +82,17 @@ jobs:
 
       # Blocking since 2026-10-01 (green on a fresh checkout). houle.ai's
       # artifact carries the router for ridger.ch too, so nothing that fails
-      # these gates should reach the shared host.
-      - name: TypeScript type check (blocking)
-        run: npm run typecheck
+      # these gates should reach the shared host. The whole `npm test` suite
+      # runs (package.json "test"): typecheck, unit tests (consent and
+      # attribution, contact submission with Formspark mocked, FAQ), link
+      # fixer and catalogue regions, structured data, commercial facts,
+      # unsupported claims, contact journey, revision dates, UI and
+      # accessibility guards, CI gates. Run with the PostHog env above.
+      - name: Tests (blocking)
+        run: npm test
 
-      - name: Fast safety checks (structured data guardrails)
-        run: npm run test:structured-data
-
-      # Attribution after refusal, contact submission (Formspark mocked),
-      # FAQ = FAQPage, catalogue coverage of menus/footer/llms.txt.
-      - name: Unit tests (blocking)
-        run: npm run test:unit
-
-      # Commercial facts registry, unsupported claims, contact journey,
-      # content revision dates, contrast tokens and accessibility guards.
-      - name: Content and UI guards (blocking)
-        run: npm run test:commercial && npm run test:claims && npm run test:journey && npm run test:revisions && npm run test:ui-guards && npm run validate:translations
+      - name: Translations (blocking)
+        run: npm run validate:translations
 
       - name: Check malformed internal markdown links (blocking)
         run: node scripts/fix-article-internal-links.js --check

@@ -19,7 +19,7 @@ Same file in all three Node repos (houle-ai-website, ridger.ch, ark-fid.ch). Las
 | --- | --- | --- | --- | --- |
 | Triggers | push main (app/src/public/scripts/config paths), PR build-only, dispatch | same | same | push main, dispatch, daily 05:15 cron |
 | Build | Node 20, `next build` standalone → `prepare-artifact.sh` (ships router) | Node 20, standalone + `tenant-entry.js` | Node 20, standalone | Node 20, static export |
-| Gates before deploy (all blocking) | typecheck, structured-data test, `test:unit`, content and UI guards (`test:commercial`, `test:claims`, `test:journey`, `test:revisions`, `test:ui-guards`, `validate:translations`), markdown-link check, then on the built standalone server: crawl (`check:site`) and accessibility check (`check:built-a11y`), see below | article guardrails, markdown links, `seo:check` (offline source check), Turnstile key present; `next build` type-checks | article guardrails, markdown links, Turnstile key present; `next build` type-checks | lint, typecheck, tests, deploy-script tests, content validator |
+| Gates before deploy (all blocking) | full `npm test` (typecheck, unit tests, link fixer and catalogue regions, structured data, commercial facts, claims, contact journey, revision dates, UI/accessibility guards, CI gates), `validate:translations`, markdown-link check, then on the built standalone server: crawl (`check:site`) and accessibility check (`check:built-a11y`), see below | article guardrails, markdown links, `seo:check` (offline source check), Turnstile key present; `next build` type-checks | article guardrails, markdown links, Turnstile key present; `next build` type-checks | lint, typecheck, tests, deploy-script tests, content validator |
 | Transport | rsync ×3 retry, `--partial --checksum` | same | same | FTPS, sha256 manifest, incremental |
 | Env/secrets to server | GitHub secrets → `shared/.env` over **SFTP** (whole file, `chmod 600`, mode logged) | same (SFTP, whole file, `chmod 600`, mode logged) | GitHub secrets merged into `shared/.env` over **SFTP** (fetch, merge, upload, read back; see below) | build-time vars only |
 | Activation | one ssh exec: extract to `releases/.staging-TS`, atomic `mv`, `ln -sfn current`; router notices BUILD_ID and cycles houle | same script; router cycles ridger | same script + HTTPS kill endpoint → supervisor respawn (ssh restart script as fallback) | per-file tmp + rename |
@@ -38,7 +38,9 @@ After `next build`, one step starts the standalone server (`.next/standalone/ser
 - `npm run check:site -- --base http://127.0.0.1:5219` (`scripts/check-built-site.mjs`): every sitemap URL answers 200 without redirect, with a self canonical and reciprocal hreflang; every internal link answers 200 in the page's language; JSON-LD parses, its logos and images exist, no rating or review; the visible FAQ equals its FAQPage; the products hub (main content), the header navigation and the footer each list every catalogue entry.
 - `npm run check:built-a11y -- http://127.0.0.1:5219` (`scripts/check-built-a11y.js`): on every sitemap page, exactly one `<main>`, no empty heading, every visible input named, scroll regions focusable, consulting hero preloads scoped by a media query; a page that does not answer 200 fails.
 
-Guard: `scripts/ci-gates.test.js` (in `test:ui-guards`) fails if the workflow stops running either check on the shared server, or if this section loses a gate.
+Before the build, the whole `npm test` suite runs (blocking, with the workflow's PostHog env), not a hand-picked subset.
+
+Guard: `scripts/ci-gates.test.js` (in `test:ui-guards`) reads the workflow's executable `run:` lines and fails if `npm test`, `check:site` or `check:built-a11y` is missing, commented out, made conditional or has its failure ignored (`|| true`, `set +e`, `continue-on-error`), or if this section loses a gate.
 
 ## Automatic rollback (houle.ai · ridger.ch · ark-fid.ch)
 
@@ -91,7 +93,7 @@ The cleanup loop `ls -1t | tail -n +5 | while …; [ -d "$rel" ] && … rm …; 
 
 ## Applied 2026-12-25
 
-- houle: blocking content and UI guards before the build (unit tests, commercial facts, unsupported claims, contact journey, revision dates, UI and accessibility source guards, translations).
+- houle: the full `npm test` suite and the translation check run, blocking, before the build (replaces the hand-picked typecheck, structured-data, unit and guard steps).
 - houle: blocking crawl and accessibility check of the built standalone server, one shared server (see "Built-site gates").
 
 ## Recommendations (not applied)

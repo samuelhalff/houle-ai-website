@@ -45,7 +45,18 @@ export async function resolve(specifier, context, nextResolve) {
     const file = findFile(base);
     if (file) return { url: pathToFileURL(file).href, shortCircuit: true };
   }
-  return nextResolve(specifier, context);
+  try {
+    return await nextResolve(specifier, context);
+  } catch (error) {
+    // Package subpaths without an "exports" map (next/link, next/navigation…)
+    // are resolved by the bundler with their ".js" file; do the same here.
+    if (/^(@[^/]+\/)?[^./][^/]*\/[^.]+$/.test(specifier)) {
+      try {
+        return await nextResolve(`${specifier}.js`, context);
+      } catch {}
+    }
+    throw error;
+  }
 }
 
 export async function load(url, context, nextLoad) {
