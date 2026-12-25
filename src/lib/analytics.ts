@@ -2,6 +2,7 @@
 
 import posthog from "@/src/lib/posthog-lazy";
 import { getAttribution } from "@/src/lib/attribution";
+import { gateMeasurement } from "@/src/lib/measurement-gate";
 import { AI_SOURCE_KEY, gaClientIdFromCookies, hasEffectiveConsent, isInternalTraffic, readConsentChoice } from "@/src/lib/consent-mode";
 
 /**
@@ -34,16 +35,17 @@ const posthogEvents = new Set([
 export function trackEvent(name: string, params?: AnalyticsParams) {
   // Internal device (?interne=1, see consent-mode.ts): nothing is sent.
   if (isInternalTraffic()) return;
-  if (name === "generate_lead") {
-    params = { ...leadContext(), ...params };
-    mirrorToGtm(name, params);
-  }
   try {
     if (typeof window === "undefined") return;
-    if (posthogConfigured && posthogEvents.has(name)) posthog.capture(name, params);
+    // Consent read now, when the event leaves (src/lib/measurement-gate.ts).
+    const consented = hasEffectiveConsent();
+    const merged = name === "generate_lead" && consented ? { ...leadContext(), ...params } : params;
+    const gated = gateMeasurement(merged, consented);
+    if (name === "generate_lead") mirrorToGtm(name, gated.params);
+    if (gated.posthog && posthogConfigured && posthogEvents.has(name)) posthog.capture(name, gated.params);
     const gtag = (window as { gtag?: (...args: unknown[]) => void }).gtag;
     if (typeof gtag !== "function") return;
-    gtag("event", name, { transport_type: "beacon", ...params });
+    gtag("event", name, { transport_type: "beacon", ...gated.params });
   } catch {
     // Analytics must never surface errors to users.
   }

@@ -16,7 +16,7 @@
  * Dependency-free (apart from consent-mode.ts) so it can be unit tested
  * with `node --test`.
  */
-import { forgetAiSource } from "./consent-mode";
+import { forgetCampaignContext } from "./consent-mode";
 
 export type AttributionUtm = {
   source: string;
@@ -160,8 +160,9 @@ function persist(consented: boolean) {
 }
 
 /**
- * Forgets everything: memory, the session copy and the AI-assistant referral
- * kept by the consent bootstrap (window.__aiSource, ai_source session entry).
+ * Forgets everything: memory, the session copy, the AI-assistant referral
+ * kept by the consent bootstrap (window.__aiSource, ai_source session entry)
+ * and the campaign URL/referrer in GA's page context.
  */
 export function clearAttribution() {
   current = null;
@@ -171,7 +172,7 @@ export function clearAttribution() {
   } catch {
     // Storage blocked: nothing stored.
   }
-  forgetAiSource();
+  forgetCampaignContext();
 }
 
 /**

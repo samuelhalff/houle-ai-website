@@ -67,7 +67,12 @@ function runBootstrap(opts: {
     navigator: { cookieEnabled: opts.cookiesEnabled !== false },
     setTimeout: (fn: () => void) => timers.push(fn),
     clearTimeout: () => {},
-    location: { search: opts.search || "" },
+    location: {
+      search: opts.search || "",
+      origin: "https://houle.ai",
+      pathname: "/fr/",
+      href: `https://houle.ai/fr/${opts.search || ""}`,
+    },
     URL,
     URLSearchParams,
     Date,
@@ -367,4 +372,13 @@ test("bootstrap: ?interne=1 counts even without storage, and a flag set before t
   late.fireInteraction();
   late.flushIdle();
   assert.equal(late.scripts.length, 0);
+});
+
+test("bootstrap config after « Refuser »: page path only, no campaign query, no referrer", () => {
+  const search = "?utm_source=chatgpt.com&utm_campaign=x&gclid=abc";
+  const config = (run: { calls: unknown[][] }) => run.calls.find((c) => c[0] === "config")![2] as Record<string, string>;
+  const refused = runBootstrap({ search, referrer: "https://chatgpt.com/c/1", cookie: "cookieConsent=minimal" });
+  assert.deepEqual(config(refused), { page_location: "https://houle.ai/fr/", page_referrer: "" });
+  const granted = runBootstrap({ search, referrer: "https://chatgpt.com/c/1" });
+  assert.deepEqual(config(granted), { page_location: `https://houle.ai/fr/${search}`, page_referrer: "https://chatgpt.com/c/1" });
 });

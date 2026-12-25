@@ -153,6 +153,8 @@ export function createContactSubmitter(deps: ContactSubmitterDeps) {
       }
       if (!ok) throw new Error("Formspark did not confirm the submission");
       const found = normalizeFoundVia(data.foundVia, data.foundViaDetail);
+      // Consent read again after the response: a refusal during the POST wins.
+      const intent = leadIntent(data, deps.readContext());
       deps.track("generate_lead", {
         // Standard GA4 conversion; the site-specific name travels as a parameter.
         lead_name: "houle_contact_form",
@@ -160,7 +162,7 @@ export function createContactSubmitter(deps: ContactSubmitterDeps) {
         form_location: location,
         // Select value only: the free-text detail never goes to analytics.
         ...(found.foundVia ? { found_via: found.foundVia } : {}),
-        ...(leadIntent(data, ctx) ? { intent: data.intent } : {}),
+        ...(intent ? { intent } : {}),
       });
       return "success";
     } catch {

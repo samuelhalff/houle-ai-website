@@ -6,10 +6,12 @@
  * organisation and project ("houle.ai website", EU cloud):
  * - posthog-js is imported dynamically on the first interaction (or 15 s after
  *   load for readers), in idle time, so it stays out of the first-render bundle (never at instrumentation time);
- * - persistence follows the effective consent (hasEffectiveConsent): stored
+ * - consent (hasEffectiveConsent) is read when each event leaves: stored
  *   choice first, otherwise the default, granted everywhere since 23.11.2026
- *   (ignoring the banner = accepting): localStorage+cookie. "Refuser" →
- *   memory, identifiers wiped, no replay;
+ *   (ignoring the banner = accepting): localStorage+cookie. "Refuser" stops
+ *   PostHog: nothing is loaded or queued, pending calls and the landing
+ *   snapshot are discarded, before_send drops every event, identifiers are
+ *   wiped, persistence falls back to memory and replay stops;
  * - autocapture (never input values), heatmaps, dead and rage clicks, web
  *   vitals, page leave with scroll depth;
  * - session replay only for persistent visitors, all inputs masked, and never
@@ -78,6 +80,11 @@ function wipeIdentifiers() {
 
 async function load() {
   if (!TOKEN || !HOST || typeof window === "undefined" || isPostHogBlocked()) return;
+  if (!hasEffectiveConsent()) {
+    // Refused before the library arrived: nothing loads; an acceptance starts again.
+    loading = null;
+    return;
+  }
   const { default: posthog } = await import("posthog-js");
   posthog.init(TOKEN, {
     api_host: HOST,
@@ -100,13 +107,8 @@ async function load() {
       blockSelector: ".ph-no-capture",
       recordCrossOriginIframes: false,
     },
-    // Pages with client data: no click/heatmap events at all (replay is off there too).
-    before_send: <T extends { event?: string } | null>(event: T): T | null => {
-      // Internal device marked after init (client navigation, another tab): drop automatic events too.
-      if (isPostHogBlocked()) return null;
-      if (event && CLICK_EVENTS.has(event.event || "") && isReplayExcluded(location.hostname, location.pathname)) return null;
-      return event;
-    },
+    // Consent, internal device and pages with client data (beforeSend).
+    before_send: beforeSend,
     debug: process.env.NODE_ENV === "development",
   });
   instance = posthog as unknown as PostHogLike;
@@ -122,14 +124,44 @@ async function load() {
     } catch {}
   }
   syncSessionRecording();
-  window.addEventListener("cookie-consent-changed", () => {
-    if (!instance) return;
-    const next = persistence();
-    instance.set_config({ persistence: next });
-    // Consent withdrawn: no replay, drop the identifiers stored meanwhile.
-    if (next === "memory") wipeIdentifiers();
-    syncSessionRecording();
-  });
+}
+
+/**
+ * Last filter before an event leaves PostHog: nothing on an internal device or
+ * after « Refuser » (consent read now, automatic events included), no click or
+ * heatmap events on pages with client data.
+ */
+export function beforeSend<T extends { event?: string } | null>(event: T): T | null {
+  if (typeof window === "undefined") return null;
+  if (isPostHogBlocked()) return null;
+  if (!hasEffectiveConsent()) return null;
+  const { hostname, pathname } = window.location;
+  if (event && CLICK_EVENTS.has(event.event || "") && isReplayExcluded(hostname, pathname)) return null;
+  return event;
+}
+
+/** Consent changed (this tab or another one). */
+function onConsentChange() {
+  if (!hasEffectiveConsent()) {
+    // Withdrawn: pending measurement is discarded, nothing is replayed later.
+    landing = null;
+    queue.length = 0;
+  } else if (!instance) {
+    startPostHogAfterLoad();
+  }
+  if (!instance) return;
+  const next = persistence();
+  instance.set_config({ persistence: next });
+  // Consent withdrawn: no replay, drop the identifiers stored meanwhile.
+  if (next === "memory") wipeIdentifiers();
+  syncSessionRecording();
+}
+
+let listening = false;
+function listenToConsent() {
+  if (listening || typeof window === "undefined") return;
+  listening = true;
+  window.addEventListener("cookie-consent-changed", onConsentChange);
 }
 
 /**
@@ -156,16 +188,34 @@ export function pendingLandingForTests() {
   return landing;
 }
 
+/** Test hook: calls waiting for PostHog. */
+export function pendingQueueForTests(): ReadonlyArray<Call> {
+  return queue;
+}
+
+/** Test hook: a stand-in for the loaded library (records what it receives). */
+export function setPostHogInstanceForTests(fake: PostHogLike | null) {
+  instance = fake;
+}
+
+/** Test hook: forget the loader state (instance, loading, landing, queue, listener). */
+export function resetPostHogForTests() {
+  instance = null;
+  loading = null;
+  landing = null;
+  queue.length = 0;
+  listening = false;
+}
+
 /** Starts PostHog on the first interaction, or 15 s after load for readers. */
 export function startPostHogAfterLoad() {
-  if (typeof window === "undefined" || loading || isPostHogBlocked()) return;
-  // Landing page and referrer as seen at hydration, before any navigation.
-  // Not kept at all after a refusal, and discarded if the visitor refuses
-  // before PostHog has loaded.
-  landing = hasEffectiveConsent() ? { url: window.location.href, referrer: document.referrer } : null;
-  window.addEventListener("cookie-consent-changed", () => {
-    if (!hasEffectiveConsent()) landing = null;
-  });
+  if (typeof window === "undefined" || isPostHogBlocked()) return;
+  listenToConsent();
+  // After « Refuser » PostHog does not load; accepting later starts it.
+  if (loading || instance || !hasEffectiveConsent()) return;
+  // Landing page and referrer as seen at hydration, before any navigation;
+  // discarded if the visitor refuses before PostHog has loaded.
+  landing = { url: window.location.href, referrer: document.referrer };
   loading = new Promise<void>((resolve) => {
     const go = () => {
       load()
@@ -181,6 +231,8 @@ export function startPostHogAfterLoad() {
 
 function call(method: Call[0], args: unknown[]) {
   if (typeof window === "undefined" || isPostHogBlocked()) return;
+  // Consent read when the call is made: after « Refuser » nothing is sent or queued.
+  if (!hasEffectiveConsent()) return;
   if (instance) {
     try {
       (instance[method] as (...a: unknown[]) => unknown)(...args);

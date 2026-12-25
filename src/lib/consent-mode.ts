@@ -239,6 +239,21 @@ export function saveConsentChoice(value: StoredConsent) {
 }
 
 /**
+ * « Refuser »: page context without campaign data for the cookieless GA
+ * pings that follow (path only, empty referrer), and no AI referral.
+ */
+export function forgetCampaignContext() {
+  forgetAiSource();
+  if (typeof window === "undefined") return;
+  try {
+    const gtag = (window as unknown as { gtag?: (...args: unknown[]) => void }).gtag;
+    if (typeof gtag === "function") {
+      gtag("set", { page_location: `${window.location.origin}${window.location.pathname}`, page_referrer: "" });
+    }
+  } catch {}
+}
+
+/**
  * « Refuser »: forgets the AI-assistant referral (window.__aiSource, the
  * ai_source session entry and the GA/GTM parameters set by the bootstrap).
  */
@@ -437,7 +452,9 @@ export function buildConsentBootstrap(measurementId: string, gtmId?: string): st
     `}else{try{window.sessionStorage.removeItem(${JSON.stringify(AI_SOURCE_KEY)});}catch(e){}}`,
     "if(ai){window.__aiSource=ai;gtag('set','user_properties',{ai_source:ai});gtag('set',{ai_source:ai});g.push({ai_source:ai});}",
     "gtag('js',new Date());",
-    `gtag('config',${id},{page_location:location.href,page_referrer:document.referrer});`,
+    // After « Refuser » the configuration carries no campaign URL or referrer:
+    // page path only (no query string, no fragment), empty referrer.
+    `gtag('config',${id},okc?{page_location:location.href,page_referrer:document.referrer}:{page_location:location.origin+location.pathname,page_referrer:''});`,
     // gtag.js and gtm.js wait for the first interaction (or 15 s after load),
     // then idle time (3 s at most): the consent defaults and the js/config calls above are already
     // queued and are read when the libraries arrive. The nonce is read now,
