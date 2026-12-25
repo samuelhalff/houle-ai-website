@@ -45,6 +45,7 @@ export default function WhatsAppButton({ locale }: { locale: Locale }) {
   const href = getWhatsAppLink(locale);
 
   return (
+    <aside aria-label={copy.floatingAriaLabel}>
     <a
       href={href}
       onClick={() =>
@@ -85,5 +86,6 @@ export default function WhatsAppButton({ locale }: { locale: Locale }) {
       </span>
       <WhatsAppIcon className="relative size-5 text-white" />
     </a>
+    </aside>
   );
 }

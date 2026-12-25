@@ -85,8 +85,10 @@ test("Markdown checklists, tables and code blocks are named and keyboard reachab
   assert.equal(inputs.length, 3);
   for (const input of inputs) assert.match(input, /aria-label="[^"]+"/, input);
   assert.match(html, /aria-label="Inventory the tools in use"/);
-  assert.match(html, /<div[^>]*class="my-6 overflow-x-auto"[^>]*tabindex="0"[^>]*role="region"[^>]*aria-label="Tableau"[^>]*><table/);
-  assert.match(html, /<pre[^>]*tabindex="0"[^>]*role="region"[^>]*aria-label="Code"/);
+  assert.match(html, /<div[^>]*class="my-6 overflow-x-auto"[^>]*tabindex="0"[^>]*role="region"[^>]*aria-label="Tableau 1"[^>]*><table/);
+  const regionLabels = [...html.matchAll(/role="region"[^>]*aria-label="([^"]+)"/g)].map((m) => m[1]);
+  assert.equal(new Set(regionLabels).size, regionLabels.length, "scroll regions need unique names");
+  assert.match(html, /<pre[^>]*tabindex="0"[^>]*role="region"[^>]*aria-label="Code 1"/);
 });
 
 test("built-HTML checker flags the defects measured on the baseline", () => {
@@ -108,4 +110,9 @@ test("built-HTML checker flags the defects measured on the baseline", () => {
   assert.deepEqual(checkHtml(good), []);
   assert.equal(checkHeroPreload('<link rel="preload" as="image" imageSrcSet="/_next/image?url=%2Fassets%2Fhero%2Fx.avif">').length, 1);
   assert.equal(checkHeroPreload('<link rel="preload" as="image" media="(max-width: 639px)" imageSrcSet="/_next/image?url=%2Fassets%2Fhero%2Fx.avif">').length, 0);
+});
+
+test("floating WhatsApp button sits inside a named landmark", () => {
+  const src = fs.readFileSync(path.join(__dirname, "../src/components/WhatsAppButton.tsx"), "utf8");
+  assert.match(src, /<aside aria-label=\{copy\.floatingAriaLabel\}>\s*<a/);
 });

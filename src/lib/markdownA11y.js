@@ -27,6 +27,8 @@ function rehypeArticleA11y(options = {}) {
   const tableLabel = options.tableLabel || "Table";
   const codeLabel = options.codeLabel || "Code";
 
+  let tableCount = 0;
+  let codeCount = 0;
   function walk(node, taskItem) {
     if (!node.children) return;
     for (let i = 0; i < node.children.length; i += 1) {
@@ -42,7 +44,7 @@ function rehypeArticleA11y(options = {}) {
             className: ["my-6", "overflow-x-auto"],
             tabIndex: 0,
             role: "region",
-            ariaLabel: tableLabel,
+            ariaLabel: `${tableLabel} ${++tableCount}`,
           },
           children: [child],
         };
@@ -56,7 +58,7 @@ function rehypeArticleA11y(options = {}) {
       if (child.tagName === "pre") {
         props.tabIndex = 0;
         props.role = "region";
-        props.ariaLabel = codeLabel;
+        props.ariaLabel = `${codeLabel} ${++codeCount}`;
       }
 
       if (child.tagName === "input" && props.type === "checkbox" && taskItem) {
@@ -72,6 +74,8 @@ function rehypeArticleA11y(options = {}) {
   }
 
   return (tree) => {
+    tableCount = 0;
+    codeCount = 0;
     walk(tree, null);
   };
 }
