@@ -227,7 +227,7 @@ export async function getPageMetadata(
       },
     },
     openGraph: {
-      type: "website",
+      type: normalizedPath.startsWith("/ressources/articles/") ? "article" : "website",
       locale: ogLocale,
       url: `${siteUrl}${canonicalPath}`,
       title,

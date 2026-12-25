@@ -16,7 +16,6 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { Input } from "@/src/components/ui/input";
 import { Button } from "@/src/components/ui/button";
-import { Checkbox } from "@/src/components/ui/checkbox";
 import { Textarea } from "@/src/components/ui/textarea";
 import { trackEvent } from "@/src/lib/analytics";
 import {
@@ -62,8 +61,10 @@ interface ContactFormProps {
       phone: string;
       email: string;
       message: string;
-      /** « 500 caractères maximum », shown under the message with the counter. */
+      /** Message limit, displayed with the counter. */
       messageHint: string;
+      messageGuide: string;
+      optionalContact: string;
       consent: string;
       submit: string;
       sending: string;
@@ -211,8 +212,8 @@ const ContactForm: FC<ContactFormProps> = ({
       )}
       {showSubtitle && <p className="w-full text-center">{strings.subtitle}</p>}
       <div className="flex items-center justify-center">
-        <Card className="my-3 max-w-[1200px] min-w-[350px] w-full mb-15">
-          <CardContent>{children}</CardContent>
+        <Card className="my-3 min-w-0 w-full hover:translate-y-0">
+          <CardContent className="px-4 sm:px-6">{children}</CardContent>
         </Card>
       </div>
     </div>
@@ -239,7 +240,7 @@ const ContactForm: FC<ContactFormProps> = ({
   return wrap(
     <Form {...form}>
       <form
-        className="ph-no-capture flex flex-col gap-6"
+        className="ph-no-capture flex flex-col gap-4"
         id="contact-form"
         onSubmit={form.handleSubmit(onSubmit)}
         onFocusCapture={handleFormStart}
@@ -266,9 +267,11 @@ const ContactForm: FC<ContactFormProps> = ({
                 <p id="contact-context-hint" className="text-xs text-muted-foreground">
                   {intent.hint}
                 </p>
-                <p className="text-sm text-foreground-secondary" data-intent-next-step>
-                  {intent.nextStep}
-                </p>
+                {field.value?.trim() === intent.value && (
+                  <p className="text-sm text-foreground-secondary" data-intent-next-step>
+                    {intent.nextStep}
+                  </p>
+                )}
               </FormItem>
             )}
           />
@@ -323,43 +326,6 @@ const ContactForm: FC<ContactFormProps> = ({
         />
         <FormField
           control={form.control}
-          name="company"
-          render={({ field }) => (
-            <FormItem>
-              <FormLabel className="form-label">{strings.labels.companyName}</FormLabel>
-              <FormControl>
-                <Input
-                  {...field}
-                  placeholder={strings.placeholders.companyName}
-                  disabled={sending}
-                  className={FIELD_CLASS}
-                  autoComplete="organization"
-                />
-              </FormControl>
-            </FormItem>
-          )}
-        />
-        <FormField
-          control={form.control}
-          name="phone"
-          render={({ field }) => (
-            <FormItem>
-              <FormLabel className="form-label">{strings.labels.phone}</FormLabel>
-              <FormControl>
-                <Input
-                  {...field}
-                  type="tel"
-                  placeholder={strings.placeholders.phone}
-                  disabled={sending}
-                  className={FIELD_CLASS}
-                  autoComplete="tel"
-                />
-              </FormControl>
-            </FormItem>
-          )}
-        />
-        <FormField
-          control={form.control}
           name="message"
           render={({ field }) => (
             <FormItem hasDescription>
@@ -367,37 +333,141 @@ const ContactForm: FC<ContactFormProps> = ({
                 {strings.labels.message}
                 <span aria-hidden="true" className="text-green-700 dark:text-green-400">*</span>
               </FormLabel>
+              <FormDescription className="text-sm leading-5">
+                {strings.labels.messageGuide}
+                <span className="mt-1 flex justify-between gap-2 text-xs">
+                  <span>{strings.labels.messageHint}</span>
+                  <span
+                    className={messageLength > CONTACT_MESSAGE_MAX ? "font-semibold text-destructive" : undefined}
+                    data-contact-counter
+                  >
+                    {messageLength}/{CONTACT_MESSAGE_MAX}
+                  </span>
+                </span>
+              </FormDescription>
               <FormControl>
                 <Textarea
                   {...field}
-                  rows={8}
+                  rows={4}
                   placeholder={strings.placeholders.message}
                   disabled={sending}
                   className={FIELD_CLASS}
                   aria-required="true"
                 />
               </FormControl>
-              <FormDescription className="flex justify-between gap-3 text-xs">
-                <span>{strings.labels.messageHint}</span>
-                <span
-                  className={messageLength > CONTACT_MESSAGE_MAX ? "font-semibold text-destructive" : undefined}
-                  data-contact-counter
-                >
-                  {messageLength}/{CONTACT_MESSAGE_MAX}
-                </span>
-              </FormDescription>
               <FormMessage className="place-self-start text-destructive m-1!" />
             </FormItem>
           )}
         />
+        <details className="border-y border-border">
+          <summary className="cursor-pointer py-3 text-sm font-medium">{strings.labels.optionalContact}</summary>
+          <div className="grid gap-4 pb-4 sm:grid-cols-2">
+            <FormField
+              control={form.control}
+              name="company"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel className="form-label">{strings.labels.companyName}</FormLabel>
+                  <FormControl>
+                    <Input
+                      {...field}
+                      placeholder={strings.placeholders.companyName}
+                      disabled={sending}
+                      className={FIELD_CLASS}
+                      autoComplete="organization"
+                    />
+                  </FormControl>
+                </FormItem>
+              )}
+            />
+            <FormField
+              control={form.control}
+              name="phone"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel className="form-label">{strings.labels.phone}</FormLabel>
+                  <FormControl>
+                    <Input
+                      {...field}
+                      type="tel"
+                      placeholder={strings.placeholders.phone}
+                      disabled={sending}
+                      className={FIELD_CLASS}
+                      autoComplete="tel"
+                    />
+                  </FormControl>
+                </FormItem>
+              )}
+            />
+          </div>
+        </details>
+        <FormField
+          control={form.control}
+          name="consent"
+          render={({ field }) => (
+            <FormItem className="flex flex-col">
+              <div className="flex flex-row content-center justify-items-start items-center gap-3">
+                <FormControl>
+                  <input
+                    type="checkbox"
+                    ref={field.ref}
+                    onBlur={field.onBlur}
+                    checked={field.value}
+                    onChange={field.onChange}
+                    disabled={sending}
+                    aria-required="true"
+                    className="size-5 shrink-0 accent-brand focus-visible:ring-2"
+                  />
+                </FormControl>
+                <FormLabel className="mt-0! hover:cursor-pointer">
+                  {strings.labels.consent}
+                  <span aria-hidden="true" className="text-green-700 dark:text-green-400">*</span>
+                </FormLabel>
+              </div>
+              <FormMessage className="text-destructive m-1! place-self-start" />
+            </FormItem>
+          )}
+        />
+        {strings.labels.attributionNotice ? (
+          <p className="text-xs text-muted-foreground">
+            {privacyNotice(strings.labels.attributionNotice, strings.labels.privacyLink, `/${locale}/legal/privacy/`)}
+          </p>
+        ) : null}
+        {status === "error" ? (
+          <div
+            role="alert"
+            className="rounded-md border border-destructive/60 px-4 py-3 text-sm text-foreground"
+            data-contact-result="error"
+          >
+            {strings.result.errorBody}
+            <a className="font-medium underline" href={`mailto:${CONTACT_EMAIL}`}>
+              {CONTACT_EMAIL}
+            </a>
+            .
+          </div>
+        ) : null}
+        <Button type="submit" disabled={!hydrated || sending} aria-disabled={!hydrated || sending}>
+          {sending ? (
+            <span className="inline-flex items-center gap-2">
+              <svg className="animate-spin size-4" viewBox="0 0 24 24" aria-hidden>
+                <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" fill="none" />
+                <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z" />
+              </svg>
+              {strings.labels.sending}
+            </span>
+          ) : (
+            <>{strings.labels.submit}</>
+          )}
+        </Button>
         {strings.foundVia ? (
-          <div className="flex flex-col gap-3">
+          <details className="text-sm">
+            <summary className="cursor-pointer py-3 text-muted-foreground">{strings.foundVia.label}</summary>
             <FormField
               control={form.control}
               name="foundVia"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel className="form-label">{strings.foundVia!.label}</FormLabel>
+                  <FormLabel className="sr-only">{strings.foundVia!.label}</FormLabel>
                   <div className="relative">
                     <FormControl>
                       <select
@@ -458,63 +528,8 @@ const ContactForm: FC<ContactFormProps> = ({
                 )}
               />
             ) : null}
-          </div>
+          </details>
         ) : null}
-        <FormField
-          control={form.control}
-          name="consent"
-          render={({ field }) => (
-            <FormItem className="flex flex-col">
-              <div className="flex flex-row content-center justify-items-start items-center gap-3">
-                <FormControl>
-                  <Checkbox
-                    checked={field.value}
-                    onCheckedChange={field.onChange}
-                    disabled={sending}
-                    aria-required="true"
-                    className="w-4 h-4 border-muted-foreground rounded-sm focus:ring-2"
-                  />
-                </FormControl>
-                <FormLabel className="mt-0! hover:cursor-pointer">
-                  {strings.labels.consent}
-                  <span aria-hidden="true" className="text-green-700 dark:text-green-400">*</span>
-                </FormLabel>
-              </div>
-              <FormMessage className="text-destructive m-1! place-self-start" />
-            </FormItem>
-          )}
-        />
-        {strings.labels.attributionNotice ? (
-          <p className="text-xs text-muted-foreground">
-            {privacyNotice(strings.labels.attributionNotice, strings.labels.privacyLink, `/${locale}/legal/privacy/`)}
-          </p>
-        ) : null}
-        {status === "error" ? (
-          <div
-            role="alert"
-            className="rounded-md border border-destructive/60 px-4 py-3 text-sm text-foreground"
-            data-contact-result="error"
-          >
-            {strings.result.errorBody}
-            <a className="font-medium underline" href={`mailto:${CONTACT_EMAIL}`}>
-              {CONTACT_EMAIL}
-            </a>
-            .
-          </div>
-        ) : null}
-        <Button type="submit" disabled={!hydrated || sending} aria-disabled={!hydrated || sending}>
-          {sending ? (
-            <span className="inline-flex items-center gap-2">
-              <svg className="animate-spin size-4" viewBox="0 0 24 24" aria-hidden>
-                <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" fill="none" />
-                <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z" />
-              </svg>
-              {strings.labels.sending}
-            </span>
-          ) : (
-            <>{strings.labels.submit}</>
-          )}
-        </Button>
       </form>
     </Form>,
   );

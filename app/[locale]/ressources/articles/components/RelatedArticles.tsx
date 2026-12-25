@@ -120,9 +120,10 @@ export default function RelatedArticles({
             <div className="mt-3">
               <Link
                 href={`/${locale}/ressources/articles/${r.slug}/`}
+                aria-label={`${translations.ReadMore} — ${r.title}`}
                 className="text-primary text-sm font-medium hover:underline"
               >
-                {`${translations.ReadMore}: ${r.title}`}
+                {translations.ReadMore} <span aria-hidden="true">→</span>
               </Link>
             </div>
           </article>

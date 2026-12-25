@@ -124,7 +124,7 @@ export default async function RootLayout({
     inLanguage: ["en", "fr", "de", "es", "pt"],
     speakable: {
       "@type": "SpeakableSpecification",
-      cssSelector: ["h1", ".site-hero-description", "article p:first-of-type"],
+      cssSelector: ["main h1", "main .site-hero-description"],
     },
   } as const;
 

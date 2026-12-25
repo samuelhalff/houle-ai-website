@@ -10,8 +10,16 @@ const ROOT = path.resolve(__dirname, "..");
 const LOCALES = ["fr", "en", "de", "es", "pt"];
 const evidence = loadTs(path.join(ROOT, "src/data/evidence.ts"));
 
+const HOSPITAL = {
+  "fr": "Mandat en cours pour un établissement hospitalier suisse.",
+  "en": "Ongoing engagement for a Swiss hospital.",
+  "de": "Laufender Auftrag für ein Schweizer Spital.",
+  "es": "Proyecto en curso para un hospital suizo.",
+  "pt": "Projeto em curso para um hospital suíço."
+};
 const SCHOOL = /école internationale|international school|internationale Schule|escuela internacional|escola internacional/i;
 const FORBIDDEN = [
+  [/cloud committee|comité cloud|cloud-gremium|comité de la nube|comité de cloud/i, "internal project detail"],
   [/confidentialité absolue|absolute confidentiality|absoluter? Vertraulichkeit|confidencialidad absoluta|máxima confidencialidad|confidencialidad garantizada|confidencialidade absoluta/i, "absolute confidentiality promise"],
   [/grande institution médicale suisse|(major|large) Swiss medical institution|grossen Schweizer (Medizin|Gesundheits)institution|gran institución médica suiza|grande instituição médica suíça/i, "medical client attribution without evidence"],
   [/retours clients constatent|client feedback shows|Rückmeldungen von Kunden zeigen|comentarios de (los )?clientes (muestran|constatan)|feedback dos clientes (mostra|indica)/i, "unsourced client feedback figure"],
@@ -85,9 +93,16 @@ describe("unsupported claims", () => {
       const cases = readJson(`src/translations/${locale}/ai-consulting.json`).Presentation.UseCases.Cases;
       const labels = evidence.CASE_LABELS;
       assert.ok(cases[0].Summary.startsWith(labels.client[locale]));
-      assert.equal(cases[0].Slug, "tri-ia-cas-bagatelle-rc-institution-medicale");
-      assert.doesNotMatch(cases[0].Summary + cases[0].Title, /[0-9%]/);
-      assert.match(cases[0].Summary, /cloud|nube/i);
+      // The owner cleared sector and status only. Even an article slug can disclose the work.
+      const hospital = evidence.VERIFIED_PROJECTS.find((p) => p.id === "swiss-hospital");
+      assert.equal(hospital.scope + ".", HOSPITAL.en);
+      assert.equal(hospital.articleSlugs.length, 0);
+      assert.equal(cases[0].Summary, labels.client[locale] + " " + HOSPITAL[locale]);
+      assert.equal(cases[0].Title, { fr: "Santé", en: "Healthcare", de: "Gesundheitswesen", es: "Salud", pt: "Saúde" }[locale]);
+      assert.ok(!cases[0].Slug);
+      const meta = readJson(`src/translations/${locale}/metadata.json`).pages["/products"];
+      assert.ok(meta.description.endsWith(HOSPITAL[locale]));
+      assert.ok(fs.readFileSync(path.join(ROOT, "app/[locale]/products/page.tsx"), "utf8").includes(HOSPITAL[locale]));
       assert.match(cases[1].Title, SCHOOL);
       assert.ok(cases[1].Summary.startsWith(labels.scenario[locale]));
       assert.ok(!cases[1].Slug);
@@ -95,7 +110,7 @@ describe("unsupported claims", () => {
       for (const c of cases) {
         const kind = Object.keys(labels).find((k) => c.Summary.startsWith(labels[k][locale]));
         assert.ok(kind, `${locale}: unclassified case "${c.Title}"`);
-        if (kind === "client") assert.ok(c.Slug && verifiedSlugs.has(c.Slug), `${locale}: "${c.Title}" is called a client project without evidence`);
+        if (kind === "client" && c !== cases[0]) assert.ok(c.Slug && verifiedSlugs.has(c.Slug), `${locale}: "${c.Title}" is called a client project without evidence`);
       }
     });
   }

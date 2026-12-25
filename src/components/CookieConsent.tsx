@@ -43,6 +43,7 @@ export default function CookieConsent({ locale = "fr", labels }: Props) {
   const [consent, setConsentState] = useState<ConsentValue | null>(null);
   const dialogRef = useRef<HTMLDivElement | null>(null);
   const manageBtnRef = useRef<HTMLButtonElement | null>(null);
+  const opener = useRef<HTMLElement | null>(null);
 
   const focusWithoutScroll = (el: HTMLElement | null) => {
     if (!el) return;
@@ -68,7 +69,10 @@ export default function CookieConsent({ locale = "fr", labels }: Props) {
     } else {
       setConsentState(stored);
     }
-    const handler = () => setConsentState(null);
+    const handler = () => {
+      opener.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+      setConsentState(null);
+    };
     // Choice made in another tab: apply it here too (Consent Mode, banner,
     // and listeners such as GTM loading and attribution storage).
     const onStorage = (e: StorageEvent) => {
@@ -135,6 +139,16 @@ export default function CookieConsent({ locale = "fr", labels }: Props) {
     }
   }, [consent]);
 
+  const restoreFocus = () => {
+    const previous = opener.current;
+    opener.current = null;
+    setTimeout(() => {
+      // On narrow screens the footer link replaces the floating settings button.
+      const target = previous?.isConnected ? previous : manageBtnRef.current;
+      if (target?.getClientRects().length) focusWithoutScroll(target);
+    }, 0);
+  };
+
   const accept = () => {
     setConsent("accepted");
     setConsentState("accepted");
@@ -144,8 +158,7 @@ export default function CookieConsent({ locale = "fr", labels }: Props) {
       );
     } catch {}
     updateConsentMode("accepted");
-    // Return focus to manage button for a11y
-    setTimeout(() => focusWithoutScroll(manageBtnRef.current), 0);
+    restoreFocus();
   };
   const enableMinimal = () => {
     setConsent("minimal");
@@ -156,7 +169,7 @@ export default function CookieConsent({ locale = "fr", labels }: Props) {
       );
     } catch {}
     updateConsentMode("refused");
-    setTimeout(() => focusWithoutScroll(manageBtnRef.current), 0);
+    restoreFocus();
   };
 
   const legalCookiesHref = `/${locale}/legal/cookies/`;

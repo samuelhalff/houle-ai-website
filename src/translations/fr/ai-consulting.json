@@ -87,13 +87,12 @@
             }
         },
         "UseCases": {
-            "Title": "Mandat en cours et scénarios types",
-            "Intro": "Un mandat hospitalier en cours, des scénarios types et un guide de décision.",
+            "Title": "Cas concrets et guide de décision",
+            "Intro": "Un mandat en cours, des scénarios types et un guide pour choisir votre modèle.",
             "Cases": [
                 {
-                    "Title": "Hôpital suisse et petits sinistres RC",
-                    "Slug": "tri-ia-cas-bagatelle-rc-institution-medicale",
-                    "Summary": "Projet client. Nous travaillons avec un établissement hospitalier suisse pour automatiser le traitement des petits sinistres de responsabilité civile. Le comité cloud de l’établissement examine le projet."
+                    "Title": "Santé",
+                    "Summary": "Projet client. Mandat en cours pour un établissement hospitalier suisse."
                 },
                 {
                     "Title": "École internationale : revue de sécurité d'une plateforme IA",
@@ -153,23 +152,23 @@
             "PillarLabel": "Guide de référence"
         },
         "Benefits": {
-            "Title": "Les avantages pour votre entreprise",
+            "Title": "Ce que le pilote permet de vérifier",
             "Items": [
                 {
-                    "Title": "Gain de productivité",
-                    "Desc": "Automatisez les tâches répétitives et permettez à vos équipes de se concentrer sur des activités à forte valeur ajoutée."
+                    "Title": "Temps de traitement",
+                    "Desc": "Comparez le temps par dossier avant et pendant le pilote, relecture comprise."
                 },
                 {
-                    "Title": "Réduction des coûts",
-                    "Desc": "Diminuez vos coûts opérationnels en optimisant vos processus et en réduisant les erreurs manuelles."
+                    "Title": "Coût par dossier",
+                    "Desc": "Calculez le coût par dossier en incluant les corrections et les frais du modèle."
                 },
                 {
-                    "Title": "Meilleure prise de décision",
-                    "Desc": "Basez vos décisions sur des analyses de données approfondies plutôt que sur l'intuition seule."
+                    "Title": "Erreurs et reprises",
+                    "Desc": "Relevez les erreurs et les dossiers que l’équipe doit reprendre. Fixez un seuil acceptable avant le test."
                 },
                 {
-                    "Title": "Avantage concurrentiel",
-                    "Desc": "Adoptez les technologies qui feront la différence face à vos concurrents dans les années à venir."
+                    "Title": "Délai de réponse",
+                    "Desc": "Comparez le délai de réponse au client à celui du processus actuel avant de décider du déploiement."
                 }
             ]
         },

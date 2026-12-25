@@ -34,6 +34,7 @@ export default function ContactCta({ locale, cta, intent, children, variant = "p
           : variant === "brand"
             ? "btn-main-cta rounded-full px-8 text-base"
             : "btn-main-cta rounded-full bg-foreground px-8 text-base text-background",
+        "h-auto min-h-11 max-w-full whitespace-normal py-2 text-center",
         className,
       )}
     >

@@ -132,3 +132,46 @@ test("article halves share one region counter", async () => {
   const src = fs.readFileSync(path.join(__dirname, "../app/[locale]/ressources/articles/[slug]/page.tsx"), "utf8");
   assert.match(src, /counter: \{ table: 0, code: 0 \}/);
 });
+
+test("the two guides link to real headings and export the local examples in all five languages", async () => {
+  const { loadTs } = require("./lib/loadTs");
+  const { articleGuide, GUIDE_SLUGS } = loadTs(path.join(ROOT, "src/lib/article-guides.ts"));
+  const { splitArticleAtMidpoint } = loadTs(path.join(ROOT, "src/lib/articleCta.ts"));
+  const { default: Markdown } = await import("react-markdown");
+  const { default: remarkGfm } = await import("remark-gfm");
+  const React = require("react");
+  const { renderToStaticMarkup } = require("react-dom/server");
+
+  for (const locale of LOCALES) {
+    const { Articles } = require(`../src/translations/${locale}/ressources.json`);
+    for (const slug of Object.values(GUIDE_SLUGS)) {
+      const { content } = Articles.find((a) => a.slug === slug);
+      const guide = articleGuide(slug, content, locale);
+      assert.ok(guide, locale + slug);
+      const { first, second } = splitArticleAtMidpoint(content);
+      const options = { headings: guide.headings, scrollHint: "Scroll", counter: { table: 0, code: 0 } };
+      const html = [first, second].map((body) => renderToStaticMarkup(React.createElement(
+        Markdown, { remarkPlugins: [remarkGfm], rehypePlugins: [[rehypeArticleA11y, options]] }, body,
+      ))).join("");
+      for (const { id } of guide.headings) {
+        assert.equal(html.split(`<h2 id="${id}">`).length, 2, `${locale} ${slug} #${id}`);
+      }
+      assert.match(html, /id="template"/);
+      assert.match(html, /id="checklist"/);
+      assert.match(html, /type="checkbox"/);
+      assert.doesNotMatch(html, /<input[^>]*disabled/);
+      const download = decodeURIComponent(guide.href.slice(guide.href.indexOf(",") + 1)).trim();
+      if (slug === GUIDE_SLUGS.evaluation) {
+        const lines = download.split("\r\n");
+        assert.ok(lines.length > 1);
+        for (const row of lines) assert.equal(row.split('","').length, 10, locale);
+        assert.match(download, /"Q01"/);
+        assert.match(html, /class="w-full record-table"/);
+        assert.match(html, /data-column="id">Q01/);
+      } else {
+        assert.match(download, /12\./);
+        assert.doesNotMatch(download, /\*\*|^>/m);
+      }
+    }
+  }
+});

@@ -18,7 +18,7 @@
         },
         "Act": {
             "Title": "Agir via des outils",
-            "Description": "L'agent exécute les actions en appelant des outils connectés : rechercher dans SharePoint, écrire dans votre ERP, générer un document Word, envoyer un brouillon d'e-mail. Il n'invente rien : il utilise vos systèmes réels."
+            "Description": "L'agent exécute les actions en appelant des outils connectés : rechercher dans SharePoint, écrire dans votre ERP, générer un document Word, préparer un brouillon d'e-mail. Il n'invente rien : il utilise vos systèmes réels."
         },
         "Review": {
             "Title": "Validation humaine",
@@ -95,7 +95,7 @@
             },
             {
                 "Question": "Quels processus métier peut-on automatiser avec un agent IA ?",
-                "Answer": "Parmi les cas les plus demandés : traitement de factures fournisseurs, tri des e-mails clients, revue de contrats, onboarding de collaborateurs, comptes rendus de réunion et qualification de leads."
+                "Answer": "Parmi les cas les plus demandés : traitement de factures fournisseurs, tri des e-mails clients, revue de contrats, accueil des nouveaux collaborateurs, comptes rendus de réunion et qualification des demandes commerciales."
             },
             {
                 "Question": "Comment un agent IA perçoit-il une situation et décide-t-il quoi faire ?",

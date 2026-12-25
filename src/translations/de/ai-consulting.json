@@ -87,13 +87,12 @@
             }
         },
         "UseCases": {
-            "Title": "Laufender Auftrag und typische Szenarien",
-            "Intro": "Ein laufender Auftrag für ein Spital, typische Szenarien und eine Entscheidungshilfe.",
+            "Title": "Beispiele und Entscheidungshilfe",
+            "Intro": "Ein laufender Auftrag, typische Szenarien und eine Entscheidungshilfe zur Modellwahl.",
             "Cases": [
                 {
-                    "Title": "Kleine Haftpflichtfälle in einem Schweizer Spital",
-                    "Slug": "tri-ia-cas-bagatelle-rc-institution-medicale",
-                    "Summary": "Kundenprojekt. Wir arbeiten mit einem Schweizer Spital daran, die Bearbeitung kleiner Haftpflichtfälle zu automatisieren. Das Cloud-Gremium des Spitals prüft das Projekt."
+                    "Title": "Gesundheitswesen",
+                    "Summary": "Kundenprojekt. Laufender Auftrag für ein Schweizer Spital."
                 },
                 {
                     "Title": "Internationale Schule: Sicherheitsreview einer KI-Plattform",
@@ -153,23 +152,23 @@
             "PillarLabel": "Referenzleitfaden"
         },
         "Benefits": {
-            "Title": "Vorteile für Ihr Unternehmen",
+            "Title": "Was Sie im Pilotprojekt messen können",
             "Items": [
                 {
-                    "Title": "Produktivitätssteigerung",
-                    "Desc": "Automatisieren Sie repetitive Aufgaben und ermöglichen Sie Ihren Teams, sich auf Aktivitäten mit hohem Mehrwert zu konzentrieren."
+                    "Title": "Bearbeitungszeit",
+                    "Desc": "Vergleichen Sie die Bearbeitungszeit pro Fall vor und während des Tests, einschliesslich der Kontrolle."
                 },
                 {
-                    "Title": "Kostenreduktion",
-                    "Desc": "Senken Sie Ihre Betriebskosten durch Optimierung Ihrer Prozesse und Reduzierung manueller Fehler."
+                    "Title": "Kosten pro Fall",
+                    "Desc": "Berechnen Sie die Kosten pro Fall mit Korrekturen und Modellgebühren."
                 },
                 {
-                    "Title": "Bessere Entscheidungsfindung",
-                    "Desc": "Basieren Sie Ihre Entscheidungen auf fundierten Datenanalysen statt nur auf Intuition."
+                    "Title": "Fehler und Nacharbeit",
+                    "Desc": "Erfassen Sie Fehler und Fälle, die das Team übernehmen muss. Legen Sie vor dem Test einen Grenzwert fest."
                 },
                 {
-                    "Title": "Wettbewerbsvorteil",
-                    "Desc": "Übernehmen Sie die Technologien, die in den kommenden Jahren den Unterschied gegenüber Ihren Wettbewerbern ausmachen werden."
+                    "Title": "Antwortzeit",
+                    "Desc": "Vergleichen Sie die Antwortzeiten für Kunden mit dem bisherigen Ablauf, bevor Sie über die Einführung entscheiden."
                 }
             ]
         },

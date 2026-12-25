@@ -12,7 +12,6 @@ import {
   buildBreadcrumbList,
   buildServiceSchema,
   buildOrganizationSchema,
-  buildProfessionalServiceSchema,
   areaServedNames,
 } from "@/src/lib/structuredData";
 import { localizePath } from "@/src/lib/paths";
@@ -94,13 +93,7 @@ const MicrosoftConsultingPage = async (props: { params: Promise<{ locale: string
     <div>
       <StructuredData
         nonce={nonce}
-        data={[breadcrumbJsonLd, serviceJsonLd, buildOrganizationSchema(),
-          buildProfessionalServiceSchema(
-            `${baseUrl}/${params.locale}${localizePath("/services/microsoft-consulting/", params.locale as Locale)}/`,
-            (tService("Hero.Title") as string) || "Microsoft consulting",
-            (tService("Hero.Description") as string) || "Optimize your productivity with the Microsoft ecosystem."
-          ),
-        ]}
+        data={[breadcrumbJsonLd, serviceJsonLd, buildOrganizationSchema()]}
       />
 
       {/* Hero */}

@@ -1,3 +1,4 @@
+import QuoteWorkflow from "@/src/components/site/quote-workflow";
 import { Metadata } from "next";
 import Link from "next/link";
 import { getTranslations, getTranslationsRecord, type Locale } from "@/src/lib/i18n";
@@ -117,6 +118,10 @@ const AIAgentsPage = async (props: { params: Promise<{ locale: string }> }) => {
         />
       </div>
 
+      <div className="mx-auto max-w-3xl px-5 pt-6 sm:px-8">
+        <QuoteWorkflow locale={activeLocale} showLink={false} />
+      </div>
+
       {/* Answer-first paragraph */}
       <section className="mx-auto max-w-[1200px] px-5 py-12 sm:px-8">
         <Reveal>
@@ -131,7 +136,7 @@ const AIAgentsPage = async (props: { params: Promise<{ locale: string }> }) => {
         <div className="mx-auto max-w-[1200px]">
           <Reveal>
             <SectionHeading
-              eyebrow="AI Agents"
+              eyebrow={tc("Intents.ai-agents") as string}
               title={(t("How.Title") as string) || "How AI agents work"}
               description={(t("How.Description") as string) || ""}
               align="center"

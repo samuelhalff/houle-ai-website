@@ -87,13 +87,12 @@
             }
         },
         "UseCases": {
-            "Title": "Proyecto en curso y escenarios tipo",
-            "Intro": "Un proyecto hospitalario en curso, escenarios tipo y una guía de decisión.",
+            "Title": "Ejemplos y guía de decisión",
+            "Intro": "Un proyecto en curso, escenarios tipo y una guía para elegir el modelo.",
             "Cases": [
                 {
-                    "Title": "Pequeños siniestros de responsabilidad civil en un hospital suizo",
-                    "Slug": "tri-ia-cas-bagatelle-rc-institution-medicale",
-                    "Summary": "Proyecto de cliente. Trabajamos con un hospital suizo para automatizar la tramitación de pequeños siniestros de responsabilidad civil. El comité de la nube del hospital está revisando el proyecto."
+                    "Title": "Salud",
+                    "Summary": "Proyecto de cliente. Proyecto en curso para un hospital suizo."
                 },
                 {
                     "Title": "Escuela internacional: revisión de seguridad de una plataforma de IA",
@@ -153,23 +152,23 @@
             "PillarLabel": "Guía de referencia"
         },
         "Benefits": {
-            "Title": "Ventajas para su empresa",
+            "Title": "Qué medir en el piloto",
             "Items": [
                 {
-                    "Title": "Ganancia de productividad",
-                    "Desc": "Automatice las tareas repetitivas y permita que sus equipos se concentren en actividades de alto valor."
+                    "Title": "Tiempo de tramitación",
+                    "Desc": "Compare el tiempo por expediente antes y durante el piloto, incluida la revisión."
                 },
                 {
-                    "Title": "Reducción de costos",
-                    "Desc": "Disminuya sus costos operativos optimizando sus procesos y reduciendo los errores manuales."
+                    "Title": "Coste por expediente",
+                    "Desc": "Calcule el coste por expediente, incluidas las correcciones y las tarifas del modelo."
                 },
                 {
-                    "Title": "Mejor toma de decisiones",
-                    "Desc": "Base sus decisiones en análisis de datos profundos en lugar de solo la intuición."
+                    "Title": "Errores y casos derivados",
+                    "Desc": "Registre los errores y los casos derivados al equipo. Acuerde un umbral aceptable antes de la prueba."
                 },
                 {
-                    "Title": "Ventaja competitiva",
-                    "Desc": "Adopte las tecnologías que marcarán la diferencia frente a sus competidores en los próximos años."
+                    "Title": "Tiempo de respuesta",
+                    "Desc": "Compare los tiempos de respuesta al cliente con los del proceso actual antes de decidir si implantar la solución."
                 }
             ]
         },

@@ -26,8 +26,7 @@ export async function generateMetadata(
 const copy = {
   en: {
     title: "Get in touch",
-    subtitle:
-      "Tell us about a use case. We start with a small, measured pilot.",
+    subtitle: "Tell us what you need. For AI projects, we start with a small pilot and measure the results.",
     callLabel: "Call",
     callTitle: "Free first call.",
     callDescription:
@@ -47,6 +46,8 @@ const copy = {
       consent: "I consent to being contacted by houle",
       submit: "Send",
       sending: "Sending...",
+      messageGuide: "What is the task, how often does it come up and who checks it? Mention tools and constraints. Use a fictional example without client or confidential data.",
+      optionalContact: "Company and phone (optional)",
       messageHint: "500 characters maximum",
       attributionNotice:
         "Unless you refused cookies, with your message we also send how you found our site (referring site, campaign, pages viewed during this visit). Details in our privacy policy.",
@@ -89,8 +90,7 @@ const copy = {
   },
   fr: {
     title: "Contactez-nous",
-    subtitle:
-      "Parlez-nous d'un cas d'usage. Nous commençons par un petit pilote mesuré.",
+    subtitle: "Parlez-nous de votre besoin. Pour un projet IA, nous commençons par un petit pilote dont nous mesurons les résultats.",
     callLabel: "Appel",
     callTitle: "Premier appel gratuit.",
     callDescription:
@@ -107,10 +107,12 @@ const copy = {
       companyName: "Entreprise (optionnel)",
       phone: "Téléphone (optionnel)",
       email: "E-mail",
-      message: "Comment pouvons-nous aider ?",
+      message: "Comment pouvons-nous vous aider ?",
       consent: "J’accepte d’être contacté par houle",
       submit: "Envoyer",
       sending: "Envoi...",
+      messageGuide: "Quelle tâche, à quelle fréquence et qui la vérifie ? Précisez vos outils et contraintes. Utilisez un exemple fictif, sans données de clients ni informations confidentielles.",
+      optionalContact: "Entreprise et téléphone (facultatif)",
       messageHint: "500 caractères maximum",
       attributionNotice:
         "Sauf si vous avez refusé les cookies, nous transmettons aussi avec votre message la façon dont vous avez trouvé notre site (site d'origine, campagne, pages consultées pendant cette visite). Détails dans notre politique de confidentialité.",
@@ -153,8 +155,7 @@ const copy = {
   },
   de: {
     title: "Kontakt aufnehmen",
-    subtitle:
-      "Erzählen Sie uns von einem Anwendungsfall. Wir beginnen mit einem kleinen, gemessenen Pilot.",
+    subtitle: "Was möchten Sie erreichen? Bei KI-Projekten beginnen wir mit einem kleinen Pilotprojekt und messen die Ergebnisse.",
     callLabel: "Anruf",
     callTitle: "Erstes Gespräch gratis.",
     callDescription:
@@ -176,6 +177,8 @@ const copy = {
       consent: "Ich stimme zu, von houle kontaktiert zu werden",
       submit: "Senden",
       sending: "Wird gesendet...",
+      messageGuide: "Welche Aufgabe fällt wie oft an und wer prüft sie? Nennen Sie Werkzeuge und Vorgaben. Verwenden Sie ein fiktives Beispiel ohne Kundendaten oder vertrauliche Angaben.",
+      optionalContact: "Firma und Telefon (optional)",
       messageHint: "Höchstens 500 Zeichen",
       attributionNotice:
         "Sofern Sie Cookies nicht abgelehnt haben, übermitteln wir mit Ihrer Nachricht auch, wie Sie auf unsere Website gekommen sind (verweisende Website, Kampagne, während dieses Besuchs angesehene Seiten). Details in unserer Datenschutzerklärung.",
@@ -218,17 +221,16 @@ const copy = {
   },
   es: {
     title: "Contactar",
-    subtitle:
-      "Cuéntanos un caso de uso. Empezamos con un piloto pequeño y medido.",
+    subtitle: "Cuéntenos qué necesita. En los proyectos de IA empezamos con un piloto pequeño y medimos los resultados.",
     callLabel: "Llamada",
     callTitle: "Primera llamada gratis.",
     callDescription:
-      "La forma más rápida de hablar de tu caso de uso, tus restricciones de datos y los próximos pasos.",
+      "La forma más rápida de hablar de su caso de uso, sus restricciones de datos y los próximos pasos.",
     bookingButton: "Reservar una llamada",
-    writeLabel: "O escríbenos",
+    writeLabel: "O escríbanos",
     emailLabel: "Correo",
     emailDescription:
-      "Ideal si ya sabes qué necesitas y quieres compartir algo de contexto.",
+      "Ideal si ya sabe qué necesita y quiere compartir algo de contexto.",
     whatsappDescription:
       "Para preguntas rápidas, seguimiento simple y una primera conversación.",
     formIntro: "Envíenos un mensaje",
@@ -241,23 +243,25 @@ const copy = {
       consent: "Acepto ser contactado por houle",
       submit: "Enviar",
       sending: "Enviando...",
+      messageGuide: "¿Qué tarea realiza, con qué frecuencia y quién la revisa? Indique las herramientas y las limitaciones. Use un ejemplo ficticio sin datos de clientes ni información confidencial.",
+      optionalContact: "Empresa y teléfono (opcional)",
       messageHint: "500 caracteres como máximo",
       attributionNotice:
         "Salvo que haya rechazado las cookies, junto con su mensaje enviamos también cómo llegó a nuestro sitio (sitio de origen, campaña, páginas vistas durante esta visita). Más detalles en nuestra política de privacidad.",
       privacyLink: "política de privacidad",
     },
     placeholders: {
-      name: "Tu nombre",
-      companyName: "Tu empresa",
+      name: "Su nombre",
+      companyName: "Su empresa",
       phone: "Número de teléfono",
       email: "tu@empresa.com",
-      message: "Cuéntanos tu caso de uso y tus herramientas",
+      message: "Describa su caso y las herramientas que utiliza",
     },
     errors: {
       required: "Este campo es obligatorio",
       invalidEmail: "Dirección de correo electrónico inválida",
       maxLength: "Su mensaje supera los 500 caracteres.",
-      consent: "Por favor confirma el consentimiento",
+      consent: "Confirme su consentimiento",
     },
     result: {
       successTitle: "Mensaje enviado",
@@ -283,8 +287,7 @@ const copy = {
   },
   pt: {
     title: "Entre em contato",
-    subtitle:
-      "Conte-nos um caso de uso. Começamos com um piloto pequeno e medido.",
+    subtitle: "Diga-nos do que precisa. Nos projetos de IA, começamos com um pequeno piloto e medimos os resultados.",
     callLabel: "Ligação",
     callTitle: "Primeiro contato grátis.",
     callDescription:
@@ -306,6 +309,8 @@ const copy = {
       consent: "Concordo em ser contatado pela houle",
       submit: "Enviar",
       sending: "Enviando...",
+      messageGuide: "Qual é a tarefa, com que frequência se repete e quem a verifica? Indique as ferramentas e as restrições. Use um exemplo fictício sem dados de clientes nem informações confidenciais.",
+      optionalContact: "Empresa e telefone (opcional)",
       messageHint: "Máximo de 500 caracteres",
       attributionNotice:
         "Salvo se tiver recusado os cookies, junto com a sua mensagem enviamos também como você chegou ao nosso site (site de origem, campanha, páginas vistas durante esta visita). Detalhes na nossa política de privacidade.",
@@ -360,9 +365,9 @@ export default async function ContactPage(
   const faq = (getTranslationsRecord(locale, "contact").Faq ?? {}) as { Title?: string; Items?: unknown };
 
   return (
-    <div className="mx-auto w-full max-w-[1200px] px-5 py-8 sm:px-8 space-y-8">
+    <div className="mx-auto w-full max-w-[1200px] px-5 py-6 sm:px-8 space-y-5">
       {/* Page title */}
-      <div className="abstract-background mx-auto max-w-3xl text-center space-y-4 pb-6 sm:pb-10 pt-2 sm:pt-4">
+      <div className="abstract-background mx-auto max-w-3xl text-center space-y-3">
         <p className="text-[0.68rem] font-semibold uppercase tracking-[0.26em] text-brand-hover dark:text-brand">
           {locale === "fr" ? "Contact"
           : locale === "de" ? "Kontakt"
@@ -373,17 +378,28 @@ export default async function ContactPage(
         <h1 className="text-4xl font-semibold tracking-tight text-foreground sm:text-5xl">
           {strings.title}
         </h1>
-        <p className="text-base text-muted-foreground sm:text-lg max-w-2xl mx-auto leading-8">
+        <p className="site-hero-description text-base text-muted-foreground max-w-2xl mx-auto leading-6">
           {strings.subtitle}
         </p>
+        <div className="flex flex-wrap items-center justify-center gap-x-3 text-sm">
+          <span>{strings.callTitle}</span>
+          <ContactChannelLink
+            href={BOOKING_URL}
+            channel="booking"
+            placement="contact_intro"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-11 items-center gap-2 font-semibold text-brand-hover underline underline-offset-4 dark:text-brand"
+          >
+            <PhoneIcon className="size-4" aria-hidden="true" />
+            {strings.bookingButton}
+          </ContactChannelLink>
+        </div>
       </div>
 
-      {/* The form comes first: it is the measured lead; booking, WhatsApp and e-mail follow. */}
-      <div className="mx-auto max-w-4xl space-y-4">
+      <div className="mx-auto max-w-3xl">
         <div className="text-center">
-          <p className="text-sm font-medium text-muted-foreground">
-            {strings.formIntro}
-          </p>
+          <h2 className="text-lg font-semibold">{strings.formIntro}</h2>
         </div>
         <ContactForm
           locale={locale}

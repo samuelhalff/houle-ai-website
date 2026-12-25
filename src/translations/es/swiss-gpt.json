@@ -2,7 +2,7 @@
     "Hero": {
         "Badge": "Plataforma de IA alojada en Suiza",
         "Title": "Swiss GPT: el chat de IA privado de su empresa",
-        "Description": "Este es el chat interno de houle.ai en Ginebra, un servicio distinto de SwissGPT de AlpineAI. Estudiamos con su equipo el modelo, los permisos de acceso y las opciones de alojamiento en Suiza."
+        "Description": "El chat interno de houle.ai en Ginebra es distinto de SwissGPT de AlpineAI. Alojamos nuestro servicio gestionado exclusivamente en Microsoft Azure en Suiza. Elegimos el modelo y los permisos de acceso con su equipo."
     },
     "Features": {
         "Title": "Cuatro ajustes que decidir antes de la primera prueba",

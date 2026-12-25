@@ -16,6 +16,7 @@ export default function Footer({ locale }: { locale?: string }) {
 
   const labels = {
     en: {
+      brand: "A brand of West Bay SA, Genthod (Geneva)",
       products: "Products",
       services: "Services",
       resources: "Resources",
@@ -30,6 +31,7 @@ export default function Footer({ locale }: { locale?: string }) {
       tagline: "Independent AI consulting. The right model for each case, hosted in Switzerland when it matters.",
     },
     fr: {
+      brand: "Une marque de West Bay SA, Genthod (Genève)",
       products: "Produits",
       services: "Services",
       resources: "Ressources",
@@ -44,6 +46,7 @@ export default function Footer({ locale }: { locale?: string }) {
       tagline: "Conseil IA indépendant. Le bon modèle pour chaque cas, hébergé en Suisse quand il le faut.",
     },
     de: {
+      brand: "Eine Marke der West Bay SA, Genthod (Genf)",
       products: "Produkte",
       services: "Dienstleistungen",
       resources: "Ressourcen",
@@ -58,6 +61,7 @@ export default function Footer({ locale }: { locale?: string }) {
       tagline: "Unabhängige KI-Beratung. Das richtige Modell für jeden Fall, in der Schweiz gehostet, wenn es darauf ankommt.",
     },
     es: {
+      brand: "Una marca de West Bay SA, Genthod (Ginebra)",
       products: "Productos",
       services: "Servicios",
       resources: "Recursos",
@@ -72,6 +76,7 @@ export default function Footer({ locale }: { locale?: string }) {
       tagline: "Consultoría de IA independiente. El modelo adecuado para cada caso, alojado en Suiza cuando hace falta.",
     },
     pt: {
+      brand: "Uma marca da West Bay SA, Genthod (Genebra)",
       products: "Produtos",
       services: "Serviços",
       resources: "Recursos",
@@ -220,7 +225,7 @@ export default function Footer({ locale }: { locale?: string }) {
       <div className="mx-auto flex max-w-[1200px] flex-col-reverse items-center justify-between gap-x-2 gap-y-5 px-5 py-8 sm:flex-row sm:px-8">
         <span className="w-full text-center text-sm text-muted-foreground xs:text-start">
           © <span suppressHydrationWarning>{new Date().getFullYear()}</span>{" "}
-          houle — A brand of West Bay SA, Genthod (Genève)
+          houle · {t.brand}
         </span>
       </div>
     </footer>

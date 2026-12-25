@@ -39,7 +39,7 @@ export default function PageHero({
             titleClassName,
           )}
           descriptionClassName={cn(
-            "max-w-[58ch] text-base leading-8 sm:text-lg",
+            "site-hero-description max-w-[58ch] text-base leading-8 sm:text-lg",
             descriptionClassName,
           )}
         />

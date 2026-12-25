@@ -58,7 +58,8 @@ const PANEL = {
 
 export default function DemoFrame({ labels: l, windowBody, panelBody, panelVariant = "phone", loop = 12000, finalAt = 10500 }: Props) {
   const ref = useRef<HTMLDivElement>(null);
-  const [t, setT] = useState(0);
+  // Server HTML and reduced motion show the same completed example.
+  const [t, setT] = useState(finalAt);
   const [visible, setVisible] = useState(false);
   const [reduced, setReduced] = useState(false);
   const [paused, setPaused] = useState(false);

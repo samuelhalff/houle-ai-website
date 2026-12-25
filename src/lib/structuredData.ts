@@ -116,7 +116,14 @@ export interface BreadcrumbItem {
   item: string; // absolute URL
 }
 
+const homeNames = { fr: "Accueil", en: "Home", de: "Startseite", es: "Inicio", pt: "Início" };
+
 export function buildBreadcrumbList(items: BreadcrumbItem[]) {
+  const first = items[0]?.item;
+  const root = first?.match(/^(https:\/\/houle\.ai\/(fr|en|de|es|pt)\/)/);
+  if (root && first !== root[1]) {
+    items = [{ name: homeNames[root[2] as keyof typeof homeNames], item: root[1] }, ...items];
+  }
   return {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
@@ -181,15 +188,24 @@ export function buildServiceSchema(cfg: ServiceSchemaConfig) {
   return {
     "@context": "https://schema.org",
     "@type": "Service",
+    "@id": `${cfg.url}#service`,
     name: cfg.name,
     description: cfg.description,
     ...(cfg.serviceType ? { serviceType: cfg.serviceType } : {}),
+    ...(cfg.serviceType === "Consulting" ? {
+      availableChannel: {
+        "@type": "ServiceChannel",
+        serviceUrl: cfg.url,
+        availableLanguage: ["fr", "en", "de"],
+      },
+    } : {}),
     url: cfg.url,
     ...(cfg.areaServed ? { areaServed: cfg.areaServed } : {}),
     ...(cfg.provider
       ? {
           provider: {
             "@type": "Organization",
+            ...(cfg.provider.url === "https://houle.ai" ? { "@id": "https://houle.ai/#organization" } : {}),
             name: cfg.provider.name,
             ...(cfg.provider.url ? { url: cfg.provider.url } : {}),
             ...(cfg.provider.logo ? { logo: cfg.provider.logo } : {}),
@@ -532,30 +548,5 @@ export function buildSwissAIIntegrationServiceSchema() {
       "Operational Efficiency",
       "Enterprise AI Governance",
     ],
-  } as const;
-}
-
-export function buildProfessionalServiceSchema(
-  serviceUrl: string,
-  serviceName: string,
-  serviceDescription: string
-) {
-  return {
-    "@context": "https://schema.org",
-    "@type": "ProfessionalService",
-    "@id": `${serviceUrl}#service`,
-    name: serviceName,
-    description: serviceDescription,
-    url: serviceUrl,
-    provider: {
-      "@type": "Organization",
-      "@id": "https://houle.ai/#organization",
-      name: "houle.ai",
-    },
-    areaServed: {
-      "@type": "Country",
-      name: "Switzerland",
-    },
-    availableLanguage: ["fr", "en", "de"],
   } as const;
 }

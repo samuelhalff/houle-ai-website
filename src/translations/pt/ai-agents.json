@@ -18,7 +18,7 @@
         },
         "Act": {
             "Title": "Atuar através de ferramentas",
-            "Description": "O agente executa as ações invocando ferramentas ligadas: pesquisar no SharePoint, escrever no seu ERP, gerar um documento Word, enviar um rascunho de e-mail. Não inventa nada: utiliza os seus sistemas reais."
+            "Description": "O agente executa as ações invocando ferramentas ligadas: pesquisar no SharePoint, escrever no seu ERP, gerar um documento Word, preparar um rascunho de e-mail. Não inventa nada: utiliza os seus sistemas reais."
         },
         "Review": {
             "Title": "Validação humana",

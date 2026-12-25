@@ -2,7 +2,7 @@
     "Hero": {
         "Badge": "Swiss-Hosted AI Platform",
         "Title": "Swiss GPT: private AI chat for your company",
-        "Description": "This is the team chat offered by houle.ai in Geneva. It is separate from AlpineAI’s SwissGPT. We assess model choice, access rights and Swiss hosting options with your team."
+        "Description": "Our Geneva team offers a private chat service separate from AlpineAI’s SwissGPT. We host our managed service exclusively on Microsoft Azure in Switzerland. We choose the model and access rights with your team."
     },
     "Features": {
         "Title": "Four settings to decide before the first trial",

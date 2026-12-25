@@ -1,3 +1,4 @@
+import QuoteWorkflow from "@/src/components/site/quote-workflow";
 import Link from "next/link";
 import TrackedLink from "@/src/components/ui/tracked-link";
 import StickyMobileCta from "@/src/components/StickyMobileCta";
@@ -50,7 +51,7 @@ export default async function HomePage(
       headline:
         "The right AI model for each case.",
       subtext:
-        "In Geneva, we help law firms, accounting firms and businesses use AI in Word and Outlook. We test a task with your team and decide which data the model can process and when to use Swiss hosting.",
+        "From Geneva, we help law firms, accounting firms and businesses choose an AI model and automate work across their tools. We test one task with your team, from drafting in Word or Outlook to handling requests with an AI agent, and agree on data access and Swiss hosting needs.",
       ctaPrimary:
         "Discuss a project",
       ctaSecondary:
@@ -128,7 +129,7 @@ export default async function HomePage(
       headline:
         "Le bon modèle d'IA pour chaque cas.",
       subtext:
-        "À Genève, nous aidons les avocats, les fiduciaires et les entreprises à utiliser l’IA dans Word et Outlook. Nous testons une tâche avec votre équipe et précisons quelles données le modèle peut traiter et quand choisir un hébergement en Suisse.",
+        "Depuis Genève, nous aidons les avocats, les fiduciaires et les entreprises à choisir leur modèle d’IA et à automatiser leurs processus. De la rédaction dans Word ou Outlook au traitement des demandes par un agent IA, nous testons une tâche avec vous et précisons quelles données traiter et quand choisir un hébergement en Suisse.",
       ctaPrimary:
         "Parler de mon projet",
       ctaSecondary:
@@ -206,7 +207,7 @@ export default async function HomePage(
       headline:
         "Das richtige KI-Modell für jeden Fall.",
       subtext:
-        "Unser Genfer Team unterstützt Anwaltskanzleien, Treuhandfirmen und Unternehmen beim Einsatz von KI in Word und Outlook. Wir prüfen mit Ihnen an einem Beispiel, welche Daten das Modell verarbeiten darf und wann sich ein Hosting in der Schweiz empfiehlt.",
+        "Von Genf aus helfen wir Anwaltskanzleien, Treuhandfirmen und Unternehmen, KI-Modelle auszuwählen und Abläufe zu automatisieren. Wir testen mit Ihnen eine Aufgabe in Word oder Outlook oder lassen einen KI-Agenten Anfragen bearbeiten. Gemeinsam klären wir, welche Daten er nutzen darf und wann Schweizer Hosting sinnvoll ist.",
       ctaPrimary:
         "Projekt besprechen",
       ctaSecondary:
@@ -284,7 +285,7 @@ export default async function HomePage(
       headline:
         "El modelo de IA adecuado para cada caso.",
       subtext:
-        "Desde Ginebra ayudamos a despachos de abogados, asesorías contables y empresas a usar la IA en Word y Outlook. Probamos una tarea con su equipo y definimos qué datos puede tratar el modelo y cuándo conviene alojarlo en Suiza.",
+        "Desde Ginebra ayudamos a despachos de abogados, asesorías contables y empresas a elegir modelos de IA y automatizar procesos. Probamos una tarea con su equipo, desde redactar en Word u Outlook hasta gestionar solicitudes con un agente de IA. Acordamos qué datos puede tratar y cuándo alojarlos en Suiza.",
       ctaPrimary:
         "Consultar un proyecto",
       ctaSecondary:
@@ -362,7 +363,7 @@ export default async function HomePage(
       headline:
         "O modelo de IA certo para cada caso.",
       subtext:
-        "A partir de Genebra, ajudamos sociedades de advogados, gabinetes de contabilidade e empresas a usar IA no Word e no Outlook. Testamos uma tarefa com a sua equipa e definimos que dados o modelo pode tratar e quando optar por alojamento na Suíça.",
+        "A partir de Genebra, ajudamos escritórios de advogados, gabinetes de contabilidade e empresas a escolher modelos de IA e a automatizar processos. Testamos uma tarefa com a sua equipa, desde a redação no Word ou no Outlook até ao tratamento de pedidos por um agente de IA. Definimos que dados pode tratar e quando optar pelo alojamento na Suíça.",
       ctaPrimary:
         "Falar do meu projeto",
       ctaSecondary:
@@ -446,18 +447,18 @@ export default async function HomePage(
     <div className="w-full">
       {/* ── Hero ─────────────────────────────────────────────────────── */}
       <section className="abstract-background relative w-full bg-background px-5 pb-16 pt-6 sm:px-8 sm:pb-20 sm:pt-18 lg:pt-24">
-        <div className="mx-auto w-full max-w-[1200px]">
-          <Reveal from="bottom">
+        <div className="mx-auto w-full max-w-[1200px] grid items-center gap-10 lg:grid-cols-[1.4fr_1fr] lg:gap-14">
+          <div className="min-w-0">
             <p className="text-[0.68rem] font-semibold uppercase tracking-[0.26em] text-brand-hover dark:text-brand">
               {t.eyebrow}
             </p>
-            <h1 className="mt-2 max-w-[16ch] text-balance text-4xl sm:mt-4 sm:text-5xl font-semibold leading-[0.98] tracking-tight text-foreground sm:text-6xl md:text-7xl lg:text-8xl">
+            <h1 className="mt-2 max-w-[16ch] text-balance text-4xl sm:mt-4 font-semibold leading-[1.03] tracking-tight text-foreground sm:text-6xl lg:text-7xl xl:text-[5rem]">
               {t.headline}
             </h1>
             <p className="site-hero-description mt-3 max-w-[52ch] text-base leading-7 text-muted-foreground sm:mt-8 sm:text-xl sm:leading-8">
               {heroIntro}
             </p>
-            <div className="mt-4 flex sm:mt-10 w-full flex-col items-stretch gap-3 sm:w-auto sm:flex-row sm:items-center">
+            <div className="mt-4 flex sm:mt-10 w-full flex-col items-stretch gap-3 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center">
               <ContactCta locale={locale} id="home-hero-cta" cta="home_hero_contact" variant="brand" className="w-full px-6 sm:w-auto">
                 {t.ctaPrimary}
               </ContactCta>
@@ -468,11 +469,12 @@ export default async function HomePage(
               </Button>
             </div>
             {heroRest && (
-              <p className="site-hero-description mt-8 max-w-[52ch] text-base leading-7 text-muted-foreground sm:text-lg">
+              <p className="mt-8 max-w-[52ch] text-base leading-7 text-muted-foreground sm:text-lg">
                 {heroRest}
               </p>
             )}
-          </Reveal>
+          </div>
+          <QuoteWorkflow locale={locale} />
         </div>
       </section>
 
@@ -557,9 +559,9 @@ export default async function HomePage(
                   <p className="text-[0.68rem] font-semibold uppercase tracking-[0.2em] text-brand-hover dark:text-brand">
                     {card.label}
                   </p>
-                  <h2 className="mt-2 text-xl font-semibold tracking-tight text-foreground">
+                  <h3 className="mt-2 text-xl font-semibold tracking-tight text-foreground">
                     {card.title}
-                  </h2>
+                  </h3>
                   <p className="mt-3 flex-1 text-sm leading-7 text-muted-foreground">
                     {card.body}
                   </p>
@@ -613,9 +615,9 @@ export default async function HomePage(
                   <p className="text-[0.68rem] font-semibold uppercase tracking-[0.2em] text-brand-hover dark:text-brand">
                     {card.label}
                   </p>
-                  <h2 className="mt-2 text-xl font-semibold tracking-tight text-foreground">
+                  <h3 className="mt-2 text-xl font-semibold tracking-tight text-foreground">
                     {card.title}
-                  </h2>
+                  </h3>
                   <p className="mt-3 flex-1 text-sm leading-7 text-muted-foreground">
                     {card.body}
                   </p>

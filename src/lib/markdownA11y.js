@@ -1,7 +1,7 @@
 /**
  * Rehype plugin for article Markdown (react-markdown + remark-gfm).
  *
- * - GFM task-list checkboxes get an accessible name (the item text): they
+ * - GFM task-list checkboxes are locally checkable and get an accessible name (the item text): they
  *   were rendered as unnamed <input type="checkbox" disabled> (axe "label").
  * - Tables are wrapped in a horizontally scrollable region that keyboard users
  *   can focus and screen readers can name (axe "scrollable-region-focusable").
@@ -22,7 +22,7 @@ function hasClass(node, name) {
   return Array.isArray(cls) ? cls.includes(name) : typeof cls === "string" && cls.split(/\s+/).includes(name);
 }
 
-/** @param {{ tableLabel?: string, codeLabel?: string, counter?: { table: number, code: number } }} [options] */
+/** @param {{ tableLabel?: string, codeLabel?: string, headings?: { title: string, id: string }[], scrollHint?: string, counter?: { table: number, code: number } }} [options] */
 function rehypeArticleA11y(options = {}) {
   const tableLabel = options.tableLabel || "Table";
   const codeLabel = options.codeLabel || "Code";
@@ -38,7 +38,33 @@ function rehypeArticleA11y(options = {}) {
       if (child.type !== "element") continue;
       const props = (child.properties = child.properties || {});
 
+      if (child.tagName === "h2" && options.headings) {
+        const heading = options.headings.find((h) => h.title === textOf(child).trim());
+        if (heading) props.id = heading.id;
+      }
+
       if (child.tagName === "table") {
+        const head = child.children.find((n) => n.tagName === "thead");
+        const headers = head?.children.find((n) => n.tagName === "tr")?.children
+          .filter((n) => n.tagName === "th").map(textOf) || [];
+        // Turn wide datasets into labelled records on phones, keeping native
+        // table markup and column headers available to assistive technology.
+        if (headers.length >= 7) {
+          props.className = ["record-table"];
+          const body = child.children.find((n) => n.tagName === "tbody");
+          for (const row of body?.children || []) {
+            row.children?.filter((n) => n.tagName === "td").forEach((cell, index) => {
+              cell.properties.dataColumn = headers[index].replaceAll("_", " ");
+            });
+          }
+        } else if (options.scrollHint && headers.length >= 3) {
+          node.children.splice(i++, 0, {
+            type: "element",
+            tagName: "p",
+            properties: { className: ["table-hint"] },
+            children: [{ type: "text", value: options.scrollHint + " →" }],
+          });
+        }
         const wrapper = {
           type: "element",
           tagName: "div",
@@ -64,6 +90,9 @@ function rehypeArticleA11y(options = {}) {
       }
 
       if (child.tagName === "input" && props.type === "checkbox" && taskItem) {
+        delete props.disabled;
+        props.defaultChecked = Boolean(props.checked);
+        delete props.checked;
         if (!props.ariaLabel && !props.ariaLabelledBy) {
           const label = textOf(taskItem).replace(/\s+/g, " ").trim();
           if (label) props.ariaLabel = label;

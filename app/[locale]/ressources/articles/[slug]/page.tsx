@@ -1,3 +1,5 @@
+import { articleGuide, guideLabels } from "@/src/lib/article-guides";
+import { ogImageFor } from "@/src/lib/public-pages";
 import { siteLogoImageObject } from "@/src/lib/site-logo";
 import { notFound } from "next/navigation";
 import ReactMarkdown from "react-markdown";
@@ -60,10 +62,15 @@ export default async function ArticlePage(props: Params) {
   if (!article) return notFound();
 
   // Accessible names for task-list checkboxes, scrollable tables and code blocks.
+  const articleBody = stripLeadingTitleH1(article.content ?? "", article.title);
+  const guide = articleGuide(params.slug, articleBody, locale);
+  const labels = guideLabels[locale];
   const rehypePlugins: MarkdownOptions["rehypePlugins"] = [
     [
       rehypeArticleA11y,
       {
+        headings: guide?.headings,
+        scrollHint: labels.scroll,
         tableLabel: ressources.TableRegion || "Table",
         codeLabel: ressources.CodeRegion || "Code",
         // Both article halves share one counter so region names stay unique.
@@ -103,15 +110,12 @@ export default async function ArticlePage(props: Params) {
       },
     ],
   } as const;
-  const imageUrl = article.image
-    ? `${baseUrl}/assets/${article.image.replace(/^\/?assets\//, "")}`
-    : `${baseUrl}/assets/og/og-${locale}.webp`;
-  // The page renders its own H1; drop a leading "# Title" from the Markdown.
-  const articleBody = stripLeadingTitleH1(article.content ?? "", article.title);
+  const shareImage = await ogImageFor(locale, `/ressources/articles/${params.slug}`);
+  const imageUrl = new URL(shareImage ?? `/assets/og/og-${locale}.webp`, baseUrl).href;
   const reading = estimateReadingTime(articleBody);
   const { first: articleFirstHalf, second: articleSecondHalf } =
     splitArticleAtMidpoint(articleBody);
-  const categoryLabel = getResourceCategoryLabel(article.category);
+  const categoryLabel = getResourceCategoryLabel(article.category, locale);
   const tags = Array.isArray(article.tags) ? article.tags : [];
 
   const articleJsonLd = {
@@ -161,7 +165,7 @@ export default async function ArticlePage(props: Params) {
         <ReadingProgress targetSelector="#article-content" />
       </Defer>
       <Defer rootMargin="300px" idle={200}>
-        <BackToTop />
+        <BackToTop locale={locale} />
       </Defer>
       <script
         type="application/ld+json"
@@ -192,8 +196,27 @@ export default async function ArticlePage(props: Params) {
         {article.title}
       </h1>
       {/* Feature image intentionally not displayed to keep layout compact */}
-      <p className="text-lg mb-8 leading-8 text-foreground-secondary">{article.description}</p>
+      <p className="site-hero-description text-lg mb-5 leading-8 text-foreground-secondary">{article.description}</p>
 
+      {guide && (
+        <nav aria-label={labels.contents} className="mb-6 border-l-2 border-brand pl-4 text-sm">
+          <div className="flex flex-wrap items-center gap-x-5 font-medium text-brand-hover dark:text-brand">
+            <a className="py-2 underline underline-offset-4" href="#template">{guide.label}</a>
+            <a className="py-2 underline underline-offset-4" href="#checklist">{guide.checklist}</a>
+            <a className="py-2 font-semibold underline underline-offset-4" download={guide.filename} href={guide.href}>
+              {labels.download} ({guide.filename.endsWith(".csv") ? "CSV" : "TXT"})
+            </a>
+          </div>
+          <details>
+            <summary className="cursor-pointer py-2 font-medium">{labels.contents}</summary>
+            <ol className="list-decimal space-y-2 pl-5">
+              {guide.headings.map(({ id, title }) => (
+                <li key={id}><a className="underline underline-offset-4" href={`#${id}`}>{title}</a></li>
+              ))}
+            </ol>
+          </details>
+        </nav>
+      )}
       <div className="text-sm mb-6 space-y-1 text-muted-foreground border-b border-border pb-6">
         <p>
           {ressources.By} <span className="font-medium text-foreground">{article.author}</span>
@@ -390,6 +413,12 @@ export async function generateMetadata(props: Params) {
     // Title and description come from getPageMetadata: metaTitle and
     // metaDescription when written, sized for the SERP otherwise.
     ...meta,
+    openGraph: {
+      ...meta.openGraph,
+      type: "article",
+      publishedTime: article.date,
+      modifiedTime: article.updated,
+    },
     robots: {
       index: true,
       follow: true,

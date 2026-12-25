@@ -1,11 +1,11 @@
 {
   "records": {
     "page:/": {
-      "date": "2026-12-22",
+      "date": "2026-12-25",
       "source": "app/[locale]/page.tsx (inline copy)"
     },
     "page:/services": {
-      "date": "2026-10-28",
+      "date": "2026-12-25",
       "source": "app/[locale]/services/page.tsx"
     },
     "page:/products": {
@@ -13,7 +13,7 @@
       "source": "app/[locale]/products/page.tsx"
     },
     "page:/ressources": {
-      "date": "2026-10-28",
+      "date": "2026-12-25",
       "source": "app/[locale]/ressources/page.tsx"
     },
     "page:/contact": {
@@ -59,7 +59,7 @@
       "namespaces": [
         "ai-consulting"
       ],
-      "hash": "b2ea88b2be5b69bb"
+      "hash": "ff21beeb4cb27ecb"
     },
     "ns:microsoft-consulting": {
       "date": "2026-12-25",
@@ -73,7 +73,7 @@
       "namespaces": [
         "ai-agents"
       ],
-      "hash": "317bcce75164ce3d"
+      "hash": "51b5b9ab2f4a1927"
     },
     "ns:word-addin": {
       "date": "2026-12-25",
@@ -94,7 +94,7 @@
       "namespaces": [
         "swiss-gpt"
       ],
-      "hash": "14380abefc221f74"
+      "hash": "84ca0b6b3080e5d2"
     },
     "ns:chat-website": {
       "date": "2026-10-27",

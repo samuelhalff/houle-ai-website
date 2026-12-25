@@ -1,3 +1,5 @@
+import type { Locale } from "./i18n-locales";
+
 export const RESOURCE_CATEGORIES = [
   { id: "ai-strategy-adoption", label: "Stratégie et adoption IA" },
   { id: "microsoft-365-copilot", label: "Microsoft 365 et Copilot" },
@@ -19,6 +21,19 @@ export type ResourceArticleForCategory = {
   description?: string;
   category?: string;
   tags?: string[];
+};
+
+const translatedCategories: Record<ResourceCategoryId, Record<Exclude<Locale, "fr">, string>> = {
+  "ai-strategy-adoption": { en: "AI strategy and adoption", de: "KI-Strategie und Einführung", es: "Estrategia y adopción de IA", pt: "Estratégia e adoção de IA" },
+  "microsoft-365-copilot": { en: "Microsoft 365 and Copilot", de: "Microsoft 365 und Copilot", es: "Microsoft 365 y Copilot", pt: "Microsoft 365 e Copilot" },
+  "private-llm-rag": { en: "Private LLMs, RAG and GPT", de: "Private LLMs, RAG und GPT", es: "LLM privados, RAG y GPT", pt: "LLM privados, RAG e GPT" },
+  "document-email-automation": { en: "Document and email automation", de: "Dokumente und E-Mails automatisieren", es: "Automatización de documentos y correos", pt: "Automatização de documentos e e-mails" },
+  "security-compliance": { en: "Security and compliance", de: "Sicherheit und Compliance", es: "Seguridad y cumplimiento", pt: "Segurança e conformidade" },
+  "data-integration-analytics": { en: "Data, integration and analytics", de: "Daten, Integration und Analyse", es: "Datos, integración y análisis", pt: "Dados, integração e análise" },
+  "workflow-automation": { en: "Workflow automation", de: "Prozesse automatisieren", es: "Automatización de procesos", pt: "Automatização de processos" },
+  "quality-governance": { en: "AI quality, governance and policies", de: "KI-Qualität, Governance und Richtlinien", es: "Calidad, gobernanza y políticas de IA", pt: "Qualidade, governação e políticas de IA" },
+  "case-studies": { en: "Case studies and lessons learned", de: "Fallstudien und Erfahrungen", es: "Casos y experiencias", pt: "Casos e experiências" },
+  "business-operations": { en: "SMEs and accounting services", de: "KMU und Treuhand", es: "Pymes y servicios contables", pt: "PME e serviços de contabilidade" },
 };
 
 const FALLBACK_CATEGORY_ID: ResourceCategoryId = "ai-strategy-adoption";
@@ -210,7 +225,11 @@ export function buildResourceCategories<T extends ResourceArticleForCategory>(
   })).filter((category) => category.articles.length > 0);
 }
 
-export function getResourceCategoryLabel(categoryId?: string) {
+export function getResourceCategoryLabel(categoryId?: string, locale: Locale = "fr") {
+  if (locale !== "fr") {
+    const id = categoryId && isResourceCategoryId(categoryId) ? categoryId : FALLBACK_CATEGORY_ID;
+    return translatedCategories[id][locale];
+  }
   return (
     RESOURCE_CATEGORIES.find((category) => category.id === categoryId)?.label ||
     RESOURCE_CATEGORIES.find((category) => category.id === FALLBACK_CATEGORY_ID)!.label

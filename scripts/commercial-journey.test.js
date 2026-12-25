@@ -265,12 +265,13 @@ describe("next step per intent", () => {
     }
   });
 
-  it("contact page: the form comes before booking, WhatsApp and e-mail", () => {
+  it("contact page: a booking shortcut precedes the form, full contact options follow", () => {
     const page = read("app/[locale]/contact/page.tsx");
     const body = page.slice(page.indexOf("export default async function ContactPage"));
     const form = body.indexOf("<ContactForm");
+    assert.ok(body.indexOf('channel="booking"') > 0 && body.indexOf('channel="booking"') < form);
     for (const channel of ['channel="booking"', 'channel="whatsapp"', 'channel="email"']) {
-      assert.ok(form > 0 && form < body.indexOf(channel), `form before ${channel}`);
+      assert.ok(form > 0 && form < body.lastIndexOf(channel), `form before ${channel}`);
     }
   });
 
@@ -315,10 +316,12 @@ describe("after2 scorings (25.12.2026): consistency and usability", () => {
     assert.match(read("app/[locale]/ressources/articles/[slug]/page.tsx"), /getWhatsAppLink\(locale, article\.title\)/);
   });
 
-  it("contact form: required fields first (name, e-mail), then the optional ones", () => {
+  it("contact form: required enquiry fields first, optional attribution after submit", () => {
     const src = read("src/components/ui/contact-form.tsx");
     const at = (n) => src.indexOf(`          name="${n}"`);
-    assert.ok(at("name") < at("email") && at("email") < at("company") && at("company") < at("phone") && at("phone") < at("message"));
+    assert.ok(at("name") < at("email") && at("email") < at("message") && at("message") < at("company") && at("company") < at("phone"));
+    assert.ok(src.indexOf('type="submit"') < at("foundVia"));
+    assert.match(src, /messageGuide[\s\S]*<Textarea/);
     // Each FormControl (a Slot) wraps exactly one control, or the page throws
     // React.Children.only at render (25.12.2026: a bad reorder nested fields).
     const controls = [...src.matchAll(/<FormControl>([\s\S]*?)<\/FormControl>/g)].map((m) => m[1]);

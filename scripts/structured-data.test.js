@@ -136,3 +136,30 @@ describe("sitemap dates and breadcrumbs (after2 scorings, 25.12.2026)", () => {
     assert.doesNotMatch(sitemap, /"\/ressources\/articles",/, "if the index becomes a listed page, restore the crumb");
   });
 });
+
+describe("commercial page consistency", () => {
+  const { loadTs } = require("./lib/loadTs");
+  const { buildBreadcrumbList, buildServiceSchema } = loadTs(path.join(ROOT, "src/lib/structuredData.ts"));
+  const { CHAT_WEBSITE_SUMMARY, CHAT_WEBSITE } = loadTs(path.join(ROOT, "src/data/commercial-facts.ts"));
+  it("starts hubs and details with exactly one localised homepage", () => {
+    for (const locale of ["fr", "en", "de", "es", "pt"]) {
+      const home = { item: `https://houle.ai/${locale}/`, name: require(`../src/translations/${locale}/navbar.json`).Home };
+      const hub = { item: home.item + "services/", name: "Services" };
+      const page = { item: hub.item + "ai-consulting/", name: "AI" };
+      for (const items of [[hub], [hub, page], [home, hub, page]]) {
+        const crumbs = buildBreadcrumbList(items).itemListElement;
+        assert.equal(crumbs[0].item, home.item);
+        assert.equal(crumbs[0].name, home.name);
+        assert.equal(crumbs.filter((c) => c.item === home.item).length, 1);
+        assert.equal(crumbs.at(-1).item, items.at(-1).item);
+      }
+    }
+  });
+  it("gives consulting a service identifier and lists both website payment options", () => {
+    const url = "https://houle.ai/fr/services/ai-consulting/";
+    assert.equal(buildServiceSchema({ url, serviceType: "Consulting" })["@id"], url + "#service");
+    const alt = CHAT_WEBSITE.tiers.find((tier) => tier.alternative).alternative;
+    assert.match(CHAT_WEBSITE_SUMMARY, /no setup fee/);
+    assert.ok(CHAT_WEBSITE_SUMMARY.includes(`CHF ${alt.monthlyChf} per month for ${alt.commitmentMonths} months`));
+  });
+});

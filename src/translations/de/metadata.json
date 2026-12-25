@@ -20,13 +20,13 @@
             "keywords": "ki-beratung genf, ki-beratung lausanne, ki-berater schweiz, open-source-modelle schweiz gehostet, souveräne ki, llm in der schweiz gehostet, privates gpt schweiz, microsoft 365 ki, ki-integration"
         },
         "/contact": {
-            "title": "Kontakt houle | KI-Lösungen für Microsoft 365",
+            "title": "Kostenloses KI-Erstgespräch | houle Genf und Lausanne",
             "description": "Buchen Sie ein kostenloses strategisches KI-Gespräch mit den houle-Beratern in Genf. Anwendungsfälle, Modellwahl, Hosting in der Schweiz, Integration.",
             "keywords": "ki-berater genf kontakt, kostenlose ki-beratung schweiz, ki-strategiegespräch buchen, unabhängige ki-beratung"
         },
         "/products": {
             "title": "KI-Produkte: Microsoft 365, KI in der Schweiz",
-            "description": "Word- und Outlook-Add-ins, KI in der Schweizer Cloud und Websites mit Chat. Für ein Schweizer Spital automatisieren wir die Bearbeitung kleiner Haftpflichtfälle.",
+            "description": "Word- und Outlook-Add-ins, KI in der Schweizer Cloud und Websites mit Chat. Laufender Auftrag für ein Schweizer Spital.",
             "keywords": "word ki add-in, outlook ki assistent, swiss gpt, microsoft 365 ki produkte, office add-ins schweiz"
         },
         "/products/ai-agents": {
@@ -51,7 +51,7 @@
         },
         "/products/swiss-gpt": {
             "title": "Swiss GPT: private ChatGPT-Alternative für Firmen",
-            "description": "KI-Chat von houle.ai für Unternehmen. Testen Sie einen fiktiven Fall und prüfen Sie Quellen, Zugriffsrechte und Hostingoptionen in der Schweiz.",
+            "description": "Privater KI-Chat von houle.ai auf Microsoft Azure in der Schweiz. Prüfen Sie Zugriffsrechte und Quellen anhand eines fiktiven Falls.",
             "keywords": "swiss gpt, enterprise gpt schweiz, private gpt plattform, schweizer datensouveränität"
         },
         "/solutions": {

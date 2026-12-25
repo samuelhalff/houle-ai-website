@@ -42,14 +42,14 @@ export default async function ProductsPage(props: { params: Promise<{ locale: st
 
   const pageIntro =
     locale === "fr"
-      ? "Des produits IA prêts à l'emploi : add-ins pour Microsoft 365, modèles d'IA exécutés chez des fournisseurs de cloud suisses pour que vos données restent en Suisse, et sites web que vous modifiez vous-même par chat. Nous travaillons avec un établissement hospitalier suisse pour automatiser le traitement des petits sinistres de responsabilité civile. Le comité cloud de l’établissement examine le projet."
+      ? "Des produits IA prêts à l'emploi : add-ins pour Microsoft 365, modèles d'IA exécutés chez des fournisseurs de cloud suisses pour que vos données restent en Suisse, et sites web que vous modifiez vous-même par chat. Mandat en cours pour un établissement hospitalier suisse."
     : locale === "de"
-      ? "Einsatzbereite KI-Produkte: Add-Ins für Microsoft 365, KI-Modelle bei Schweizer Cloud-Anbietern, damit Ihre Daten in der Schweiz bleiben, und Websites, die Sie selbst per Chat ändern. Wir arbeiten mit einem Schweizer Spital daran, die Bearbeitung kleiner Haftpflichtfälle zu automatisieren. Das Cloud-Gremium des Spitals prüft das Projekt."
+      ? "Einsatzbereite KI-Produkte: Add-Ins für Microsoft 365, KI-Modelle bei Schweizer Cloud-Anbietern, damit Ihre Daten in der Schweiz bleiben, und Websites, die Sie selbst per Chat ändern. Laufender Auftrag für ein Schweizer Spital."
     : locale === "es"
-      ? "Productos de IA listos para usar: complementos para Microsoft 365, modelos de IA en proveedores de nube suizos para que sus datos se queden en Suiza y sitios web que usted mismo edita por chat. Trabajamos con un hospital suizo para automatizar la tramitación de pequeños siniestros de responsabilidad civil. El comité de la nube del hospital está revisando el proyecto."
+      ? "Productos de IA listos para usar: complementos para Microsoft 365, modelos de IA en proveedores de nube suizos para que sus datos se queden en Suiza y sitios web que usted mismo edita por chat. Proyecto en curso para un hospital suizo."
     : locale === "pt"
-      ? "Produtos de IA prontos a usar: complementos para Microsoft 365, modelos de IA em fornecedores de cloud suíços para que os seus dados fiquem na Suíça e sites que altera por chat. Estamos a trabalhar com um hospital suíço para automatizar o tratamento de pequenos sinistros de responsabilidade civil. O comité de cloud do hospital está a analisar o projeto."
-    : "Ready-to-use AI products: add-ins for Microsoft 365, AI models run on Swiss cloud providers so your data stays in Switzerland, and websites you update yourself by chat. We are working with a Swiss hospital to automate the processing of minor liability claims. The hospital’s cloud committee is reviewing the project.";
+      ? "Produtos de IA prontos a usar: complementos para Microsoft 365, modelos de IA em fornecedores de cloud suíços para que os seus dados fiquem na Suíça e sites que altera por chat. Projeto em curso para um hospital suíço."
+    : "Ready-to-use AI products: add-ins for Microsoft 365, AI models run on Swiss cloud providers so your data stays in Switzerland, and websites you update yourself by chat. Ongoing engagement for a Swiss hospital.";
 
   const learnMore =
     locale === "fr" ? "En savoir plus"

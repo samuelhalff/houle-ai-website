@@ -18,7 +18,7 @@
         },
         "Act": {
             "Title": "Über Werkzeuge handeln",
-            "Description": "Der Agent führt die Aktionen aus, indem er angebundene Werkzeuge aufruft: in SharePoint suchen, in Ihr ERP schreiben, ein Word-Dokument erstellen, einen E-Mail-Entwurf versenden. Er erfindet nichts: Er nutzt Ihre realen Systeme."
+            "Description": "Der Agent führt die Aktionen aus, indem er angebundene Werkzeuge aufruft: in SharePoint suchen, in Ihr ERP schreiben, ein Word-Dokument erstellen, einen E-Mail-Entwurf vorbereiten. Er erfindet nichts: Er nutzt Ihre realen Systeme."
         },
         "Review": {
             "Title": "Menschliche Freigabe",

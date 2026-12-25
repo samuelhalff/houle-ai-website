@@ -20,13 +20,13 @@
             "keywords": "conseil ia genève, conseil ia lausanne, consultant ia suisse, modèles open source hébergés en suisse, ia souveraine, llm hébergé en suisse, gpt privé suisse, microsoft 365 ia, intégration ia"
         },
         "/contact": {
-            "title": "Réserver une Consultation IA Gratuite | houle Genève & Lausanne",
+            "title": "Réserver une consultation IA gratuite | houle Genève & Lausanne",
             "description": "Réservez un appel stratégique IA gratuit avec les consultants de houle à Genève. Cas d'usage, choix du modèle, hébergement en Suisse, intégration.",
             "keywords": "consultant ia genève contact, consultation ia gratuite suisse, réserver appel stratégie ia, conseil ia indépendant"
         },
         "/products": {
             "title": "Produits IA : Microsoft 365, IA hébergée en Suisse",
-            "description": "Add-ins Word et Outlook, IA sur cloud suisse et sites modifiables par chat. Nous automatisons le traitement des petits sinistres RC pour un hôpital suisse.",
+            "description": "Add-ins Word et Outlook, IA sur cloud suisse et sites modifiables par chat. Mandat en cours pour un établissement hospitalier suisse.",
             "keywords": "add-in ia word, assistant ia outlook, gpt suisse, produits ia microsoft 365, add-ins office suisse"
         },
         "/products/ai-agents": {
@@ -51,7 +51,7 @@
         },
         "/products/swiss-gpt": {
             "title": "Swiss GPT : alternative privée à ChatGPT pour entreprises",
-            "description": "Chat IA de houle.ai pour les entreprises. Testez un cas sur des documents fictifs et examinez les accès, les sources et les options d’hébergement en Suisse.",
+            "description": "Chat IA privé de houle.ai, hébergé sur Microsoft Azure en Suisse. Testez les accès et les sources sur un dossier fictif.",
             "keywords": "gpt suisse, gpt entreprise suisse, plateforme gpt privée, souveraineté données suisse"
         },
         "/solutions": {

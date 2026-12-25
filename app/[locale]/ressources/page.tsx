@@ -1,9 +1,9 @@
 import React from "react";
 import { type Metadata } from "next";
-import { Suspense } from "react";
+import { GUIDE_SLUGS, guideLabels } from "@/src/lib/article-guides";
 import FAQSection from "./components/FAQSection";
 import ContactSection from "./articles/components/ContactSection";
-import ProgressiveResourceGrid from "./components/ProgressiveResourceGrid";
+import ResourceGrid from "./components/ResourceGrid";
 import { notFound } from "next/navigation";
 import { getPageMetadata } from "@/src/lib/metadata";
 import { getCspNonce } from "@/src/lib/csp";
@@ -11,7 +11,7 @@ import { getTranslations, isValidLocale, type Locale } from "@/src/lib/i18n";
 import { filterRedirectedArticles } from "@/src/lib/redirectedArticles";
 import PageHero from "@/src/components/site/page-hero";
 import { buildInternalUrl } from "@/src/lib/paths";
-import { buildResourceCategories } from "@/src/lib/resourceCategories";
+import { buildResourceCategories, getResourceCategoryLabel } from "@/src/lib/resourceCategories";
 
 type ArticlesSearchParams = Record<string, string | string[] | undefined>;
 
@@ -145,24 +145,10 @@ export default async function RessourcesPage(
   const articlesCanonical = [...articlesFr]
     .sort((a, b) => (b.date || "").localeCompare(a.date || ""))
     .map((article) => articlesMap.get(article.slug) ?? article);
-  // The first GRID_STEP articles are server-rendered as cards; the category
-  // directory lists the rest so every article stays a crawlable link without
-  // showing the same entries twice.
-  const GRID_STEP = 12;
-  const articleGroups = buildResourceCategories(
-    articlesCanonical.slice(GRID_STEP),
-  );
-  // Cards only need these fields; never ship full article bodies to the client.
-  const gridArticles = articlesCanonical.map(
-    ({ slug, title, description, author, date, category }) => ({
-      slug,
-      title,
-      description,
-      author,
-      date,
-      category,
-    }),
-  );
+  // Render a short recent selection and a complete topic index on the server.
+  const gridArticles = articlesCanonical.slice(0, 3);
+  const articleGroups = buildResourceCategories(articlesCanonical);
+  const guides = guideLabels[locale];
 
   const labels = {
     ReadArticle: ressources.ReadArticle || "Read Article",
@@ -217,34 +203,37 @@ export default async function RessourcesPage(
 
       <div className="mx-auto max-w-[1200px] px-5 pb-10 sm:px-8">
 
-      <section id="articles" className="mb-20 mt-16">
+      <nav aria-label={eyebrow} className="mb-10 border-y py-4">
+        <div className="flex flex-wrap items-center gap-x-6 font-semibold text-brand-hover dark:text-brand">
+          {(["policy", "evaluation"] as const).map((id) => (
+            <a key={id} className="py-2 underline underline-offset-4" href={buildInternalUrl(`/ressources/articles/${GUIDE_SLUGS[id]}`, locale)}>
+              {guides[id]} <span aria-hidden="true">→</span>
+            </a>
+          ))}
+        </div>
+        <div className="mt-2 flex flex-wrap items-center gap-x-5 text-sm">
+          <strong>{guides.topics}</strong>
+          {articleGroups.map(({ id }) => (
+            <a key={id} className="py-2 underline decoration-border underline-offset-4 hover:decoration-brand" href={`#resource-category-${id}`}>
+              {getResourceCategoryLabel(id, locale)}
+            </a>
+          ))}
+        </div>
+      </nav>
+      <section id="articles" className="mb-20">
         <div className="flex items-center gap-4 mb-8">
           <h2 className="text-2xl font-semibold tracking-tight text-foreground">
             {ressources.ArticlesTitle || "Articles"}
           </h2>
           <div className="flex-1 h-px bg-gradient-to-r from-border to-transparent" />
         </div>
-        <Suspense
-          fallback={
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 mt-8">
-              <div className="h-40 rounded-lg bg-muted/40" />
-              <div className="h-40 rounded-lg bg-muted/40" />
-              <div className="h-40 rounded-lg bg-muted/40" />
-            </div>
-          }
-        >
-          <ProgressiveResourceGrid
-            articles={gridArticles}
-            locale={locale}
-            labels={labels}
-            step={GRID_STEP}
-            loadMoreLabel={ressources.LoadMoreArticles || "Load more articles"}
-            showAllLabel={ressources.ShowAllArticles || "Show all"}
-          />
-        </Suspense>
+        <ResourceGrid articles={gridArticles} locale={locale} labels={labels} />
+      </section>
+      <section className="mb-16">
+        <h2 className="text-2xl font-semibold tracking-tight">{guides.topics}</h2>
         {articleGroups.length > 0 && (
         <nav
-          aria-label={ressources.ArticlesTitle || "Articles"}
+          aria-label={guides.topics}
           className="mt-10"
         >
           {/* CSS columns: groups of uneven length never leave empty grid cells. */}
@@ -259,7 +248,7 @@ export default async function RessourcesPage(
                   id={`resource-category-${group.id}`}
                   className="mb-3 text-sm font-semibold uppercase tracking-[0.14em] text-muted-foreground"
                 >
-                  {group.label}
+                  {getResourceCategoryLabel(group.id, locale)}
                 </h3>
                 <ul className="space-y-2">
                   {group.articles.map((article) => (

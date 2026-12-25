@@ -12,7 +12,7 @@ Full text of every public page in French and English, as Markdown: [llms-full.tx
 
 - AI consulting: discovery workshop, use-case selection, model and hosting choice (proprietary or open source), measured pilot, production, governance.
 - Case and document triage: an AI model sorts incoming cases into those that meet the client's own rules for a simple path and the few that need human review. Rules and thresholds are set by the client, not by the model.
-- Ongoing engagement: houle is working with a Swiss hospital to automate the processing of minor liability claims. The hospital’s cloud committee is reviewing the project.
+- Ongoing engagement for a Swiss hospital.
 - Open-source models hosted in Switzerland: self-hosted or in a Swiss cloud. For each project houle documents where inference runs, where data is stored, who has access and what is logged.
 - Microsoft 365 expertise: Azure, Power Automate, SharePoint, Power BI, SPFx. One competence among others.
 - Ready-to-use products for teams working in Microsoft 365: AI add-ins for Outlook and Word, AI agents hosted on Azure in Switzerland, and Swiss GPT, a private GPT platform hosted exclusively on Microsoft Azure Switzerland with complete data sovereignty.

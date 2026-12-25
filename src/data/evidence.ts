@@ -21,11 +21,11 @@ export type VerifiedProject = {
 
 export const VERIFIED_PROJECTS: readonly VerifiedProject[] = [
   {
-    id: "hospital-liability",
-    scope: "Ongoing automation of minor liability claims at a Swiss hospital, under review by its cloud committee",
+    id: "swiss-hospital",
+    scope: "Ongoing engagement for a Swiss hospital",
     evidence: "Owner confirmation, 2026-12-25. No client name or results for publication.",
     revised: "2026-12-25",
-    articleSlugs: ["tri-ia-cas-bagatelle-rc-institution-medicale"],
+    articleSlugs: [],
   },
   {
     id: "ark-fiduciaire",

@@ -61,8 +61,9 @@ export const CHAT_WEBSITE = {
 
 /** One-line English summary for the sitewide offer catalogs (JSON-LD), built from CHAT_WEBSITE. */
 export const CHAT_WEBSITE_SUMMARY =
-  "Done-for-you website for small businesses, hosted in Switzerland; the owner then changes it by writing to ChatGPT or Claude, and every change is checked before it goes live. One-off setup fee plus a monthly subscription" +
-  (CHAT_WEBSITE.aiSubscriptionIncluded ? "." : "; the client's own ChatGPT or Claude subscription is separate, paid directly to the provider.") +
+  "Done-for-you website for small businesses, hosted in Switzerland. Owners make changes via ChatGPT or Claude. Each change is checked before publication. Pay a setup fee and a monthly subscription, or choose Essential with no setup fee at " +
+  `${CURRENCY} ${CHAT_WEBSITE.tiers[0].alternative.monthlyChf} per month for ${CHAT_WEBSITE.tiers[0].alternative.commitmentMonths} months, excluding VAT` +
+  (CHAT_WEBSITE.aiSubscriptionIncluded ? "." : ". The client’s ChatGPT or Claude subscription is separate and paid directly to the provider.") +
   (CHAT_WEBSITE.freePreview ? " A mock-up is shown before any commitment." : "");
 
 /** Owner-confirmed hosting for the managed products. Other consulting deployments vary by project. */

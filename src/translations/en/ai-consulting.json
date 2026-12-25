@@ -87,13 +87,12 @@
             }
         },
         "UseCases": {
-            "Title": "Current engagement and illustrative scenarios",
-            "Intro": "An ongoing hospital engagement, illustrative scenarios and a decision guide.",
+            "Title": "Examples and decision guide",
+            "Intro": "An ongoing engagement, illustrative scenarios and a guide to choosing a model.",
             "Cases": [
                 {
-                    "Title": "Minor liability claims at a Swiss hospital",
-                    "Slug": "tri-ia-cas-bagatelle-rc-institution-medicale",
-                    "Summary": "Client project. We are working with a Swiss hospital to automate the processing of minor liability claims. The hospital’s cloud committee is reviewing the project."
+                    "Title": "Healthcare",
+                    "Summary": "Client project. Ongoing engagement for a Swiss hospital."
                 },
                 {
                     "Title": "International school: security review of an AI platform",
@@ -153,23 +152,23 @@
             "PillarLabel": "Reference guide"
         },
         "Benefits": {
-            "Title": "Benefits for your business",
+            "Title": "What to measure in a pilot",
             "Items": [
                 {
-                    "Title": "Productivity gains",
-                    "Desc": "Automate repetitive tasks and allow your teams to focus on high-value activities."
+                    "Title": "Processing time",
+                    "Desc": "Compare time per case before and during the pilot, including review."
                 },
                 {
-                    "Title": "Cost reduction",
-                    "Desc": "Lower your operational costs by optimizing your processes and reducing manual errors."
+                    "Title": "Cost per case",
+                    "Desc": "Calculate the cost per case, including corrections and model fees."
                 },
                 {
-                    "Title": "Better decision making",
-                    "Desc": "Base your decisions on in-depth data analysis rather than intuition alone."
+                    "Title": "Errors and escalations",
+                    "Desc": "Track errors and cases escalated to the team. Agree on an acceptable threshold before testing."
                 },
                 {
-                    "Title": "Competitive advantage",
-                    "Desc": "Adopt the technologies that will make the difference against your competitors in the years to come."
+                    "Title": "Response time",
+                    "Desc": "Compare customer response times with the current process before deciding whether to roll out."
                 }
             ]
         },

@@ -20,13 +20,13 @@
             "keywords": "consultoría ia ginebra, consultoría ia lausana, consultor ia suiza, modelos de código abierto alojados en suiza, ia soberana, llm alojado en suiza, gpt privado suiza, microsoft 365 ia, integración ia"
         },
         "/contact": {
-            "title": "Contacto houle | Soluciones de IA para Microsoft 365",
+            "title": "Consulta inicial de IA gratuita | houle Ginebra y Lausana",
             "description": "Reserve una llamada estratégica de IA gratuita con los consultores de houle en Ginebra. Casos de uso, elección del modelo, alojamiento en Suiza, integración.",
             "keywords": "consultor ia ginebra contacto, consulta ia gratuita suiza, reservar llamada estrategia ia, consultoría ia independiente"
         },
         "/products": {
             "title": "Productos de IA: Microsoft 365 e IA alojada en Suiza",
-            "description": "Complementos de Word y Outlook, IA en la nube suiza y webs editables por chat. Automatizamos la gestión de pequeños siniestros de RC para un hospital suizo.",
+            "description": "Complementos de Word y Outlook, IA en la nube suiza y webs editables por chat. Proyecto en curso para un hospital suizo.",
             "keywords": "complemento ia word, asistente ia outlook, gpt suizo, productos ia microsoft 365, complementos office suiza"
         },
         "/products/ai-agents": {
@@ -51,7 +51,7 @@
         },
         "/products/swiss-gpt": {
             "title": "Swiss GPT: alternativa privada a ChatGPT para empresas",
-            "description": "Chat de IA de houle.ai para empresas. Pruebe un caso ficticio y revise las fuentes, los permisos y las opciones de alojamiento en Suiza.",
+            "description": "Chat privado de IA de houle.ai, alojado en Microsoft Azure en Suiza. Compruebe permisos y fuentes con un caso ficticio.",
             "keywords": "gpt suizo, gpt empresarial suiza, plataforma gpt privada, soberanía datos suiza"
         },
         "/solutions": {
