@@ -18,6 +18,8 @@
  * (the browser does not know Google's IP region).
  */
 
+import { ATTRIBUTION_PARAM, stripAttributionProps } from "./measurement-gate";
+
 export const CONSENT_KEY = "cookieConsent";
 
 /** Values written by current and older banner versions. */
@@ -239,12 +241,50 @@ export function saveConsentChoice(value: StoredConsent) {
 }
 
 /**
+ * « Refuser » before gtag.js/gtm.js have loaded: the commands still waiting in
+ * a layer must not carry the landing campaign. Rewrites them in place: the
+ * config gets the page path only (no query, no fragment) and an empty
+ * referrer; config, set and event parameters lose every attribution
+ * parameter (measurement-gate); plain layer objects lose those keys too.
+ * Already-processed entries are rewritten harmlessly.
+ */
+export function scrubQueuedMeasurement(layer: unknown[] | undefined, page: string) {
+  if (!Array.isArray(layer)) return;
+  for (let i = 0; i < layer.length; i++) {
+    const entry = layer[i] as Record<string | number, unknown> | null;
+    if (!entry || typeof entry !== "object") continue;
+    const isCommand = typeof (entry as { length?: unknown }).length === "number" && typeof entry[0] === "string";
+    if (isCommand) {
+      const command = entry[0];
+      const last = Number((entry as { length: number }).length) - 1;
+      const params = entry[last];
+      if (last < 1 || !params || typeof params !== "object" || Array.isArray(params)) continue;
+      if (command === "config") {
+        entry[last] = { ...stripAttributionProps(params as Record<string, unknown>), page_location: page, page_referrer: "" };
+      } else if (command === "set" || command === "event") {
+        entry[last] = stripAttributionProps(params as Record<string, unknown>);
+      }
+    } else if (!Array.isArray(entry)) {
+      for (const key of Object.keys(entry)) {
+        if (ATTRIBUTION_PARAM.test(key) || /^page_(location|referrer)$/.test(key)) delete entry[key];
+      }
+    }
+  }
+}
+
+/**
  * « Refuser »: page context without campaign data for the cookieless GA
  * pings that follow (path only, empty referrer), and no AI referral.
  */
 export function forgetCampaignContext() {
   forgetAiSource();
   if (typeof window === "undefined") return;
+  try {
+    const w = window as unknown as { dataLayer?: unknown[]; gtmDataLayer?: unknown[] };
+    const page = `${window.location.origin}${window.location.pathname}`;
+    scrubQueuedMeasurement(w.dataLayer, page);
+    scrubQueuedMeasurement(w.gtmDataLayer, page);
+  } catch {}
   try {
     const gtag = (window as unknown as { gtag?: (...args: unknown[]) => void }).gtag;
     if (typeof gtag === "function") {

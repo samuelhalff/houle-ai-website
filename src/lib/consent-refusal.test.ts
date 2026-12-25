@@ -391,3 +391,18 @@ test("every measurement event goes through trackEvent (the gate)", () => {
     assert.doesNotMatch(src, /gtag\(\s*["']event["']|posthog\.capture\(|gtmDataLayer\.push\(|dataLayer\.push\(/, `${file}: dispatch outside trackEvent`);
   }
 });
+
+test("refusal before the Google scripts load: the queued config is rewritten (path only, no referrer)", () => {
+  const win = browser(CAMPAIGN, { aiSource: "chatgpt" });
+  const queued = (function (..._args: unknown[]) {
+    // eslint-disable-next-line prefer-rest-params
+    return arguments;
+  })("config", "G-TEST1234", { page_location: CAMPAIGN, page_referrer: "https://chatgpt.com/" });
+  win.dataLayer = [queued];
+  gtmPushes.push({ ai_source: "chatgpt" });
+  recordAttributionPage("/fr/", hasEffectiveConsent());
+  saveConsentChoice("minimal");
+  consentChanged();
+  assert.deepEqual(Array.from(queued as ArrayLike<unknown>), ["config", "G-TEST1234", { page_location: "https://houle.ai/fr/", page_referrer: "" }]);
+  assert.equal(gtmPushes.some((e) => "ai_source" in e && e.ai_source), false);
+});

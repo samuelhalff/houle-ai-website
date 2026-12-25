@@ -44,11 +44,9 @@ export function gateMeasurement(params: MeasurementParams | undefined, consented
  */
 const POSTHOG_ATTRIBUTION = /^\$?(initial_|session_entry_)?(referrer|referring_domain|utm_[a-z_]+|gclid|gad_source|gbraid|wbraid|fbclid|msclkid|dclid|li_fat_id|ttclid|twclid|mc_cid|igshid)$/;
 
-const isPlainObject = (value: unknown): value is Record<string, unknown> => {
-  if (!value || typeof value !== "object" || Array.isArray(value)) return false;
-  const proto = Object.getPrototypeOf(value);
-  return proto === Object.prototype || proto === null;
-};
+/** Plain object, from any realm (the GA layer may come from another context); not a Date or other instance. */
+const isPlainObject = (value: unknown): value is Record<string, unknown> =>
+  Object.prototype.toString.call(value) === "[object Object]" && !Array.isArray(value);
 
 /** True if a value (or nested object) carries attribution or a URL query. */
 export function hasAttribution(value: unknown): boolean {

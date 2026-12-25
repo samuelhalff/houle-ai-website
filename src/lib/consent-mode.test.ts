@@ -3,6 +3,7 @@ import test from "node:test";
 import vm from "node:vm";
 
 import {
+  scrubQueuedMeasurement,
   CONSENT_DEFAULT_RULES,
   buildConsentBootstrap,
   detectAiSource,
@@ -381,4 +382,25 @@ test("bootstrap config after « Refuser »: page path only, no campaign query, n
   assert.deepEqual(config(refused), { page_location: "https://houle.ai/fr/", page_referrer: "" });
   const granted = runBootstrap({ search, referrer: "https://chatgpt.com/c/1" });
   assert.deepEqual(config(granted), { page_location: `https://houle.ai/fr/${search}`, page_referrer: "https://chatgpt.com/c/1" });
+});
+
+test("refusal before gtag.js/gtm.js load: queued commands lose the landing campaign and referrer", () => {
+  const search = "?utm_source=chatgpt.com&utm_campaign=x&gclid=abc";
+  const run = runBootstrap({ search, referrer: "https://chatgpt.com/c/1", gtmId: "GTM-ABCD123", readyState: "loading", hold: true });
+  assert.equal(run.scripts.length, 0, "libraries not loaded yet");
+  const live = run.win.dataLayer as ArrayLike<unknown>[];
+  const gtm = run.win.gtmDataLayer as unknown[];
+  const before = live.map((e) => Array.from(e));
+  assert.equal((before.find((c) => c[0] === "config")![2] as Record<string, string>).page_location, `https://houle.ai/fr/${search}`);
+  assert.ok(gtm.some((e) => e && typeof e === "object" && "ai_source" in (e as object)));
+
+  scrubQueuedMeasurement(live as unknown[], "https://houle.ai/fr/");
+  scrubQueuedMeasurement(gtm, "https://houle.ai/fr/");
+
+  const after = live.map((e) => Array.from(e));
+  assert.deepEqual(after.find((c) => c[0] === "config")![2], { page_location: "https://houle.ai/fr/", page_referrer: "" });
+  const text = JSON.stringify(after) + JSON.stringify(gtm.filter((e) => !(e && typeof e === "object" && "length" in (e as object))));
+  for (const leak of ["utm_", "gclid", "chatgpt", "ai_source", "?"]) assert.equal(text.includes(leak), false, `${leak} still queued in ${text}`);
+  // Consent and js commands are untouched.
+  assert.deepEqual(after.map((c) => c[0]), before.map((c) => c[0]));
 });
