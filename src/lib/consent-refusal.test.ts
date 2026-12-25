@@ -291,7 +291,7 @@ test("PostHog after « Refuser »: opted out, no replay, nothing sent, automatic
   saveConsentChoice("minimal");
   consentChanged();
   assert.deepEqual(optOut, ["out"], "opted out");
-  assert.deepEqual(phConfig.at(-1), { persistence: "memory" }, "memory persistence");
+  assert.deepEqual(phConfig.at(-1), { persistence: "memory", advanced_disable_feature_flags: true }, "memory persistence, no /flags reload");
   assert.notEqual(phRecording.at(-1), "start", "no replay");
   posthog.capture("cta_click", { cta: "after", destination: "/fr/contact/" });
   assert.deepEqual(phCaptured, [["cta_click", { cta: "before", destination: "/fr/contact/?sujet=swiss-gpt" }]]);

@@ -160,7 +160,9 @@ function onConsentChange() {
     return;
   }
   const next = persistence();
-  instance.set_config({ persistence: next });
+  // After « Refuser » no feature-flag reload either: reset() below would
+  // otherwise call /flags once more (seen live, 25.12.2026).
+  instance.set_config({ persistence: next, advanced_disable_feature_flags: next === "memory" });
   if (next === "memory") {
     // Consent withdrawn: stop sending, no replay, drop the identifiers stored meanwhile.
     try {
