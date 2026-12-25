@@ -51,7 +51,7 @@
         },
         "/products/swiss-gpt": {
             "title": "Swiss GPT: private ChatGPT-Alternative für Firmen",
-            "description": "Privater KI-Chat von houle.ai auf Microsoft Azure in der Schweiz. Prüfen Sie Zugriffsrechte und Quellen anhand eines fiktiven Falls.",
+            "description": "Privater KI-Chat, von houle.ai verwaltet und auf Microsoft Azure in der Schweiz gehostet. Prüfen Sie Zugriffsrechte und Quellen anhand eines fiktiven Falls.",
             "keywords": "swiss gpt, enterprise gpt schweiz, private gpt plattform, schweizer datensouveränität"
         },
         "/solutions": {

@@ -198,6 +198,24 @@ describe("owner-confirmed terms and hosting (5 languages)", () => {
       assert.match(faq.Answer8, /30-60/);
     });
 
+    it(`${locale}: Swiss GPT limits Azure hosting claims to the managed service`, () => {
+      const managed = {
+        en: /managed/i, fr: /géré|gérons/i, de: /verwaltet/i, es: /gestionado|gestionada/i, pt: /gerido|gerida/i,
+      }[locale];
+      const hero = readJson(`src/translations/${locale}/swiss-gpt.json`).Hero.Description;
+      const meta = readJson(`src/translations/${locale}/metadata.json`).pages["/products/swiss-gpt"].description;
+      for (const text of [hero, meta]) {
+        assert.match(text, /Microsoft Azure/);
+        assert.match(text, managed);
+      }
+      const solutions = readJson(`src/translations/${locale}/solutions.json`);
+      for (const solution of Object.values(solutions).filter((s) => s.product === "swiss-gpt")) {
+        const descriptions = [solution.answer, ...solution.features.map((f) => f.description),
+          ...solution.how.map((step) => step.description), ...solution.faq.map((q) => q.a)];
+        for (const text of descriptions.filter((s) => /Azure/.test(s))) assert.match(text, managed, text);
+      }
+    });
+
     it(`${locale}: agents and solutions specify Swiss Azure hosting`, () => {
       const agents = readJson(`src/translations/${locale}/ai-agents.json`);
       const swiss = /Suisse|Swiss|Switzerland|Schweiz|Suiza|Suíça/i;

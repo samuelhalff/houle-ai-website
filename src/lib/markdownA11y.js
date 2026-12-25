@@ -45,19 +45,9 @@ function rehypeArticleA11y(options = {}) {
 
       if (child.tagName === "table") {
         const head = child.children.find((n) => n.tagName === "thead");
-        const headers = head?.children.find((n) => n.tagName === "tr")?.children
-          .filter((n) => n.tagName === "th").map(textOf) || [];
-        // Turn wide datasets into labelled records on phones, keeping native
-        // table markup and column headers available to assistive technology.
-        if (headers.length >= 7) {
-          props.className = ["record-table"];
-          const body = child.children.find((n) => n.tagName === "tbody");
-          for (const row of body?.children || []) {
-            row.children?.filter((n) => n.tagName === "td").forEach((cell, index) => {
-              cell.properties.dataColumn = headers[index].replaceAll("_", " ");
-            });
-          }
-        } else if (options.scrollHint && headers.length >= 3) {
+        const columns = head?.children.find((n) => n.tagName === "tr")?.children
+          .filter((n) => n.tagName === "th").length || 0;
+        if (options.scrollHint && columns >= 3) {
           node.children.splice(i++, 0, {
             type: "element",
             tagName: "p",

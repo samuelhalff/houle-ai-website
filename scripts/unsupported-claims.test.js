@@ -19,6 +19,7 @@ const HOSPITAL = {
 };
 const SCHOOL = /école internationale|international school|internationale Schule|escuela internacional|escola internacional/i;
 const FORBIDDEN = [
+  [/in full compliance|en toute conformité|in voller Compliance|en total conformidad|em total conformidade/i, "compliance promise"],
   [/cloud committee|comité cloud|cloud-gremium|comité de la nube|comité de cloud/i, "internal project detail"],
   [/confidentialité absolue|absolute confidentiality|absoluter? Vertraulichkeit|confidencialidad absoluta|máxima confidencialidad|confidencialidad garantizada|confidencialidade absoluta/i, "absolute confidentiality promise"],
   [/grande institution médicale suisse|(major|large) Swiss medical institution|grossen Schweizer (Medizin|Gesundheits)institution|gran institución médica suiza|grande instituição médica suíça/i, "medical client attribution without evidence"],
@@ -26,10 +27,13 @@ const FORBIDDEN = [
   [/52 (à|to|auf|a) 31|de 52 a 31/i, "unsourced payment-delay outcome"],
   [/ROI (supérieur|above|über|superior)/i, "unsourced ROI"],
 ];
+const COMMERCIAL_ONLY = [
+  [/assurent la conformité avec les exigences|gewährleisten die (Einhaltung|Konformität)|garantizan el cumplimiento de los requisitos|garantem a conformidade com os requisitos/i, "guaranteed regulatory compliance"],
+  [/garantissant la conformité avec la LPD|ensuring compliance with Swiss (nLPD|FADP)|garantizando (el cumplimiento|la conformidad) (de|con) la LPD|garantindo a conformidade com a LPD/i, "compliance by hosting"],
+];
 const ARTICLE_ONLY = [
   [/hosted exclusively on (Microsoft )?Azure|hébergée? exclusivement sur (Microsoft )?Azure/i, "unconditional hosting promise"],
   [/complete data sovereignty|souveraineté complète|vollständige[nr]? Datensouveränität|soberanía completa|soberania completa/i, "absolute sovereignty promise"],
-  [/in full compliance|en toute conformité|in voller Compliance|en total conformidad|em total conformidade/i, "compliance promise"],
   [/n'invente rien|n’invente rien|invents nothing|erfindet nichts|no inventa nada|não inventa nada/i, "absolute reliability promise"],
   [/30-60 (jours|days|Tage|Tagen|días|dias)|4-8 (semaines|weeks|Wochen|semanas)/i, "generic contractual timeline"],
   [/La plupart des projets (d'|d’)?IA|Most AI projects|Die meisten KI-Projekte|La mayoría de los proyectos de IA|A maioria dos projetos de IA|projet (d'|d’)?IA se joue rarement|AI projects? rarely|KI-Projekte? (hängt|hängen|scheitert|scheitern) selten|proyectos? de IA rara vez|projetos? de IA raramente/i, "unsourced prevalence claim"],
@@ -63,7 +67,7 @@ const check = (label, text, article = false, schoolScenario = false) => {
     assert.doesNotMatch(text, /total confidencialidade/i, label);
   }
   for (const [re, why] of FORBIDDEN) assert.doesNotMatch(text, re, `${label}: ${why}`);
-  if (article) for (const [re, why] of ARTICLE_ONLY) assert.doesNotMatch(text, re, `${label}: ${why}`);
+  for (const [re, why] of article ? ARTICLE_ONLY : COMMERCIAL_ONLY) assert.doesNotMatch(text, re, `${label}: ${why}`);
 };
 
 describe("unsupported claims", () => {

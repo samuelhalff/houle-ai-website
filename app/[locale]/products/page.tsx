@@ -107,14 +107,14 @@ export default async function ProductsPage(props: { params: Promise<{ locale: st
       title: "Swiss GPT",
       description:
         locale === "fr"
-          ? "Plateforme GPT d'entreprise hébergée en Suisse avec souveraineté complète des données. Accédez aux derniers modèles IA en toute conformité."
+          ? "Plateforme GPT d'entreprise hébergée en Suisse avec souveraineté complète des données. Accédez aux derniers modèles IA. La conformité dépend de votre déploiement."
         : locale === "de"
-          ? "In der Schweiz gehostete Unternehmens-GPT-Plattform mit vollständiger Datensouveränität. Zugriff auf die neuesten KI-Modelle in voller Compliance."
+          ? "In der Schweiz gehostete Unternehmens-GPT-Plattform mit vollständiger Datensouveränität. Nutzen Sie die neuesten KI-Modelle. Die Einhaltung der Vorschriften hängt von der konkreten Umsetzung ab."
         : locale === "es"
-          ? "Plataforma GPT empresarial alojada en Suiza con soberanía completa de datos. Acceda a los últimos modelos de IA en total conformidad."
+          ? "Plataforma GPT empresarial alojada en Suiza con soberanía completa de datos. Acceda a los últimos modelos de IA. El cumplimiento normativo depende de su implementación."
         : locale === "pt"
-          ? "Plataforma GPT empresarial hospedada na Suíça com soberania completa de dados. Acesse os modelos de IA mais recentes em total conformidade."
-        : "Enterprise GPT platform hosted in Switzerland with complete data sovereignty. Access the latest AI models in full compliance.",
+          ? "Plataforma GPT empresarial hospedada na Suíça com soberania completa de dados. Acesse os modelos de IA mais recentes. A conformidade depende da sua implementação."
+        : "Enterprise GPT platform hosted in Switzerland with complete data sovereignty. Access the latest AI models. Compliance depends on your deployment.",
     },
     {
       href: `${localePrefix}/products/chat-website/`,

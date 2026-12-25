@@ -579,37 +579,4 @@ footer[role="contentinfo"] {
     font-size: 0.875rem;
     color: oklch(var(--muted-foreground));
   }
-
-  .prose .record-table thead {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-  }
-
-  .prose .record-table,
-  .prose .record-table tbody,
-  .prose .record-table tr,
-  .prose .record-table td {
-    display: block;
-    width: 100%;
-  }
-
-  .prose .record-table tr {
-    border-top: 2px solid oklch(var(--brand));
-    padding: 0.5rem 0 1rem;
-  }
-
-  .prose .record-table td {
-    padding: 0.35rem 0;
-    line-height: 1.45;
-  }
-
-  .prose .record-table td::before {
-    content: attr(data-column);
-    display: block;
-    font-weight: 600;
-    color: oklch(var(--muted-foreground));
-  }
 }

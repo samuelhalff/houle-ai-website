@@ -462,7 +462,7 @@ export function generateEnterpriseGPTServiceStructuredData(locale: string = "en"
           itemOffered: {
             "@type": "Service",
             name: "Swiss-Hosted GPT",
-            description: "Large Language Model hosted on Azure Switzerland datacenter",
+            description: "The managed service hosts the language model on Microsoft Azure in Switzerland.",
           },
         },
         {

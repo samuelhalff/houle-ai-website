@@ -51,7 +51,7 @@
         },
         "/products/swiss-gpt": {
             "title": "Swiss GPT: alternativa privada a ChatGPT para empresas",
-            "description": "Chat privado de IA de houle.ai, alojado en Microsoft Azure en Suiza. Compruebe permisos y fuentes con un caso ficticio.",
+            "description": "Chat privado de IA gestionado por houle.ai, alojado en Microsoft Azure en Suiza. Compruebe permisos y fuentes con un caso ficticio.",
             "keywords": "gpt suizo, gpt empresarial suiza, plataforma gpt privada, soberanía datos suiza"
         },
         "/solutions": {

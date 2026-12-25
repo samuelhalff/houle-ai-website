@@ -43,9 +43,15 @@ describe("sitewide entities (default of 25.12.2026 and after2 scorings)", () => 
     });
   });
 
-  it("Swiss GPT declares Azure Switzerland and the service features", () => {
+  it("Swiss GPT distinguishes managed Azure hosting from customer deployments", () => {
     const gpt = meta.generateEnterpriseGPTServiceStructuredData();
-    assert.match(gpt.description, /hosted exclusively on Microsoft Azure Switzerland/);
+    const llms = fs.readFileSync(path.join(ROOT, "public/llms.txt"), "utf8");
+    const listing = llms.split("\n").find((line) => line.includes("Swiss GPT,"));
+    for (const text of [gpt.description, listing]) {
+      assert.match(text, /managed service is hosted exclusively on Microsoft Azure Switzerland/);
+      assert.match(text, /open-source models on their own servers or with another Swiss host/);
+    }
+    assert.match(gpt.hasOfferCatalog.itemListElement[0].itemOffered.description, /managed service.*Azure/);
     assert.ok(gpt.serviceType.includes("Data Sovereignty"));
     assert.ok(gpt.serviceType.includes("nLPD/GDPR Compliance"));
     assert.equal(gpt.hasOfferCatalog.itemListElement.length, 2);

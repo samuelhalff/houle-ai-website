@@ -166,8 +166,14 @@ test("the two guides link to real headings and export the local examples in all 
         assert.ok(lines.length > 1);
         for (const row of lines) assert.equal(row.split('","').length, 10, locale);
         assert.match(download, /"Q01"/);
-        assert.match(html, /class="w-full record-table"/);
-        assert.match(html, /data-column="id">Q01/);
+        const tables = html.match(/<table\b[\s\S]*?<\/table>/g) || [];
+        const table = tables.find((markup) => markup.includes("<td>Q01</td>"));
+        assert.ok(table, locale);
+        assert.equal(table.match(/<th\b/g)?.length, 10, locale);
+        assert.match(table, /<thead>\s*<tr>\s*<th>id<\/th>/);
+        const before = html.slice(0, html.indexOf(table));
+        assert.match(before, /<p class="table-hint">Scroll →<\/p>\s*<div class="my-6 overflow-x-auto" tabindex="0" role="region" aria-label="Table \d+">$/);
+        assert.doesNotMatch(table, /record-table|data-column/);
       } else {
         assert.match(download, /12\./);
         assert.doesNotMatch(download, /\*\*|^>/m);

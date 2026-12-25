@@ -2,7 +2,7 @@
     "Hero": {
         "Badge": "In der Schweiz gehostete KI-Plattform",
         "Title": "Swiss GPT: der private KI-Chat für Ihr Unternehmen",
-        "Description": "Der interne Chat von houle.ai in Genf ist ein eigenständiges Angebot und von SwissGPT von AlpineAI zu unterscheiden. Wir betreiben unseren Dienst ausschliesslich auf Microsoft Azure in der Schweiz. Modell und Zugriffsrechte legen wir mit Ihnen fest."
+        "Description": "Der interne Chat von houle.ai in Genf ist ein eigenständiges Angebot und von SwissGPT von AlpineAI zu unterscheiden. Der von uns verwaltete Dienst läuft ausschliesslich auf Microsoft Azure in der Schweiz. Modell und Zugriffsrechte legen wir mit Ihnen fest."
     },
     "Features": {
         "Title": "Vier Einstellungen, die vor dem ersten Test festzulegen sind",

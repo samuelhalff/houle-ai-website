@@ -15,7 +15,7 @@ Full text of every public page in French and English, as Markdown: [llms-full.tx
 - Ongoing engagement for a Swiss hospital.
 - Open-source models hosted in Switzerland: self-hosted or in a Swiss cloud. For each project houle documents where inference runs, where data is stored, who has access and what is logged.
 - Microsoft 365 expertise: Azure, Power Automate, SharePoint, Power BI, SPFx. One competence among others.
-- Ready-to-use products for teams working in Microsoft 365: AI add-ins for Outlook and Word, AI agents hosted on Azure in Switzerland, and Swiss GPT, a private GPT platform hosted exclusively on Microsoft Azure Switzerland with complete data sovereignty.
+- Ready-to-use products for teams working in Microsoft 365: AI add-ins for Outlook and Word, AI agents hosted on Azure in Switzerland, and Swiss GPT, a private GPT platform. The managed service is hosted exclusively on Microsoft Azure Switzerland with complete data sovereignty. Customers can use their own Azure tenant or deploy open-source models on their own servers or with another Swiss host.
 
 houle does not claim certifications or turnkey compliance. Hosting in Switzerland simplifies a client's own legal analysis; it does not replace it.
 

@@ -26,7 +26,7 @@ export async function generateMetadata(
 const copy = {
   en: {
     title: "Get in touch",
-    subtitle: "Tell us what you need. For AI projects, we start with a small pilot and measure the results.",
+    subtitle: "Tell us what you need. Together we’ll decide whether a small AI pilot makes sense and what to measure.",
     callLabel: "Call",
     callTitle: "Free first call.",
     callDescription:
@@ -90,7 +90,7 @@ const copy = {
   },
   fr: {
     title: "Contactez-nous",
-    subtitle: "Parlez-nous de votre besoin. Pour un projet IA, nous commençons par un petit pilote dont nous mesurons les résultats.",
+    subtitle: "Parlez-nous de votre besoin. Nous verrons ensemble si un petit pilote IA est utile et quels résultats mesurer.",
     callLabel: "Appel",
     callTitle: "Premier appel gratuit.",
     callDescription:
@@ -155,7 +155,7 @@ const copy = {
   },
   de: {
     title: "Kontakt aufnehmen",
-    subtitle: "Was möchten Sie erreichen? Bei KI-Projekten beginnen wir mit einem kleinen Pilotprojekt und messen die Ergebnisse.",
+    subtitle: "Was möchten Sie erreichen? Wir klären gemeinsam, ob ein kleines KI-Pilotprojekt sinnvoll ist und was wir messen sollten.",
     callLabel: "Anruf",
     callTitle: "Erstes Gespräch gratis.",
     callDescription:
@@ -221,7 +221,7 @@ const copy = {
   },
   es: {
     title: "Contactar",
-    subtitle: "Cuéntenos qué necesita. En los proyectos de IA empezamos con un piloto pequeño y medimos los resultados.",
+    subtitle: "Cuéntenos qué necesita. Veremos juntos si un pequeño piloto de IA tiene sentido y qué resultados medir.",
     callLabel: "Llamada",
     callTitle: "Primera llamada gratis.",
     callDescription:
@@ -287,7 +287,7 @@ const copy = {
   },
   pt: {
     title: "Entre em contato",
-    subtitle: "Diga-nos do que precisa. Nos projetos de IA, começamos com um pequeno piloto e medimos os resultados.",
+    subtitle: "Diga-nos do que precisa. Vamos avaliar em conjunto se um pequeno piloto de IA faz sentido e que resultados medir.",
     callLabel: "Ligação",
     callTitle: "Primeiro contato grátis.",
     callDescription:

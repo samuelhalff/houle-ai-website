@@ -147,8 +147,8 @@ describe("intent to contact form", () => {
  * Pass 2 (25.12.2026): what the contact journey promises. The offer pages'
  * action says what happens (the contact form, not a demo), the contact page
  * shows the next step of the intent the visitor came with (same commercial.json
- * key as the offer page), the first call is free, the form comes
- * before the other channels and its privacy disclosure links the policy.
+ * key as the offer page), the first call is free, pilots are conditional,
+ * and the privacy disclosure links the policy.
  */
 describe("next step per intent", () => {
   const PILOT = /pilote|pilot|piloto/i;
@@ -176,6 +176,26 @@ describe("next step per intent", () => {
 
   it("the contact form displays the intent's next step", () => {
     assert.match(read("src/components/ui/contact-form.tsx"), /\{intent\.nextStep\}/);
+  });
+
+  it("the contact subtitle, FAQ and ai-pilot form all leave the pilot conditional", () => {
+    const page = read("app/[locale]/contact/page.tsx");
+    const conditional = {
+      en: /whether a [^.]*pilot makes sense/i,
+      fr: /si un [^.]*pilote [^.]*(est utile|a du sens)/i,
+      de: /ob ein [^.]*pilot[^.]*sinnvoll ist/i,
+      es: /si un [^.]*piloto [^.]*tiene sentido/i,
+      pt: /se um [^.]*piloto [^.]*faz sentido/i,
+    };
+    for (const locale of LOCALES) {
+      const localized = page.split(`\n  ${locale}: {`)[1].split("\n  },")[0];
+      const subtitle = localized.match(/subtitle:\s*"([^"]+)"/)?.[1];
+      const contact = JSON.parse(read(`src/translations/${locale}/contact.json`));
+      const next = intents.intentContext(locale, "?sujet=ai-pilot").nextStep;
+      for (const text of [subtitle, contact.Faq.Items[2].Answer, next]) {
+        assert.match(text, conditional[locale], `${locale}: ${text}`);
+      }
+    }
   });
 
   it("the booking block displays the free first call from the home metadata", () => {

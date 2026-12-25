@@ -1392,7 +1392,7 @@
             "title": "Assistente de conhecimento empresarial com o Swiss GPT",
             "description": "O Swiss GPT consulta a base documental da sua empresa e responde aos seus colaboradores a partir dos seus próprios conteúdos."
         },
-        "answer": "O assistente de conhecimento da houle.ai assenta no Swiss GPT, que consulta a base documental da sua empresa e responde às perguntas dos seus colaboradores a partir dos seus próprios conteúdos, com as respetivas fontes. O Swiss GPT está alojado no Azure na Suíça, de modo que os seus documentos e as suas trocas permanecem no perímetro suíço. Cada resposta remete para os documentos utilizados para que as suas equipas os possam verificar.",
+        "answer": "O assistente de conhecimento da houle.ai assenta no Swiss GPT, que consulta a base documental da sua empresa e responde às perguntas dos seus colaboradores a partir dos seus próprios conteúdos, com as respetivas fontes. A versão do Swiss GPT gerida pela houle.ai está alojada no Azure na Suíça, de modo que os seus documentos e as suas trocas permanecem no perímetro suíço. Cada resposta remete para os documentos utilizados para que as suas equipas os possam verificar.",
         "how": [
             {
                 "title": "Ligação das suas fontes",
@@ -1426,7 +1426,7 @@
             },
             {
                 "title": "Alojamento suíço",
-                "description": "Swiss GPT alojado no Azure na Suíça; os seus documentos permanecem no perímetro suíço."
+                "description": "O serviço gerido pela houle.ai está alojado no Azure na Suíça. Os seus documentos permanecem no perímetro suíço."
             }
         ],
         "benefits": [
@@ -1454,7 +1454,7 @@
             },
             {
                 "q": "Onde são alojados os nossos documentos?",
-                "a": "No Azure na Suíça. Os seus documentos e as suas trocas permanecem no perímetro suíço e não alimentam qualquer modelo público."
+                "a": "O serviço gerido pela houle.ai está alojado no Azure na Suíça. Os seus documentos e as suas trocas permanecem no perímetro suíço e não alimentam qualquer modelo público."
             }
         ],
         "cta": {
@@ -1469,7 +1469,7 @@
             "title": "Chat de IA seguro para a empresa com o Swiss GPT",
             "description": "O Swiss GPT oferece aos seus colaboradores um assistente conversacional alojado na Suíça, sem que as suas trocas saiam do perímetro suíço."
         },
-        "answer": "O chat seguro da houle.ai assenta no Swiss GPT, um assistente conversacional para a empresa cujas trocas estão alojadas no Azure na Suíça e permanecem no perímetro suíço. Os seus colaboradores redigem, resumem, traduzem e analisam com total confidencialidade, sem expor os seus dados a serviços de grande público. As suas conversas não servem para treinar qualquer modelo público.",
+        "answer": "O chat seguro da houle.ai assenta no Swiss GPT, um assistente de conversação para empresas. No serviço gerido pela houle.ai, as suas trocas são alojadas no Azure na Suíça e permanecem no perímetro suíço. Os seus colaboradores redigem, resumem, traduzem e analisam com total confidencialidade, sem expor os seus dados a serviços de grande público. As suas conversas não servem para treinar qualquer modelo público.",
         "how": [
             {
                 "title": "Acesso seguro",
@@ -1481,7 +1481,7 @@
             },
             {
                 "title": "Processamento na Suíça",
-                "description": "As trocas são processadas no Azure na Suíça e permanecem no perímetro suíço."
+                "description": "O serviço gerido pela houle.ai processa as suas trocas no Azure na Suíça. Estas permanecem no perímetro suíço."
             },
             {
                 "title": "Utilização quotidiana",
@@ -1503,7 +1503,7 @@
             },
             {
                 "title": "Alojamento suíço",
-                "description": "Swiss GPT alojado no Azure na Suíça; as suas conversas permanecem no perímetro suíço."
+                "description": "O serviço gerido pela houle.ai está alojado no Azure na Suíça. As suas conversas permanecem no perímetro suíço."
             }
         ],
         "benefits": [
@@ -1523,7 +1523,7 @@
         "faq": [
             {
                 "q": "Em que difere o Swiss GPT de um chat de IA de grande público?",
-                "a": "O Swiss GPT está alojado no Azure na Suíça e as suas trocas permanecem no perímetro suíço, sem alimentar qualquer modelo público. Os seus dados empresariais não são expostos a um serviço de grande público."
+                "a": "A versão do Swiss GPT gerida pela houle.ai está alojada no Azure na Suíça e as suas trocas permanecem no perímetro suíço, sem alimentar qualquer modelo público. Os seus dados empresariais não são expostos a um serviço de grande público."
             },
             {
                 "q": "Os meus colaboradores podem utilizá-lo no dia a dia?",
