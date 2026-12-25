@@ -189,26 +189,30 @@ describe("exports", () => {
   });
 });
 
-/**
- * Hosting is chosen per project (HOSTING.perProject): one localised statement,
- * commercial.json Hosting.Statement, is the only hosting answer of the AI
- * agents page (feature, FAQ) and of every solution page (hosting feature,
- * hosting FAQ), so hero, FAQ, JSON-LD and llms-full.txt cannot drift apart.
- */
-describe("hosting statement (5 languages)", () => {
-  it("the registry says per project", () => assert.equal(facts.HOSTING.perProject, true));
+describe("owner-confirmed terms and hosting (5 languages)", () => {
   for (const locale of LOCALES) {
-    it(`${locale}: AI agents and solutions repeat commercial Hosting.Statement`, () => {
-      const hosting = readJson(`src/translations/${locale}/commercial.json`).Hosting;
-      assert.ok(hosting && hosting.Title && hosting.Statement && hosting.Short, `${locale}: commercial Hosting`);
+    it(`${locale}: the home FAQ publishes the implementation, pilot and notice periods`, () => {
+      const faq = readJson(`src/translations/${locale}/faq.json`);
+      assert.equal(faq.Answer5.match(/2-4/g)?.length, 2);
+      assert.match(faq.Answer7, /4-8/);
+      assert.match(faq.Answer8, /30-60/);
+    });
+
+    it(`${locale}: agents and solutions specify Swiss Azure hosting`, () => {
       const agents = readJson(`src/translations/${locale}/ai-agents.json`);
-      assert.deepEqual(agents.Features.Integration, { Title: hosting.Title, Description: hosting.Statement });
-      assert.equal(agents.Faq.Items[0].Answer, hosting.Statement, "agents FAQ: where are the agents hosted");
+      const swiss = /Suisse|Swiss|Switzerland|Schweiz|Suiza|Suíça/i;
+      for (const text of [agents.Features.Integration.Description, agents.Faq.Items[0].Answer]) {
+        assert.match(text, /Azure AI Foundry/);
+        assert.match(text, swiss);
+      }
       for (const [slug, s] of Object.entries(readJson(`src/translations/${locale}/solutions.json`))) {
-        if (!s || typeof s !== "object" || !s.features) continue;
-        assert.deepEqual(s.features[3], { title: hosting.Title, description: hosting.Statement }, `${slug}: hosting feature`);
-        if (slug === "swiss-gpt-secure-chat") assert.equal(s.how[2].description, hosting.Statement, `${slug}: hosting step`);
-        else assert.equal(s.faq[2].a, hosting.Statement, `${slug}: hosting FAQ`);
+        if (!s?.features) continue;
+        assert.match(s.features[3].description, /Azure/, slug);
+        assert.match(s.features[3].description, swiss, slug);
+        const faq = s.faq[slug === "swiss-gpt-secure-chat" ? 0 : 2];
+        assert.match(faq.a, /Azure/, slug);
+        assert.match(faq.a, swiss, slug);
+        if (slug === "swiss-gpt-secure-chat") assert.match(s.how[2].description, /Azure/);
       }
     });
   }

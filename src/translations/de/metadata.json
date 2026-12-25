@@ -16,22 +16,22 @@
     "pages": {
         "/": {
             "title": "houle | KI-Beratung in Genf, in der Schweiz gehostete Modelle",
-            "description": "Unabhängige KI-Beratung und -Integration in Genf. Microsoft, OpenAI, Mistral oder Open Source in der Schweiz gehostet, je nach Fall.",
+            "description": "Unabhängige KI-Beratung und -Integration in Genf. Microsoft, OpenAI, Mistral oder Open Source in der Schweiz gehostet, je nach Fall. Erstes Gespräch gratis.",
             "keywords": "ki-beratung genf, ki-beratung lausanne, ki-berater schweiz, open-source-modelle schweiz gehostet, souveräne ki, llm in der schweiz gehostet, privates gpt schweiz, microsoft 365 ki, ki-integration"
         },
         "/contact": {
             "title": "Kontakt houle | KI-Lösungen für Microsoft 365",
-            "description": "Sprechen Sie mit houle in Genf über Ihr KI-Projekt: Anwendungsfälle, Modellwahl, Hosting, Integration. Buchen Sie ein Gespräch oder schreiben Sie uns.",
-            "keywords": "ki-berater genf kontakt, ki-beratung schweiz kontakt, ki-gespräch buchen, unabhängige ki-beratung"
+            "description": "Buchen Sie ein kostenloses strategisches KI-Gespräch mit den houle-Beratern in Genf. Anwendungsfälle, Modellwahl, Hosting in der Schweiz, Integration.",
+            "keywords": "ki-berater genf kontakt, kostenlose ki-beratung schweiz, ki-strategiegespräch buchen, unabhängige ki-beratung"
         },
         "/products": {
             "title": "KI-Produkte: Microsoft 365, KI in der Schweiz",
-            "description": "Word- und Outlook-Add-Ins, KI-Modelle bei Schweizer Cloud-Anbietern (z. B. Schadenstriage für eine Klinik) und Websites, die Sie per Chat ändern.",
+            "description": "Word- und Outlook-Add-ins, KI in der Schweizer Cloud und Websites mit Chat. Für ein Schweizer Spital automatisieren wir die Bearbeitung kleiner Haftpflichtfälle.",
             "keywords": "word ki add-in, outlook ki assistent, swiss gpt, microsoft 365 ki produkte, office add-ins schweiz"
         },
         "/products/ai-agents": {
-            "title": "KI-Agenten für Microsoft 365 | houle Genf",
-            "description": "Spezialisierte KI-Agenten, die wahrnehmen, planen und über Tools handeln – mit menschlicher Prüfung. Hosting je nach Projekt, auch in der Schweiz.",
+            "title": "KI-Agenten aus der Schweiz | Schweizer KI-Agenten auf Azure",
+            "description": "Spezialisierte KI-Agenten, die wahrnehmen, planen und über Tools handeln – mit menschlicher Prüfung. In der Schweiz auf Azure gehostet für Microsoft 365.",
             "keywords": "ki-agenten schweiz, schweizer ki-agenten, azure ai foundry, agentische ki, ki mit menschlicher prüfung, geschäftsprozessautomatisierung"
         },
         "/products/chat-website": {
@@ -40,13 +40,13 @@
             "keywords": "kmu website erstellen, website erstellen lassen schweiz, website mit ki ändern, website chatgpt, schweizer hosting"
         },
         "/products/word-addin": {
-            "title": "Word Add-in mit KI | houle Genf",
-            "description": "KI-gestütztes Word-Add-In zum Verfassen, Bearbeiten und Zusammenfassen von Dokumenten – mit Ihrem privaten GPT, Hosting je nach Projekt.",
+            "title": "Word Add-in mit KI | houle - In der Schweiz Gehosteter Assistent",
+            "description": "KI-gestütztes Word-Add-In zum Verfassen, Bearbeiten und Zusammenfassen von Dokumenten – mit Ihrem in der Schweiz gehosteten GPT.",
             "keywords": "word ki add-in, microsoft word ki assistent, dokumentenautomatisierung ki, swiss word plugin"
         },
         "/products/outlook-addin": {
             "title": "Outlook Add-in mit KI | E-Mail-Assistent für Microsoft 365",
-            "description": "KI-Assistent für Outlook, der E-Mails verfasst, Threads zusammenfasst und Antworten verwaltet. Hosting je nach Projekt.",
+            "description": "KI-Assistent für Outlook, der E-Mails verfasst, Threads zusammenfasst und Antworten verwaltet. In der Schweiz gehostet mit Null-Datenaufbewahrung.",
             "keywords": "outlook ki add-in, e-mail ki assistent, microsoft outlook automatisierung, schweizer e-mail ki"
         },
         "/products/swiss-gpt": {
@@ -56,12 +56,12 @@
         },
         "/solutions": {
             "title": "KI-Lösungen nach Anwendungsfall | Schweizer KI-Agenten & Add-ins",
-            "description": "KI-Agenten und Microsoft-365-Add-ins für Buchhaltung, Lohn, Rechnungen, E-Mail-Triage und mehr, Hosting je nach Projekt. Lösungen nach Anwendungsfall.",
+            "description": "In der Schweiz gehostete KI-Agenten und Microsoft-365-Add-ins für Buchhaltung, Lohn, Rechnungen, E-Mail-Triage und mehr. Lösungen nach Anwendungsfall.",
             "keywords": "ki anwendungsfälle schweiz, ki automatisierungslösungen, schweizer ki-agenten, microsoft 365 ki add-ins"
         },
         "/services": {
             "title": "Unabhängige KI-Beratung & Microsoft 365 | houle Genf",
-            "description": "Anbieterunabhängige KI-Beratung und Microsoft-365-Know-how für Schweizer Firmen. Open-Source-Modelle in der Schweiz gehostet, wenn nötig.",
+            "description": "Anbieterunabhängige KI-Beratung und Microsoft-365-Know-how für Schweizer Firmen. Open-Source-Modelle in der Schweiz gehostet. Erstes Gespräch gratis.",
             "keywords": "ki-beratung genf, ki-beratung lausanne, unabhängige ki-beratung, open-source-modelle schweiz, microsoft 365 beratung schweiz, power automate schweiz"
         },
         "/services/ai-consulting": {
@@ -88,7 +88,7 @@
         },
         "solutions": {
             "titleTemplate": "{title} | houle",
-            "descriptionTemplate": "{description} | Menschliche Prüfung, Hosting je nach Projekt, für Microsoft 365.",
+            "descriptionTemplate": "{description} | In der Schweiz gehostete KI, menschliche Prüfung, für Microsoft 365.",
             "keywords": "ki-agenten schweiz, ki-automatisierung, schweizer ki-lösungen, ki mit menschlicher prüfung, microsoft 365 automatisierung"
         }
     }

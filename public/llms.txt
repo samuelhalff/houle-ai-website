@@ -12,9 +12,10 @@ Full text of every public page in French and English, as Markdown: [llms-full.tx
 
 - AI consulting: discovery workshop, use-case selection, model and hosting choice (proprietary or open source), measured pilot, production, governance.
 - Case and document triage: an AI model sorts incoming cases into those that meet the client's own rules for a simple path and the few that need human review. Rules and thresholds are set by the client, not by the model.
+- Ongoing engagement: houle is working with a Swiss hospital to automate the processing of minor liability claims. The hospital’s cloud committee is reviewing the project.
 - Open-source models hosted in Switzerland: self-hosted or in a Swiss cloud. For each project houle documents where inference runs, where data is stored, who has access and what is logged.
 - Microsoft 365 expertise: Azure, Power Automate, SharePoint, Power BI, SPFx. One competence among others.
-- Ready-to-use products for teams working in Microsoft 365: AI add-ins for Outlook and Word, AI agents, and Swiss GPT, a private GPT platform.
+- Ready-to-use products for teams working in Microsoft 365: AI add-ins for Outlook and Word, AI agents hosted on Azure in Switzerland, and Swiss GPT, a private GPT platform hosted exclusively on Microsoft Azure Switzerland with complete data sovereignty.
 
 houle does not claim certifications or turnkey compliance. Hosting in Switzerland simplifies a client's own legal analysis; it does not replace it.
 
@@ -22,14 +23,14 @@ houle does not claim certifications or turnkey compliance. Hosting in Switzerlan
 
 - [AI consulting](https://houle.ai/en/services/ai-consulting/): the flagship service, from workshop to production and governance.
 - [Microsoft consulting](https://houle.ai/en/services/microsoft-consulting/): Microsoft 365, Power Platform and Azure.
-- [Contact](https://houle.ai/en/contact/): book a first call.
+- [Contact](https://houle.ai/en/contact/): Free first call.
 
 ## Products
 
 - [AI agents](https://houle.ai/en/products/ai-agents/)
 - [Swiss GPT](https://houle.ai/en/products/swiss-gpt/)
-- [AI for Outlook](https://houle.ai/en/products/outlook-addin/)
-- [AI for Word](https://houle.ai/en/products/word-addin/)
+- [AI for Outlook](https://houle.ai/en/products/outlook-addin/) with Swiss hosting and zero data retention.
+- [AI for Word](https://houle.ai/en/products/word-addin/) with a Swiss-hosted GPT and complete data control.
 - [Chat-managed website](https://houle.ai/en/products/chat-website/): we build the site, then you change it by writing to ChatGPT or Claude; every change is checked before it goes live.
 - [Solutions by use case](https://houle.ai/en/solutions/)
 
@@ -68,7 +69,7 @@ AI consulting, AI agents, Swiss GPT and the Office add-ins have no published pri
 
 - Legal entity: West Bay SA, Chemin du Pré-Roset 19, 1294 Genthod (Geneva), Switzerland
 - Email: contact@houle.ai
-- Areas served: Geneva, Lausanne and the rest of Switzerland
+- Areas served: Geneva, Lausanne, Zürich, Bern and the rest of Switzerland
 
 ## Related sites
 

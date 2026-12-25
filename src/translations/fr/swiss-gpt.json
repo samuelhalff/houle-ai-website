@@ -1,6 +1,6 @@
 {
     "Hero": {
-        "Badge": "Plateforme IA privée, hébergement choisi par projet",
+        "Badge": "Plateforme IA hébergée en Suisse",
         "Title": "Swiss GPT : le chat IA privé de votre entreprise",
         "Description": "Voici le chat interne proposé par houle.ai à Genève. Il est distinct de SwissGPT d’AlpineAI. Pour votre équipe, nous étudions le choix du modèle, les accès et les possibilités d’hébergement en Suisse."
     },
@@ -93,7 +93,7 @@
         "Contact": "Commencer"
     },
     "Demo": {
-        "Label": "Illustration : un collaborateur pose une question dans un chat ; l'assistant répond à partir des documents de l'entreprise et cite la source ; ici, dans une configuration hébergée en Suisse.",
+        "Label": "Illustration : un collaborateur pose une question dans un chat ; l'assistant répond à partir des documents de l'entreprise et cite la source, hébergé en Suisse.",
         "Question": "Puis-je travailler quelques jours depuis l'étranger ?",
         "Answer": "Oui, avec l'accord de votre responsable, comme le prévoit la directive sur le télétravail.",
         "SourceLabel": "Source",
@@ -101,7 +101,7 @@
         "Doc1": "Directive télétravail",
         "Doc2": "Règles de frais",
         "Doc3": "Guide d'accueil",
-        "Tag": "Configuration hébergée en Suisse",
+        "Tag": "Hébergé en Suisse",
         "Pause": "Mettre l'animation en pause",
         "Play": "Lancer l'animation",
         "Fiction": "Exemple"
@@ -135,7 +135,7 @@
             },
             {
                 "Question": "Pouvons-nous utiliser notre propre abonnement Azure au lieu du vôtre ?",
-                "Answer": "Oui. Vous pouvez tout héberger dans votre propre tenant Azure, ou nous confier l'hébergement dans une région choisie pour le projet, y compris en Suisse. Pour les modèles open source, le déploiement peut aussi se faire sur vos propres serveurs ou chez un hébergeur suisse de votre choix. Dans tous les cas, votre équipe informatique garde la visibilité sur les ressources, les coûts et les flux de données."
+                "Answer": "Oui. Vous pouvez tout héberger dans votre propre tenant Azure, ou utiliser notre infrastructure hébergée en Suisse pour une mise en place plus rapide. Pour les modèles open source, le déploiement peut aussi se faire sur vos propres serveurs ou chez un hébergeur suisse de votre choix. Dans tous les cas, votre équipe informatique garde la visibilité sur les ressources, les coûts et les flux de données."
             },
             {
                 "Question": "Qu'en est-il du support multilingue ?",

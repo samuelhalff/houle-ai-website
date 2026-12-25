@@ -107,7 +107,7 @@
       },
       {
         "Question": "Vos solutions fonctionnent-elles hors ligne ou nécessitent-elles une connexion internet constante ?",
-        "Answer": "Nos add-ins Office nécessitent une connexion internet pour accéder aux modèles IA, car ils communiquent avec les serveurs du modèle, dont l'hébergement se choisit par projet. Cependant, les applications Microsoft 365 elles-mêmes fonctionnent hors ligne et vos documents restent accessibles. Nous concevons des solutions qui gèrent élégamment la connectivité intermittente, avec des retours utilisateur clairs lorsque les fonctionnalités IA sont indisponibles."
+        "Answer": "Nos add-ins Office nécessitent une connexion internet pour accéder aux modèles IA, car ils communiquent avec des serveurs GPT hébergés en Suisse. Cependant, les applications Microsoft 365 elles-mêmes fonctionnent hors ligne et vos documents restent accessibles. Nous concevons des solutions qui gèrent élégamment la connectivité intermittente, avec des retours utilisateur clairs lorsque les fonctionnalités IA sont indisponibles."
       }
     ]
   }

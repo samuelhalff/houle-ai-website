@@ -147,7 +147,7 @@ describe("intent to contact form", () => {
  * Pass 2 (25.12.2026): what the contact journey promises. The offer pages'
  * action says what happens (the contact form, not a demo), the contact page
  * shows the next step of the intent the visitor came with (same commercial.json
- * key as the offer page), the generic copy promises no pilot, the form comes
+ * key as the offer page), the first call is free, the form comes
  * before the other channels and its privacy disclosure links the policy.
  */
 describe("next step per intent", () => {
@@ -178,11 +178,16 @@ describe("next step per intent", () => {
     assert.match(read("src/components/ui/contact-form.tsx"), /\{intent\.nextStep\}/);
   });
 
-  it("the contact page's generic copy promises no pilot", () => {
+  it("the booking block displays the free first call from the home metadata", () => {
     const page = read("app/[locale]/contact/page.tsx");
-    const subtitles = [...page.matchAll(/subtitle:\s*\n?\s*"([^"]+)"/g)].map((m) => m[1]);
-    assert.equal(subtitles.length, LOCALES.length);
-    for (const s of subtitles) assert.doesNotMatch(s, PILOT, s);
+    const promises = { fr: "Premier appel gratuit.", en: "Free first call.", de: "Erstes Gespräch gratis.", es: "Primera llamada gratis.", pt: "Primeiro contato grátis." };
+    for (const locale of LOCALES) {
+      const meta = JSON.parse(read(`src/translations/${locale}/metadata.json`));
+      assert.ok(meta.pages["/"].description.endsWith(promises[locale]), locale);
+      const localized = page.split(`\n  ${locale}: {`)[1].split("\n  },")[0];
+      assert.ok(localized.includes(`callTitle: "${promises[locale]}"`), locale);
+    }
+    assert.match(page, /strings\.callTitle[\s\S]{0,600}channel="booking"/);
   });
 
   it("no contact button is labelled as a demo: every rendered label, every page, every locale", () => {

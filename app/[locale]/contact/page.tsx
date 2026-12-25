@@ -27,9 +27,9 @@ const copy = {
   en: {
     title: "Get in touch",
     subtitle:
-      "Tell us about your project. We start with a first conversation, then propose the next step that fits the service you are interested in.",
+      "Tell us about a use case. We start with a small, measured pilot.",
     callLabel: "Call",
-    callTitle: "Book a short call",
+    callTitle: "Free first call.",
     callDescription:
       "The fastest way to discuss your use case, your data constraints, and next steps.",
     bookingButton: "Book a call",
@@ -90,9 +90,9 @@ const copy = {
   fr: {
     title: "Contactez-nous",
     subtitle:
-      "Parlez-nous de votre projet. Nous commençons par un premier échange, puis nous vous proposons la suite adaptée au service qui vous intéresse.",
+      "Parlez-nous d'un cas d'usage. Nous commençons par un petit pilote mesuré.",
     callLabel: "Appel",
-    callTitle: "Réservez un court appel",
+    callTitle: "Premier appel gratuit.",
     callDescription:
       "Le moyen le plus simple pour parler de votre cas d'usage, de vos contraintes de données et des prochaines étapes.",
     bookingButton: "Réserver un appel",
@@ -154,9 +154,9 @@ const copy = {
   de: {
     title: "Kontakt aufnehmen",
     subtitle:
-      "Erzählen Sie uns von Ihrem Projekt. Wir beginnen mit einem ersten Gespräch und schlagen Ihnen dann den nächsten Schritt vor, der zum gewünschten Angebot passt.",
+      "Erzählen Sie uns von einem Anwendungsfall. Wir beginnen mit einem kleinen, gemessenen Pilot.",
     callLabel: "Anruf",
-    callTitle: "Kurzen Anruf buchen",
+    callTitle: "Erstes Gespräch gratis.",
     callDescription:
       "Der schnellste Weg, um Ihren Anwendungsfall, Ihre Datenvorgaben und die nächsten Schritte zu besprechen.",
     bookingButton: "Anruf buchen",
@@ -219,9 +219,9 @@ const copy = {
   es: {
     title: "Contactar",
     subtitle:
-      "Cuéntenos su proyecto. Empezamos con una primera conversación y luego le proponemos el siguiente paso adecuado al servicio que le interesa.",
+      "Cuéntanos un caso de uso. Empezamos con un piloto pequeño y medido.",
     callLabel: "Llamada",
-    callTitle: "Reserva una llamada breve",
+    callTitle: "Primera llamada gratis.",
     callDescription:
       "La forma más rápida de hablar de tu caso de uso, tus restricciones de datos y los próximos pasos.",
     bookingButton: "Reservar una llamada",
@@ -284,9 +284,9 @@ const copy = {
   pt: {
     title: "Entre em contato",
     subtitle:
-      "Fale-nos do seu projeto. Começamos com uma primeira conversa e depois propomos o próximo passo adequado ao serviço que lhe interessa.",
+      "Conte-nos um caso de uso. Começamos com um piloto pequeno e medido.",
     callLabel: "Ligação",
-    callTitle: "Agende uma ligação curta",
+    callTitle: "Primeiro contato grátis.",
     callDescription:
       "A forma mais rápida de conversar sobre o seu caso de uso, as suas restrições de dados e os próximos passos.",
     bookingButton: "Agendar uma ligação",

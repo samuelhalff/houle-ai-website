@@ -107,7 +107,7 @@
             },
             {
                 "Question": "Funktionieren Ihre Lösungen offline oder benötigen sie eine konstante Internetverbindung?",
-                "Answer": "Unsere Office-Add-Ins benötigen eine Internetverbindung, um auf KI-Modelle zuzugreifen, da sie mit den Servern des Modells kommunizieren, deren Hosting je nach Projekt gewählt wird. Die Microsoft 365-Apps selbst funktionieren jedoch offline, und Ihre Dokumente bleiben zugänglich. Wir gestalten Lösungen, die intermittierende Konnektivität elegant handhaben, mit klarem Benutzer-Feedback, wenn KI-Funktionen nicht verfügbar sind."
+                "Answer": "Unsere Office-Add-Ins benötigen eine Internetverbindung, um auf KI-Modelle zuzugreifen, da sie mit in der Schweiz gehosteten GPT-Servern kommunizieren. Die Microsoft 365-Apps selbst funktionieren jedoch offline, und Ihre Dokumente bleiben zugänglich. Wir gestalten Lösungen, die intermittierende Konnektivität elegant handhaben, mit klarem Benutzer-Feedback, wenn KI-Funktionen nicht verfügbar sind."
             }
         ]
     }

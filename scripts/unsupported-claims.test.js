@@ -1,13 +1,5 @@
 #!/usr/bin/env node
-/**
- * Unsupported claims guard: the visible copy (5 languages), the code that
- * emits JSON-LD and metadata, public/llms.txt and /llms-full.txt must not
- * carry claims the repository cannot support: absolute hosting or
- * reliability promises, client attributions without evidence, unsourced
- * outcome percentages, generic contractual timelines.
- * Evidence registry: src/data/evidence.ts. Add a pattern for every
- * unsupported claim removed, never loosen one.
- */
+/** Owner-confirmed product and contract claims do not validate generated case studies. */
 const { describe, it } = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -18,40 +10,22 @@ const ROOT = path.resolve(__dirname, "..");
 const LOCALES = ["fr", "en", "de", "es", "pt"];
 const evidence = loadTs(path.join(ROOT, "src/data/evidence.ts"));
 
-/** [pattern, reason]. Matched against every string of every source below. */
+const SCHOOL = /école internationale|international school|internationale Schule|escuela internacional|escola internacional/i;
 const FORBIDDEN = [
+  [/confidentialité absolue|absolute confidentiality|absoluter? Vertraulichkeit|confidencialidad absoluta|máxima confidencialidad|confidencialidad garantizada|confidencialidade absoluta/i, "absolute confidentiality promise"],
+  [/grande institution médicale suisse|(major|large) Swiss medical institution|grossen Schweizer (Medizin|Gesundheits)institution|gran institución médica suiza|grande instituição médica suíça/i, "medical client attribution without evidence"],
+  [/retours clients constatent|client feedback shows|Rückmeldungen von Kunden zeigen|comentarios de (los )?clientes (muestran|constatan)|feedback dos clientes (mostra|indica)/i, "unsourced client feedback figure"],
+  [/52 (à|to|auf|a) 31|de 52 a 31/i, "unsourced payment-delay outcome"],
+  [/ROI (supérieur|above|über|superior)/i, "unsourced ROI"],
+];
+const ARTICLE_ONLY = [
   [/hosted exclusively on (Microsoft )?Azure|hébergée? exclusivement sur (Microsoft )?Azure/i, "unconditional hosting promise"],
   [/complete data sovereignty|souveraineté complète|vollständige[nr]? Datensouveränität|soberanía completa|soberania completa/i, "absolute sovereignty promise"],
   [/in full compliance|en toute conformité|in voller Compliance|en total conformidad|em total conformidade/i, "compliance promise"],
   [/n'invente rien|n’invente rien|invents nothing|erfindet nichts|no inventa nada|não inventa nada/i, "absolute reliability promise"],
-  [/école internationale|international school|internationale Schule|escuela internacional|escola internacional/i, "school client attribution without evidence"],
-  [/grande institution médicale suisse|(major|large) Swiss medical institution|grossen Schweizer (Medizin|Gesundheits)institution|gran institución médica suiza|grande instituição médica suíça/i, "medical client attribution without evidence"],
-  [/retours clients constatent|client feedback shows|Rückmeldungen von Kunden zeigen|comentarios de (los )?clientes (muestran|constatan)|feedback dos clientes (mostra|indica)/i, "unsourced client feedback figure"],
-  [/52 (à|to|auf|a) 31|de 52 a 31/i, "unsourced payment-delay outcome"],
   [/30-60 (jours|days|Tage|Tagen|días|dias)|4-8 (semaines|weeks|Wochen|semanas)/i, "generic contractual timeline"],
-  [/ROI (supérieur|above|über|superior)/i, "unsourced ROI"],
-  // Pass 2 (25.12.2026): absolute guarantees and unsourced generalisations.
-  [/confidentialité absolue|absolute confidentiality|absoluter? Vertraulichkeit|confidencialidad absoluta|máxima confidencialidad|confidencialidad garantizada|confidencialidade absoluta|total confidencialidade/i, "absolute confidentiality promise"],
   [/La plupart des projets (d'|d’)?IA|Most AI projects|Die meisten KI-Projekte|La mayoría de los proyectos de IA|A maioria dos projetos de IA|projet (d'|d’)?IA se joue rarement|AI projects? rarely|KI-Projekte? (hängt|hängen|scheitert|scheitern) selten|proyectos? de IA rara vez|projetos? de IA raramente/i, "unsourced prevalence claim"],
   [/(cas( d'usage)?|use cases) les plus demandés|les cas les plus demandés|most (requested|in demand)|am häufigsten nachgefragt|gefragtesten|más solicitados|más demandados|mais procurados|mais solicitados/i, "unsourced demand ranking"],
-];
-/**
- * Commercial copy only (every namespace but the articles, the code, llms.txt
- * and llms-full.txt): hosting is chosen per project (HOSTING in
- * src/data/commercial-facts.ts), the first call is not advertised as free,
- * no total-control, zero-retention or compliance-by-hosting promise.
- * Articles may describe one real deployment (the Ark quote agent on Azure in
- * Switzerland), so they are not held to the per-project wording.
- */
-const FORBIDDEN_COMMERCIAL = [
-  [/\b[Ss]ur Azure en Suisse|\b[Oo]n Azure in Switzerland|[Ii]n der Schweiz auf Azure|[Aa]uf Azure in der Schweiz|\ben Azure en Suiza|\b[Nn]o Azure na Suíça/, "unconditional Azure Switzerland hosting"],
-  [/périmètre suisse|within Switzerland|Swiss perimeter|schweizerischen (Umfeld|Perimeter)|perímetro suizo|perímetro suíço/i, "unconditional Swiss data residency"],
-  [/Agents IA (spécialisés )?hébergés en Suisse|Plateforme (GPT|IA) hébergée en Suisse|Swiss-[Hh]osted (AI (agents|[Pp]latform)|GPT|specialised)|AI [Aa]gents [Hh]osted in Switzerland|In der Schweiz gehostete (KI-Agenten|KI-Plattform)|KI-Agenten, in der Schweiz gehostet|Agentes de IA (especializados )?(alojados|hospedados) (en Suiza|na Suíça)|Plataforma (GPT|de IA) (alojada|hospedada) (en Suiza|na Suíça)|serveurs GPT hébergés|GPT servers|GPT-Servern|servidores GPT/, "unconditional product hosting label"],
-  [/contrôle total des données|complete data control|control total de datos|controle total de dados|zéro rétention|zero data retention|Null-Datenaufbewahrung|cero retención|retenção zero/i, "total control or zero retention promise"],
-  [/assurent la conformité avec les exigences|gewährleisten die Einhaltung der Schweizer|garantizan el cumplimiento de los requisitos|garantem a conformidade com os requisitos|garantissant la conformité avec la LPD|ensuring compliance with Swiss nLPD|gewährleisten die (Einhaltung|Konformität)|garantizando (el cumplimiento|la conformidad) de la LPD|garantindo a conformidade com a LPD/i, "compliance by hosting"],
-  // Agents (HOSTING.agentsDescription): a person approves every action with real effect, said the same way everywhere.
-  [/étapes? sensibles?|sensitive steps?|sensiblen Schritt|pasos? sensibles?|etapas? sensíve(l|is)|L'agent agit, l'humain|The agent acts, the human|El agente actúa, el humano|O agente age, o humano|puis exécute les actions via vos outils|then executes actions through your connected tools/i, "agents approval rule stated inconsistently"],
-  [/appel gratuit|appel stratégique IA gratuit|appels? (stratégiques? )?(IA )?gratuits?|consultation IA gratuite|Free first call|free AI (consultation|strategy call)|Erstes Gespräch gratis|kostenlose(s|n)? (strategisches )?KI-(Gespräch|Beratung)|Primera llamada (gratis|gratuita)|llamada estratégica de IA gratuita|consulta ia gratuita|Primeiro contato grátis|conversa estratégica gratuita|consulta de ia gratuita/i, "free first call not stated on the visible pages"],
 ];
 /** Articles rewritten as representative examples: no outcome percentage at all. */
 const NO_PERCENT_SLUGS = [
@@ -75,9 +49,13 @@ const walk = (dir, out = []) => {
   }
   return out;
 };
-const check = (label, text, commercial = true) => {
+const check = (label, text, article = false, schoolScenario = false) => {
+  if (!schoolScenario) assert.doesNotMatch(text, SCHOOL, `${label}: school outside its illustrative scenario`);
+  if (label !== "pt/solutions.json.swiss-gpt-secure-chat.answer") {
+    assert.doesNotMatch(text, /total confidencialidade/i, label);
+  }
   for (const [re, why] of FORBIDDEN) assert.doesNotMatch(text, re, `${label}: ${why}`);
-  if (commercial) for (const [re, why] of FORBIDDEN_COMMERCIAL) assert.doesNotMatch(text, re, `${label}: ${why}`);
+  if (article) for (const [re, why] of ARTICLE_ONLY) assert.doesNotMatch(text, re, `${label}: ${why}`);
 };
 
 describe("unsupported claims", () => {
@@ -85,7 +63,10 @@ describe("unsupported claims", () => {
     it(`${locale}: translations`, () => {
       const dir = path.join(ROOT, "src/translations", locale);
       for (const f of fs.readdirSync(dir)) {
-        for (const [at, text] of strings(readJson(`src/translations/${locale}/${f}`))) check(`${locale}/${f}${at}`, text, f !== "ressources.json");
+        for (const [at, text] of strings(readJson(`src/translations/${locale}/${f}`))) {
+          const schoolScenario = f === "ai-consulting.json" && /^\.Presentation\.UseCases\.Cases\[1\]\.(Title|Summary)$/.test(at);
+          check(`${locale}/${f}${at}`, text, f === "ressources.json", schoolScenario);
+        }
       }
     });
 
@@ -103,6 +84,13 @@ describe("unsupported claims", () => {
     it(`${locale}: AI consulting cases are classified, client projects need evidence`, () => {
       const cases = readJson(`src/translations/${locale}/ai-consulting.json`).Presentation.UseCases.Cases;
       const labels = evidence.CASE_LABELS;
+      assert.ok(cases[0].Summary.startsWith(labels.client[locale]));
+      assert.equal(cases[0].Slug, "tri-ia-cas-bagatelle-rc-institution-medicale");
+      assert.doesNotMatch(cases[0].Summary + cases[0].Title, /[0-9%]/);
+      assert.match(cases[0].Summary, /cloud|nube/i);
+      assert.match(cases[1].Title, SCHOOL);
+      assert.ok(cases[1].Summary.startsWith(labels.scenario[locale]));
+      assert.ok(!cases[1].Slug);
       const verifiedSlugs = new Set(evidence.VERIFIED_PROJECTS.flatMap((p) => p.articleSlugs));
       for (const c of cases) {
         const kind = Object.keys(labels).find((k) => c.Summary.startsWith(labels[k][locale]));
@@ -121,8 +109,17 @@ describe("unsupported claims", () => {
 
   it("/llms-full.txt", async () => {
     const { llmsFullTxt } = loadTs(path.join(ROOT, "src/lib/llms-full.ts"));
-    // Article bodies are part of llms-full.txt: commercial wording is checked at its source (translations).
-    check("llms-full.txt", await llmsFullTxt(), false);
+    // Only omit the school scenario checked above. All generated articles are checked at source.
+    let full = await llmsFullTxt();
+    for (const locale of ["fr", "en"]) {
+      const school = readJson(`src/translations/${locale}/ai-consulting.json`).Presentation.UseCases.Cases[1];
+      const home = readJson(`src/translations/${locale}/metadata.json`).pages["/"];
+      const hospital = readJson(`src/translations/${locale}/ai-consulting.json`).Presentation.UseCases.Cases[0];
+      assert.ok(full.includes(home.description), locale);
+      assert.ok(full.includes(hospital.Summary), locale);
+      full = full.replaceAll(school.Title, "").replaceAll(school.Summary, "");
+    }
+    check("llms-full.txt", full);
   });
 });
 

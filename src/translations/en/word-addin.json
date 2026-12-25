@@ -107,7 +107,7 @@
             },
             {
                 "Question": "Do your solutions work offline or require constant internet connection?",
-                "Answer": "Our Office add-ins require internet connectivity to access AI models, as they communicate with the model servers, whose hosting is chosen per project. However, Microsoft 365 apps themselves work offline, and your documents remain accessible. We design solutions to handle intermittent connectivity gracefully, with clear user feedback when AI features are unavailable."
+                "Answer": "Our Office add-ins require internet connectivity to access AI models, as they communicate with Swiss-hosted GPT servers. However, Microsoft 365 apps themselves work offline, and your documents remain accessible. We design solutions to handle intermittent connectivity gracefully, with clear user feedback when AI features are unavailable."
             }
         ]
     }

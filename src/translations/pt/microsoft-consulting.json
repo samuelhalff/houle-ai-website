@@ -38,7 +38,7 @@
         },
         "Azure": {
             "Title": "Infraestrutura e serviços em nuvem Azure",
-            "Intro": "Além das ferramentas de produtividade do Microsoft 365, o Azure oferece uma plataforma em nuvem completa para hospedar suas aplicações, gerenciar seus dados e automatizar seus processos empresariais. Para as empresas cujos dados devem permanecer na Suíça, implementamos nos centros de dados suíços do Azure (Switzerland North). O alojamento, por si só, não torna um tratamento conforme à LPD ou ao RGPD: em cada projeto documentamos também onde funcionam os dados e quem tem acesso.",
+            "Intro": "Além das ferramentas de produtividade do Microsoft 365, o Azure oferece uma plataforma em nuvem completa para hospedar suas aplicações, gerenciar seus dados e automatizar seus processos empresariais. Nossas soluções Azure estão hospedadas em centros de dados suíços (Switzerland North), garantindo a conformidade com a LPD suíça e o RGPD para empresas de Genebra que requerem residência de dados na Suíça.",
             "Functions": {
                 "Title": "Azure Functions: computação sem servidor",
                 "Text": "Azure Functions permite executar código baseado em eventos sem gerenciar infraestrutura de servidor. Utilizamos este serviço para criar microsserviços reativos que são acionados em resposta a eventos: upload de arquivos no SharePoint, mensagens em filas, requisições HTTP ou gatilhos do Power Automate. Esta arquitetura sem servidor reduz os custos, pois você paga apenas pelo tempo de execução real, e ela escala automaticamente de acordo com a carga. É ideal para processamento de dados, integrações de API e fluxos de trabalho de automação empresarial."
@@ -57,7 +57,7 @@
             },
             "Security": {
                 "Title": "Segurança e identidade Azure",
-                "Text": "Azure Active Directory (Azure AD) é a base de identidade para todos os seus serviços em nuvem e aplicações. Configuramos autenticação multifator, acesso condicional baseado em riscos e governança de identidades. Azure Key Vault protege seus segredos, certificados e chaves de criptografia. Azure Security Center monitora continuamente seus recursos para detectar ameaças e recomendar melhorias de segurança. Esses serviços contribuem para a conformidade com os requisitos regulatórios suíços."
+                "Text": "Azure Active Directory (Azure AD) é a base de identidade para todos os seus serviços em nuvem e aplicações. Configuramos autenticação multifator, acesso condicional baseado em riscos e governança de identidades. Azure Key Vault protege seus segredos, certificados e chaves de criptografia. Azure Security Center monitora continuamente seus recursos para detectar ameaças e recomendar melhorias de segurança. Esses serviços garantem a conformidade com os requisitos regulatórios suíços."
             },
             "DevOps": {
                 "Title": "Azure DevOps e automação",
@@ -189,7 +189,7 @@
             },
             {
                 "Question": "As soluções Azure são alojadas na Suíça?",
-                "Answer": "Sim, podemos implementar as suas soluções Azure em centros de dados suíços (Switzerland North) quando os seus dados devem permanecer na Suíça. O alojamento, por si só, não torna um tratamento conforme à LPD ou ao RGPD: em cada projeto documentamos também onde funcionam os dados e quem tem acesso."
+                "Answer": "Sim, as nossas soluções Azure são alojadas em centros de dados suíços (Switzerland North), garantindo a conformidade com a LPD suíça e o RGPD para empresas que necessitam de residência de dados na Suíça."
             },
             {
                 "Question": "Como é que o Power BI se liga aos dados existentes da empresa?",

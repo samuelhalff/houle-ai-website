@@ -42,14 +42,14 @@ export default async function ProductsPage(props: { params: Promise<{ locale: st
 
   const pageIntro =
     locale === "fr"
-      ? "Des produits IA prêts à l'emploi : add-ins pour Microsoft 365, modèles d'IA hébergés en Suisse quand vos données l'exigent (par exemple pour trier des petits sinistres RC couverts par le secret médical), et sites web que vous modifiez vous-même par chat."
+      ? "Des produits IA prêts à l'emploi : add-ins pour Microsoft 365, modèles d'IA exécutés chez des fournisseurs de cloud suisses pour que vos données restent en Suisse, et sites web que vous modifiez vous-même par chat. Nous travaillons avec un établissement hospitalier suisse pour automatiser le traitement des petits sinistres de responsabilité civile. Le comité cloud de l’établissement examine le projet."
     : locale === "de"
-      ? "Einsatzbereite KI-Produkte: Add-Ins für Microsoft 365, KI-Modelle mit Hosting in der Schweiz, wenn Ihre Daten es verlangen (zum Beispiel für die Triage kleiner Haftpflichtfälle unter Arztgeheimnis), und Websites, die Sie selbst per Chat ändern."
+      ? "Einsatzbereite KI-Produkte: Add-Ins für Microsoft 365, KI-Modelle bei Schweizer Cloud-Anbietern, damit Ihre Daten in der Schweiz bleiben, und Websites, die Sie selbst per Chat ändern. Wir arbeiten mit einem Schweizer Spital daran, die Bearbeitung kleiner Haftpflichtfälle zu automatisieren. Das Cloud-Gremium des Spitals prüft das Projekt."
     : locale === "es"
-      ? "Productos de IA listos para usar: complementos para Microsoft 365, modelos de IA alojados en Suiza cuando sus datos lo requieren (por ejemplo, para clasificar pequeños siniestros de responsabilidad civil sujetos al secreto médico) y sitios web que usted mismo edita por chat."
+      ? "Productos de IA listos para usar: complementos para Microsoft 365, modelos de IA en proveedores de nube suizos para que sus datos se queden en Suiza y sitios web que usted mismo edita por chat. Trabajamos con un hospital suizo para automatizar la tramitación de pequeños siniestros de responsabilidad civil. El comité de la nube del hospital está revisando el proyecto."
     : locale === "pt"
-      ? "Produtos de IA prontos a usar: complementos para Microsoft 365, modelos de IA alojados na Suíça quando os seus dados o exigem (por exemplo, para triar pequenos sinistros de responsabilidade civil sujeitos ao sigilo médico) e sites que altera por chat."
-    : "Ready-to-use AI products: add-ins for Microsoft 365, AI models hosted in Switzerland when your data requires it (for example, to sort minor liability claims covered by medical secrecy), and websites you update yourself by chat.";
+      ? "Produtos de IA prontos a usar: complementos para Microsoft 365, modelos de IA em fornecedores de cloud suíços para que os seus dados fiquem na Suíça e sites que altera por chat. Estamos a trabalhar com um hospital suíço para automatizar o tratamento de pequenos sinistros de responsabilidade civil. O comité de cloud do hospital está a analisar o projeto."
+    : "Ready-to-use AI products: add-ins for Microsoft 365, AI models run on Swiss cloud providers so your data stays in Switzerland, and websites you update yourself by chat. We are working with a Swiss hospital to automate the processing of minor liability claims. The hospital’s cloud committee is reviewing the project.";
 
   const learnMore =
     locale === "fr" ? "En savoir plus"
@@ -107,14 +107,14 @@ export default async function ProductsPage(props: { params: Promise<{ locale: st
       title: "Swiss GPT",
       description:
         locale === "fr"
-          ? "Chat interne pour votre équipe. Nous choisissons avec vous le modèle, les accès et l'hébergement, y compris en Suisse quand vos données l'exigent."
+          ? "Plateforme GPT d'entreprise hébergée en Suisse avec souveraineté complète des données. Accédez aux derniers modèles IA en toute conformité."
         : locale === "de"
-          ? "Interner Chat für Ihr Team. Modell, Zugriffsrechte und Hosting wählen wir mit Ihnen, auch in der Schweiz, wenn Ihre Daten es verlangen."
+          ? "In der Schweiz gehostete Unternehmens-GPT-Plattform mit vollständiger Datensouveränität. Zugriff auf die neuesten KI-Modelle in voller Compliance."
         : locale === "es"
-          ? "Chat interno para su equipo. Elegimos con usted el modelo, los accesos y el alojamiento, también en Suiza cuando sus datos lo requieren."
+          ? "Plataforma GPT empresarial alojada en Suiza con soberanía completa de datos. Acceda a los últimos modelos de IA en total conformidad."
         : locale === "pt"
-          ? "Chat interno para a sua equipa. Escolhemos consigo o modelo, os acessos e o alojamento, também na Suíça quando os seus dados o exigem."
-        : "Internal chat for your team. We choose the model, access rights and hosting with you, including in Switzerland when your data requires it.",
+          ? "Plataforma GPT empresarial hospedada na Suíça com soberania completa de dados. Acesse os modelos de IA mais recentes em total conformidade."
+        : "Enterprise GPT platform hosted in Switzerland with complete data sovereignty. Access the latest AI models in full compliance.",
     },
     {
       href: `${localePrefix}/products/chat-website/`,

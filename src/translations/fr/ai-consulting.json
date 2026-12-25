@@ -4,7 +4,7 @@
         "Description": "Un conseil IA indépendant des éditeurs, de l'atelier de découverte à la mise en production. Nous choisissons avec vous les cas d'usage qui valent la peine et le modèle adapté, y compris des modèles open source hébergés en Suisse."
     },
     "Presentation": {
-        "Intro": "Avec vous, nous choisissons d'abord le cas d'usage et fixons les règles. Notre travail commence par vos processus : où part le temps, quelles décisions se répètent, quelles données sont en jeu. Le choix du modèle vient ensuite, et il n'est lié à aucun éditeur.",
+        "Intro": "La plupart des projets IA n'échouent pas à cause du modèle, mais parce que le cas d'usage était mal choisi ou que personne n'avait fixé les règles. Notre travail commence donc par vos processus : où part le temps, quelles décisions se répètent, quelles données sont en jeu. Le choix du modèle vient ensuite, et il n'est lié à aucun éditeur.",
         "Why": {
             "Title": "Pourquoi un conseil indépendant",
             "Text": "Un modèle d'OpenAI sur Azure, un modèle d'Anthropic ou de Mistral, ou un modèle open source comme Llama, Qwen ou Gemma n'ont ni les mêmes forces, ni les mêmes coûts, ni les mêmes conséquences pour vos données. Un intégrateur lié à un seul éditeur vous proposera sa plateforme. Nous comparons les options sur votre cas, avec vos documents, et nous vous disons aussi quand l'IA n'est pas la bonne réponse."
@@ -87,17 +87,17 @@
             }
         },
         "UseCases": {
-            "Title": "Scénarios types et guide de décision",
-            "Intro": "Scénarios représentatifs des projets que nous menons et guide de décision, décrits sans nom de client ni résultat chiffré.",
+            "Title": "Mandat en cours et scénarios types",
+            "Intro": "Un mandat hospitalier en cours, des scénarios types et un guide de décision.",
             "Cases": [
                 {
-                    "Title": "Institution médicale : petits sinistres RC",
+                    "Title": "Hôpital suisse et petits sinistres RC",
                     "Slug": "tri-ia-cas-bagatelle-rc-institution-medicale",
-                    "Summary": "Scénario type. Pour le service juridique d'une institution médicale, un modèle hébergé en Suisse classe les cas bagatelle de responsabilité civile (objets perdus, objets endommagés, lésions dentaires), vérifie la complétude des dossiers, prépare les accusés de réception et un projet de réponse. Un juriste valide chaque réponse."
+                    "Summary": "Projet client. Nous travaillons avec un établissement hospitalier suisse pour automatiser le traitement des petits sinistres de responsabilité civile. Le comité cloud de l’établissement examine le projet."
                 },
                 {
-                    "Title": "Revue de sécurité d'une plateforme IA interne",
-                    "Summary": "Type de mission. Pour une organisation qui a développé en interne une plateforme IA contenant des données personnelles : revue du code, de l'architecture cloud, des intégrations et de la couche IA, analyse automatisée puis revue manuelle des zones sensibles (authentification, autorisations, secrets, IA), et enfin rapport et atelier avec la direction."
+                    "Title": "École internationale : revue de sécurité d'une plateforme IA",
+                    "Summary": "Scénario type. Pour une école internationale en Suisse, revue du code, de l'architecture Azure, des intégrations et de la couche IA d'une plateforme développée en interne qui contient des données d'élèves : analyse automatisée, revue manuelle des zones sensibles (authentification, autorisations, secrets, IA), puis rapport et atelier avec la direction."
                 },
                 {
                     "Title": "Open source hébergé en Suisse ou abonnement américain",
@@ -248,7 +248,7 @@
             },
             {
                 "Question": "Quel support continu fournissez-vous après l'implémentation ?",
-                "Answer": "Le support après la mise en production est convenu dans l'offre écrite de chaque projet. Il peut comprendre des points réguliers, des corrections, des améliorations et une surveillance du fonctionnement. Pour un système critique, des temps de réponse et une procédure d'escalade peuvent y être fixés."
+                "Answer": "Nous proposons des forfaits de support flexibles allant du support email de base à la gestion de compte dédiée. Les arrangements typiques incluent des points mensuels, des corrections de bugs prioritaires, des améliorations de fonctionnalités et un monitoring proactif. Pour les systèmes critiques, nous fournissons un support avec SLA et des temps de réponse définis et des procédures d'escalade."
             },
             {
                 "Question": "Vos solutions sont-elles compatibles avec les exigences du secteur public et gouvernemental ?",

@@ -32,23 +32,32 @@ describe("sitewide entities (default of 25.12.2026 and after2 scorings)", () => 
   stubTs(path.join(ROOT, "src/lib/i18n.ts"), { locales: ["fr", "en", "de", "es", "pt"], defaultLocale: "fr" });
   const meta = loadTs(path.join(ROOT, "src/lib/metadata.ts"));
   const sd = loadTs(path.join(ROOT, "src/lib/structuredData.ts"));
-  const deepKeys = (o, out = []) => {
-    if (o && typeof o === "object") for (const [k, v] of Object.entries(o)) out.push(k), deepKeys(v, out);
-    return out;
-  };
+  it("LocalBusiness publishes the confirmed weekday hours", () => {
+    const local = meta.generateLocalBusinessStructuredData();
+    assert.deepEqual(local.openingHours, ["Mo-Fr 09:00-18:00"]);
+    assert.deepEqual(local.openingHoursSpecification, {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+      opens: "09:00",
+      closes: "18:00",
+    });
+  });
 
-  it("LocalBusiness declares no opening hours (no published source)", () => {
-    const keys = deepKeys(meta.generateLocalBusinessStructuredData());
-    assert.deepEqual(keys.filter((k) => /^openingHours/i.test(k)), []);
-    for (const file of ["src/lib/metadata.ts", "src/lib/structuredData.ts", "app/layout.tsx"]) {
-      assert.doesNotMatch(fs.readFileSync(path.join(ROOT, file), "utf8"), /openingHours\w*\s*:/, file);
-    }
+  it("Swiss GPT declares Azure Switzerland and the service features", () => {
+    const gpt = meta.generateEnterpriseGPTServiceStructuredData();
+    assert.match(gpt.description, /hosted exclusively on Microsoft Azure Switzerland/);
+    assert.ok(gpt.serviceType.includes("Data Sovereignty"));
+    assert.ok(gpt.serviceType.includes("nLPD/GDPR Compliance"));
+    assert.equal(gpt.hasOfferCatalog.itemListElement.length, 2);
   });
 
   it("both #organization records state the same facts", () => {
     const a = meta.generateOrganizationStructuredData();
     const b = sd.buildOrganizationSchema();
     assert.equal(a["@id"], b["@id"]);
+    assert.equal(a.foundingDate, "2024-01-01");
+    assert.deepEqual(a.areaServed, b.areaServed);
+    assert.deepEqual(a.areaServed.map(({ name }) => name), ["Geneva", "Lausanne", "Zürich", "Bern", "Switzerland"]);
     for (const key of ["name", "legalName", "foundingDate", "taxID", "description", "url", "email"]) {
       if (key in a || key in b) assert.deepEqual(a[key], b[key], key);
     }

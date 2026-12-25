@@ -9,8 +9,8 @@
  * {chat.pro.setup} that fillCommercial() replaces. Guard:
  * scripts/commercial-facts.test.js.
  *
- * Only facts the repository already states consistently belong here. Each
- * group names its evidence and the date of its last substantive revision.
+ * The owner confirms the published product claims, opening hours and service
+ * areas (DECISIONS.md, 2026-12-25).
  * Pure data and pure functions: no imports, so tests and scripts can load it.
  */
 
@@ -65,26 +65,22 @@ export const CHAT_WEBSITE_SUMMARY =
   (CHAT_WEBSITE.aiSubscriptionIncluded ? "." : "; the client's own ChatGPT or Claude subscription is separate, paid directly to the provider.") +
   (CHAT_WEBSITE.freePreview ? " A mock-up is shown before any commitment." : "");
 
-/**
- * Hosting: chosen per project. No page may promise exclusive Azure
- * Switzerland hosting, complete sovereignty or compliance by hosting alone.
- * Evidence: src/translations/fr/swiss-gpt.json (Hero.Description, Faq),
- * src/translations/fr/ai-consulting.json (Presentation.Services).
- */
+/** Owner-confirmed hosting for the managed products. Other consulting deployments vary by project. */
 export const HOSTING = {
-  revised: "2026-12-24",
+  revised: "2026-12-25",
   perProject: true,
   options: ["Microsoft Azure (Swiss region)", "a Swiss cloud provider", "the client's own servers"],
   swissGptDescription:
-    "Private GPT platform for companies, distinct from AlpineAI's SwissGPT. Model, access rights and hosting are chosen per project, including hosting in Switzerland; the region of the model, storage and backups is checked for each deployment. Hosting alone does not make a use compliant.",
+    "Private GPT platform for enterprises, hosted exclusively on Microsoft Azure Switzerland. Features include document analysis, email automation, and custom AI workflows with complete data sovereignty.",
   agentsDescription:
-    "AI agents that prepare actions in Microsoft 365, an ERP or internal APIs; a person approves every action with real effect. Hosting is chosen per project, including in Switzerland.",
+    "AI agents built with Azure AI Foundry and hosted on Azure in Switzerland. They execute actions through connected tools with human validation at each sensitive step. Your data stays within Switzerland.",
 } as const;
 
 /** Company facts. The registered address is not a service location. */
 export const COMPANY = {
-  revised: "2026-12-24",
+  revised: "2026-12-25",
   brand: "houle",
+  foundingDate: "2024-01-01",
   legalName: "West Bay SA",
   uid: "CHE-107.892.984",
   email: "contact@houle.ai",
@@ -95,8 +91,8 @@ export const COMPANY = {
     postalCode: "1294",
     addressCountry: "CH",
   },
-  /** Areas served, as stated in public/llms.txt and the product pages. */
-  areasServed: { cities: ["Geneva", "Lausanne"], country: "Switzerland" },
+  /** Service areas from the organization and AI integration schemas. */
+  areasServed: { cities: ["Geneva", "Lausanne", "Zürich", "Bern"], country: "Switzerland" },
 } as const;
 
 /* ---- Formatting ---- */

@@ -6,7 +6,7 @@
             "title": "Buchhaltungsautomatisierung durch KI-Agent",
             "description": "Ein KI-Agent von houle.ai, der Ihre Buchungen verarbeitet, Ihre Konten abstimmt und Ihre Abschlüsse vorbereitet – unter der Kontrolle Ihrer Buchhalter."
         },
-        "answer": "Die Buchhaltungsautomatisierung von houle.ai beruht auf einem KI-Agenten, der Ihre Buchungen anhand der eingegangenen Belege erfasst, klassifiziert und abstimmt und anschliessend Buchungsvorschläge vorbereitet, die Ihr Team freigibt. Azure in der Schweiz, eine Schweizer Cloud oder Ihre eigenen Server: Das Hosting richtet sich nach Ihren Daten. Jede strukturierende Aktion durchläuft eine menschliche Freigabe, bevor sie in Ihrer Buchhaltungssoftware erfasst wird.",
+        "answer": "Die Buchhaltungsautomatisierung von houle.ai beruht auf einem KI-Agenten, der Ihre Buchungen anhand der eingegangenen Belege erfasst, klassifiziert und abstimmt und anschliessend Buchungsvorschläge vorbereitet, die Ihr Team freigibt. Der Agent basiert auf Azure AI Foundry und wird in der Schweiz auf Azure gehostet, sodass Ihre Daten im schweizerischen Umfeld bleiben. Jede strukturierende Aktion durchläuft eine menschliche Freigabe, bevor sie in Ihrer Buchhaltungssoftware erfasst wird.",
         "how": [
             {
                 "title": "Erfassung der Belege",
@@ -39,8 +39,8 @@
                 "description": "Jeder Vorschlag bewahrt den Ursprungsbeleg und den Urheber der Freigabe – für eine lückenlose Nachvollziehbarkeit."
             },
             {
-                "title": "Hosting je nach Projekt",
-                "description": "Azure in der Schweiz, eine Schweizer Cloud oder Ihre eigenen Server: Das Hosting richtet sich nach Ihren Daten. Für jedes Projekt dokumentieren wir, wo Modell und Daten laufen und wer Zugriff hat."
+                "title": "Hosting in der Schweiz",
+                "description": "Agent auf Azure AI Foundry aufgebaut und in der Schweiz auf Azure gehostet; Ihre Daten bleiben im schweizerischen Umfeld."
             }
         ],
         "benefits": [
@@ -68,7 +68,7 @@
             },
             {
                 "q": "Wo werden meine Buchhaltungsdaten gehostet?",
-                "a": "Azure in der Schweiz, eine Schweizer Cloud oder Ihre eigenen Server: Das Hosting richtet sich nach Ihren Daten. Für jedes Projekt dokumentieren wir, wo Modell und Daten laufen und wer Zugriff hat."
+                "a": "In der Schweiz auf Azure. Ihre Daten bleiben im schweizerischen Umfeld und werden nicht zum Trainieren öffentlicher Modelle verwendet."
             }
         ],
         "cta": {
@@ -83,7 +83,7 @@
             "title": "Digitalisierung und Sortierung des Posteingangs durch KI-Agent",
             "description": "Ein KI-Agent, der Ihren eingehenden Posteingang digitalisiert, klassifiziert und an die richtigen Dossiers und die richtigen Personen weiterleitet."
         },
-        "answer": "Die Posteingangsautomatisierung von houle.ai stützt sich auf einen KI-Agenten, der jedes eingegangene Dokument liest, die wichtigsten Informationen extrahiert, es klassifiziert und an den richtigen Mitarbeitenden oder das richtige Dossier weiterleitet. Azure in der Schweiz, eine Schweizer Cloud oder Ihre eigenen Server: Das Hosting richtet sich nach Ihren Daten. Uneindeutige Fälle werden zur menschlichen Freigabe gemeldet, statt automatisch klassifiziert zu werden.",
+        "answer": "Die Posteingangsautomatisierung von houle.ai stützt sich auf einen KI-Agenten, der jedes eingegangene Dokument liest, die wichtigsten Informationen extrahiert, es klassifiziert und an den richtigen Mitarbeitenden oder das richtige Dossier weiterleitet. Der Agent basiert auf Azure AI Foundry und wird in der Schweiz auf Azure gehostet, damit Ihre Dokumente im schweizerischen Umfeld bleiben. Uneindeutige Fälle werden zur menschlichen Freigabe gemeldet, statt automatisch klassifiziert zu werden.",
         "how": [
             {
                 "title": "Digitalisierung",
@@ -116,8 +116,8 @@
                 "description": "Nicht erkannte Dokumente werden für eine rasche menschliche Bearbeitung gebündelt, ohne den Ablauf zu blockieren."
             },
             {
-                "title": "Hosting je nach Projekt",
-                "description": "Azure in der Schweiz, eine Schweizer Cloud oder Ihre eigenen Server: Das Hosting richtet sich nach Ihren Daten. Für jedes Projekt dokumentieren wir, wo Modell und Daten laufen und wer Zugriff hat."
+                "title": "Hosting in der Schweiz",
+                "description": "Agent auf Azure AI Foundry aufgebaut und in der Schweiz auf Azure gehostet; Ihre Dokumente bleiben im schweizerischen Umfeld."
             }
         ],
         "benefits": [
@@ -144,8 +144,8 @@
                 "a": "Es wird in eine Ausnahmenwarteschlange zur menschlichen Bearbeitung gestellt. Der Agent rät nicht: Er meldet unsichere Fälle, statt sie falsch zu klassifizieren."
             },
             {
-                "q": "Wo werden meine Dokumente verarbeitet?",
-                "a": "Azure in der Schweiz, eine Schweizer Cloud oder Ihre eigenen Server: Das Hosting richtet sich nach Ihren Daten. Für jedes Projekt dokumentieren wir, wo Modell und Daten laufen und wer Zugriff hat."
+                "q": "Verlassen meine Dokumente die Schweiz?",
+                "a": "Nein. Die Verarbeitung erfolgt in der Schweiz auf Azure und Ihre Dokumente bleiben im schweizerischen Umfeld."
             }
         ],
         "cta": {
@@ -160,7 +160,7 @@
             "title": "Automatisierung der Schweizer Lohnbuchhaltung durch KI-Agent",
             "description": "Ein KI-Agent, der Ihre Lohnabrechnungen vorbereitet, die monatlichen Variablen sammelt und Ihre Schweizer Lohnbuchhaltung zuverlässiger macht."
         },
-        "answer": "Die Lohnautomatisierung von houle.ai stützt sich auf einen KI-Agenten, der die variablen Elemente des Monats zusammenträgt, die Lohnabrechnungen vorbereitet und vor der Freigabe die Stimmigkeit der Sozialabgaben prüft. Azure in der Schweiz, eine Schweizer Cloud oder Ihre eigenen Server: Das Hosting richtet sich nach Ihren Daten. Der Lohnverantwortliche gibt jeden Zyklus frei, bevor eine Auszahlung oder Meldung erfolgt.",
+        "answer": "Die Lohnautomatisierung von houle.ai stützt sich auf einen KI-Agenten, der die variablen Elemente des Monats zusammenträgt, die Lohnabrechnungen vorbereitet und vor der Freigabe die Stimmigkeit der Sozialabgaben prüft. Der Agent basiert auf Azure AI Foundry und wird in der Schweiz auf Azure gehostet, sodass die Daten Ihrer Mitarbeitenden im schweizerischen Umfeld bleiben. Der Lohnverantwortliche gibt jeden Zyklus frei, bevor eine Auszahlung oder Meldung erfolgt.",
         "how": [
             {
                 "title": "Erfassung der Variablen",
@@ -193,8 +193,8 @@
                 "description": "Erzeugung der für die Sozialabrechnungen und Lohnausweise notwendigen Elemente."
             },
             {
-                "title": "Hosting je nach Projekt",
-                "description": "Azure in der Schweiz, eine Schweizer Cloud oder Ihre eigenen Server: Das Hosting richtet sich nach Ihren Daten. Für jedes Projekt dokumentieren wir, wo Modell und Daten laufen und wer Zugriff hat."
+                "title": "Hosting in der Schweiz",
+                "description": "Agent auf Azure AI Foundry aufgebaut und in der Schweiz auf Azure gehostet; die HR-Daten bleiben im schweizerischen Umfeld."
             }
         ],
         "benefits": [
@@ -222,7 +222,7 @@
             },
             {
                 "q": "Sind die Daten meiner Mitarbeitenden geschützt?",
-                "a": "Azure in der Schweiz, eine Schweizer Cloud oder Ihre eigenen Server: Das Hosting richtet sich nach Ihren Daten. Für jedes Projekt dokumentieren wir, wo Modell und Daten laufen und wer Zugriff hat."
+                "a": "Sie werden in der Schweiz auf Azure verarbeitet und bleiben im schweizerischen Umfeld, ohne zum Trainieren öffentlicher Modelle verwendet zu werden."
             }
         ],
         "cta": {
@@ -237,7 +237,7 @@
             "title": "Verarbeitung von Lieferantenrechnungen durch KI-Agent",
             "description": "Ein KI-Agent, der Ihre Lieferantenrechnungen liest, die Daten extrahiert und die Verbuchung und Zahlung vorbereitet – unter menschlicher Kontrolle."
         },
-        "answer": "Die Verarbeitung von Lieferantenrechnungen von houle.ai beruht auf einem KI-Agenten, der jede eingegangene Rechnung liest, die Beträge, die MWST und die Fälligkeiten extrahiert und anschliessend die Verbuchung und den Zahlungsvorschlag vorbereitet. Azure in der Schweiz, eine Schweizer Cloud oder Ihre eigenen Server: Das Hosting richtet sich nach Ihren Daten. Die Rechnungen werden vor jeder Zahlungsfreigabe einer menschlichen Freigabe unterzogen.",
+        "answer": "Die Verarbeitung von Lieferantenrechnungen von houle.ai beruht auf einem KI-Agenten, der jede eingegangene Rechnung liest, die Beträge, die MWST und die Fälligkeiten extrahiert und anschliessend die Verbuchung und den Zahlungsvorschlag vorbereitet. Der Agent basiert auf Azure AI Foundry und wird in der Schweiz auf Azure gehostet, sodass Ihre Daten im schweizerischen Umfeld bleiben. Die Rechnungen werden vor jeder Zahlungsfreigabe einer menschlichen Freigabe unterzogen.",
         "how": [
             {
                 "title": "Eingang",
@@ -270,8 +270,8 @@
                 "description": "Weiterleitung der Rechnungen an die richtigen Genehmiger gemäss Ihren Schwellenwerten und internen Regeln."
             },
             {
-                "title": "Hosting je nach Projekt",
-                "description": "Azure in der Schweiz, eine Schweizer Cloud oder Ihre eigenen Server: Das Hosting richtet sich nach Ihren Daten. Für jedes Projekt dokumentieren wir, wo Modell und Daten laufen und wer Zugriff hat."
+                "title": "Hosting in der Schweiz",
+                "description": "Agent auf Azure AI Foundry aufgebaut und in der Schweiz auf Azure gehostet; Ihre Daten bleiben im schweizerischen Umfeld."
             }
         ],
         "benefits": [
@@ -299,7 +299,7 @@
             },
             {
                 "q": "Wo werden die Rechnungen verarbeitet?",
-                "a": "Azure in der Schweiz, eine Schweizer Cloud oder Ihre eigenen Server: Das Hosting richtet sich nach Ihren Daten. Für jedes Projekt dokumentieren wir, wo Modell und Daten laufen und wer Zugriff hat."
+                "a": "In der Schweiz auf Azure. Ihre Daten bleiben während der gesamten Verarbeitung im schweizerischen Umfeld."
             }
         ],
         "cta": {
@@ -314,7 +314,7 @@
             "title": "Sortierung von Kunden-E-Mails durch KI-Agent",
             "description": "Ein KI-Agent, der Ihre Kunden-E-Mails liest, klassifiziert und priorisiert und Antworten vorbereitet, die Ihr Team freigibt."
         },
-        "answer": "Die Sortierung von Kunden-E-Mails von houle.ai stützt sich auf einen KI-Agenten, der jede eingehende Nachricht liest, ihr Anliegen und ihre Dringlichkeit erkennt, sie klassifiziert und eine Antwort oder Aktion vorschlägt. Azure in der Schweiz, eine Schweizer Cloud oder Ihre eigenen Server: Das Hosting richtet sich nach Ihren Daten. Die Antworten an die Kunden werden vom Agenten vorbereitet, aber vor dem Versand von einem Mitarbeitenden freigegeben.",
+        "answer": "Die Sortierung von Kunden-E-Mails von houle.ai stützt sich auf einen KI-Agenten, der jede eingehende Nachricht liest, ihr Anliegen und ihre Dringlichkeit erkennt, sie klassifiziert und eine Antwort oder Aktion vorschlägt. Der Agent basiert auf Azure AI Foundry und wird in der Schweiz auf Azure gehostet, sodass Ihr Schriftverkehr im schweizerischen Umfeld bleibt. Die Antworten an die Kunden werden vom Agenten vorbereitet, aber vor dem Versand von einem Mitarbeitenden freigegeben.",
         "how": [
             {
                 "title": "Lesen der E-Mails",
@@ -347,8 +347,8 @@
                 "description": "Hervorhebung dringender oder heikler Nachrichten für eine rasche Bearbeitung."
             },
             {
-                "title": "Hosting je nach Projekt",
-                "description": "Azure in der Schweiz, eine Schweizer Cloud oder Ihre eigenen Server: Das Hosting richtet sich nach Ihren Daten. Für jedes Projekt dokumentieren wir, wo Modell und Daten laufen und wer Zugriff hat."
+                "title": "Hosting in der Schweiz",
+                "description": "Agent auf Azure AI Foundry aufgebaut und in der Schweiz auf Azure gehostet; Ihre E-Mails bleiben im schweizerischen Umfeld."
             }
         ],
         "benefits": [
@@ -376,7 +376,7 @@
             },
             {
                 "q": "Ist unser Kundenverkehr vertraulich?",
-                "a": "Azure in der Schweiz, eine Schweizer Cloud oder Ihre eigenen Server: Das Hosting richtet sich nach Ihren Daten. Für jedes Projekt dokumentieren wir, wo Modell und Daten laufen und wer Zugriff hat."
+                "a": "Ja. Die Verarbeitung erfolgt in der Schweiz auf Azure und Ihre E-Mails bleiben im schweizerischen Umfeld."
             }
         ],
         "cta": {
@@ -391,7 +391,7 @@
             "title": "KI-Rechercheagent für Ihre Analysen",
             "description": "Ein KI-Agent, der die Informationen zusammenträgt, zusammenfasst und mit Quellen belegt, die Ihre Teams für Entscheidungen benötigen."
         },
-        "answer": "Der Rechercheagent von houle.ai ist ein KI-Agent, der Ihre internen und öffentlichen Quellen abfragt, die relevanten Informationen zusammenfasst und eine strukturierte Antwort mit ihren Quellenangaben liefert. Azure in der Schweiz, eine Schweizer Cloud oder Ihre eigenen Server: Das Hosting richtet sich nach Ihren Daten. Jede Zusammenfassung nennt ihre Quellen, damit Ihre Mitarbeitenden sie überprüfen können.",
+        "answer": "Der Rechercheagent von houle.ai ist ein KI-Agent, der Ihre internen und öffentlichen Quellen abfragt, die relevanten Informationen zusammenfasst und eine strukturierte Antwort mit ihren Quellenangaben liefert. Der Agent basiert auf Azure AI Foundry und wird in der Schweiz auf Azure gehostet, sodass Ihre Recherchen im schweizerischen Umfeld bleiben. Jede Zusammenfassung nennt ihre Quellen, damit Ihre Mitarbeitenden sie überprüfen können.",
         "how": [
             {
                 "title": "Formulierung der Frage",
@@ -424,8 +424,8 @@
                 "description": "Steuerung der erlaubten Quellen und des erwarteten Detailgrads nach Ihren Bedürfnissen."
             },
             {
-                "title": "Hosting je nach Projekt",
-                "description": "Azure in der Schweiz, eine Schweizer Cloud oder Ihre eigenen Server: Das Hosting richtet sich nach Ihren Daten. Für jedes Projekt dokumentieren wir, wo Modell und Daten laufen und wer Zugriff hat."
+                "title": "Hosting in der Schweiz",
+                "description": "Agent auf Azure AI Foundry aufgebaut und in der Schweiz auf Azure gehostet; Ihre Recherchen bleiben im schweizerischen Umfeld."
             }
         ],
         "benefits": [
@@ -453,12 +453,12 @@
             },
             {
                 "q": "Bleiben meine Anfragen vertraulich?",
-                "a": "Azure in der Schweiz, eine Schweizer Cloud oder Ihre eigenen Server: Das Hosting richtet sich nach Ihren Daten. Für jedes Projekt dokumentieren wir, wo Modell und Daten laufen und wer Zugriff hat."
+                "a": "Ja. Sie werden in der Schweiz auf Azure verarbeitet und bleiben im schweizerischen Umfeld."
             }
         ],
         "cta": {
             "title": "Geben Sie Ihren Teams einen KI-Rechercheagenten",
-            "description": "Erhalten Sie belegte Zusammenfassungen aus Ihren internen und externen Quellen."
+            "description": "Erhalten Sie belegte Zusammenfassungen aus Ihren internen und externen Quellen, gehostet in der Schweiz."
         }
     },
     "contract-review": {
@@ -468,7 +468,7 @@
             "title": "Vertragsprüfung durch KI-Agent",
             "description": "Ein KI-Agent, der Ihre Verträge analysiert, riskante Klauseln erkennt und eine Zusammenfassung für Ihre Juristen vorbereitet."
         },
-        "answer": "Die Vertragsprüfung von houle.ai beruht auf einem KI-Agenten, der Ihre Verträge liest, die zentralen Klauseln extrahiert und die anhand Ihrer Kriterien riskanten Punkte kennzeichnet. Azure in der Schweiz, eine Schweizer Cloud oder Ihre eigenen Server: Das Hosting richtet sich nach Ihren Daten. Der Agent bereitet eine Analyse vor, aber die juristische Entscheidung obliegt stets Ihren Juristen.",
+        "answer": "Die Vertragsprüfung von houle.ai beruht auf einem KI-Agenten, der Ihre Verträge liest, die zentralen Klauseln extrahiert und die anhand Ihrer Kriterien riskanten Punkte kennzeichnet. Der Agent basiert auf Azure AI Foundry und wird in der Schweiz auf Azure gehostet, sodass Ihre Verträge im schweizerischen Umfeld bleiben. Der Agent bereitet eine Analyse vor, aber die juristische Entscheidung obliegt stets Ihren Juristen.",
         "how": [
             {
                 "title": "Hochladen des Vertrags",
@@ -501,8 +501,8 @@
                 "description": "Kennzeichnung ungewöhnlicher oder potenziell nachteiliger Klauseln zur Prüfung."
             },
             {
-                "title": "Hosting je nach Projekt",
-                "description": "Azure in der Schweiz, eine Schweizer Cloud oder Ihre eigenen Server: Das Hosting richtet sich nach Ihren Daten. Für jedes Projekt dokumentieren wir, wo Modell und Daten laufen und wer Zugriff hat."
+                "title": "Hosting in der Schweiz",
+                "description": "Agent auf Azure AI Foundry aufgebaut und in der Schweiz auf Azure gehostet; Ihre Verträge bleiben im schweizerischen Umfeld."
             }
         ],
         "benefits": [
@@ -530,7 +530,7 @@
             },
             {
                 "q": "Sind meine Verträge vertraulich?",
-                "a": "Azure in der Schweiz, eine Schweizer Cloud oder Ihre eigenen Server: Das Hosting richtet sich nach Ihren Daten. Für jedes Projekt dokumentieren wir, wo Modell und Daten laufen und wer Zugriff hat."
+                "a": "Ja. Sie werden in der Schweiz auf Azure verarbeitet und bleiben im schweizerischen Umfeld."
             }
         ],
         "cta": {
@@ -545,7 +545,7 @@
             "title": "Compliance- und KYC-Überwachung durch KI-Agent",
             "description": "Ein KI-Agent, der Ihre KYC-Dossiers vorbereitet und aktualisiert und die Compliance-Punkte überwacht – unter der Kontrolle Ihrer Verantwortlichen."
         },
-        "answer": "Die Compliance- und KYC-Überwachung von houle.ai stützt sich auf einen KI-Agenten, der die Identifikationsunterlagen zusammenträgt, die Daten extrahiert und die zu prüfenden oder zu aktualisierenden Elemente kennzeichnet. Azure in der Schweiz, eine Schweizer Cloud oder Ihre eigenen Server: Das Hosting richtet sich nach Ihren Daten. Der Agent bereitet die Analyse vor und warnt, aber die Compliance-Entscheidung obliegt Ihrem Verantwortlichen.",
+        "answer": "Die Compliance- und KYC-Überwachung von houle.ai stützt sich auf einen KI-Agenten, der die Identifikationsunterlagen zusammenträgt, die Daten extrahiert und die zu prüfenden oder zu aktualisierenden Elemente kennzeichnet. Der Agent basiert auf Azure AI Foundry und wird in der Schweiz auf Azure gehostet, sodass Ihre Dossiers im schweizerischen Umfeld bleiben. Der Agent bereitet die Analyse vor und warnt, aber die Compliance-Entscheidung obliegt Ihrem Verantwortlichen.",
         "how": [
             {
                 "title": "Erfassung der Unterlagen",
@@ -578,8 +578,8 @@
                 "description": "Erinnerungen an die zu aktualisierenden Dossiers gemäss Ihren Überprüfungszyklen."
             },
             {
-                "title": "Hosting je nach Projekt",
-                "description": "Azure in der Schweiz, eine Schweizer Cloud oder Ihre eigenen Server: Das Hosting richtet sich nach Ihren Daten. Für jedes Projekt dokumentieren wir, wo Modell und Daten laufen und wer Zugriff hat."
+                "title": "Hosting in der Schweiz",
+                "description": "Agent auf Azure AI Foundry aufgebaut und in der Schweiz auf Azure gehostet; Ihre Dossiers bleiben im schweizerischen Umfeld."
             }
         ],
         "benefits": [
@@ -607,7 +607,7 @@
             },
             {
                 "q": "Wo werden diese sensiblen Daten aufbewahrt?",
-                "a": "Azure in der Schweiz, eine Schweizer Cloud oder Ihre eigenen Server: Das Hosting richtet sich nach Ihren Daten. Für jedes Projekt dokumentieren wir, wo Modell und Daten laufen und wer Zugriff hat."
+                "a": "In der Schweiz auf Azure. Ihre KYC-Dossiers bleiben im schweizerischen Umfeld und dienen nicht dem Trainieren öffentlicher Modelle."
             }
         ],
         "cta": {
@@ -622,7 +622,7 @@
             "title": "Onboarding neuer Mitarbeitender durch KI-Agent",
             "description": "Ein KI-Agent, der das Onboarding Ihrer neuen Mitarbeitenden orchestriert – von den vorzubereitenden Dokumenten bis zu den anzufordernden Zugängen."
         },
-        "answer": "Das HR-Onboarding von houle.ai beruht auf einem KI-Agenten, der die Einstellungsdokumente vorbereitet, die Onboarding-Schritte verfolgt und die häufigen Fragen neuer Mitarbeitender beantwortet. Azure in der Schweiz, eine Schweizer Cloud oder Ihre eigenen Server: Das Hosting richtet sich nach Ihren Daten. Verpflichtende Aktionen wie das Anlegen von Zugängen unterliegen einer menschlichen Freigabe.",
+        "answer": "Das HR-Onboarding von houle.ai beruht auf einem KI-Agenten, der die Einstellungsdokumente vorbereitet, die Onboarding-Schritte verfolgt und die häufigen Fragen neuer Mitarbeitender beantwortet. Der Agent basiert auf Azure AI Foundry und wird in der Schweiz auf Azure gehostet, sodass die Daten Ihrer Mitarbeitenden im schweizerischen Umfeld bleiben. Verpflichtende Aktionen wie das Anlegen von Zugängen unterliegen einer menschlichen Freigabe.",
         "how": [
             {
                 "title": "Eröffnung des Dossiers",
@@ -655,8 +655,8 @@
                 "description": "Antworten auf häufige Fragen zu Ferien, Lohn oder den Werkzeugen des Unternehmens."
             },
             {
-                "title": "Hosting je nach Projekt",
-                "description": "Azure in der Schweiz, eine Schweizer Cloud oder Ihre eigenen Server: Das Hosting richtet sich nach Ihren Daten. Für jedes Projekt dokumentieren wir, wo Modell und Daten laufen und wer Zugriff hat."
+                "title": "Hosting in der Schweiz",
+                "description": "Agent auf Azure AI Foundry aufgebaut und in der Schweiz auf Azure gehostet; die HR-Daten bleiben im schweizerischen Umfeld."
             }
         ],
         "benefits": [
@@ -684,7 +684,7 @@
             },
             {
                 "q": "Sind die Daten der Mitarbeitenden geschützt?",
-                "a": "Azure in der Schweiz, eine Schweizer Cloud oder Ihre eigenen Server: Das Hosting richtet sich nach Ihren Daten. Für jedes Projekt dokumentieren wir, wo Modell und Daten laufen und wer Zugriff hat."
+                "a": "Ja. Sie werden in der Schweiz auf Azure verarbeitet und bleiben im schweizerischen Umfeld."
             }
         ],
         "cta": {
@@ -699,7 +699,7 @@
             "title": "Erstellung von Offerten und Angeboten durch KI-Agent",
             "description": "Ein KI-Agent, der Ihre Offerten und Verkaufsangebote anhand Ihrer Vorlagen und Ihres Katalogs vorbereitet."
         },
-        "answer": "Die Erstellung von Offerten und Angeboten von houle.ai stützt sich auf einen KI-Agenten, der eine Kundenanfrage anhand Ihrer Vorlagen, Tarife und Leistungen in eine strukturierte Offerte oder ein Angebot umwandelt. Azure in der Schweiz, eine Schweizer Cloud oder Ihre eigenen Server: Das Hosting richtet sich nach Ihren Daten. Jedes Angebot wird vor dem Versand von einem Vertriebsmitarbeitenden gegengelesen und freigegeben.",
+        "answer": "Die Erstellung von Offerten und Angeboten von houle.ai stützt sich auf einen KI-Agenten, der eine Kundenanfrage anhand Ihrer Vorlagen, Tarife und Leistungen in eine strukturierte Offerte oder ein Angebot umwandelt. Der Agent basiert auf Azure AI Foundry und wird in der Schweiz auf Azure gehostet, sodass Ihre Geschäftsdaten im schweizerischen Umfeld bleiben. Jedes Angebot wird vor dem Versand von einem Vertriebsmitarbeitenden gegengelesen und freigegeben.",
         "how": [
             {
                 "title": "Analyse der Anfrage",
@@ -732,8 +732,8 @@
                 "description": "Anpassung des Angebots an den Kontext jedes Kunden anhand der eingegangenen Anfrage."
             },
             {
-                "title": "Hosting je nach Projekt",
-                "description": "Azure in der Schweiz, eine Schweizer Cloud oder Ihre eigenen Server: Das Hosting richtet sich nach Ihren Daten. Für jedes Projekt dokumentieren wir, wo Modell und Daten laufen und wer Zugriff hat."
+                "title": "Hosting in der Schweiz",
+                "description": "Agent auf Azure AI Foundry aufgebaut und in der Schweiz auf Azure gehostet; Ihre Geschäftsdaten bleiben im schweizerischen Umfeld."
             }
         ],
         "benefits": [
@@ -761,7 +761,7 @@
             },
             {
                 "q": "Sind unsere Geschäftsdaten geschützt?",
-                "a": "Azure in der Schweiz, eine Schweizer Cloud oder Ihre eigenen Server: Das Hosting richtet sich nach Ihren Daten. Für jedes Projekt dokumentieren wir, wo Modell und Daten laufen und wer Zugriff hat."
+                "a": "Ja. Sie werden in der Schweiz auf Azure verarbeitet und bleiben im schweizerischen Umfeld."
             }
         ],
         "cta": {
@@ -776,7 +776,7 @@
             "title": "Sitzungsprotokolle durch KI-Agent",
             "description": "Ein KI-Agent, der Ihre Sitzungen transkribiert, die Entscheidungen extrahiert und ein versandfertiges Protokoll vorbereitet."
         },
-        "answer": "Der Protokoll-Agent von houle.ai transkribiert Ihre Sitzungen, leitet daraus die Entscheidungen und die nachzuverfolgenden Aufgaben ab und verfasst anschliessend ein strukturiertes Protokoll. Azure in der Schweiz, eine Schweizer Cloud oder Ihre eigenen Server: Das Hosting richtet sich nach Ihren Daten. Das Protokoll wird vor der Verteilung von einem Teilnehmenden gegengelesen und freigegeben.",
+        "answer": "Der Protokoll-Agent von houle.ai transkribiert Ihre Sitzungen, leitet daraus die Entscheidungen und die nachzuverfolgenden Aufgaben ab und verfasst anschliessend ein strukturiertes Protokoll. Der Agent basiert auf Azure AI Foundry und wird in der Schweiz auf Azure gehostet, sodass Ihr Austausch im schweizerischen Umfeld bleibt. Das Protokoll wird vor der Verteilung von einem Teilnehmenden gegengelesen und freigegeben.",
         "how": [
             {
                 "title": "Transkription",
@@ -809,8 +809,8 @@
                 "description": "Protokolle, abgestimmt auf Ihre Vorlage und Ihren Darstellungsstil."
             },
             {
-                "title": "Hosting je nach Projekt",
-                "description": "Azure in der Schweiz, eine Schweizer Cloud oder Ihre eigenen Server: Das Hosting richtet sich nach Ihren Daten. Für jedes Projekt dokumentieren wir, wo Modell und Daten laufen und wer Zugriff hat."
+                "title": "Hosting in der Schweiz",
+                "description": "Agent auf Azure AI Foundry aufgebaut und in der Schweiz auf Azure gehostet; Ihr Austausch bleibt im schweizerischen Umfeld."
             }
         ],
         "benefits": [
@@ -838,7 +838,7 @@
             },
             {
                 "q": "Bleiben unsere Sitzungen vertraulich?",
-                "a": "Azure in der Schweiz, eine Schweizer Cloud oder Ihre eigenen Server: Das Hosting richtet sich nach Ihren Daten. Für jedes Projekt dokumentieren wir, wo Modell und Daten laufen und wer Zugriff hat."
+                "a": "Ja. Die Transkription und das Verfassen erfolgen in der Schweiz auf Azure und Ihr Austausch bleibt im schweizerischen Umfeld."
             }
         ],
         "cta": {
@@ -853,7 +853,7 @@
             "title": "KI-Agent für den internen IT-Support",
             "description": "Ein KI-Agent, der die Supportanfragen Ihrer Mitarbeitenden beantwortet und die Tickets für Ihr IT-Team vorbereitet."
         },
-        "answer": "Der IT-Support-Agent von houle.ai beantwortet die häufigen Fragen Ihrer Mitarbeitenden, schlägt Lösungen aus Ihrer Wissensdatenbank vor und bereitet für komplexe Fälle die Tickets vor. Azure in der Schweiz, eine Schweizer Cloud oder Ihre eigenen Server: Das Hosting richtet sich nach Ihren Daten. Heikle Eingriffe werden zur Freigabe an Ihr IT-Team eskaliert.",
+        "answer": "Der IT-Support-Agent von houle.ai beantwortet die häufigen Fragen Ihrer Mitarbeitenden, schlägt Lösungen aus Ihrer Wissensdatenbank vor und bereitet für komplexe Fälle die Tickets vor. Der Agent basiert auf Azure AI Foundry und wird in der Schweiz auf Azure gehostet, sodass Ihre Daten im schweizerischen Umfeld bleiben. Heikle Eingriffe werden zur Freigabe an Ihr IT-Team eskaliert.",
         "how": [
             {
                 "title": "Eingang der Anfrage",
@@ -886,8 +886,8 @@
                 "description": "Weiterleitung komplexer oder heikler Fälle an die richtige Supportebene."
             },
             {
-                "title": "Hosting je nach Projekt",
-                "description": "Azure in der Schweiz, eine Schweizer Cloud oder Ihre eigenen Server: Das Hosting richtet sich nach Ihren Daten. Für jedes Projekt dokumentieren wir, wo Modell und Daten laufen und wer Zugriff hat."
+                "title": "Hosting in der Schweiz",
+                "description": "Agent auf Azure AI Foundry aufgebaut und in der Schweiz auf Azure gehostet; Ihre Daten bleiben im schweizerischen Umfeld."
             }
         ],
         "benefits": [
@@ -915,7 +915,7 @@
             },
             {
                 "q": "Ist der Austausch mit den Mitarbeitenden vertraulich?",
-                "a": "Azure in der Schweiz, eine Schweizer Cloud oder Ihre eigenen Server: Das Hosting richtet sich nach Ihren Daten. Für jedes Projekt dokumentieren wir, wo Modell und Daten laufen und wer Zugriff hat."
+                "a": "Ja. Er wird in der Schweiz auf Azure verarbeitet und bleibt im schweizerischen Umfeld."
             }
         ],
         "cta": {
@@ -930,7 +930,7 @@
             "title": "Lead-Qualifizierung durch KI-Agent",
             "description": "Ein KI-Agent, der Ihre eingehenden Interessenten sortiert und qualifiziert, damit sich Ihre Vertriebsmitarbeitenden auf die besten Chancen konzentrieren."
         },
-        "answer": "Die Lead-Qualifizierung von houle.ai stützt sich auf einen KI-Agenten, der Ihre eingehenden Interessenten analysiert, sie nach Ihren Kriterien bewertet und für Ihre Vertriebsmitarbeitenden priorisiert. Azure in der Schweiz, eine Schweizer Cloud oder Ihre eigenen Server: Das Hosting richtet sich nach Ihren Daten. Der Agent qualifiziert und schlägt eine Priorität vor, aber die vertriebliche Betreuung bleibt in der Hand Ihrer Teams.",
+        "answer": "Die Lead-Qualifizierung von houle.ai stützt sich auf einen KI-Agenten, der Ihre eingehenden Interessenten analysiert, sie nach Ihren Kriterien bewertet und für Ihre Vertriebsmitarbeitenden priorisiert. Der Agent basiert auf Azure AI Foundry und wird in der Schweiz auf Azure gehostet, sodass Ihre Geschäftsdaten im schweizerischen Umfeld bleiben. Der Agent qualifiziert und schlägt eine Priorität vor, aber die vertriebliche Betreuung bleibt in der Hand Ihrer Teams.",
         "how": [
             {
                 "title": "Erfassung der Leads",
@@ -963,8 +963,8 @@
                 "description": "Zuweisung der qualifizierten Interessenten an den richtigen Vertriebsmitarbeitenden oder das richtige Team."
             },
             {
-                "title": "Hosting je nach Projekt",
-                "description": "Azure in der Schweiz, eine Schweizer Cloud oder Ihre eigenen Server: Das Hosting richtet sich nach Ihren Daten. Für jedes Projekt dokumentieren wir, wo Modell und Daten laufen und wer Zugriff hat."
+                "title": "Hosting in der Schweiz",
+                "description": "Agent auf Azure AI Foundry aufgebaut und in der Schweiz auf Azure gehostet; Ihre Daten bleiben im schweizerischen Umfeld."
             }
         ],
         "benefits": [
@@ -992,7 +992,7 @@
             },
             {
                 "q": "Wo werden die Daten meiner Interessenten verarbeitet?",
-                "a": "Azure in der Schweiz, eine Schweizer Cloud oder Ihre eigenen Server: Das Hosting richtet sich nach Ihren Daten. Für jedes Projekt dokumentieren wir, wo Modell und Daten laufen und wer Zugriff hat."
+                "a": "In der Schweiz auf Azure. Sie bleiben während der gesamten Verarbeitung im schweizerischen Umfeld."
             }
         ],
         "cta": {
@@ -1007,7 +1007,7 @@
             "title": "Extraktion von Dokumentdaten durch KI-Agent",
             "description": "Ein KI-Agent, der die strukturierten Daten aus Ihren Dokumenten extrahiert und sie bereit zur Integration in Ihre Systeme liefert."
         },
-        "answer": "Die Extraktion von Dokumentdaten von houle.ai beruht auf einem KI-Agenten, der Ihre Dokumente liest, die relevanten Felder extrahiert und sie in einem strukturierten, von Ihren Tools verwertbaren Format liefert. Azure in der Schweiz, eine Schweizer Cloud oder Ihre eigenen Server: Das Hosting richtet sich nach Ihren Daten. Unsichere Extraktionen werden zur menschlichen Prüfung gemeldet.",
+        "answer": "Die Extraktion von Dokumentdaten von houle.ai beruht auf einem KI-Agenten, der Ihre Dokumente liest, die relevanten Felder extrahiert und sie in einem strukturierten, von Ihren Tools verwertbaren Format liefert. Der Agent basiert auf Azure AI Foundry und wird in der Schweiz auf Azure gehostet, sodass Ihre Dokumente im schweizerischen Umfeld bleiben. Unsichere Extraktionen werden zur menschlichen Prüfung gemeldet.",
         "how": [
             {
                 "title": "Hochladen der Dokumente",
@@ -1040,8 +1040,8 @@
                 "description": "Kennzeichnung von Extraktionen mit geringer Zuverlässigkeit zur menschlichen Prüfung."
             },
             {
-                "title": "Hosting je nach Projekt",
-                "description": "Azure in der Schweiz, eine Schweizer Cloud oder Ihre eigenen Server: Das Hosting richtet sich nach Ihren Daten. Für jedes Projekt dokumentieren wir, wo Modell und Daten laufen und wer Zugriff hat."
+                "title": "Hosting in der Schweiz",
+                "description": "Agent auf Azure AI Foundry aufgebaut und in der Schweiz auf Azure gehostet; Ihre Dokumente bleiben im schweizerischen Umfeld."
             }
         ],
         "benefits": [
@@ -1068,8 +1068,8 @@
                 "a": "Der Agent meldet Extraktionen mit geringer Zuverlässigkeit zur menschlichen Prüfung, statt sie ohne Kontrolle zu integrieren."
             },
             {
-                "q": "Wo werden meine Dokumente verarbeitet?",
-                "a": "Azure in der Schweiz, eine Schweizer Cloud oder Ihre eigenen Server: Das Hosting richtet sich nach Ihren Daten. Für jedes Projekt dokumentieren wir, wo Modell und Daten laufen und wer Zugriff hat."
+                "q": "Bleiben meine Dokumente in der Schweiz?",
+                "a": "Ja. Die Verarbeitung erfolgt in der Schweiz auf Azure und Ihre Dokumente bleiben im schweizerischen Umfeld."
             }
         ],
         "cta": {
@@ -1084,7 +1084,7 @@
             "title": "Vertragserstellung in Word mit KI",
             "description": "Das Word-Add-in von houle.ai hilft Ihnen, Ihre Verträge zu erstellen und anzupassen, ohne Ihr Dokument zu verlassen."
         },
-        "answer": "Die Vertragserstellung mit houle.ai erfolgt direkt in Microsoft Word, dank des Word-Add-ins, das Klauseln vorschlägt, den Text an Ihren Kontext anpasst und die zu prüfenden Punkte kennzeichnet. Azure in der Schweiz, eine Schweizer Cloud oder Ihre eigenen Server: Das Hosting richtet sich nach Ihren Daten. Sie behalten die Kontrolle über jede am Dokument vorgenommene Änderung.",
+        "answer": "Die Vertragserstellung mit houle.ai erfolgt direkt in Microsoft Word, dank des Word-Add-ins, das Klauseln vorschlägt, den Text an Ihren Kontext anpasst und die zu prüfenden Punkte kennzeichnet. Das Add-in stützt sich auf die in der Schweiz auf Azure gehostete KI von houle.ai, sodass der Inhalt Ihrer Verträge im schweizerischen Umfeld bleibt. Sie behalten die Kontrolle über jede am Dokument vorgenommene Änderung.",
         "how": [
             {
                 "title": "Öffnen in Word",
@@ -1117,8 +1117,8 @@
                 "description": "Hilfe beim Präzisieren, Kürzen oder Verstärken einer bestehenden Klausel."
             },
             {
-                "title": "Hosting je nach Projekt",
-                "description": "Azure in der Schweiz, eine Schweizer Cloud oder Ihre eigenen Server: Das Hosting richtet sich nach Ihren Daten. Für jedes Projekt dokumentieren wir, wo Modell und Daten laufen und wer Zugriff hat."
+                "title": "Hosting in der Schweiz",
+                "description": "KI in der Schweiz auf Azure gehostet; der Inhalt Ihrer Verträge bleibt im schweizerischen Umfeld."
             }
         ],
         "benefits": [
@@ -1146,12 +1146,12 @@
             },
             {
                 "q": "Bleibt der Inhalt meiner Verträge vertraulich?",
-                "a": "Azure in der Schweiz, eine Schweizer Cloud oder Ihre eigenen Server: Das Hosting richtet sich nach Ihren Daten. Für jedes Projekt dokumentieren wir, wo Modell und Daten laufen und wer Zugriff hat."
+                "a": "Ja. Die KI wird in der Schweiz auf Azure gehostet und der Inhalt Ihrer Verträge bleibt im schweizerischen Umfeld."
             }
         ],
         "cta": {
             "title": "Erstellen Sie Ihre Verträge schneller in Word",
-            "description": "Installieren Sie das Word-Add-in von houle.ai und erstellen Sie Ihre Verträge mit Unterstützung von KI."
+            "description": "Installieren Sie das Word-Add-in von houle.ai und erstellen Sie Ihre Verträge mit Unterstützung einer in der Schweiz gehosteten KI."
         }
     },
     "word-report-generation": {
@@ -1161,7 +1161,7 @@
             "title": "Berichterstellung in Word mit KI",
             "description": "Das Word-Add-in von houle.ai hilft Ihnen, Ihre professionellen Berichte zu strukturieren und zu verfassen, ohne Ihr Dokument zu verlassen."
         },
-        "answer": "Die Berichterstellung mit houle.ai erfolgt direkt in Microsoft Word, dank des Word-Add-ins, das Ihre Ideen strukturiert, die Abschnitte verfasst und den Ton Ihres Dokuments vereinheitlicht. Azure in der Schweiz, eine Schweizer Cloud oder Ihre eigenen Server: Das Hosting richtet sich nach Ihren Daten. Sie behalten die Kontrolle über jede eingefügte Passage.",
+        "answer": "Die Berichterstellung mit houle.ai erfolgt direkt in Microsoft Word, dank des Word-Add-ins, das Ihre Ideen strukturiert, die Abschnitte verfasst und den Ton Ihres Dokuments vereinheitlicht. Das Add-in stützt sich auf die in der Schweiz auf Azure gehostete KI von houle.ai, sodass der Inhalt Ihrer Berichte im schweizerischen Umfeld bleibt. Sie behalten die Kontrolle über jede eingefügte Passage.",
         "how": [
             {
                 "title": "Festlegen der Gliederung",
@@ -1194,8 +1194,8 @@
                 "description": "Vereinheitlichung von Ton und Terminologie über das gesamte Dokument."
             },
             {
-                "title": "Hosting je nach Projekt",
-                "description": "Azure in der Schweiz, eine Schweizer Cloud oder Ihre eigenen Server: Das Hosting richtet sich nach Ihren Daten. Für jedes Projekt dokumentieren wir, wo Modell und Daten laufen und wer Zugriff hat."
+                "title": "Hosting in der Schweiz",
+                "description": "KI in der Schweiz auf Azure gehostet; der Inhalt Ihrer Berichte bleibt im schweizerischen Umfeld."
             }
         ],
         "benefits": [
@@ -1223,12 +1223,12 @@
             },
             {
                 "q": "Ist der Inhalt meiner Berichte vertraulich?",
-                "a": "Azure in der Schweiz, eine Schweizer Cloud oder Ihre eigenen Server: Das Hosting richtet sich nach Ihren Daten. Für jedes Projekt dokumentieren wir, wo Modell und Daten laufen und wer Zugriff hat."
+                "a": "Ja. Die KI wird in der Schweiz auf Azure gehostet und der Inhalt Ihrer Berichte bleibt im schweizerischen Umfeld."
             }
         ],
         "cta": {
             "title": "Verfassen Sie Ihre Berichte schneller in Word",
-            "description": "Installieren Sie das Word-Add-in von houle.ai und strukturieren Sie Ihre Berichte mit Unterstützung von KI."
+            "description": "Installieren Sie das Word-Add-in von houle.ai und strukturieren Sie Ihre Berichte mit Unterstützung einer in der Schweiz gehosteten KI."
         }
     },
     "outlook-email-drafting": {
@@ -1238,7 +1238,7 @@
             "title": "E-Mail-Erstellung in Outlook mit KI",
             "description": "Das Outlook-Add-in von houle.ai hilft Ihnen, Ihre geschäftlichen E-Mails direkt in Ihrem Postfach zu verfassen und anzupassen."
         },
-        "answer": "Die E-Mail-Erstellung mit houle.ai erfolgt direkt in Microsoft Outlook, dank des Outlook-Add-ins, das Entwürfe vorschlägt, den Ton anpasst und Zeit bei Ihren Antworten spart. Azure in der Schweiz, eine Schweizer Cloud oder Ihre eigenen Server: Das Hosting richtet sich nach Ihren Daten. Jede Nachricht wird weiterhin von Ihnen gegengelesen und versendet.",
+        "answer": "Die E-Mail-Erstellung mit houle.ai erfolgt direkt in Microsoft Outlook, dank des Outlook-Add-ins, das Entwürfe vorschlägt, den Ton anpasst und Zeit bei Ihren Antworten spart. Das Add-in stützt sich auf die in der Schweiz auf Azure gehostete KI von houle.ai, sodass der Inhalt Ihrer E-Mails im schweizerischen Umfeld bleibt. Jede Nachricht wird weiterhin von Ihnen gegengelesen und versendet.",
         "how": [
             {
                 "title": "Öffnen in Outlook",
@@ -1271,8 +1271,8 @@
                 "description": "Antwortentwürfe, die den bestehenden Gesprächsverlauf berücksichtigen."
             },
             {
-                "title": "Hosting je nach Projekt",
-                "description": "Azure in der Schweiz, eine Schweizer Cloud oder Ihre eigenen Server: Das Hosting richtet sich nach Ihren Daten. Für jedes Projekt dokumentieren wir, wo Modell und Daten laufen und wer Zugriff hat."
+                "title": "Hosting in der Schweiz",
+                "description": "KI in der Schweiz auf Azure gehostet; der Inhalt Ihrer E-Mails bleibt im schweizerischen Umfeld."
             }
         ],
         "benefits": [
@@ -1300,12 +1300,12 @@
             },
             {
                 "q": "Bleibt der Inhalt meiner E-Mails vertraulich?",
-                "a": "Azure in der Schweiz, eine Schweizer Cloud oder Ihre eigenen Server: Das Hosting richtet sich nach Ihren Daten. Für jedes Projekt dokumentieren wir, wo Modell und Daten laufen und wer Zugriff hat."
+                "a": "Ja. Die KI wird in der Schweiz auf Azure gehostet und der Inhalt Ihrer E-Mails bleibt im schweizerischen Umfeld."
             }
         ],
         "cta": {
             "title": "Verfassen Sie Ihre E-Mails schneller in Outlook",
-            "description": "Installieren Sie das Outlook-Add-in von houle.ai und sparen Sie Zeit bei Ihren E-Mails."
+            "description": "Installieren Sie das Outlook-Add-in von houle.ai und sparen Sie Zeit bei Ihren E-Mails, mit einer in der Schweiz gehosteten KI."
         }
     },
     "outlook-inbox-triage": {
@@ -1315,7 +1315,7 @@
             "title": "Posteingangssortierung in Outlook mit KI",
             "description": "Das Outlook-Add-in von houle.ai hilft Ihnen, Ihre E-Mails direkt in Ihrem Postfach zu sortieren, zusammenzufassen und zu priorisieren."
         },
-        "answer": "Die Posteingangssortierung mit houle.ai erfolgt direkt in Microsoft Outlook, dank des Outlook-Add-ins, das Ihre E-Mails zusammenfasst, nach Priorität ordnet und die auszuführenden Aktionen vorschlägt. Azure in der Schweiz, eine Schweizer Cloud oder Ihre eigenen Server: Das Hosting richtet sich nach Ihren Daten. Sie entscheiden über die auf jede Nachricht anzuwendenden Aktionen.",
+        "answer": "Die Posteingangssortierung mit houle.ai erfolgt direkt in Microsoft Outlook, dank des Outlook-Add-ins, das Ihre E-Mails zusammenfasst, nach Priorität ordnet und die auszuführenden Aktionen vorschlägt. Das Add-in stützt sich auf die in der Schweiz auf Azure gehostete KI von houle.ai, sodass Ihre E-Mails im schweizerischen Umfeld bleiben. Sie entscheiden über die auf jede Nachricht anzuwendenden Aktionen.",
         "how": [
             {
                 "title": "Analyse des Postfachs",
@@ -1348,8 +1348,8 @@
                 "description": "Hervorhebung dringender oder wichtiger Nachrichten gemäss Ihren Regeln."
             },
             {
-                "title": "Hosting je nach Projekt",
-                "description": "Azure in der Schweiz, eine Schweizer Cloud oder Ihre eigenen Server: Das Hosting richtet sich nach Ihren Daten. Für jedes Projekt dokumentieren wir, wo Modell und Daten laufen und wer Zugriff hat."
+                "title": "Hosting in der Schweiz",
+                "description": "KI in der Schweiz auf Azure gehostet; Ihre E-Mails bleiben im schweizerischen Umfeld."
             }
         ],
         "benefits": [
@@ -1377,12 +1377,12 @@
             },
             {
                 "q": "Bleiben meine E-Mails vertraulich?",
-                "a": "Azure in der Schweiz, eine Schweizer Cloud oder Ihre eigenen Server: Das Hosting richtet sich nach Ihren Daten. Für jedes Projekt dokumentieren wir, wo Modell und Daten laufen und wer Zugriff hat."
+                "a": "Ja. Die KI wird in der Schweiz auf Azure gehostet und Ihre E-Mails bleiben im schweizerischen Umfeld."
             }
         ],
         "cta": {
             "title": "Übernehmen Sie wieder die Kontrolle über Ihren Posteingang",
-            "description": "Installieren Sie das Outlook-Add-in von houle.ai, um Ihre E-Mails zu sortieren und zusammenzufassen."
+            "description": "Installieren Sie das Outlook-Add-in von houle.ai, um Ihre E-Mails zu sortieren und zusammenzufassen, mit einer in der Schweiz gehosteten KI."
         }
     },
     "swiss-gpt-knowledge-assistant": {
@@ -1392,7 +1392,7 @@
             "title": "Unternehmenswissensassistent mit Swiss GPT",
             "description": "Swiss GPT durchsucht die Dokumentenbasis Ihres Unternehmens und beantwortet Ihren Mitarbeitenden Fragen auf Basis Ihrer eigenen Inhalte."
         },
-        "answer": "Der Wissensassistent von houle.ai beruht auf Swiss GPT, das die Dokumentenbasis Ihres Unternehmens durchsucht und die Fragen Ihrer Mitarbeitenden auf Basis Ihrer eigenen Inhalte beantwortet, samt Quellen. Azure in der Schweiz, eine Schweizer Cloud oder Ihre eigenen Server: Das Hosting richtet sich nach Ihren Daten. Jede Antwort verweist auf die verwendeten Dokumente, damit Ihre Teams sie überprüfen können.",
+        "answer": "Der Wissensassistent von houle.ai beruht auf Swiss GPT, das die Dokumentenbasis Ihres Unternehmens durchsucht und die Fragen Ihrer Mitarbeitenden auf Basis Ihrer eigenen Inhalte beantwortet, samt Quellen. Swiss GPT wird in der Schweiz auf Azure gehostet, sodass Ihre Dokumente und Ihr Austausch im schweizerischen Umfeld bleiben. Jede Antwort verweist auf die verwendeten Dokumente, damit Ihre Teams sie überprüfen können.",
         "how": [
             {
                 "title": "Anbindung Ihrer Quellen",
@@ -1425,8 +1425,8 @@
                 "description": "Die Zugriffsrechte Ihrer Mitarbeitenden werden in den gelieferten Antworten berücksichtigt."
             },
             {
-                "title": "Hosting je nach Projekt",
-                "description": "Azure in der Schweiz, eine Schweizer Cloud oder Ihre eigenen Server: Das Hosting richtet sich nach Ihren Daten. Für jedes Projekt dokumentieren wir, wo Modell und Daten laufen und wer Zugriff hat."
+                "title": "Hosting in der Schweiz",
+                "description": "Swiss GPT in der Schweiz auf Azure gehostet; Ihre Dokumente bleiben im schweizerischen Umfeld."
             }
         ],
         "benefits": [
@@ -1440,7 +1440,7 @@
             },
             {
                 "title": "Internes Wissen bleibt gewahrt",
-                "description": "Ihre Inhalte speisen kein öffentliches Modell, und das Hosting wird je nach Projekt gewählt, auch in der Schweiz."
+                "description": "Ihre Inhalte bleiben bei Ihnen, in der Schweiz gehostet, ohne ein öffentliches Modell zu speisen."
             }
         ],
         "faq": [
@@ -1454,12 +1454,12 @@
             },
             {
                 "q": "Wo werden unsere Dokumente gehostet?",
-                "a": "Azure in der Schweiz, eine Schweizer Cloud oder Ihre eigenen Server: Das Hosting richtet sich nach Ihren Daten. Für jedes Projekt dokumentieren wir, wo Modell und Daten laufen und wer Zugriff hat."
+                "a": "In der Schweiz auf Azure. Ihre Dokumente und Ihr Austausch bleiben im schweizerischen Umfeld und speisen kein öffentliches Modell."
             }
         ],
         "cta": {
             "title": "Machen Sie das Wissen Ihres Unternehmens zugänglich",
-            "description": "Mit Swiss GPT durchsuchen Ihre Mitarbeitenden Ihre Dokumentenbasis und erhalten belegte Antworten."
+            "description": "Mit Swiss GPT durchsuchen Ihre Mitarbeitenden Ihre Dokumentenbasis und erhalten belegte Antworten, gehostet in der Schweiz."
         }
     },
     "swiss-gpt-secure-chat": {
@@ -1467,9 +1467,9 @@
         "hero": {
             "badge": "Swiss GPT · Sicherer Chat",
             "title": "Sicherer KI-Chat für das Unternehmen mit Swiss GPT",
-            "description": "Swiss GPT bietet Ihren Mitarbeitenden einen privaten Konversationsassistenten, mit Hosting je nach Projekt, auch in der Schweiz."
+            "description": "Swiss GPT bietet Ihren Mitarbeitenden einen in der Schweiz gehosteten Konversationsassistenten, ohne dass Ihr Austausch das schweizerische Umfeld verlässt."
         },
-        "answer": "Der sichere Chat von houle.ai beruht auf Swiss GPT, einem Konversationsassistenten für das Unternehmen, dessen Hosting je nach Projekt gewählt wird, auch in der Schweiz. Ihre Mitarbeitenden verfassen, fassen zusammen, übersetzen und analysieren dort, ohne Ihre Daten Publikumsdiensten preiszugeben. Ihre Gespräche dienen nicht dem Trainieren öffentlicher Modelle.",
+        "answer": "Der sichere Chat von houle.ai beruht auf Swiss GPT, einem Konversationsassistenten für das Unternehmen, dessen Austausch in der Schweiz auf Azure gehostet wird und im schweizerischen Umfeld bleibt. Ihre Mitarbeitenden verfassen, fassen zusammen, übersetzen und analysieren dort in aller Vertraulichkeit, ohne Ihre Daten Publikumsdiensten preiszugeben. Ihre Gespräche dienen nicht dem Trainieren öffentlicher Modelle.",
         "how": [
             {
                 "title": "Sicherer Zugang",
@@ -1480,8 +1480,8 @@
                 "description": "Sie stellen ihre Fragen und verlangen Textverfassung, Zusammenfassung, Übersetzung oder Analyse."
             },
             {
-                "title": "Hosting je nach Projekt",
-                "description": "Azure in der Schweiz, eine Schweizer Cloud oder Ihre eigenen Server: Das Hosting richtet sich nach Ihren Daten. Für jedes Projekt dokumentieren wir, wo Modell und Daten laufen und wer Zugriff hat."
+                "title": "Verarbeitung in der Schweiz",
+                "description": "Der Austausch wird in der Schweiz auf Azure verarbeitet und bleibt im schweizerischen Umfeld."
             },
             {
                 "title": "Tägliche Nutzung",
@@ -1495,15 +1495,15 @@
             },
             {
                 "title": "Vertraulichkeit",
-                "description": "Ihr Austausch dient nicht dem Trainieren öffentlicher Modelle."
+                "description": "Ihr Austausch bleibt im schweizerischen Umfeld und dient nicht dem Trainieren öffentlicher Modelle."
             },
             {
                 "title": "Verwalteter Zugang",
                 "description": "Anmeldung über die Authentifizierung Ihres Unternehmens und Benutzerverwaltung."
             },
             {
-                "title": "Hosting je nach Projekt",
-                "description": "Azure in der Schweiz, eine Schweizer Cloud oder Ihre eigenen Server: Das Hosting richtet sich nach Ihren Daten. Für jedes Projekt dokumentieren wir, wo Modell und Daten laufen und wer Zugriff hat."
+                "title": "Hosting in der Schweiz",
+                "description": "Swiss GPT in der Schweiz auf Azure gehostet; Ihre Gespräche bleiben im schweizerischen Umfeld."
             }
         ],
         "benefits": [
@@ -1517,13 +1517,13 @@
             },
             {
                 "title": "Beherrschte Daten",
-                "description": "Ihr Austausch bleibt unter Ihrer Kontrolle, mit Hosting je nach Projekt, auch in der Schweiz."
+                "description": "Ihr Austausch bleibt in der Schweiz, im schweizerischen Umfeld, unter Ihrer Kontrolle."
             }
         ],
         "faq": [
             {
                 "q": "Worin unterscheidet sich Swiss GPT von einem KI-Chat für das breite Publikum?",
-                "a": "Das Hosting von Swiss GPT wird je nach Projekt gewählt, auch in der Schweiz, und Ihr Austausch speist kein öffentliches Modell. Ihre Unternehmensdaten werden keinem Publikumsdienst preisgegeben."
+                "a": "Swiss GPT wird in der Schweiz auf Azure gehostet und Ihr Austausch bleibt im schweizerischen Umfeld, ohne ein öffentliches Modell zu speisen. Ihre Unternehmensdaten werden keinem Publikumsdienst preisgegeben."
             },
             {
                 "q": "Können meine Mitarbeitenden es täglich nutzen?",
@@ -1531,12 +1531,12 @@
             },
             {
                 "q": "Dienen unsere Gespräche dem Trainieren der KI?",
-                "a": "Nein. Ihre Gespräche werden nicht zum Trainieren öffentlicher Modelle verwendet."
+                "a": "Nein. Ihre Gespräche bleiben im schweizerischen Umfeld und werden nicht zum Trainieren öffentlicher Modelle verwendet."
             }
         ],
         "cta": {
             "title": "Bieten Sie Ihren Teams einen sicheren KI-Chat",
-            "description": "Mit Swiss GPT profitieren Ihre Mitarbeitenden von einem privaten Konversationsassistenten, ohne Ihre Daten preiszugeben."
+            "description": "Mit Swiss GPT profitieren Ihre Mitarbeitenden von einem in der Schweiz gehosteten Konversationsassistenten, ohne Ihre Daten preiszugeben."
         }
     }
 }

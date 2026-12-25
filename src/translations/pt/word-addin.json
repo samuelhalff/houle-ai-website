@@ -107,7 +107,7 @@
             },
             {
                 "Question": "Suas soluções funcionam offline ou requerem conexão constante à internet?",
-                "Answer": "Nossos complementos do Office requerem conectividade à internet para acessar modelos de IA, pois se comunicam com os servidores do modelo, cujo alojamento é escolhido por projeto. No entanto, os aplicativos Microsoft 365 funcionam offline e seus documentos permanecem acessíveis. Projetamos soluções que lidam com conectividade intermitente de forma elegante, com feedback claro ao usuário quando recursos de IA não estão disponíveis."
+                "Answer": "Nossos complementos do Office requerem conectividade à internet para acessar modelos de IA, pois se comunicam com servidores GPT hospedados na Suíça. No entanto, os aplicativos Microsoft 365 funcionam offline e seus documentos permanecem acessíveis. Projetamos soluções que lidam com conectividade intermitente de forma elegante, com feedback claro ao usuário quando recursos de IA não estão disponíveis."
             }
         ]
     }

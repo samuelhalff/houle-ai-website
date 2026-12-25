@@ -9,7 +9,7 @@
 
 export type VerifiedProject = {
   id: string;
-  client: string;
+  client?: string;
   /** What houle did, as stated publicly. */
   scope: string;
   /** Where the owner approved or the repo documents it. */
@@ -20,6 +20,13 @@ export type VerifiedProject = {
 };
 
 export const VERIFIED_PROJECTS: readonly VerifiedProject[] = [
+  {
+    id: "hospital-liability",
+    scope: "Ongoing automation of minor liability claims at a Swiss hospital, under review by its cloud committee",
+    evidence: "Owner confirmation, 2026-12-25. No client name or results for publication.",
+    revised: "2026-12-25",
+    articleSlugs: ["tri-ia-cas-bagatelle-rc-institution-medicale"],
+  },
   {
     id: "ark-fiduciaire",
     client: "Ark Fiduciaire",

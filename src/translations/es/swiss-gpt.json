@@ -1,6 +1,6 @@
 {
     "Hero": {
-        "Badge": "Plataforma de IA privada, alojamiento elegido según el proyecto",
+        "Badge": "Plataforma de IA alojada en Suiza",
         "Title": "Swiss GPT: el chat de IA privado de su empresa",
         "Description": "Este es el chat interno de houle.ai en Ginebra, un servicio distinto de SwissGPT de AlpineAI. Estudiamos con su equipo el modelo, los permisos de acceso y las opciones de alojamiento en Suiza."
     },
@@ -93,7 +93,7 @@
         "Contact": "Empezar"
     },
     "Demo": {
-        "Label": "Ilustración: una empleada hace una pregunta en un chat; el asistente responde con los documentos de la propia empresa y cita la fuente; aquí, en una configuración alojada en Suiza.",
+        "Label": "Ilustración: una empleada hace una pregunta en un chat; el asistente responde con los documentos de la propia empresa y cita la fuente, alojado en Suiza.",
         "Question": "¿Puedo trabajar unos días desde el extranjero?",
         "Answer": "Sí, con el visto bueno de su responsable, según la política de teletrabajo.",
         "SourceLabel": "Fuente",
@@ -101,7 +101,7 @@
         "Doc1": "Política de teletrabajo",
         "Doc2": "Normas de gastos",
         "Doc3": "Guía de bienvenida",
-        "Tag": "Configuración alojada en Suiza",
+        "Tag": "Alojado en Suiza",
         "Pause": "Pausar la animación",
         "Play": "Reproducir la animación",
         "Fiction": "Ejemplo"
@@ -135,7 +135,7 @@
             },
             {
                 "Question": "¿Podemos usar nuestra propia suscripción de Azure en lugar de la suya?",
-                "Answer": "Sí. Puede alojarlo todo en su propio tenant de Azure o confiarnos el alojamiento en una región elegida para el proyecto, también en Suiza. Para los modelos de código abierto, el despliegue también puede hacerse en sus propios servidores o en un proveedor suizo de su elección. En todos los casos, su equipo informático mantiene la visibilidad sobre los recursos, los costes y los flujos de datos."
+                "Answer": "Sí. Puede alojarlo todo en su propio tenant de Azure, o utilizar nuestra infraestructura alojada en Suiza para una puesta en marcha más rápida. Para los modelos de código abierto, el despliegue también puede hacerse en sus propios servidores o en un proveedor de alojamiento suizo de su elección. En todos los casos, su equipo de informática mantiene la visibilidad sobre los recursos, los costes y los flujos de datos."
             },
             {
                 "Question": "¿Qué pasa con el soporte multilingüe?",

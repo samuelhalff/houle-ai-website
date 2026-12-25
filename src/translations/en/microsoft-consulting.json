@@ -189,7 +189,7 @@
             },
             {
                 "Question": "Are Azure solutions hosted in Switzerland?",
-                "Answer": "Yes, we can deploy your Azure solutions in Swiss data centres (Switzerland North) when your data must stay in Switzerland. Hosting alone does not make processing compliant with the FADP or the GDPR: for each project we also document where the data runs and who can access it."
+                "Answer": "Yes, our Azure solutions are hosted in Swiss data centres (Switzerland North), ensuring compliance with Swiss nLPD and GDPR for companies that require data residency in Switzerland."
             },
             {
                 "Question": "How does Power BI connect to existing company data?",

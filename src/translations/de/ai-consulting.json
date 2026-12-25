@@ -4,7 +4,7 @@
         "Description": "Eine von Anbietern unabhängige KI-Beratung, vom Discovery-Workshop bis zum Produktivbetrieb. Wir wählen mit Ihnen die Anwendungsfälle, die sich lohnen, und das passende Modell, auch Open-Source-Modelle, die in der Schweiz gehostet sind."
     },
     "Presentation": {
-        "Intro": "Mit Ihnen wählen wir zuerst den Anwendungsfall und legen die Regeln fest. Unsere Arbeit beginnt bei Ihren Prozessen: wo die Zeit verloren geht, welche Entscheidungen sich wiederholen, welche Daten im Spiel sind. Die Wahl des Modells folgt danach und ist an keinen Anbieter gebunden.",
+        "Intro": "Die meisten KI-Projekte scheitern nicht am Modell, sondern daran, dass der Anwendungsfall schlecht gewählt war oder niemand die Regeln festgelegt hatte. Unsere Arbeit beginnt deshalb bei Ihren Prozessen: wo die Zeit verloren geht, welche Entscheidungen sich wiederholen, welche Daten im Spiel sind. Die Wahl des Modells folgt danach und ist an keinen Anbieter gebunden.",
         "Why": {
             "Title": "Warum eine unabhängige Beratung",
             "Text": "Ein Modell von OpenAI auf Azure, ein Modell von Anthropic oder Mistral oder ein Open-Source-Modell wie Llama, Qwen oder Gemma haben weder dieselben Stärken noch dieselben Kosten noch dieselben Folgen für Ihre Daten. Ein Integrator, der an einen einzigen Anbieter gebunden ist, wird Ihnen seine Plattform vorschlagen. Wir vergleichen die Optionen anhand Ihres Falls und mit Ihren Dokumenten, und wir sagen Ihnen auch, wenn KI nicht die richtige Antwort ist."
@@ -87,17 +87,17 @@
             }
         },
         "UseCases": {
-            "Title": "Typische Szenarien und eine Entscheidungshilfe",
-            "Intro": "Szenarien, die für unsere Projekte typisch sind, und eine Entscheidungshilfe, beschrieben ohne Kundennamen und ohne bezifferte Ergebnisse.",
+            "Title": "Laufender Auftrag und typische Szenarien",
+            "Intro": "Ein laufender Auftrag für ein Spital, typische Szenarien und eine Entscheidungshilfe.",
             "Cases": [
                 {
-                    "Title": "Medizinische Institution: Haftpflicht-Bagatellfälle",
+                    "Title": "Kleine Haftpflichtfälle in einem Schweizer Spital",
                     "Slug": "tri-ia-cas-bagatelle-rc-institution-medicale",
-                    "Summary": "Typisches Szenario. Für den Rechtsdienst einer medizinischen Institution klassifiziert ein in der Schweiz gehostetes Modell Haftpflicht-Bagatellfälle (verlorene Gegenstände, beschädigte Gegenstände, Zahnverletzungen), prüft die Vollständigkeit der Dossiers und bereitet Eingangsbestätigungen sowie einen Antwortentwurf vor. Eine Juristin oder ein Jurist validiert jede Antwort."
+                    "Summary": "Kundenprojekt. Wir arbeiten mit einem Schweizer Spital daran, die Bearbeitung kleiner Haftpflichtfälle zu automatisieren. Das Cloud-Gremium des Spitals prüft das Projekt."
                 },
                 {
-                    "Title": "Sicherheitsreview einer internen KI-Plattform",
-                    "Summary": "Art des Auftrags. Für eine Organisation, die intern eine KI-Plattform mit Personendaten entwickelt hat: Review von Code, Cloud-Architektur, Integrationen und KI-Schicht, automatisierte Analyse, dann manuelle Prüfung der heiklen Bereiche (Authentifizierung, Berechtigungen, Secrets, KI) und zum Schluss Bericht und Workshop mit der Geschäftsleitung."
+                    "Title": "Internationale Schule: Sicherheitsreview einer KI-Plattform",
+                    "Summary": "Typisches Szenario. Für eine internationale Schule in der Schweiz: Review von Code, Azure-Architektur, Integrationen und KI-Schicht einer intern entwickelten Plattform mit Schülerdaten – automatisierte Analyse, manuelle Prüfung sensibler Bereiche (Authentifizierung, Berechtigungen, Secrets, KI), danach Bericht und Workshop mit der Leitung."
                 },
                 {
                     "Title": "In der Schweiz gehostetes Open Source oder US-Abonnement",
@@ -248,7 +248,7 @@
             },
             {
                 "Question": "Welche laufende Unterstützung bieten Sie nach der Implementierung?",
-                "Answer": "Der Support nach dem Produktivstart wird im schriftlichen Angebot jedes Projekts vereinbart. Er kann regelmässige Abstimmungen, Korrekturen, Verbesserungen und eine Überwachung des Betriebs umfassen. Für ein kritisches System können dort Reaktionszeiten und ein Eskalationsverfahren festgelegt werden."
+                "Answer": "Wir bieten flexible Support-Pakete vom einfachen E-Mail-Support bis hin zu dediziertem Account-Management. Typische Arrangements umfassen monatliche Check-ins, prioritäre Fehlerbehebungen, Feature-Verbesserungen und proaktives Monitoring. Für geschäftskritische Systeme bieten wir SLA-gestützten Support mit definierten Reaktionszeiten und Eskalationsverfahren."
             },
             {
                 "Question": "Sind Ihre Lösungen kompatibel mit Anforderungen der Regierung und des öffentlichen Sektors?",

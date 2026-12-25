@@ -16,22 +16,22 @@
     "pages": {
         "/": {
             "title": "houle | Conseil IA à Genève, modèles hébergés en Suisse",
-            "description": "Conseil et intégration IA indépendants à Genève. Microsoft, OpenAI, Mistral ou modèles open source hébergés en Suisse, selon le cas.",
+            "description": "Conseil et intégration IA indépendants à Genève. Microsoft, OpenAI, Mistral ou modèles open source hébergés en Suisse, selon le cas. Premier appel gratuit.",
             "keywords": "conseil ia genève, conseil ia lausanne, consultant ia suisse, modèles open source hébergés en suisse, ia souveraine, llm hébergé en suisse, gpt privé suisse, microsoft 365 ia, intégration ia"
         },
         "/contact": {
-            "title": "Contact houle | Conseil IA à Genève et Lausanne",
-            "description": "Parlez de votre projet IA avec houle à Genève : cas d'usage, choix du modèle, hébergement, intégration. Réservez un appel ou écrivez-nous.",
-            "keywords": "consultant ia genève contact, contact conseil ia suisse, réserver appel ia, conseil ia indépendant"
+            "title": "Réserver une Consultation IA Gratuite | houle Genève & Lausanne",
+            "description": "Réservez un appel stratégique IA gratuit avec les consultants de houle à Genève. Cas d'usage, choix du modèle, hébergement en Suisse, intégration.",
+            "keywords": "consultant ia genève contact, consultation ia gratuite suisse, réserver appel stratégie ia, conseil ia indépendant"
         },
         "/products": {
             "title": "Produits IA : Microsoft 365, IA hébergée en Suisse",
-            "description": "Add-ins Word et Outlook, modèles d'IA sur des clouds suisses (ex. tri de sinistres pour une institution médicale) et sites web modifiables par chat.",
+            "description": "Add-ins Word et Outlook, IA sur cloud suisse et sites modifiables par chat. Nous automatisons le traitement des petits sinistres RC pour un hôpital suisse.",
             "keywords": "add-in ia word, assistant ia outlook, gpt suisse, produits ia microsoft 365, add-ins office suisse"
         },
         "/products/ai-agents": {
-            "title": "Agents IA pour Microsoft 365 | houle Genève",
-            "description": "Des agents IA spécialisés qui perçoivent, raisonnent, agissent via des outils, avec validation humaine. Hébergement choisi par projet, y compris en Suisse.",
+            "title": "Agents IA hébergés en Suisse | Agents IA suisses sur Azure",
+            "description": "Des agents IA spécialisés qui perçoivent, raisonnent, agissent via des outils, avec validation humaine. Hébergés sur Azure en Suisse pour Microsoft 365.",
             "keywords": "agents ia suisse, agents ia hébergés suisse, azure ai foundry, ia agentique, ia validation humaine, automatisation processus métier"
         },
         "/products/chat-website": {
@@ -40,13 +40,13 @@
             "keywords": "création site internet pme, création site web genève, site internet suisse romande, site web ia, site modifiable avec chatgpt, hébergement suisse"
         },
         "/products/word-addin": {
-            "title": "Add-in Word avec IA | houle Genève",
-            "description": "Add-in Word avec IA pour rédiger, éditer et résumer des documents. S'intègre à votre GPT privé, dont l'hébergement se choisit par projet.",
+            "title": "Add-in Word avec IA | houle - Assistant Hébergé en Suisse",
+            "description": "Add-in Word avec IA pour rédiger, éditer et résumer des documents. S'intègre à votre GPT hébergé en Suisse pour un contrôle total des données.",
             "keywords": "add-in ia word, assistant ia microsoft word, automatisation documents ia, plugin word suisse"
         },
         "/products/outlook-addin": {
             "title": "Add-in Outlook avec IA | Assistant email Microsoft 365",
-            "description": "Assistant IA pour Outlook qui rédige des emails, résume les fils de discussion et gère les réponses. Hébergement choisi par projet.",
+            "description": "Assistant IA pour Outlook qui rédige des emails, résume les fils de discussion et gère les réponses. Hébergé en Suisse avec zéro rétention de données.",
             "keywords": "add-in ia outlook, assistant ia email, automatisation microsoft outlook, ia email suisse"
         },
         "/products/swiss-gpt": {
@@ -56,12 +56,12 @@
         },
         "/solutions": {
             "title": "Solutions IA par cas d'usage | Agents IA suisses",
-            "description": "Agents IA et add-ins Microsoft 365 pour comptabilité, paie, factures, tri des e-mails et plus, hébergement choisi par projet. Solutions par cas d'usage.",
+            "description": "Agents IA hébergés en Suisse et add-ins Microsoft 365 pour comptabilité, paie, factures, tri des e-mails et plus. Explorez les solutions par cas d'usage.",
             "keywords": "cas d'usage ia suisse, solutions automatisation ia, agents ia suisses, add-ins ia microsoft 365"
         },
         "/services": {
             "title": "Conseil IA indépendant & Microsoft 365 | houle Genève",
-            "description": "Conseil IA indépendant des éditeurs et expertise Microsoft 365 pour entreprises suisses. Modèles open source hébergés en Suisse si nécessaire.",
+            "description": "Conseil IA indépendant des éditeurs et expertise Microsoft 365 pour entreprises suisses. Modèles open source hébergés en Suisse. Premier appel gratuit.",
             "keywords": "conseil ia genève, conseil ia lausanne, conseil ia indépendant, modèles open source suisse, conseil microsoft 365 suisse, power automate suisse"
         },
         "/services/ai-consulting": {
@@ -88,7 +88,7 @@
         },
         "solutions": {
             "titleTemplate": "{title} | houle",
-            "descriptionTemplate": "{description} | Validation humaine, hébergement choisi par projet, pensé pour Microsoft 365.",
+            "descriptionTemplate": "{description} | IA hébergée en Suisse, validation humaine, pensée pour Microsoft 365.",
             "keywords": "agents ia suisse, automatisation ia, solutions ia suisses, ia validation humaine, automatisation microsoft 365"
         }
     }

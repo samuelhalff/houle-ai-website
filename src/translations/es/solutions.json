@@ -6,7 +6,7 @@
             "title": "Automatización contable con agente de IA",
             "description": "Un agente de IA de houle.ai que procesa sus asientos contables, concilia sus cuentas y prepara sus cierres, bajo el control de sus contables."
         },
-        "answer": "La automatización contable de houle.ai se basa en un agente de IA que registra, clasifica y concilia sus asientos a partir de los documentos recibidos, y luego prepara las propuestas de contabilización que su equipo valida. Azure en Suiza, una nube suiza o sus propios servidores: el alojamiento se elige según sus datos. Toda acción relevante pasa por una validación humana antes de registrarse en su software contable.",
+        "answer": "La automatización contable de houle.ai se basa en un agente de IA que registra, clasifica y concilia sus asientos a partir de los documentos recibidos, y luego prepara las propuestas de contabilización que su equipo valida. El agente se construye sobre Azure AI Foundry y está alojado en Azure en Suiza, de modo que sus datos permanecen dentro del perímetro suizo. Toda acción relevante pasa por una validación humana antes de registrarse en su software contable.",
         "how": [
             {
                 "title": "Recopilación de documentos",
@@ -39,8 +39,8 @@
                 "description": "Cada propuesta conserva el documento de origen y el autor de la validación, para una trazabilidad íntegra."
             },
             {
-                "title": "Alojamiento elegido según el proyecto",
-                "description": "Azure en Suiza, una nube suiza o sus propios servidores: el alojamiento se elige según sus datos. En cada proyecto documentamos dónde funcionan el modelo y los datos, y quién tiene acceso."
+                "title": "Alojamiento en Suiza",
+                "description": "Agente construido sobre Azure AI Foundry y alojado en Azure en Suiza; sus datos permanecen dentro del perímetro suizo."
             }
         ],
         "benefits": [
@@ -68,7 +68,7 @@
             },
             {
                 "q": "¿Dónde se alojan mis datos contables?",
-                "a": "Azure en Suiza, una nube suiza o sus propios servidores: el alojamiento se elige según sus datos. En cada proyecto documentamos dónde funcionan el modelo y los datos, y quién tiene acceso."
+                "a": "En Azure en Suiza. Sus datos permanecen dentro del perímetro suizo y no se utilizan para entrenar modelos públicos."
             }
         ],
         "cta": {
@@ -83,7 +83,7 @@
             "title": "Digitalización y clasificación de la correspondencia entrante con agente de IA",
             "description": "Un agente de IA que digitaliza, clasifica y encamina su correspondencia entrante hacia los expedientes y las personas adecuadas."
         },
-        "answer": "La automatización de la correspondencia entrante de houle.ai se apoya en un agente de IA que lee cada documento recibido, extrae la información clave, lo clasifica y lo encamina hacia el colaborador o el expediente adecuados. Azure en Suiza, una nube suiza o sus propios servidores: el alojamiento se elige según sus datos. Los casos ambiguos se señalan para validación humana en lugar de clasificarse automáticamente.",
+        "answer": "La automatización de la correspondencia entrante de houle.ai se apoya en un agente de IA que lee cada documento recibido, extrae la información clave, lo clasifica y lo encamina hacia el colaborador o el expediente adecuados. El agente se construye sobre Azure AI Foundry y está alojado en Azure en Suiza, para que sus documentos permanezcan dentro del perímetro suizo. Los casos ambiguos se señalan para validación humana en lugar de clasificarse automáticamente.",
         "how": [
             {
                 "title": "Digitalización",
@@ -116,8 +116,8 @@
                 "description": "Los documentos no reconocidos se agrupan para un tratamiento humano rápido, sin bloquear el flujo."
             },
             {
-                "title": "Alojamiento elegido según el proyecto",
-                "description": "Azure en Suiza, una nube suiza o sus propios servidores: el alojamiento se elige según sus datos. En cada proyecto documentamos dónde funcionan el modelo y los datos, y quién tiene acceso."
+                "title": "Alojamiento en Suiza",
+                "description": "Agente construido sobre Azure AI Foundry y alojado en Azure en Suiza; sus documentos permanecen dentro del perímetro suizo."
             }
         ],
         "benefits": [
@@ -144,8 +144,8 @@
                 "a": "Se coloca en una cola de excepciones para su tratamiento humano. El agente no adivina: señala los casos inciertos en lugar de clasificarlos erróneamente."
             },
             {
-                "q": "¿Dónde se procesan mis documentos?",
-                "a": "Azure en Suiza, una nube suiza o sus propios servidores: el alojamiento se elige según sus datos. En cada proyecto documentamos dónde funcionan el modelo y los datos, y quién tiene acceso."
+                "q": "¿Salen mis documentos de Suiza?",
+                "a": "No. El procesamiento tiene lugar en Azure en Suiza y sus documentos permanecen dentro del perímetro suizo."
             }
         ],
         "cta": {
@@ -160,7 +160,7 @@
             "title": "Automatización de las nóminas suizas con agente de IA",
             "description": "Un agente de IA que prepara sus recibos de nómina, recopila las variables del mes y da fiabilidad a su gestión de las nóminas suizas."
         },
-        "answer": "La automatización de las nóminas de houle.ai se apoya en un agente de IA que reúne los elementos variables del mes, prepara los recibos de nómina y verifica la coherencia de las cotizaciones sociales antes de la validación. Azure en Suiza, una nube suiza o sus propios servidores: el alojamiento se elige según sus datos. El responsable de nóminas valida cada ciclo antes de cualquier pago o declaración.",
+        "answer": "La automatización de las nóminas de houle.ai se apoya en un agente de IA que reúne los elementos variables del mes, prepara los recibos de nómina y verifica la coherencia de las cotizaciones sociales antes de la validación. El agente se construye sobre Azure AI Foundry y está alojado en Azure en Suiza, de modo que los datos de sus colaboradores permanecen dentro del perímetro suizo. El responsable de nóminas valida cada ciclo antes de cualquier pago o declaración.",
         "how": [
             {
                 "title": "Recopilación de variables",
@@ -193,8 +193,8 @@
                 "description": "Generación de los elementos necesarios para las liquidaciones sociales y los certificados de salario."
             },
             {
-                "title": "Alojamiento elegido según el proyecto",
-                "description": "Azure en Suiza, una nube suiza o sus propios servidores: el alojamiento se elige según sus datos. En cada proyecto documentamos dónde funcionan el modelo y los datos, y quién tiene acceso."
+                "title": "Alojamiento en Suiza",
+                "description": "Agente construido sobre Azure AI Foundry y alojado en Azure en Suiza; los datos de RR. HH. permanecen dentro del perímetro suizo."
             }
         ],
         "benefits": [
@@ -222,7 +222,7 @@
             },
             {
                 "q": "¿Están protegidos los datos de mis empleados?",
-                "a": "Azure en Suiza, una nube suiza o sus propios servidores: el alojamiento se elige según sus datos. En cada proyecto documentamos dónde funcionan el modelo y los datos, y quién tiene acceso."
+                "a": "Se procesan en Azure en Suiza y permanecen dentro del perímetro suizo, sin utilizarse para entrenar modelos públicos."
             }
         ],
         "cta": {
@@ -237,7 +237,7 @@
             "title": "Procesamiento de facturas de proveedores con agente de IA",
             "description": "Un agente de IA que lee sus facturas de proveedores, extrae los datos y prepara la contabilización y el pago, bajo control humano."
         },
-        "answer": "El procesamiento de facturas de proveedores de houle.ai se basa en un agente de IA que lee cada factura recibida, extrae los importes, el IVA y los vencimientos, y luego prepara la contabilización y la propuesta de pago. Azure en Suiza, una nube suiza o sus propios servidores: el alojamiento se elige según sus datos. Las facturas se someten a validación humana antes de cualquier pago.",
+        "answer": "El procesamiento de facturas de proveedores de houle.ai se basa en un agente de IA que lee cada factura recibida, extrae los importes, el IVA y los vencimientos, y luego prepara la contabilización y la propuesta de pago. El agente se construye sobre Azure AI Foundry y está alojado en Azure en Suiza, de modo que sus datos permanecen dentro del perímetro suizo. Las facturas se someten a validación humana antes de cualquier pago.",
         "how": [
             {
                 "title": "Recepción",
@@ -270,8 +270,8 @@
                 "description": "Encaminamiento de las facturas hacia los aprobadores adecuados según sus umbrales y sus reglas internas."
             },
             {
-                "title": "Alojamiento elegido según el proyecto",
-                "description": "Azure en Suiza, una nube suiza o sus propios servidores: el alojamiento se elige según sus datos. En cada proyecto documentamos dónde funcionan el modelo y los datos, y quién tiene acceso."
+                "title": "Alojamiento en Suiza",
+                "description": "Agente construido sobre Azure AI Foundry y alojado en Azure en Suiza; sus datos permanecen dentro del perímetro suizo."
             }
         ],
         "benefits": [
@@ -299,7 +299,7 @@
             },
             {
                 "q": "¿Dónde se procesan las facturas?",
-                "a": "Azure en Suiza, una nube suiza o sus propios servidores: el alojamiento se elige según sus datos. En cada proyecto documentamos dónde funcionan el modelo y los datos, y quién tiene acceso."
+                "a": "En Azure en Suiza. Sus datos permanecen dentro del perímetro suizo durante todo el procesamiento."
             }
         ],
         "cta": {
@@ -314,7 +314,7 @@
             "title": "Clasificación de los correos de clientes con agente de IA",
             "description": "Un agente de IA que lee, clasifica y prioriza sus correos de clientes, y prepara respuestas que su equipo valida."
         },
-        "answer": "La clasificación de los correos de clientes de houle.ai se apoya en un agente de IA que lee cada mensaje entrante, identifica su asunto y su urgencia, lo clasifica y propone una respuesta o una acción. Azure en Suiza, una nube suiza o sus propios servidores: el alojamiento se elige según sus datos. Las respuestas a los clientes las prepara el agente, pero las valida un colaborador antes del envío.",
+        "answer": "La clasificación de los correos de clientes de houle.ai se apoya en un agente de IA que lee cada mensaje entrante, identifica su asunto y su urgencia, lo clasifica y propone una respuesta o una acción. El agente se construye sobre Azure AI Foundry y está alojado en Azure en Suiza, de modo que sus intercambios permanecen dentro del perímetro suizo. Las respuestas a los clientes las prepara el agente, pero las valida un colaborador antes del envío.",
         "how": [
             {
                 "title": "Lectura de los correos",
@@ -347,8 +347,8 @@
                 "description": "Puesta de relieve de los mensajes urgentes o sensibles para un tratamiento rápido."
             },
             {
-                "title": "Alojamiento elegido según el proyecto",
-                "description": "Azure en Suiza, una nube suiza o sus propios servidores: el alojamiento se elige según sus datos. En cada proyecto documentamos dónde funcionan el modelo y los datos, y quién tiene acceso."
+                "title": "Alojamiento en Suiza",
+                "description": "Agente construido sobre Azure AI Foundry y alojado en Azure en Suiza; sus correos permanecen dentro del perímetro suizo."
             }
         ],
         "benefits": [
@@ -376,7 +376,7 @@
             },
             {
                 "q": "¿Son confidenciales nuestros intercambios con los clientes?",
-                "a": "Azure en Suiza, una nube suiza o sus propios servidores: el alojamiento se elige según sus datos. En cada proyecto documentamos dónde funcionan el modelo y los datos, y quién tiene acceso."
+                "a": "Sí. El procesamiento tiene lugar en Azure en Suiza y sus correos permanecen dentro del perímetro suizo."
             }
         ],
         "cta": {
@@ -391,7 +391,7 @@
             "title": "Agente de investigación de IA para sus análisis",
             "description": "Un agente de IA que reúne, sintetiza y referencia la información que sus equipos necesitan para decidir."
         },
-        "answer": "El agente de investigación de houle.ai es un agente de IA que consulta sus fuentes internas y públicas, sintetiza la información pertinente y ofrece una respuesta estructurada con sus referencias. Azure en Suiza, una nube suiza o sus propios servidores: el alojamiento se elige según sus datos. Cada síntesis cita sus fuentes para que sus colaboradores puedan verificarla.",
+        "answer": "El agente de investigación de houle.ai es un agente de IA que consulta sus fuentes internas y públicas, sintetiza la información pertinente y ofrece una respuesta estructurada con sus referencias. El agente se construye sobre Azure AI Foundry y está alojado en Azure en Suiza, de modo que sus investigaciones permanecen dentro del perímetro suizo. Cada síntesis cita sus fuentes para que sus colaboradores puedan verificarla.",
         "how": [
             {
                 "title": "Formulación de la pregunta",
@@ -424,8 +424,8 @@
                 "description": "Control de las fuentes autorizadas y del nivel de detalle esperado según sus necesidades."
             },
             {
-                "title": "Alojamiento elegido según el proyecto",
-                "description": "Azure en Suiza, una nube suiza o sus propios servidores: el alojamiento se elige según sus datos. En cada proyecto documentamos dónde funcionan el modelo y los datos, y quién tiene acceso."
+                "title": "Alojamiento en Suiza",
+                "description": "Agente construido sobre Azure AI Foundry y alojado en Azure en Suiza; sus investigaciones permanecen dentro del perímetro suizo."
             }
         ],
         "benefits": [
@@ -453,12 +453,12 @@
             },
             {
                 "q": "¿Siguen siendo confidenciales mis consultas?",
-                "a": "Azure en Suiza, una nube suiza o sus propios servidores: el alojamiento se elige según sus datos. En cada proyecto documentamos dónde funcionan el modelo y los datos, y quién tiene acceso."
+                "a": "Sí. Se procesan en Azure en Suiza y permanecen dentro del perímetro suizo."
             }
         ],
         "cta": {
             "title": "Ofrezca a sus equipos un agente de investigación de IA",
-            "description": "Obtenga síntesis referenciadas a partir de sus fuentes internas y externas."
+            "description": "Obtenga síntesis referenciadas a partir de sus fuentes internas y externas, alojadas en Suiza."
         }
     },
     "contract-review": {
@@ -468,7 +468,7 @@
             "title": "Revisión de contratos con agente de IA",
             "description": "Un agente de IA que analiza sus contratos, detecta las cláusulas de riesgo y prepara una síntesis para sus juristas."
         },
-        "answer": "La revisión de contratos de houle.ai se basa en un agente de IA que lee sus contratos, extrae las cláusulas clave y señala los puntos de riesgo con respecto a sus criterios. Azure en Suiza, una nube suiza o sus propios servidores: el alojamiento se elige según sus datos. El agente prepara un análisis, pero la decisión jurídica corresponde siempre a sus juristas.",
+        "answer": "La revisión de contratos de houle.ai se basa en un agente de IA que lee sus contratos, extrae las cláusulas clave y señala los puntos de riesgo con respecto a sus criterios. El agente se construye sobre Azure AI Foundry y está alojado en Azure en Suiza, de modo que sus contratos permanecen dentro del perímetro suizo. El agente prepara un análisis, pero la decisión jurídica corresponde siempre a sus juristas.",
         "how": [
             {
                 "title": "Carga del contrato",
@@ -501,8 +501,8 @@
                 "description": "Señalización de las cláusulas inusuales o potencialmente desfavorables que examinar."
             },
             {
-                "title": "Alojamiento elegido según el proyecto",
-                "description": "Azure en Suiza, una nube suiza o sus propios servidores: el alojamiento se elige según sus datos. En cada proyecto documentamos dónde funcionan el modelo y los datos, y quién tiene acceso."
+                "title": "Alojamiento en Suiza",
+                "description": "Agente construido sobre Azure AI Foundry y alojado en Azure en Suiza; sus contratos permanecen dentro del perímetro suizo."
             }
         ],
         "benefits": [
@@ -530,7 +530,7 @@
             },
             {
                 "q": "¿Son confidenciales mis contratos?",
-                "a": "Azure en Suiza, una nube suiza o sus propios servidores: el alojamiento se elige según sus datos. En cada proyecto documentamos dónde funcionan el modelo y los datos, y quién tiene acceso."
+                "a": "Sí. Se procesan en Azure en Suiza y permanecen dentro del perímetro suizo."
             }
         ],
         "cta": {
@@ -545,7 +545,7 @@
             "title": "Supervisión de cumplimiento y KYC con agente de IA",
             "description": "Un agente de IA que prepara y actualiza sus expedientes KYC y supervisa los puntos de cumplimiento, bajo el control de sus responsables."
         },
-        "answer": "La supervisión de cumplimiento y KYC de houle.ai se apoya en un agente de IA que reúne los documentos de identificación, extrae los datos y señala los elementos que controlar o actualizar. Azure en Suiza, una nube suiza o sus propios servidores: el alojamiento se elige según sus datos. El agente prepara el análisis y alerta, pero la decisión de cumplimiento corresponde a su responsable.",
+        "answer": "La supervisión de cumplimiento y KYC de houle.ai se apoya en un agente de IA que reúne los documentos de identificación, extrae los datos y señala los elementos que controlar o actualizar. El agente se construye sobre Azure AI Foundry y está alojado en Azure en Suiza, de modo que sus expedientes permanecen dentro del perímetro suizo. El agente prepara el análisis y alerta, pero la decisión de cumplimiento corresponde a su responsable.",
         "how": [
             {
                 "title": "Recopilación de documentos",
@@ -578,8 +578,8 @@
                 "description": "Recordatorios sobre los expedientes que actualizar según sus ciclos de revisión."
             },
             {
-                "title": "Alojamiento elegido según el proyecto",
-                "description": "Azure en Suiza, una nube suiza o sus propios servidores: el alojamiento se elige según sus datos. En cada proyecto documentamos dónde funcionan el modelo y los datos, y quién tiene acceso."
+                "title": "Alojamiento en Suiza",
+                "description": "Agente construido sobre Azure AI Foundry y alojado en Azure en Suiza; sus expedientes permanecen dentro del perímetro suizo."
             }
         ],
         "benefits": [
@@ -607,7 +607,7 @@
             },
             {
                 "q": "¿Dónde se conservan estos datos sensibles?",
-                "a": "Azure en Suiza, una nube suiza o sus propios servidores: el alojamiento se elige según sus datos. En cada proyecto documentamos dónde funcionan el modelo y los datos, y quién tiene acceso."
+                "a": "En Azure en Suiza. Sus expedientes KYC permanecen dentro del perímetro suizo y no sirven para entrenar modelos públicos."
             }
         ],
         "cta": {
@@ -622,7 +622,7 @@
             "title": "Incorporación de nuevos colaboradores con agente de IA",
             "description": "Un agente de IA que orquesta la incorporación de sus nuevas contrataciones, desde los documentos que preparar hasta los accesos que solicitar."
         },
-        "answer": "La incorporación de RR. HH. de houle.ai se basa en un agente de IA que prepara los documentos de contratación, hace seguimiento de las etapas de incorporación y responde a las preguntas habituales de las nuevas contrataciones. Azure en Suiza, una nube suiza o sus propios servidores: el alojamiento se elige según sus datos. Las acciones que implican compromisos, como la creación de accesos, se someten a validación humana.",
+        "answer": "La incorporación de RR. HH. de houle.ai se basa en un agente de IA que prepara los documentos de contratación, hace seguimiento de las etapas de incorporación y responde a las preguntas habituales de las nuevas contrataciones. El agente se construye sobre Azure AI Foundry y está alojado en Azure en Suiza, de modo que los datos de sus colaboradores permanecen dentro del perímetro suizo. Las acciones que implican compromisos, como la creación de accesos, se someten a validación humana.",
         "how": [
             {
                 "title": "Apertura del expediente",
@@ -655,8 +655,8 @@
                 "description": "Respuestas a las preguntas habituales sobre vacaciones, nóminas o herramientas de la empresa."
             },
             {
-                "title": "Alojamiento elegido según el proyecto",
-                "description": "Azure en Suiza, una nube suiza o sus propios servidores: el alojamiento se elige según sus datos. En cada proyecto documentamos dónde funcionan el modelo y los datos, y quién tiene acceso."
+                "title": "Alojamiento en Suiza",
+                "description": "Agente construido sobre Azure AI Foundry y alojado en Azure en Suiza; los datos de RR. HH. permanecen dentro del perímetro suizo."
             }
         ],
         "benefits": [
@@ -684,7 +684,7 @@
             },
             {
                 "q": "¿Están protegidos los datos de las contrataciones?",
-                "a": "Azure en Suiza, una nube suiza o sus propios servidores: el alojamiento se elige según sus datos. En cada proyecto documentamos dónde funcionan el modelo y los datos, y quién tiene acceso."
+                "a": "Sí. Se procesan en Azure en Suiza y permanecen dentro del perímetro suizo."
             }
         ],
         "cta": {
@@ -699,7 +699,7 @@
             "title": "Generación de presupuestos y ofertas con agente de IA",
             "description": "Un agente de IA que prepara sus presupuestos y propuestas comerciales a partir de sus plantillas y de su catálogo."
         },
-        "answer": "La generación de presupuestos y ofertas de houle.ai se apoya en un agente de IA que transforma una solicitud de cliente en un presupuesto o una propuesta estructurada, a partir de sus plantillas, tarifas y servicios. Azure en Suiza, una nube suiza o sus propios servidores: el alojamiento se elige según sus datos. Cada oferta la revisa y valida un comercial antes del envío.",
+        "answer": "La generación de presupuestos y ofertas de houle.ai se apoya en un agente de IA que transforma una solicitud de cliente en un presupuesto o una propuesta estructurada, a partir de sus plantillas, tarifas y servicios. El agente se construye sobre Azure AI Foundry y está alojado en Azure en Suiza, de modo que sus datos comerciales permanecen dentro del perímetro suizo. Cada oferta la revisa y valida un comercial antes del envío.",
         "how": [
             {
                 "title": "Análisis de la solicitud",
@@ -732,8 +732,8 @@
                 "description": "Adaptación de la oferta al contexto de cada cliente a partir de la solicitud recibida."
             },
             {
-                "title": "Alojamiento elegido según el proyecto",
-                "description": "Azure en Suiza, una nube suiza o sus propios servidores: el alojamiento se elige según sus datos. En cada proyecto documentamos dónde funcionan el modelo y los datos, y quién tiene acceso."
+                "title": "Alojamiento en Suiza",
+                "description": "Agente construido sobre Azure AI Foundry y alojado en Azure en Suiza; sus datos comerciales permanecen dentro del perímetro suizo."
             }
         ],
         "benefits": [
@@ -761,7 +761,7 @@
             },
             {
                 "q": "¿Están protegidos nuestros datos comerciales?",
-                "a": "Azure en Suiza, una nube suiza o sus propios servidores: el alojamiento se elige según sus datos. En cada proyecto documentamos dónde funcionan el modelo y los datos, y quién tiene acceso."
+                "a": "Sí. Se procesan en Azure en Suiza y permanecen dentro del perímetro suizo."
             }
         ],
         "cta": {
@@ -776,7 +776,7 @@
             "title": "Actas de reunión con agente de IA",
             "description": "Un agente de IA que transcribe sus reuniones, extrae las decisiones y prepara un acta lista para compartir."
         },
-        "answer": "El agente de actas de houle.ai transcribe sus reuniones, extrae las decisiones y las acciones a seguir, y luego redacta un acta estructurada. Azure en Suiza, una nube suiza o sus propios servidores: el alojamiento se elige según sus datos. El acta la revisa y valida un participante antes de su difusión.",
+        "answer": "El agente de actas de houle.ai transcribe sus reuniones, extrae las decisiones y las acciones a seguir, y luego redacta un acta estructurada. El agente se construye sobre Azure AI Foundry y está alojado en Azure en Suiza, de modo que sus intercambios permanecen dentro del perímetro suizo. El acta la revisa y valida un participante antes de su difusión.",
         "how": [
             {
                 "title": "Transcripción",
@@ -809,8 +809,8 @@
                 "description": "Actas adaptadas a su plantilla y a su estilo de presentación."
             },
             {
-                "title": "Alojamiento elegido según el proyecto",
-                "description": "Azure en Suiza, una nube suiza o sus propios servidores: el alojamiento se elige según sus datos. En cada proyecto documentamos dónde funcionan el modelo y los datos, y quién tiene acceso."
+                "title": "Alojamiento en Suiza",
+                "description": "Agente construido sobre Azure AI Foundry y alojado en Azure en Suiza; sus intercambios permanecen dentro del perímetro suizo."
             }
         ],
         "benefits": [
@@ -838,7 +838,7 @@
             },
             {
                 "q": "¿Siguen siendo confidenciales nuestras reuniones?",
-                "a": "Azure en Suiza, una nube suiza o sus propios servidores: el alojamiento se elige según sus datos. En cada proyecto documentamos dónde funcionan el modelo y los datos, y quién tiene acceso."
+                "a": "Sí. La transcripción y la redacción tienen lugar en Azure en Suiza y sus intercambios permanecen dentro del perímetro suizo."
             }
         ],
         "cta": {
@@ -853,7 +853,7 @@
             "title": "Agente de IA de soporte informático interno",
             "description": "Un agente de IA que responde a las solicitudes de soporte de sus colaboradores y prepara los tickets para su equipo de TI."
         },
-        "answer": "El agente de soporte informático de houle.ai responde a las preguntas habituales de sus colaboradores, propone soluciones extraídas de su base de conocimiento y prepara los tickets para los casos complejos. Azure en Suiza, una nube suiza o sus propios servidores: el alojamiento se elige según sus datos. Las intervenciones sensibles se escalan a su equipo de TI para su validación.",
+        "answer": "El agente de soporte informático de houle.ai responde a las preguntas habituales de sus colaboradores, propone soluciones extraídas de su base de conocimiento y prepara los tickets para los casos complejos. El agente se construye sobre Azure AI Foundry y está alojado en Azure en Suiza, de modo que sus datos permanecen dentro del perímetro suizo. Las intervenciones sensibles se escalan a su equipo de TI para su validación.",
         "how": [
             {
                 "title": "Recepción de la solicitud",
@@ -886,8 +886,8 @@
                 "description": "Transmisión de los casos complejos o sensibles al nivel de soporte adecuado."
             },
             {
-                "title": "Alojamiento elegido según el proyecto",
-                "description": "Azure en Suiza, una nube suiza o sus propios servidores: el alojamiento se elige según sus datos. En cada proyecto documentamos dónde funcionan el modelo y los datos, y quién tiene acceso."
+                "title": "Alojamiento en Suiza",
+                "description": "Agente construido sobre Azure AI Foundry y alojado en Azure en Suiza; sus datos permanecen dentro del perímetro suizo."
             }
         ],
         "benefits": [
@@ -915,7 +915,7 @@
             },
             {
                 "q": "¿Son confidenciales los intercambios con los colaboradores?",
-                "a": "Azure en Suiza, una nube suiza o sus propios servidores: el alojamiento se elige según sus datos. En cada proyecto documentamos dónde funcionan el modelo y los datos, y quién tiene acceso."
+                "a": "Sí. Se procesan en Azure en Suiza y permanecen dentro del perímetro suizo."
             }
         ],
         "cta": {
@@ -930,7 +930,7 @@
             "title": "Cualificación de leads con agente de IA",
             "description": "Un agente de IA que clasifica y cualifica sus prospectos entrantes, para que sus comerciales se centren en las mejores oportunidades."
         },
-        "answer": "La cualificación de leads de houle.ai se apoya en un agente de IA que analiza sus prospectos entrantes, los evalúa según sus criterios y los prioriza para sus comerciales. Azure en Suiza, una nube suiza o sus propios servidores: el alojamiento se elige según sus datos. El agente cualifica y propone una prioridad, pero el seguimiento comercial sigue en manos de sus equipos.",
+        "answer": "La cualificación de leads de houle.ai se apoya en un agente de IA que analiza sus prospectos entrantes, los evalúa según sus criterios y los prioriza para sus comerciales. El agente se construye sobre Azure AI Foundry y está alojado en Azure en Suiza, de modo que sus datos comerciales permanecen dentro del perímetro suizo. El agente cualifica y propone una prioridad, pero el seguimiento comercial sigue en manos de sus equipos.",
         "how": [
             {
                 "title": "Recopilación de leads",
@@ -963,8 +963,8 @@
                 "description": "Asignación de los prospectos cualificados al comercial o al equipo adecuados."
             },
             {
-                "title": "Alojamiento elegido según el proyecto",
-                "description": "Azure en Suiza, una nube suiza o sus propios servidores: el alojamiento se elige según sus datos. En cada proyecto documentamos dónde funcionan el modelo y los datos, y quién tiene acceso."
+                "title": "Alojamiento en Suiza",
+                "description": "Agente construido sobre Azure AI Foundry y alojado en Azure en Suiza; sus datos permanecen dentro del perímetro suizo."
             }
         ],
         "benefits": [
@@ -992,7 +992,7 @@
             },
             {
                 "q": "¿Dónde se procesan los datos de mis prospectos?",
-                "a": "Azure en Suiza, una nube suiza o sus propios servidores: el alojamiento se elige según sus datos. En cada proyecto documentamos dónde funcionan el modelo y los datos, y quién tiene acceso."
+                "a": "En Azure en Suiza. Permanecen dentro del perímetro suizo durante todo el procesamiento."
             }
         ],
         "cta": {
@@ -1007,7 +1007,7 @@
             "title": "Extracción de datos documentales con agente de IA",
             "description": "Un agente de IA que extrae los datos estructurados de sus documentos y los restituye listos para integrar en sus sistemas."
         },
-        "answer": "La extracción de datos documentales de houle.ai se basa en un agente de IA que lee sus documentos, extrae los campos pertinentes y los restituye en un formato estructurado utilizable por sus herramientas. Azure en Suiza, una nube suiza o sus propios servidores: el alojamiento se elige según sus datos. Las extracciones inciertas se señalan para verificación humana.",
+        "answer": "La extracción de datos documentales de houle.ai se basa en un agente de IA que lee sus documentos, extrae los campos pertinentes y los restituye en un formato estructurado utilizable por sus herramientas. El agente se construye sobre Azure AI Foundry y está alojado en Azure en Suiza, de modo que sus documentos permanecen dentro del perímetro suizo. Las extracciones inciertas se señalan para verificación humana.",
         "how": [
             {
                 "title": "Carga de los documentos",
@@ -1040,8 +1040,8 @@
                 "description": "Señalización de las extracciones con baja confianza para verificación humana."
             },
             {
-                "title": "Alojamiento elegido según el proyecto",
-                "description": "Azure en Suiza, una nube suiza o sus propios servidores: el alojamiento se elige según sus datos. En cada proyecto documentamos dónde funcionan el modelo y los datos, y quién tiene acceso."
+                "title": "Alojamiento en Suiza",
+                "description": "Agente construido sobre Azure AI Foundry y alojado en Azure en Suiza; sus documentos permanecen dentro del perímetro suizo."
             }
         ],
         "benefits": [
@@ -1068,8 +1068,8 @@
                 "a": "El agente señala las extracciones con baja confianza para verificación humana en lugar de integrarlas sin control."
             },
             {
-                "q": "¿Dónde se procesan mis documentos?",
-                "a": "Azure en Suiza, una nube suiza o sus propios servidores: el alojamiento se elige según sus datos. En cada proyecto documentamos dónde funcionan el modelo y los datos, y quién tiene acceso."
+                "q": "¿Permanecen mis documentos en Suiza?",
+                "a": "Sí. El procesamiento tiene lugar en Azure en Suiza y sus documentos permanecen dentro del perímetro suizo."
             }
         ],
         "cta": {
@@ -1084,7 +1084,7 @@
             "title": "Redacción de contratos en Word con IA",
             "description": "El complemento de Word de houle.ai le ayuda a redactar y adaptar sus contratos sin salir de su documento."
         },
-        "answer": "La redacción de contratos con houle.ai se realiza directamente en Microsoft Word, gracias al complemento de Word que propone cláusulas, adapta el texto a su contexto y señala los puntos que verificar. Azure en Suiza, una nube suiza o sus propios servidores: el alojamiento se elige según sus datos. Usted mantiene el control sobre cada modificación aplicada al documento.",
+        "answer": "La redacción de contratos con houle.ai se realiza directamente en Microsoft Word, gracias al complemento de Word que propone cláusulas, adapta el texto a su contexto y señala los puntos que verificar. El complemento se apoya en la IA de houle.ai alojada en Azure en Suiza, de modo que el contenido de sus contratos permanece dentro del perímetro suizo. Usted mantiene el control sobre cada modificación aplicada al documento.",
         "how": [
             {
                 "title": "Apertura en Word",
@@ -1117,8 +1117,8 @@
                 "description": "Ayuda para aclarar, acortar o reforzar una cláusula existente."
             },
             {
-                "title": "Alojamiento elegido según el proyecto",
-                "description": "Azure en Suiza, una nube suiza o sus propios servidores: el alojamiento se elige según sus datos. En cada proyecto documentamos dónde funcionan el modelo y los datos, y quién tiene acceso."
+                "title": "Alojamiento en Suiza",
+                "description": "IA alojada en Azure en Suiza; el contenido de sus contratos permanece dentro del perímetro suizo."
             }
         ],
         "benefits": [
@@ -1146,12 +1146,12 @@
             },
             {
                 "q": "¿Sigue siendo confidencial el contenido de mis contratos?",
-                "a": "Azure en Suiza, una nube suiza o sus propios servidores: el alojamiento se elige según sus datos. En cada proyecto documentamos dónde funcionan el modelo y los datos, y quién tiene acceso."
+                "a": "Sí. La IA está alojada en Azure en Suiza y el contenido de sus contratos permanece dentro del perímetro suizo."
             }
         ],
         "cta": {
             "title": "Redacte sus contratos más rápido en Word",
-            "description": "Instale el complemento de Word de houle.ai y redacte sus contratos con la asistencia de la IA."
+            "description": "Instale el complemento de Word de houle.ai y redacte sus contratos con la asistencia de una IA alojada en Suiza."
         }
     },
     "word-report-generation": {
@@ -1161,7 +1161,7 @@
             "title": "Generación de informes en Word con IA",
             "description": "El complemento de Word de houle.ai le ayuda a estructurar y redactar sus informes profesionales sin salir de su documento."
         },
-        "answer": "La generación de informes con houle.ai se realiza directamente en Microsoft Word, gracias al complemento de Word que estructura sus ideas, redacta las secciones y armoniza el tono de su documento. Azure en Suiza, una nube suiza o sus propios servidores: el alojamiento se elige según sus datos. Usted conserva el control sobre cada pasaje insertado.",
+        "answer": "La generación de informes con houle.ai se realiza directamente en Microsoft Word, gracias al complemento de Word que estructura sus ideas, redacta las secciones y armoniza el tono de su documento. El complemento se apoya en la IA de houle.ai alojada en Azure en Suiza, de modo que el contenido de sus informes permanece dentro del perímetro suizo. Usted conserva el control sobre cada pasaje insertado.",
         "how": [
             {
                 "title": "Definición del esquema",
@@ -1194,8 +1194,8 @@
                 "description": "Armonización del tono y de la terminología en todo el documento."
             },
             {
-                "title": "Alojamiento elegido según el proyecto",
-                "description": "Azure en Suiza, una nube suiza o sus propios servidores: el alojamiento se elige según sus datos. En cada proyecto documentamos dónde funcionan el modelo y los datos, y quién tiene acceso."
+                "title": "Alojamiento en Suiza",
+                "description": "IA alojada en Azure en Suiza; el contenido de sus informes permanece dentro del perímetro suizo."
             }
         ],
         "benefits": [
@@ -1223,12 +1223,12 @@
             },
             {
                 "q": "¿Es confidencial el contenido de mis informes?",
-                "a": "Azure en Suiza, una nube suiza o sus propios servidores: el alojamiento se elige según sus datos. En cada proyecto documentamos dónde funcionan el modelo y los datos, y quién tiene acceso."
+                "a": "Sí. La IA está alojada en Azure en Suiza y el contenido de sus informes permanece dentro del perímetro suizo."
             }
         ],
         "cta": {
             "title": "Redacte sus informes más rápido en Word",
-            "description": "Instale el complemento de Word de houle.ai y estructure sus informes con la asistencia de la IA."
+            "description": "Instale el complemento de Word de houle.ai y estructure sus informes con la asistencia de una IA alojada en Suiza."
         }
     },
     "outlook-email-drafting": {
@@ -1238,7 +1238,7 @@
             "title": "Redacción de correos en Outlook con IA",
             "description": "El complemento de Outlook de houle.ai le ayuda a redactar y adaptar sus correos profesionales, directamente en su bandeja."
         },
-        "answer": "La redacción de correos con houle.ai se realiza directamente en Microsoft Outlook, gracias al complemento de Outlook que propone borradores, adapta el tono y ahorra tiempo en sus respuestas. Azure en Suiza, una nube suiza o sus propios servidores: el alojamiento se elige según sus datos. Cada mensaje lo revisa y lo envía usted mismo.",
+        "answer": "La redacción de correos con houle.ai se realiza directamente en Microsoft Outlook, gracias al complemento de Outlook que propone borradores, adapta el tono y ahorra tiempo en sus respuestas. El complemento se apoya en la IA de houle.ai alojada en Azure en Suiza, de modo que el contenido de sus correos permanece dentro del perímetro suizo. Cada mensaje lo revisa y lo envía usted mismo.",
         "how": [
             {
                 "title": "Apertura en Outlook",
@@ -1271,8 +1271,8 @@
                 "description": "Borradores de respuesta que tienen en cuenta el hilo de conversación existente."
             },
             {
-                "title": "Alojamiento elegido según el proyecto",
-                "description": "Azure en Suiza, una nube suiza o sus propios servidores: el alojamiento se elige según sus datos. En cada proyecto documentamos dónde funcionan el modelo y los datos, y quién tiene acceso."
+                "title": "Alojamiento en Suiza",
+                "description": "IA alojada en Azure en Suiza; el contenido de sus correos permanece dentro del perímetro suizo."
             }
         ],
         "benefits": [
@@ -1300,12 +1300,12 @@
             },
             {
                 "q": "¿Sigue siendo confidencial el contenido de mis correos?",
-                "a": "Azure en Suiza, una nube suiza o sus propios servidores: el alojamiento se elige según sus datos. En cada proyecto documentamos dónde funcionan el modelo y los datos, y quién tiene acceso."
+                "a": "Sí. La IA está alojada en Azure en Suiza y el contenido de sus correos permanece dentro del perímetro suizo."
             }
         ],
         "cta": {
             "title": "Redacte sus correos más rápido en Outlook",
-            "description": "Instale el complemento de Outlook de houle.ai y ahorre tiempo en sus correos."
+            "description": "Instale el complemento de Outlook de houle.ai y ahorre tiempo en sus correos, con una IA alojada en Suiza."
         }
     },
     "outlook-inbox-triage": {
@@ -1315,7 +1315,7 @@
             "title": "Clasificación de la bandeja de entrada en Outlook con IA",
             "description": "El complemento de Outlook de houle.ai le ayuda a clasificar, resumir y priorizar sus correos, directamente en su bandeja."
         },
-        "answer": "La clasificación de la bandeja de entrada con houle.ai se realiza directamente en Microsoft Outlook, gracias al complemento de Outlook que resume sus correos, los clasifica por prioridad y sugiere las acciones a realizar. Azure en Suiza, una nube suiza o sus propios servidores: el alojamiento se elige según sus datos. Usted decide las acciones que aplicar a cada mensaje.",
+        "answer": "La clasificación de la bandeja de entrada con houle.ai se realiza directamente en Microsoft Outlook, gracias al complemento de Outlook que resume sus correos, los clasifica por prioridad y sugiere las acciones a realizar. El complemento se apoya en la IA de houle.ai alojada en Azure en Suiza, de modo que sus correos permanecen dentro del perímetro suizo. Usted decide las acciones que aplicar a cada mensaje.",
         "how": [
             {
                 "title": "Análisis de la bandeja",
@@ -1348,8 +1348,8 @@
                 "description": "Puesta de relieve de los mensajes urgentes o importantes según sus reglas."
             },
             {
-                "title": "Alojamiento elegido según el proyecto",
-                "description": "Azure en Suiza, una nube suiza o sus propios servidores: el alojamiento se elige según sus datos. En cada proyecto documentamos dónde funcionan el modelo y los datos, y quién tiene acceso."
+                "title": "Alojamiento en Suiza",
+                "description": "IA alojada en Azure en Suiza; sus correos permanecen dentro del perímetro suizo."
             }
         ],
         "benefits": [
@@ -1377,12 +1377,12 @@
             },
             {
                 "q": "¿Siguen siendo confidenciales mis correos?",
-                "a": "Azure en Suiza, una nube suiza o sus propios servidores: el alojamiento se elige según sus datos. En cada proyecto documentamos dónde funcionan el modelo y los datos, y quién tiene acceso."
+                "a": "Sí. La IA está alojada en Azure en Suiza y sus correos permanecen dentro del perímetro suizo."
             }
         ],
         "cta": {
             "title": "Recupere el control de su bandeja de entrada",
-            "description": "Instale el complemento de Outlook de houle.ai para clasificar y resumir sus correos."
+            "description": "Instale el complemento de Outlook de houle.ai para clasificar y resumir sus correos, con una IA alojada en Suiza."
         }
     },
     "swiss-gpt-knowledge-assistant": {
@@ -1392,7 +1392,7 @@
             "title": "Asistente de conocimiento empresarial con Swiss GPT",
             "description": "Swiss GPT consulta la base documental de su empresa y responde a sus colaboradores a partir de sus propios contenidos."
         },
-        "answer": "El asistente de conocimiento de houle.ai se basa en Swiss GPT, que consulta la base documental de su empresa y responde a las preguntas de sus colaboradores a partir de sus propios contenidos, con sus fuentes. Azure en Suiza, una nube suiza o sus propios servidores: el alojamiento se elige según sus datos. Cada respuesta remite a los documentos utilizados para que sus equipos puedan verificarlos.",
+        "answer": "El asistente de conocimiento de houle.ai se basa en Swiss GPT, que consulta la base documental de su empresa y responde a las preguntas de sus colaboradores a partir de sus propios contenidos, con sus fuentes. Swiss GPT está alojado en Azure en Suiza, de modo que sus documentos y sus intercambios permanecen dentro del perímetro suizo. Cada respuesta remite a los documentos utilizados para que sus equipos puedan verificarlos.",
         "how": [
             {
                 "title": "Conexión de sus fuentes",
@@ -1425,8 +1425,8 @@
                 "description": "Los permisos de acceso de sus colaboradores se respetan en las respuestas ofrecidas."
             },
             {
-                "title": "Alojamiento elegido según el proyecto",
-                "description": "Azure en Suiza, una nube suiza o sus propios servidores: el alojamiento se elige según sus datos. En cada proyecto documentamos dónde funcionan el modelo y los datos, y quién tiene acceso."
+                "title": "Alojamiento en Suiza",
+                "description": "Swiss GPT alojado en Azure en Suiza; sus documentos permanecen dentro del perímetro suizo."
             }
         ],
         "benefits": [
@@ -1440,7 +1440,7 @@
             },
             {
                 "title": "Conocimiento interno preservado",
-                "description": "Sus contenidos no alimentan ningún modelo público, y el alojamiento se elige según el proyecto, también en Suiza."
+                "description": "Sus contenidos permanecen en su empresa, alojados en Suiza, sin alimentar ningún modelo público."
             }
         ],
         "faq": [
@@ -1454,12 +1454,12 @@
             },
             {
                 "q": "¿Dónde se alojan nuestros documentos?",
-                "a": "Azure en Suiza, una nube suiza o sus propios servidores: el alojamiento se elige según sus datos. En cada proyecto documentamos dónde funcionan el modelo y los datos, y quién tiene acceso."
+                "a": "En Azure en Suiza. Sus documentos y sus intercambios permanecen dentro del perímetro suizo y no alimentan ningún modelo público."
             }
         ],
         "cta": {
             "title": "Haga accesible el conocimiento de su empresa",
-            "description": "Con Swiss GPT, sus colaboradores consultan su base documental y obtienen respuestas referenciadas."
+            "description": "Con Swiss GPT, sus colaboradores consultan su base documental y obtienen respuestas referenciadas, alojadas en Suiza."
         }
     },
     "swiss-gpt-secure-chat": {
@@ -1467,9 +1467,9 @@
         "hero": {
             "badge": "Swiss GPT · Chat seguro",
             "title": "Chat de IA seguro para la empresa con Swiss GPT",
-            "description": "Swiss GPT ofrece a sus colaboradores un asistente conversacional privado, con un alojamiento elegido según el proyecto, también en Suiza."
+            "description": "Swiss GPT ofrece a sus colaboradores un asistente conversacional alojado en Suiza, sin que sus intercambios salgan del perímetro suizo."
         },
-        "answer": "El chat seguro de houle.ai se basa en Swiss GPT, un asistente conversacional para la empresa cuyo alojamiento se elige según el proyecto, también en Suiza. Sus colaboradores redactan, resumen, traducen y analizan sin exponer sus datos a servicios de consumo general. Sus conversaciones no sirven para entrenar ningún modelo público.",
+        "answer": "El chat seguro de houle.ai se basa en Swiss GPT, un asistente conversacional para la empresa cuyos intercambios están alojados en Azure en Suiza y permanecen dentro del perímetro suizo. Sus colaboradores redactan, resumen, traducen y analizan con total confidencialidad, sin exponer sus datos a servicios de consumo general. Sus conversaciones no sirven para entrenar ningún modelo público.",
         "how": [
             {
                 "title": "Acceso seguro",
@@ -1480,8 +1480,8 @@
                 "description": "Plantean sus preguntas y solicitan redacción, síntesis, traducción o análisis."
             },
             {
-                "title": "Alojamiento elegido según el proyecto",
-                "description": "Azure en Suiza, una nube suiza o sus propios servidores: el alojamiento se elige según sus datos. En cada proyecto documentamos dónde funcionan el modelo y los datos, y quién tiene acceso."
+                "title": "Procesamiento en Suiza",
+                "description": "Los intercambios se procesan en Azure en Suiza y permanecen dentro del perímetro suizo."
             },
             {
                 "title": "Uso cotidiano",
@@ -1495,15 +1495,15 @@
             },
             {
                 "title": "Confidencialidad",
-                "description": "Sus intercambios no sirven para entrenar ningún modelo público."
+                "description": "Sus intercambios permanecen dentro del perímetro suizo y no sirven para entrenar ningún modelo público."
             },
             {
                 "title": "Acceso gestionado",
                 "description": "Conexión mediante la autenticación de su empresa y gestión de los usuarios."
             },
             {
-                "title": "Alojamiento elegido según el proyecto",
-                "description": "Azure en Suiza, una nube suiza o sus propios servidores: el alojamiento se elige según sus datos. En cada proyecto documentamos dónde funcionan el modelo y los datos, y quién tiene acceso."
+                "title": "Alojamiento en Suiza",
+                "description": "Swiss GPT alojado en Azure en Suiza; sus conversaciones permanecen dentro del perímetro suizo."
             }
         ],
         "benefits": [
@@ -1517,13 +1517,13 @@
             },
             {
                 "title": "Datos bajo control",
-                "description": "Sus intercambios siguen bajo su control, con un alojamiento elegido según el proyecto, también en Suiza."
+                "description": "Sus intercambios permanecen en Suiza, dentro del perímetro suizo, bajo su control."
             }
         ],
         "faq": [
             {
                 "q": "¿En qué se diferencia Swiss GPT de un chat de IA de consumo general?",
-                "a": "El alojamiento de Swiss GPT se elige según el proyecto, también en Suiza, y sus intercambios no alimentan ningún modelo público. Sus datos de empresa no quedan expuestos a un servicio de consumo general."
+                "a": "Swiss GPT está alojado en Azure en Suiza y sus intercambios permanecen dentro del perímetro suizo, sin alimentar ningún modelo público. Sus datos de empresa no quedan expuestos a un servicio de consumo general."
             },
             {
                 "q": "¿Pueden mis colaboradores utilizarlo a diario?",
@@ -1531,12 +1531,12 @@
             },
             {
                 "q": "¿Sirven nuestras conversaciones para entrenar la IA?",
-                "a": "No. Sus conversaciones no se utilizan para entrenar ningún modelo público."
+                "a": "No. Sus conversaciones permanecen dentro del perímetro suizo y no se utilizan para entrenar ningún modelo público."
             }
         ],
         "cta": {
             "title": "Ofrezca un chat de IA seguro a sus equipos",
-            "description": "Con Swiss GPT, sus colaboradores disfrutan de un asistente conversacional privado, sin exponer sus datos."
+            "description": "Con Swiss GPT, sus colaboradores disfrutan de un asistente conversacional alojado en Suiza, sin exponer sus datos."
         }
     }
 }

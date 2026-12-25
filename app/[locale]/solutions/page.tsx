@@ -105,7 +105,7 @@ function uiLabels(locale: Locale) {
         eyebrow: "Solutions",
         title: "Solutions IA par cas d'usage",
         description:
-          "Des agents IA et des add-ins Microsoft 365 conçus pour des processus métier concrets, avec un hébergement choisi par projet. Explorez les solutions par produit.",
+          "Des agents IA hébergés en Suisse et des add-ins Microsoft 365 conçus pour des processus métier concrets. Explorez les solutions par produit.",
         products: {
           "ai-agents": "Agents IA",
           "word-addin": "Add-in Word",
@@ -118,7 +118,7 @@ function uiLabels(locale: Locale) {
         eyebrow: "Lösungen",
         title: "KI-Lösungen nach Anwendungsfall",
         description:
-          "KI-Agenten und Microsoft-365-Add-ins für konkrete Geschäftsprozesse, mit Hosting je nach Projekt. Entdecken Sie die Lösungen nach Produkt.",
+          "In der Schweiz gehostete KI-Agenten und Microsoft-365-Add-ins für konkrete Geschäftsprozesse. Entdecken Sie die Lösungen nach Produkt.",
         products: {
           "ai-agents": "KI-Agenten",
           "word-addin": "Word-Add-in",
@@ -131,7 +131,7 @@ function uiLabels(locale: Locale) {
         eyebrow: "Soluciones",
         title: "Soluciones de IA por caso de uso",
         description:
-          "Agentes de IA y add-ins de Microsoft 365 diseñados para procesos de negocio concretos, con alojamiento elegido según el proyecto. Explore las soluciones por producto.",
+          "Agentes de IA alojados en Suiza y add-ins de Microsoft 365 diseñados para procesos de negocio concretos. Explore las soluciones por producto.",
         products: {
           "ai-agents": "Agentes de IA",
           "word-addin": "Add-in para Word",
@@ -144,7 +144,7 @@ function uiLabels(locale: Locale) {
         eyebrow: "Soluções",
         title: "Soluções de IA por caso de uso",
         description:
-          "Agentes de IA e add-ins do Microsoft 365 projetados para processos de negócio concretos, com alojamento escolhido por projeto. Explore as soluções por produto.",
+          "Agentes de IA hospedados na Suíça e add-ins do Microsoft 365 projetados para processos de negócio concretos. Explore as soluções por produto.",
         products: {
           "ai-agents": "Agentes de IA",
           "word-addin": "Add-in para Word",
@@ -157,7 +157,7 @@ function uiLabels(locale: Locale) {
         eyebrow: "Solutions",
         title: "AI Solutions by Use Case",
         description:
-          "AI agents and Microsoft 365 add-ins built for concrete business processes, with hosting chosen per project. Explore solutions grouped by product.",
+          "Swiss-hosted AI agents and Microsoft 365 add-ins built for concrete business processes. Explore solutions grouped by product.",
         products: {
           "ai-agents": "AI Agents",
           "word-addin": "Word Add-in",

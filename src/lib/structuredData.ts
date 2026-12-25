@@ -252,6 +252,7 @@ export interface LocalBusinessConfig {
     latitude: number;
     longitude: number;
   };
+  openingHours?: string[];
   priceRange?: string;
   areaServed?: string[];
 }
@@ -283,6 +284,7 @@ export function buildLocalBusiness(cfg: LocalBusinessConfig) {
           },
         }
       : {}),
+    ...(cfg.openingHours ? { openingHours: cfg.openingHours } : {}),
     ...(cfg.priceRange ? { priceRange: cfg.priceRange } : {}),
     ...(cfg.areaServed ? { areaServed: cfg.areaServed } : {}),
   } as const;
@@ -310,7 +312,7 @@ export function buildOrganizationSchema() {
     email: COMPANY.email,
     description:
       "houle is an independent Geneva AI consulting and integration firm that chooses the right model for each use case, including models hosted in Switzerland when professional secrecy or data requirements call for it.",
-    foundingDate: "2024",
+    foundingDate: COMPANY.foundingDate,
     address: registeredAddressSchema(),
     geo: {
       "@type": "GeoCoordinates",

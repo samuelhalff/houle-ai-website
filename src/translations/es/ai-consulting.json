@@ -4,7 +4,7 @@
         "Description": "Una consultoría de IA independiente de los proveedores, desde el taller de descubrimiento hasta la puesta en producción. Elegimos con usted los casos de uso que valen la pena y el modelo adecuado, incluidos modelos de código abierto alojados en Suiza."
     },
     "Presentation": {
-        "Intro": "Con usted, primero elegimos el caso de uso y fijamos las reglas. Nuestro trabajo empieza por sus procesos: dónde se va el tiempo, qué decisiones se repiten, qué datos están en juego. La elección del modelo viene después y no está ligada a ningún proveedor.",
+        "Intro": "La mayoría de los proyectos de IA no fracasan por el modelo, sino porque el caso de uso estaba mal elegido o porque nadie había fijado las reglas. Por eso nuestro trabajo empieza por sus procesos: dónde se va el tiempo, qué decisiones se repiten, qué datos están en juego. La elección del modelo viene después y no está ligada a ningún proveedor.",
         "Why": {
             "Title": "Por qué una consultoría independiente",
             "Text": "Un modelo de OpenAI en Azure, un modelo de Anthropic o de Mistral, o un modelo de código abierto como Llama, Qwen o Gemma no tienen ni los mismos puntos fuertes, ni los mismos costes, ni las mismas consecuencias para sus datos. Un integrador ligado a un solo proveedor le propondrá su plataforma. Nosotros comparamos las opciones sobre su caso, con sus documentos, y también le decimos cuándo la IA no es la respuesta adecuada."
@@ -87,17 +87,17 @@
             }
         },
         "UseCases": {
-            "Title": "Escenarios tipo y una guía de decisión",
-            "Intro": "Escenarios representativos de los proyectos que realizamos y una guía de decisión, descritos sin nombres de clientes ni resultados cifrados.",
+            "Title": "Proyecto en curso y escenarios tipo",
+            "Intro": "Un proyecto hospitalario en curso, escenarios tipo y una guía de decisión.",
             "Cases": [
                 {
-                    "Title": "Institución médica: siniestros menores de RC",
+                    "Title": "Pequeños siniestros de responsabilidad civil en un hospital suizo",
                     "Slug": "tri-ia-cas-bagatelle-rc-institution-medicale",
-                    "Summary": "Escenario tipo. Para el servicio jurídico de una institución médica, un modelo alojado en Suiza clasifica los siniestros menores de responsabilidad civil (objetos perdidos, objetos dañados, lesiones dentales), verifica que los expedientes estén completos y prepara los acuses de recibo y un borrador de respuesta. Un jurista valida cada respuesta."
+                    "Summary": "Proyecto de cliente. Trabajamos con un hospital suizo para automatizar la tramitación de pequeños siniestros de responsabilidad civil. El comité de la nube del hospital está revisando el proyecto."
                 },
                 {
-                    "Title": "Revisión de seguridad de una plataforma de IA interna",
-                    "Summary": "Tipo de encargo. Para una organización que ha desarrollado internamente una plataforma de IA con datos personales: revisión del código, la arquitectura en la nube, las integraciones y la capa de IA, análisis automatizado y luego revisión manual de las zonas sensibles (autenticación, autorizaciones, secretos, IA), y por último un informe y un taller con la dirección."
+                    "Title": "Escuela internacional: revisión de seguridad de una plataforma de IA",
+                    "Summary": "Escenario tipo. Para una escuela internacional en Suiza, revisión del código, la arquitectura Azure, las integraciones y la capa de IA de una plataforma desarrollada internamente que contiene datos de alumnos: análisis automatizado, revisión manual de las zonas sensibles (autenticación, autorizaciones, secretos, IA) y, después, informe y taller con la dirección."
                 },
                 {
                     "Title": "Código abierto alojado en Suiza o suscripción estadounidense",
@@ -248,7 +248,7 @@
             },
             {
                 "Question": "¿Qué soporte continuo proporcionan después de la implementación?",
-                "Answer": "El soporte tras la puesta en producción se acuerda en la oferta escrita de cada proyecto. Puede incluir reuniones periódicas, correcciones, mejoras y supervisión del funcionamiento. Para un sistema crítico, pueden fijarse en ella tiempos de respuesta y un procedimiento de escalado."
+                "Answer": "Ofrecemos paquetes de soporte flexibles desde soporte básico por correo electrónico hasta gestión de cuenta dedicada. Los acuerdos típicos incluyen revisiones mensuales, correcciones de errores prioritarias, mejoras de funciones y monitoreo proactivo. Para sistemas críticos, proporcionamos soporte respaldado por SLA con tiempos de respuesta definidos y procedimientos de escalación."
             },
             {
                 "Question": "¿Son sus soluciones compatibles con requisitos gubernamentales y del sector público?",

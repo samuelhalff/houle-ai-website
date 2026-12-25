@@ -20,7 +20,7 @@ registry tokens (`{chat.*}`, src/data/commercial-facts.ts), never numbers.
 | `Intents.<intent>` | Label of each intent: ai-consulting, ai-pilot, microsoft-consulting, ai-agents, swiss-gpt, chat-website, word-addin, outlook-addin |
 | `Offer.Button` | Label of the offer pages' contact action (25.12.2026, replaces `CTA.Demo` of swiss-gpt, word-addin, outlook-addin): the action opens the contact form, never a demo |
 | `Offer.PilotNextStep` | Next step for the `ai-pilot` intent (25.12.2026); which next step each intent shows: `INTENT_NEXT_STEP` in src/data/contact-intents.ts |
-| `Hosting.Title`, `Hosting.Statement` | Hosting chosen per project (25.12.2026): the one hosting statement, copied verbatim in ai-agents `Features.Integration`, `Faq.Items[0]` and every solution's hosting feature and FAQ |
+| `Hosting.Title`, `Hosting.Statement` | Hosting options for consulting projects. Managed agents and solutions describe their Azure Switzerland deployments in their own features and FAQs. |
 | `Hosting.Short` | Short form of the same statement |
 
 All five locales (fr, en, de, es, pt) carry every key; guards: scripts/commercial-journey.test.js, scripts/commercial-facts.test.js.
@@ -216,7 +216,7 @@ Added in all locales (`fr`, `en`, `de`, `es`, `pt`):
 | `ai-consulting:Presentation.UseCases.PillarLabel`, `microsoft-consulting:Presentation.UseCases.PillarLabel` | Label of the reference guide card (`src/lib/serviceArticles.ts`, `service-pillar-card.tsx`) |
 | `<service>:Presentation.TypicalSituations.{Title,Disclaimer,SituationLabel,WhatWeDoLabel,Cases[].Situation,Cases[].WhatWeDo}` | Fictional typical situations block (`service-typical-situations.tsx`) on both service pages |
 
-Reworded: `Presentation.UseCases` / `Presentation.RealCases` titles, intros and summaries (typical scenarios, no client names or figures). Removed: `contact:Contact.Phone` (unused placeholder). Renamed (fr): `microsoft-consulting:IntegrationFlows.TeamsSharePointApprovals` → `TeamsSharePoint`.
+Reworded: `Presentation.UseCases` / `Presentation.RealCases` titles, intros and summaries (ongoing anonymous hospital engagement, school scenario, other examples and decision guides without names or figures). Removed: `contact:Contact.Phone` (unused placeholder). Renamed (fr): `microsoft-consulting:IntegrationFlows.TeamsSharePointApprovals` → `TeamsSharePoint`.
 
 ## Cookie banner translated, Consent Mode regional defaults (Oct 2026)
 

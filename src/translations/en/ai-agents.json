@@ -1,10 +1,10 @@
 {
     "Hero": {
-        "Badge": "AI agents, hosting chosen per project",
+        "Badge": "AI agents hosted in Switzerland",
         "Title": "Specialised AI agents for your business",
-        "Description": "AI agents that carry out business tasks end to end — reading documents, data entry, drafting, follow-up — with human approval before any action with real-world effect. Hosting is chosen per project, including in Switzerland."
+        "Description": "AI agents that carry out business tasks end to end — reading documents, data entry, drafting, follow-up — hosted on Azure in Switzerland, with human validation at every sensitive step."
     },
-    "Answer": "An AI agent is software that pursues a goal autonomously: it perceives a situation (an incoming email, an invoice, a form), reasons about what needs to be done, acts using your tools (Microsoft 365, your ERP, your in-house GPT) and submits the result to a person for validation. Hosting is chosen per project (Azure in Switzerland, a Swiss cloud or your own servers) and every decision remains traceable and supervised.",
+    "Answer": "An AI agent is software that pursues a goal autonomously: it perceives a situation (an incoming email, an invoice, a form), reasons about what needs to be done, acts using your tools (Microsoft 365, your ERP, your in-house GPT) and submits the result to a person for validation. Our agents are hosted on Azure in Switzerland and built with Azure AI Foundry, so that your data stays within Switzerland and every decision remains traceable and supervised.",
     "How": {
         "Title": "How an AI agent works",
         "Description": "Four steps, from the input signal through to human validation.",
@@ -18,7 +18,7 @@
         },
         "Act": {
             "Title": "Act through tools",
-            "Description": "The agent prepares actions by calling connected tools: searching SharePoint, preparing an entry for your ERP, generating a Word document, drafting an email. It works with your actual systems, and nothing is carried out before the approval in the next step."
+            "Description": "The agent carries out actions by calling connected tools: searching SharePoint, writing to your ERP, generating a Word document, drafting an email. It invents nothing: it works through your actual systems."
         },
         "Review": {
             "Title": "Human validation",
@@ -33,21 +33,21 @@
         },
         "Grounding": {
             "Title": "Grounded in your data",
-            "Description": "Every response draws on your documents and your rules and cites the sources used, so you can check where the information comes from."
+            "Description": "Every response draws on your documents, your rules and your in-house GPT hosted in Switzerland, which reduces errors and makes it possible to cite the sources used."
         },
         "Governance": {
             "Title": "Governance and audit",
             "Description": "Action logging, access controls and built-in human validation checkpoints. You know what the agent did, when and on which data."
         },
         "Integration": {
-            "Title": "Hosting chosen per project",
-            "Description": "Azure in Switzerland, a Swiss cloud or your own servers: hosting is chosen according to your data. For each project we document where the model and the data run and who can access them."
+            "Title": "Swiss hosting",
+            "Description": "The agents are deployed on Azure in Switzerland with Azure AI Foundry. Your data stays within Switzerland, in line with your data governance."
         }
     },
     "UseCases": {
         "Eyebrow": "Use cases",
         "Title": "Agents for real-world processes",
-        "Description": "Each agent is designed for a specific business process. Here are examples of processes you can hand over to an agent.",
+        "Description": "Each agent is designed for a specific business process. Explore the use cases most in demand among Swiss professional services firms.",
         "AllLink": "See all solutions",
         "Groups": {
           "finance": "Finance and administration",
@@ -83,11 +83,11 @@
         "Items": [
             {
                 "Question": "Where are houle.ai's AI agents hosted?",
-                "Answer": "Azure in Switzerland, a Swiss cloud or your own servers: hosting is chosen according to your data. For each project we document where the model and the data run and who can access them."
+                "Answer": "The agents are deployed on Azure in Switzerland using Azure AI Foundry. Your data stays within the Swiss perimeter and every decision is traceable."
             },
             {
                 "Question": "How does human validation work in an AI agent?",
-                "Answer": "Before any action with real-world effect, a team member reviews and approves what the agent proposes. The agent proposes, the human decides: you keep control and final responsibility."
+                "Answer": "Before any action with real-world effect, a team member reviews and approves what the agent proposes. The agent acts, the human decides: you keep control and final responsibility."
             },
             {
                 "Question": "Which tools can an AI agent use within my company?",
@@ -95,11 +95,11 @@
             },
             {
                 "Question": "Which business processes can be automated with an AI agent?",
-                "Answer": "For example: supplier invoice processing, customer email sorting, contract review, employee onboarding, meeting minutes and lead qualification."
+                "Answer": "The most requested use cases include supplier invoice processing, customer email sorting, contract review, employee onboarding, meeting minutes and lead qualification."
             },
             {
                 "Question": "How does an AI agent perceive a situation and decide what to do?",
-                "Answer": "The agent receives an input (email, PDF, form), extracts the key information, breaks the goal into steps according to your business rules, then prepares the actions in your connected tools; those with real-world effect run only after a team member approves them."
+                "Answer": "The agent receives an input (email, PDF, form), extracts the key information, breaks the goal into steps according to your business rules, then executes actions through your connected tools."
             },
             {
                 "Question": "Can we integrate with non-Microsoft systems?",

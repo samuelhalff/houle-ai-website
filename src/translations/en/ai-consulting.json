@@ -4,7 +4,7 @@
         "Description": "Independent AI consulting, from discovery workshop to production. Together we choose the use cases worth pursuing and the right model, including open-source models hosted in Switzerland."
     },
     "Presentation": {
-        "Intro": "With you, we first choose the use case and set the rules. Our work starts with your processes: where time goes, which decisions repeat, what data is involved. The choice of model comes afterwards, and it is not tied to any vendor.",
+        "Intro": "Most AI projects do not fail because of the model, but because the use case was poorly chosen or nobody had set the rules. Our work therefore starts with your processes: where time goes, which decisions repeat, what data is involved. The choice of model comes afterwards, and it is not tied to any vendor.",
         "Why": {
             "Title": "Why independent consulting",
             "Text": "An OpenAI model on Azure, a model from Anthropic or Mistral, or an open-source model such as Llama, Qwen or Gemma each have different strengths, different costs and different consequences for your data. An integrator tied to a single vendor will offer you its platform. We compare the options on your case, with your documents, and we also tell you when AI is not the right answer."
@@ -87,17 +87,17 @@
             }
         },
         "UseCases": {
-            "Title": "Typical scenarios and a decision guide",
-            "Intro": "Scenarios representative of the projects we run, and a decision guide, described without client names or quantified results.",
+            "Title": "Current engagement and illustrative scenarios",
+            "Intro": "An ongoing hospital engagement, illustrative scenarios and a decision guide.",
             "Cases": [
                 {
-                    "Title": "Medical institution: minor liability claims",
+                    "Title": "Minor liability claims at a Swiss hospital",
                     "Slug": "tri-ia-cas-bagatelle-rc-institution-medicale",
-                    "Summary": "Illustrative scenario. For the legal department of a medical institution, a model hosted in Switzerland classifies minor liability claims (lost items, damaged items, dental injuries), checks that files are complete, prepares acknowledgements and a draft reply. A lawyer validates every reply."
+                    "Summary": "Client project. We are working with a Swiss hospital to automate the processing of minor liability claims. The hospital’s cloud committee is reviewing the project."
                 },
                 {
-                    "Title": "Security review of an in-house AI platform",
-                    "Summary": "Type of engagement. For an organisation that built an in-house AI platform holding personal data: a review of the code, cloud architecture, integrations and AI layer, automated analysis then a manual review of sensitive areas (authentication, authorisation, secrets, AI), and finally a report and a workshop with management."
+                    "Title": "International school: security review of an AI platform",
+                    "Summary": "Illustrative scenario. For an international school in Switzerland, a review of the code, Azure architecture, integrations and AI layer of an in-house platform holding student data: automated analysis, manual review of sensitive areas (authentication, authorisation, secrets, AI), then a report and a workshop with leadership."
                 },
                 {
                     "Title": "Open source hosted in Switzerland or a US subscription",
@@ -248,7 +248,7 @@
             },
             {
                 "Question": "What ongoing support do you provide after implementation?",
-                "Answer": "Support after go-live is agreed in the written offer for each project. It can include regular check-ins, fixes, improvements and monitoring of operation. For a critical system, response times and an escalation procedure can be set there."
+                "Answer": "We offer flexible support packages from basic email support to dedicated account management. Typical arrangements include monthly check-ins, priority bug fixes, feature enhancements, and proactive monitoring. For mission-critical systems, we provide SLA-backed support with defined response times and escalation procedures."
             },
             {
                 "Question": "Are your solutions compatible with government and public sector requirements?",

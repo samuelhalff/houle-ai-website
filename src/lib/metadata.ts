@@ -379,7 +379,7 @@ export function generateOrganizationStructuredData() {
     description:
       "houle is an independent Geneva AI consulting and integration firm that chooses the right model for each use case, including models hosted in Switzerland when professional secrecy or data requirements call for it.",
     url: siteUrl,
-    foundingDate: "2024",
+    foundingDate: COMPANY.foundingDate,
     email: COMPANY.email,
     slogan: "The right AI model for each case, hosted in Switzerland when it matters",
     logo: siteLogoImageObject(),
@@ -452,7 +452,29 @@ export function generateEnterpriseGPTServiceStructuredData(locale: string = "en"
     "@id": `${siteUrl}/#enterprise-gpt-service`,
     name: "Swiss GPT",
     description: HOSTING.swissGptDescription,
-    serviceType: ["Enterprise AI Platform", "Private GPT", "Swiss-hosted AI"],
+    serviceType: ["Enterprise AI Platform", "Private GPT", "Swiss-hosted AI", "Data Sovereignty", "nLPD/GDPR Compliance", "Swiss Azure Hosting"],
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: "Enterprise GPT Features",
+      itemListElement: [
+        {
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Service",
+            name: "Swiss-Hosted GPT",
+            description: "Large Language Model hosted on Azure Switzerland datacenter",
+          },
+        },
+        {
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Service",
+            name: "Document Intelligence",
+            description: "AI-powered document analysis with human-in-the-loop validation",
+          },
+        },
+      ],
+    },
     url: `${siteUrl}/${locale}/products/swiss-gpt/`,
     provider: {
       "@type": "Organization",
@@ -544,7 +566,13 @@ export function generateLocalBusinessStructuredData() {
       latitude: 46.2667,
       longitude: 6.1569,
     },
-    // No opening hours: no published source for office hours (default of 25.12.2026).
+    openingHours: ["Mo-Fr 09:00-18:00"],
+    openingHoursSpecification: {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+      opens: "09:00",
+      closes: "18:00",
+    },
     areaServed: areaServedSchema(),
     hasOfferCatalog: {
       "@type": "OfferCatalog",

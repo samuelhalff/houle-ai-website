@@ -1,10 +1,10 @@
 {
     "Hero": {
-        "Badge": "Agents IA, hébergement choisi par projet",
+        "Badge": "Agents IA hébergés en Suisse",
         "Title": "Agents IA spécialisés pour votre entreprise",
-        "Description": "Des agents IA qui exécutent des tâches métier de bout en bout — lecture de documents, saisie, rédaction, suivi — avec une validation humaine avant toute action à effet réel. L'hébergement se choisit par projet, y compris en Suisse."
+        "Description": "Des agents IA qui exécutent des tâches métier de bout en bout — lecture de documents, saisie, rédaction, suivi — hébergés sur Azure en Suisse, avec une validation humaine à chaque étape sensible."
     },
-    "Answer": "Un agent IA est un logiciel qui poursuit un objectif de façon autonome : il perçoit une situation (un e-mail entrant, une facture, un formulaire), raisonne sur ce qu'il faut faire, agit en utilisant vos outils (Microsoft 365, votre ERP, votre GPT interne) et soumet le résultat à une personne pour validation. L'hébergement se choisit par projet (Azure en Suisse, un cloud suisse ou vos propres serveurs) et chaque décision reste traçable et supervisée.",
+    "Answer": "Un agent IA est un logiciel qui poursuit un objectif de façon autonome : il perçoit une situation (un e-mail entrant, une facture, un formulaire), raisonne sur ce qu'il faut faire, agit en utilisant vos outils (Microsoft 365, votre ERP, votre GPT interne) et soumet le résultat à une personne pour validation. Nos agents sont hébergés sur Azure en Suisse et construits avec Azure AI Foundry, afin que vos données restent dans le périmètre suisse et que chaque décision reste traçable et supervisée.",
     "How": {
         "Title": "Comment fonctionne un agent IA",
         "Description": "Quatre étapes, du signal d'entrée jusqu'à la validation humaine.",
@@ -18,7 +18,7 @@
         },
         "Act": {
             "Title": "Agir via des outils",
-            "Description": "L'agent prépare les actions en appelant des outils connectés : rechercher dans SharePoint, préparer une écriture pour votre ERP, générer un document Word, rédiger un brouillon d'e-mail. Il travaille avec vos systèmes réels, et rien n'est exécuté avant la validation de l'étape suivante."
+            "Description": "L'agent exécute les actions en appelant des outils connectés : rechercher dans SharePoint, écrire dans votre ERP, générer un document Word, envoyer un brouillon d'e-mail. Il n'invente rien : il utilise vos systèmes réels."
         },
         "Review": {
             "Title": "Validation humaine",
@@ -33,21 +33,21 @@
         },
         "Grounding": {
             "Title": "Ancrage dans vos données",
-            "Description": "Chaque réponse s'appuie sur vos documents et vos règles, et cite les sources utilisées : vous pouvez vérifier d'où vient l'information."
+            "Description": "Chaque réponse s'appuie sur vos documents, vos règles et votre GPT interne hébergé en Suisse, ce qui réduit les erreurs et permet de citer les sources utilisées."
         },
         "Governance": {
             "Title": "Gouvernance et audit",
             "Description": "Journalisation des actions, contrôles d'accès et points de validation humaine intégrés. Vous savez ce que l'agent a fait, quand et sur quelles données."
         },
         "Integration": {
-            "Title": "Hébergement choisi par projet",
-            "Description": "Azure en Suisse, un cloud suisse ou vos propres serveurs : l'hébergement se choisit selon vos données. Pour chaque projet, nous documentons où tournent le modèle et les données, et qui y a accès."
+            "Title": "Hébergement suisse",
+            "Description": "Les agents sont déployés sur Azure en Suisse avec Azure AI Foundry. Vos données restent dans le périmètre suisse, en cohérence avec votre gouvernance des données."
         }
     },
     "UseCases": {
         "Eyebrow": "Cas d'usage",
         "Title": "Des agents pour des processus concrets",
-        "Description": "Chaque agent est conçu pour un processus métier précis. Voici des exemples de processus que l'on peut confier à un agent.",
+        "Description": "Chaque agent est conçu pour un processus métier précis. Découvrez les cas d'usage les plus demandés par les entreprises de services suisses.",
         "AllLink": "Voir toutes les solutions",
         "Groups": {
           "finance": "Finance et administration",
@@ -83,11 +83,11 @@
         "Items": [
             {
                 "Question": "Où sont hébergés les agents IA de houle.ai ?",
-                "Answer": "Azure en Suisse, un cloud suisse ou vos propres serveurs : l'hébergement se choisit selon vos données. Pour chaque projet, nous documentons où tournent le modèle et les données, et qui y a accès."
+                "Answer": "Les agents sont déployés sur Azure en Suisse avec Azure AI Foundry. Vos données restent dans le périmètre suisse et chaque décision est traçable."
             },
             {
                 "Question": "Comment fonctionne la validation humaine dans un agent IA ?",
-                "Answer": "Avant toute action à effet réel, un collaborateur relit et valide ce que l'agent propose. L'agent propose, l'humain décide : vous gardez le contrôle et la responsabilité finale."
+                "Answer": "Avant toute action à effet réel, un collaborateur relit et valide ce que l'agent propose. L'agent agit, l'humain décide : vous gardez le contrôle et la responsabilité finale."
             },
             {
                 "Question": "Quels outils un agent IA peut-il utiliser dans mon entreprise ?",
@@ -95,11 +95,11 @@
             },
             {
                 "Question": "Quels processus métier peut-on automatiser avec un agent IA ?",
-                "Answer": "Par exemple : traitement de factures fournisseurs, tri des e-mails clients, revue de contrats, onboarding de collaborateurs, comptes rendus de réunion et qualification de leads."
+                "Answer": "Parmi les cas les plus demandés : traitement de factures fournisseurs, tri des e-mails clients, revue de contrats, onboarding de collaborateurs, comptes rendus de réunion et qualification de leads."
             },
             {
                 "Question": "Comment un agent IA perçoit-il une situation et décide-t-il quoi faire ?",
-                "Answer": "L'agent reçoit une entrée (e-mail, PDF, formulaire), en extrait les informations clés, décompose l'objectif en étapes selon vos règles métier, puis prépare les actions dans vos outils connectés ; celles qui ont un effet réel ne sont exécutées qu'après la validation d'un collaborateur."
+                "Answer": "L'agent reçoit une entrée (e-mail, PDF, formulaire), en extrait les informations clés, décompose l'objectif en étapes selon vos règles métier, puis exécute les actions via vos outils connectés."
             },
             {
                 "Question": "Pouvons-nous intégrer avec des systèmes non-Microsoft ?",
