@@ -305,6 +305,11 @@
     aspect-ratio: auto;
   }
 
+  html:has(#mobile-menu-panel[open]),
+  body:has(#mobile-menu-panel[open]) {
+    overflow: hidden;
+  }
+
   /* Header CLS guards */
   .site-header,
   .site-header-inner {

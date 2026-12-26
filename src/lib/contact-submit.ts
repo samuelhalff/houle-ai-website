@@ -7,7 +7,7 @@
  * what the visitor typed.
  */
 import { currentPageUrl, getAttributionPayload, type Attribution } from "./attribution";
-import { flattenAttribution } from "./attribution-schema";
+import { flattenAttribution } from "./flatten-attribution";
 import { gaClientIdFromCookies, hasEffectiveConsent, readConsentChoice } from "./consent-mode";
 import { FOUND_VIA_LABELS_FR, normalizeFoundVia } from "./found-via";
 
@@ -142,30 +142,44 @@ export function createContactSubmitter(deps: ContactSubmitterDeps) {
       try {
         const response = await deps.fetchImpl(FORMSPARK_ACTION_URL, {
           method: "POST",
+          redirect: "error",
           headers: { "Content-Type": "application/json", Accept: "application/json" },
           body: JSON.stringify(payload),
           signal: controller.signal,
         });
-        ok = response.ok;
+        // A fallback HTML page can also return 200. Only a direct JSON object
+        // confirms an AJAX submission. Keep the timeout active while reading it.
+        if (response.status === 200 && !response.redirected) {
+          const receipt: unknown = await response.json();
+          ok = receipt !== null && typeof receipt === "object" && !Array.isArray(receipt);
+        }
       } finally {
         clearTimeout(timer);
       }
       if (!ok) throw new Error("Formspark did not confirm the submission");
-      const found = normalizeFoundVia(data.foundVia, data.foundViaDetail);
-      // Consent read again after the response: a refusal during the POST wins.
-      const intent = leadIntent(data, deps.readContext());
-      deps.track("generate_lead", {
-        // Standard GA4 conversion; the site-specific name travels as a parameter.
-        lead_name: "houle_contact_form",
-        method: "contact_form",
-        form_location: location,
-        // Select value only: the free-text detail never goes to analytics.
-        ...(found.foundVia ? { found_via: found.foundVia } : {}),
-        ...(intent ? { intent } : {}),
-      });
+      try {
+        const found = normalizeFoundVia(data.foundVia, data.foundViaDetail);
+        // Consent read again after the response: a refusal during the POST wins.
+        const intent = leadIntent(data, deps.readContext());
+        deps.track("generate_lead", {
+          // Standard GA4 conversion; the site-specific name travels as a parameter.
+          lead_name: "houle_contact_form",
+          method: "contact_form",
+          form_location: location,
+          // Select value only: the free-text detail never goes to analytics.
+          ...(found.foundVia ? { found_via: found.foundVia } : {}),
+          ...(intent ? { intent } : {}),
+        });
+      } catch {
+        // Analytics is best effort. Never ask a visitor to resend an accepted enquiry.
+      }
       return "success";
     } catch {
-      deps.track("form_submit_error", { method: "contact_form", form_location: location });
+      try {
+        deps.track("form_submit_error", { method: "contact_form", form_location: location });
+      } catch {
+        // Show the retry state even when analytics is unavailable.
+      }
       return "error";
     } finally {
       inFlight = false;

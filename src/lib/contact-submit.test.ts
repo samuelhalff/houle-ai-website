@@ -287,3 +287,28 @@ test("the subject's language comes from the contact page's locale, not from <htm
   const page = fs.readFileSync(path.join(process.cwd(), "app/[locale]/contact/page.tsx"), "utf8");
   assert.match(page, /<ContactForm\s+locale=\{locale\}/);
 });
+
+test("an HTML fallback, invalid receipt or redirect cannot confirm a lead", async () => {
+  for (const body of ["<html>ok</html>", "{", "null", "[]", "false"]) {
+    const h = harness(async () => new Response(body));
+    assert.equal(await h.submit(valid), "error");
+    assert.equal(leads(h.events), 0);
+  }
+  const h = harness(async () => Object.defineProperty(new Response("{}"), "redirected", { value: true }));
+  assert.equal(await h.submit(valid), "error");
+  assert.equal(leads(h.events), 0);
+});
+
+test("broken analytics cannot reverse a confirmed submission or block a retry", async () => {
+  const submit = createContactSubmitter({
+    fetchImpl: async (_, init) => {
+      assert.equal(init?.redirect, "error");
+      return new Response("{}");
+    },
+    track: () => { throw new Error("offline"); },
+    readContext: () => ({ consented: false, attribution: null, pageUrl: "" }),
+    formLocation: () => "/fr/contact/",
+  });
+  assert.equal(await submit(valid), "success");
+  assert.equal(await submit(valid), "success");
+});

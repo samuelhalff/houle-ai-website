@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-import { attributionSchema, flattenAttribution } from "./attribution-schema.ts";
+import { attributionSchema } from "./attribution-schema.ts";
+import { flattenAttribution } from "./flatten-attribution.ts";
 
 test("invalid attribution is dropped instead of failing the lead", () => {
   assert.equal(attributionSchema.parse({ pages: ["not-a-path"] }), undefined);
