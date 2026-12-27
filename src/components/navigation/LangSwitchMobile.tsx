@@ -1,6 +1,7 @@
 "use client";
 import { usePathname, useSearchParams } from "next/navigation";
 import Link from "next/link";
+import { useNavUi } from "@/src/components/navigation/ui-labels";
 
 const LANGS = [
   { code: "en", label: "EN" },
@@ -23,6 +24,7 @@ export default function LangSwitchMobile({
     pathname.replace(/^\/+|\/+$/g, "").split("/")[0] || "fr"
   ).slice(0, 2);
   const searchParams = useSearchParams();
+  const ui = useNavUi();
 
   function buildHref(targetLocale: string) {
     const parts = pathname.replace(/^\/+|\/+$/g, "").split("/");
@@ -35,7 +37,7 @@ export default function LangSwitchMobile({
 
   return (
     <div className="flex items-center">
-      <span className="flex items-center gap-3 p-2">Language</span>
+      <span className="flex items-center gap-3 p-2">{ui.language}</span>
       <div className="flex gap-3 text-md p-1 ml-auto">
         {LANGS.filter((l) => l.code !== current).map((lang) => {
           const href = buildHref(lang.code);
