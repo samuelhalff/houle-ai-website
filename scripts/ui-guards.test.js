@@ -337,3 +337,12 @@ test("no Tailwind palette colours outside the design tokens", () => {
   }
   assert.deepEqual(hits, []);
 });
+
+// Homepage content must not disappear after hydration while the user scrolls
+// or tabs into a service card. Ordinary server-rendered wrappers preserve the layout.
+test("home keeps service and product content visible without scroll-triggered hydration", () => {
+  const src = read(path.join(ROOT, "app/[locale]/page.tsx"));
+  assert.doesNotMatch(src, /components\/motion\/reveal|<Reveal\b|\bopacity-0\b/);
+  assert.match(src, /t\.productsTitle/);
+  assert.match(src, /t\.servicesTitle/);
+});
