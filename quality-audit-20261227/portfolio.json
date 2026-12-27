@@ -1,0 +1,17 @@
+{
+  "Houle": {
+    "origin": "https://houle.ai",
+    "paths": [
+      "/fr/",
+      "/fr/products/",
+      "/fr/products/ai-agents/",
+      "/fr/products/word-addin/",
+      "/fr/products/outlook-addin/",
+      "/fr/products/swiss-gpt/",
+      "/fr/products/chat-website/",
+      "/fr/services/ai-consulting/",
+      "/fr/ressources/",
+      "/fr/contact/"
+    ]
+  }
+}
