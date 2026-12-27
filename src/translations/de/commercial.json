@@ -19,9 +19,9 @@
     "microsoft-consulting": "Microsoft-365-Beratung",
     "ai-agents": "KI-Agenten",
     "swiss-gpt": "Swiss GPT",
-    "chat-website": "Per Chat verwaltete Website",
-    "word-addin": "KI für Word",
-    "outlook-addin": "KI für Outlook",
+    "chat-website": "Website mit Chat-Pflege",
+    "word-addin": "KI-Add-in für Word",
+    "outlook-addin": "KI-Add-in für Outlook",
     "ai-pilot": "KI-Beratung: gemessener Pilot"
   },
   "Hosting": {

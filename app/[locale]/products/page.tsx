@@ -27,11 +27,11 @@ export default async function ProductsPage(props: { params: Promise<{ locale: st
   const localePrefix = `/${locale}`;
 
   const pageTitle =
-    locale === "fr" ? "Nos produits"
-    : locale === "de" ? "Unsere Produkte"
-    : locale === "es" ? "Nuestros productos"
-    : locale === "pt" ? "Nossos produtos"
-    : "Our products";
+    locale === "fr" ? "Produits IA pour Microsoft\u00a0365 et sites web"
+    : locale === "de" ? "KI-Produkte für Microsoft\u00a0365 und Websites"
+    : locale === "es" ? "Productos de IA para Microsoft\u00a0365 y sitios web"
+    : locale === "pt" ? "Produtos de IA para o Microsoft\u00a0365 e sites"
+    : "AI products for Microsoft\u00a0365 and websites";
 
   const pageEyebrow =
     locale === "fr" ? "Produits"
@@ -56,7 +56,6 @@ export default async function ProductsPage(props: { params: Promise<{ locale: st
   const cards = [
     {
       href: `${localePrefix}/products/ai-agents/`,
-      eyebrow: locale === "de" ? "KI" : locale === "en" ? "AI" : "IA",
       description:
         locale === "fr"
           ? "Automatisez un processus défini, comme qualifier une demande et préparer une fiche Odoo pour validation humaine."
@@ -70,13 +69,6 @@ export default async function ProductsPage(props: { params: Promise<{ locale: st
     },
     {
       href: `${localePrefix}/products/word-addin/`,
-      eyebrow: "Word",
-      title:
-        locale === "fr" ? "Add-in Word"
-        : locale === "de" ? "Word Add-in"
-        : locale === "es" ? "Complemento de Word"
-        : locale === "pt" ? "Suplemento do Word"
-        : "Word Add-in",
       description:
         locale === "fr"
           ? "Préparez ou reformulez une clause dans Word, puis comparez le résultat avec le document d’origine avant de le valider."
@@ -90,13 +82,6 @@ export default async function ProductsPage(props: { params: Promise<{ locale: st
     },
     {
       href: `${localePrefix}/products/outlook-addin/`,
-      eyebrow: "Outlook",
-      title:
-        locale === "fr" ? "Add-in Outlook"
-        : locale === "de" ? "Outlook Add-in"
-        : locale === "es" ? "Complemento de Outlook"
-        : locale === "pt" ? "Suplemento do Outlook"
-        : "Outlook Add-in",
       description:
         locale === "fr"
           ? "Résumez un échange, repérez les pièces manquantes et préparez une relance dans Outlook. Vous relisez le message avant de l’envoyer."
@@ -110,8 +95,6 @@ export default async function ProductsPage(props: { params: Promise<{ locale: st
     },
     {
       href: `${localePrefix}/products/swiss-gpt/`,
-      eyebrow: "GPT",
-      title: "Swiss GPT",
       description:
         locale === "fr"
           ? "Posez des questions à partir de documents internes dans un chat GPT hébergé en Suisse. Les accès, les données et le modèle dépendent de votre configuration."
@@ -125,13 +108,6 @@ export default async function ProductsPage(props: { params: Promise<{ locale: st
     },
     {
       href: `${localePrefix}/products/chat-website/`,
-      eyebrow: "Web",
-      title:
-        locale === "fr" ? "Site web géré par chat"
-        : locale === "de" ? "Website mit Chat-Pflege"
-        : locale === "es" ? "Sitio web gestionado por chat"
-        : locale === "pt" ? "Site gerido por chat"
-        : "Chat-managed website",
       description:
         locale === "fr"
           ? "Nous créons votre site, puis vous le modifiez vous-même en écrivant à ChatGPT ou Claude depuis votre téléphone. Chaque changement est vérifié avant sa mise en ligne."
@@ -177,7 +153,7 @@ export default async function ProductsPage(props: { params: Promise<{ locale: st
   });
 
   const breadcrumbJsonLd = buildBreadcrumbList([
-    { name: pageTitle, item: `${baseUrl}${localePrefix}/products/` },
+    { name: pageEyebrow, item: `${baseUrl}${localePrefix}/products/` },
   ]);
 
   return (
@@ -189,6 +165,7 @@ export default async function ProductsPage(props: { params: Promise<{ locale: st
           <PageHero
             eyebrow={pageEyebrow}
             title={pageTitle}
+            titleClassName="max-w-[24ch]"
             description={pageIntro}
           />
         </div>

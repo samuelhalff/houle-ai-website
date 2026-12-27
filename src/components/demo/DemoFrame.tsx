@@ -49,6 +49,8 @@ type Props = {
   loop?: number;
   /** Time shown when motion is reduced (final state). */
   finalAt?: number;
+  /** Completed example only: no animation and no pause button. */
+  still?: boolean;
 };
 
 const PANEL = {
@@ -56,7 +58,7 @@ const PANEL = {
   pane: "rounded-2xl border bg-background p-3 shadow-lg",
 };
 
-export default function DemoFrame({ labels: l, windowBody, panelBody, panelVariant = "phone", loop = 12000, finalAt = 10500 }: Props) {
+export default function DemoFrame({ labels: l, windowBody, panelBody, panelVariant = "phone", loop = 12000, finalAt = 10500, still = false }: Props) {
   const ref = useRef<HTMLDivElement>(null);
   // Server HTML and reduced motion show the same completed example.
   const [t, setT] = useState(finalAt);
@@ -83,13 +85,13 @@ export default function DemoFrame({ labels: l, windowBody, panelBody, panelVaria
 
   // Keep the completed server preview still while the page loads.
   useEffect(() => {
-    if (started || reduced || !visible || paused) return;
+    if (still || started || reduced || !visible || paused) return;
     const id = window.setTimeout(() => {
       setT(0);
       setStarted(true);
     }, 1800);
     return () => window.clearTimeout(id);
-  }, [started, reduced, visible, paused]);
+  }, [still, started, reduced, visible, paused]);
 
   useEffect(() => {
     if (!started || reduced || !visible || paused) return;
@@ -97,19 +99,19 @@ export default function DemoFrame({ labels: l, windowBody, panelBody, panelVaria
     return () => window.clearInterval(id);
   }, [started, reduced, visible, paused, loop]);
 
-  const now = reduced ? finalAt : t;
+  const now = reduced || still ? finalAt : t;
   const clock: Clock = { now, reduced, flash: (a, b) => !reduced && now >= a && now < b };
 
   return (
     <div ref={ref} className="relative mx-auto mt-4 w-full max-w-[560px] md:pb-20 lg:mt-0">
-      <button
+      {!still && <button
         type="button"
         aria-label={paused ? l.Play : l.Pause}
         onClick={() => setPaused((p) => !p)}
         className="absolute left-2 top-[7px] z-10 flex motion-reduce:hidden after:absolute after:-inset-3 after:content-[''] h-5 w-5 items-center justify-center rounded-full text-[9px] text-muted-foreground hover:bg-foreground/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand"
       >
         <span aria-hidden="true">{paused ? "▶" : "❚❚"}</span>
-      </button>
+      </button>}
       <div role="img" aria-label={l.Label} className="overflow-hidden rounded-2xl border bg-card shadow-sm md:mr-16">
         <div aria-hidden="true">
           <div className="flex h-8 items-center border-b bg-muted px-3 py-2">

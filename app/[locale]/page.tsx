@@ -12,8 +12,9 @@ import { getPageMetadata } from "@/src/lib/metadata";
 import { Metadata } from "next";
 import { getCspNonce } from "@/src/lib/csp";
 import { Button } from "@/src/components/ui/button";
+import LinkCard from "@/src/components/site/link-card";
 import SectionHeading from "@/src/components/site/section-heading";
-import { getNavData } from "@/src/lib/catalogue";
+import { getNavData, PRODUCTS } from "@/src/lib/catalogue";
 
 export async function generateMetadata(
   props: { params: Promise<{ locale: "en" | "fr" | "de" | "es" | "pt" }> }
@@ -73,20 +74,14 @@ export default async function HomePage(
         "Three examples for your team",
       productsDesc:
         "Start with a fictional example and decide who checks the result before it leaves the team.",
-      card1Label:
-        "AI for Outlook",
       card1Title:
         "Request missing documents",
       card1Body:
         "An accountant summarises an email thread, checks which invoices are missing and reviews the draft request before sending it.",
-      card2Label:
-        "AI for Word",
       card2Title:
         "Review a contract clause",
       card2Body:
         "A lawyer asks for a clearer version of a clause, then checks the deadlines and obligations against the original.",
-      card3Label:
-        "houle.ai team chat",
       card3Title:
         "Find an internal rule",
       card3Body:
@@ -151,20 +146,14 @@ export default async function HomePage(
         "Trois exemples pour vos équipes",
       productsDesc:
         "Partez d’un exemple fictif et désignez la personne qui vérifiera le résultat avant de le partager.",
-      card1Label:
-        "IA pour Outlook",
       card1Title:
         "Demander les pièces manquantes",
       card1Body:
         "Une fiduciaire résume les échanges, vérifie les factures encore manquantes et relit le projet de relance avant envoi.",
-      card2Label:
-        "IA pour Word",
       card2Title:
         "Relire une clause",
       card2Body:
         "Une avocate demande une formulation plus claire, puis compare les délais et les obligations avec la clause d’origine.",
-      card3Label:
-        "Chat interne de houle.ai",
       card3Title:
         "Retrouver une procédure",
       card3Body:
@@ -229,20 +218,14 @@ export default async function HomePage(
         "Drei Beispiele aus dem Arbeitsalltag",
       productsDesc:
         "Testen Sie mit einem fiktiven Beispiel und legen Sie fest, wer das Ergebnis vor der Weitergabe prüft.",
-      card1Label:
-        "KI für Outlook",
       card1Title:
         "Fehlende Belege anfordern",
       card1Body:
         "Eine Treuhänderin lässt den Mailverlauf zusammenfassen, prüft, welche Rechnungen fehlen, und liest die Anfrage vor dem Versand durch.",
-      card2Label:
-        "KI für Word",
       card2Title:
         "Eine Klausel prüfen",
       card2Body:
         "Ein Anwalt lässt eine Klausel verständlicher formulieren und gleicht Fristen und Pflichten mit dem Original ab.",
-      card3Label:
-        "Teamchat von houle.ai",
       card3Title:
         "Interne Vorgaben finden",
       card3Body:
@@ -307,20 +290,14 @@ export default async function HomePage(
         "Tres ejemplos para su equipo",
       productsDesc:
         "Pruebe con un ejemplo ficticio y decida quién revisará el resultado antes de compartirlo.",
-      card1Label:
-        "IA para Outlook",
       card1Title:
         "Pedir documentos pendientes",
       card1Body:
         "Un asesor resume el hilo, comprueba qué facturas faltan y revisa el borrador del mensaje antes de enviarlo.",
-      card2Label:
-        "IA para Word",
       card2Title:
         "Revisar una cláusula",
       card2Body:
         "Una abogada pide una redacción más clara y contrasta los plazos y las obligaciones con la cláusula original.",
-      card3Label:
-        "Chat interno de houle.ai",
       card3Title:
         "Buscar un procedimiento",
       card3Body:
@@ -385,20 +362,14 @@ export default async function HomePage(
         "Três exemplos para a sua equipa",
       productsDesc:
         "Comece com um exemplo fictício e defina quem vai rever o resultado antes de o partilhar.",
-      card1Label:
-        "IA para Outlook",
       card1Title:
         "Pedir documentos em falta",
       card1Body:
         "O contabilista resume a troca de mensagens, confirma que faturas faltam e revê o pedido antes de o enviar.",
-      card2Label:
-        "IA para Word",
       card2Title:
         "Rever uma cláusula",
       card2Body:
         "Uma advogada pede uma redação mais clara e compara os prazos e as obrigações com a cláusula original.",
-      card3Label:
-        "Chat interno da houle.ai",
       card3Title:
         "Consultar um procedimento",
       card3Body:
@@ -439,6 +410,7 @@ export default async function HomePage(
   } as const;
 
   const t = copy[locale] || copy.en;
+  const productName = (id: string) => PRODUCTS.find((p) => p.id === id)!.title[locale as Locale];
   // First sentence stays above the CTA, the rest follows it (same text, same page).
   const splitAt = t.subtext.search(/[.!?](\s|$)/) + 1;
   const heroIntro = splitAt > 0 ? t.subtext.slice(0, splitAt) : t.subtext;
@@ -493,12 +465,12 @@ export default async function HomePage(
         aria-labelledby="trust-title"
       >
         <div className="mx-auto w-full max-w-[1200px] border-y border-border/50 py-10 sm:py-12">
-          <h2
+          <p
             id="trust-title"
             className="font-mono text-[10px] font-normal uppercase leading-5 tracking-[0.14em] text-muted-foreground"
           >
             {t.trustEyebrow}
-          </h2>
+          </p>
           <ul className="mt-6 grid grid-cols-1 gap-8 sm:grid-cols-2 sm:gap-10 lg:grid-cols-4">
             {t.facts.map((fact) => (
               <li key={fact.label} className="flex flex-col gap-2">
@@ -533,47 +505,25 @@ export default async function HomePage(
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {[
               {
-                label: t.card1Label,
+                label: productName("outlook-addin"),
                 title: t.card1Title,
                 body: t.card1Body,
                 href: `${localePrefix}/products/outlook-addin/`,
               },
               {
-                label: t.card2Label,
+                label: productName("word-addin"),
                 title: t.card2Title,
                 body: t.card2Body,
                 href: `${localePrefix}/products/word-addin/`,
               },
               {
-                label: t.card3Label,
+                label: productName("swiss-gpt"),
                 title: t.card3Title,
                 body: t.card3Body,
                 href: `${localePrefix}/products/swiss-gpt/`,
               },
             ].map((card) => (
-              <div key={card.href}>
-                <Link
-                  href={card.href}
-                  prefetch={false}
-                  className="group flex h-full flex-col rounded-2xl border bg-card p-6 shadow-sm transition-all duration-300 hover:border-brand/30 hover:shadow-md"
-                >
-                  <p className="text-[0.68rem] font-semibold uppercase tracking-[0.2em] text-brand-hover dark:text-brand">
-                    {card.label}
-                  </p>
-                  <h3 className="mt-2 text-xl font-semibold tracking-tight text-foreground">
-                    {card.title}
-                  </h3>
-                  <p className="mt-3 flex-1 text-sm leading-7 text-muted-foreground">
-                    {card.body}
-                  </p>
-                  <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-brand transition-[gap] duration-200 group-hover:gap-2.5">
-                    {t.learnMore}
-                    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-                      <path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                    </svg>
-                  </span>
-                </Link>
-              </div>
+              <LinkCard key={card.href} {...card} more={t.learnMore} className="bg-card" />
             ))}
           </div>
           <div className="flex justify-center">
@@ -613,29 +563,7 @@ export default async function HomePage(
                 href: `${localePrefix}/services/microsoft-consulting/`,
               },
             ].map((card) => (
-              <div key={card.href}>
-                <Link
-                  href={card.href}
-                  prefetch={false}
-                  className="group flex h-full flex-col rounded-2xl border bg-background p-6 shadow-sm transition-all duration-300 hover:border-brand/30 hover:shadow-md"
-                >
-                  <p className="text-[0.68rem] font-semibold uppercase tracking-[0.2em] text-brand-hover dark:text-brand">
-                    {card.label}
-                  </p>
-                  <h3 className="mt-2 text-xl font-semibold tracking-tight text-foreground">
-                    {card.title}
-                  </h3>
-                  <p className="mt-3 flex-1 text-sm leading-7 text-muted-foreground">
-                    {card.body}
-                  </p>
-                  <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-brand transition-[gap] duration-200 group-hover:gap-2.5">
-                    {t.learnMore}
-                    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-                      <path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                    </svg>
-                  </span>
-                </Link>
-              </div>
+              <LinkCard key={card.href} {...card} more={t.learnMore} className="bg-background" />
             ))}
           </div>
         </div>

@@ -360,7 +360,7 @@ export function buildOrganizationSchema() {
               "@type": "Offer",
               itemOffered: {
                 "@type": "SoftwareApplication",
-                name: "AI for Word",
+                name: "Word Add-in",
                 description: "AI-powered add-in for Microsoft Word",
                 applicationCategory: "BusinessApplication",
               },
@@ -369,7 +369,7 @@ export function buildOrganizationSchema() {
               "@type": "Offer",
               itemOffered: {
                 "@type": "SoftwareApplication",
-                name: "AI for Outlook",
+                name: "Outlook Add-in",
                 description: "AI-powered add-in for Microsoft Outlook",
                 applicationCategory: "BusinessApplication",
               },

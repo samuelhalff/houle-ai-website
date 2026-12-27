@@ -1,3 +1,4 @@
+import { PRODUCTS } from "@/src/lib/catalogue";
 import { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -67,13 +68,6 @@ export async function generateMetadata(props: {
   });
 }
 
-const productLabels: Record<Solution["product"], string> = {
-  "ai-agents": "AI Agents",
-  "word-addin": "Word Add-in",
-  "outlook-addin": "Outlook Add-in",
-  "swiss-gpt": "Swiss GPT",
-};
-
 const productPaths: Record<Solution["product"], string> = {
   "ai-agents": "/products/ai-agents/",
   "word-addin": "/products/word-addin/",
@@ -141,7 +135,7 @@ const SolutionPage = async (props: {
                 prefetch={false}
                 className="text-sm font-medium text-brand-hover underline-offset-4 hover:underline dark:text-brand"
               >
-                {labels.poweredBy} {productLabels[solution.product]}
+                {labels.poweredBy} {PRODUCTS.find((p) => p.id === solution.product)?.title[activeLocale]}
               </Link>
             </div>
           </PageHero>

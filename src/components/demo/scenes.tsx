@@ -173,6 +173,7 @@ export function ConsultingDemo({ labels: l }: L) {
     <DemoFrame
       labels={l as never}
       panelVariant="pane"
+      still
       windowBody={({ now, flash }) => (
         <ol className="space-y-1.5">
           {steps.map((s, i) => {
