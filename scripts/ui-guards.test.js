@@ -306,11 +306,10 @@ test("art-directed hero images never preload the desktop file on mobile", () => 
   for (const link of preloads) assert.match(link, /media=\{(?:MOBILE|DESKTOP)_MEDIA\}/, "each preload must be media-scoped");
 });
 
-test("scroll reveal keeps server-rendered content visible and ships no motion library", () => {
+test("content wrapper remains visible before and after hydration without client JavaScript", () => {
   const src = read(path.join(ROOT, "src/components/motion/reveal.tsx"));
-  assert.doesNotMatch(src, /from "framer-motion"/);
-  assert.match(src, /useState<[^>]+>\("static"\)/, "first render must match the visible server HTML");
-  assert.match(src, /getBoundingClientRect\(\)\.top < window\.innerHeight\) return/, "content in view at hydration must never be hidden");
+  assert.doesNotMatch(src, /"use client"|useState|useEffect|IntersectionObserver|opacity|transform|style=/);
+  assert.match(src, /<div className=\{cn\(className\)\}>\{children\}<\/div>/);
   const importers = files.filter((f) => /from "framer-motion"/.test(read(f))).map(rel);
   assert.deepEqual(importers, [], "framer-motion adds ~40 KB to every page that reveals content");
 });
@@ -345,4 +344,14 @@ test("home keeps service and product content visible without scroll-triggered hy
   assert.doesNotMatch(src, /components\/motion\/reveal|<Reveal\b|\bopacity-0\b/);
   assert.match(src, /t\.productsTitle/);
   assert.match(src, /t\.servicesTitle/);
+});
+
+
+test("homepage exposes the complete catalogue and product cards avoid unsupported promises", () => {
+  const home = read(path.join(ROOT, "app/[locale]/page.tsx"));
+  const catalog = read(path.join(ROOT, "app/[locale]/products/page.tsx"));
+  assert.match(home, /getNavData\(locale as Locale\)\.labels\.allProducts/);
+  assert.match(home, /href=\{\x60\$\{localePrefix\}\/products\/\x60\}/);
+  assert.match(catalog, /PRODUCTS\.map/);
+  assert.doesNotMatch(catalog, /complete data sovereignty|souveraineté complète|vollständige[nr]? Datensouveränität|soberanía completa|soberania completa|automatic replies|réponses automatiques|automatische Antworten|respuestas automáticas|respostas automáticas/i);
 });

@@ -13,6 +13,7 @@ import { Metadata } from "next";
 import { getCspNonce } from "@/src/lib/csp";
 import { Button } from "@/src/components/ui/button";
 import SectionHeading from "@/src/components/site/section-heading";
+import { getNavData } from "@/src/lib/catalogue";
 
 export async function generateMetadata(
   props: { params: Promise<{ locale: "en" | "fr" | "de" | "es" | "pt" }> }
@@ -574,6 +575,12 @@ export default async function HomePage(
                 </Link>
               </div>
             ))}
+          </div>
+          <div className="flex justify-center">
+            <Link href={`${localePrefix}/products/`} prefetch={false} className="inline-flex min-h-11 items-center gap-2 rounded-full border border-brand/30 px-5 py-2 text-sm font-medium text-brand-hover underline underline-offset-4 dark:text-brand">
+              {getNavData(locale as Locale).labels.allProducts}
+              <span aria-hidden="true">→</span>
+            </Link>
           </div>
         </div>
       </section>
