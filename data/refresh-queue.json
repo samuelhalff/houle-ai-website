@@ -24,5 +24,8 @@
       "date": "2026-12-12",
       "reason": "refresh: [refresh] quest-ce-quun-agent-ia-fonctionnement: draft"
     }
-  ]
+  ],
+  "attempts": {
+    "cout-agent-ia-pme-suisse": 1
+  }
 }
