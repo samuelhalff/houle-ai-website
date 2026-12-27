@@ -76,18 +76,18 @@
       "hash": "baef2a6fed358f96"
     },
     "ns:word-addin": {
-      "date": "2026-12-25",
+      "date": "2026-12-27",
       "namespaces": [
         "word-addin"
       ],
-      "hash": "e9f56e8b19f85e7f"
+      "hash": "e66602415a25e879"
     },
     "ns:outlook-addin": {
-      "date": "2026-12-25",
+      "date": "2026-12-27",
       "namespaces": [
         "outlook-addin"
       ],
-      "hash": "ade8bf2f2681638d"
+      "hash": "d35a62043af083e3"
     },
     "ns:swiss-gpt": {
       "date": "2026-12-25",

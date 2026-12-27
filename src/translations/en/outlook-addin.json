@@ -9,7 +9,7 @@
         "Description": "Everything you need to communicate better and manage emails efficiently.",
         "Chat": {
             "Title": "Email Draft Assistant",
-            "Description": "Generate professional email drafts with AI. Get tone suggestions, improve clarity, and craft perfect responses in seconds based on conversation context."
+            "Description": "Generate a draft from the conversation context, adjust its tone and improve clarity. Review facts and attachments before sending."
         },
         "Templates": {
             "Title": "Smart Email Templates",
@@ -28,7 +28,7 @@
         "Title": "Why Choose Our Outlook Add-in",
         "Privacy": {
             "Title": "Email Privacy Protected",
-            "Description": "Your emails and contacts stay in your Microsoft 365 environment. AI processing respects your data sovereignty. Swiss-hosted options for maximum privacy."
+            "Description": "Use the add-in inside Microsoft 365; the context needed for the task is processed by the configured AI service. Swiss-hosted options are available."
         },
         "Integration": {
             "Title": "Native Outlook Integration",
@@ -39,8 +39,8 @@
             "Description": "Configure AI agents for different email scenarios. Create team templates, manage prompts centrally, and integrate with your CRM for automated personalization."
         },
         "Compliance": {
-            "Title": "Enterprise Email Compliance",
-            "Description": "Built for regulated communications. Full audit trails, email logging, and admin controls. Meets Swiss and EU standards for business email management."
+            "Title": "Controls for professional use",
+            "Description": "Configure logging, audit trails and administrative controls for the agreed deployment. Hosting and these controls do not by themselves guarantee compliance; validate your organisation’s requirements before activation."
         }
     },
     "UseCases": {
@@ -91,7 +91,7 @@
         "Items": [
             {
                 "Question": "How does the Outlook add-in protect email confidentiality?",
-                "Answer": "Your emails and contacts stay within your Microsoft 365 environment. Swiss-hosted options are available for maximum confidentiality."
+                "Answer": "The add-in works inside Microsoft 365 and communicates with the configured AI service. Before deployment, define what information is sent, where it is processed, who can access it, logging and retention periods. Swiss-hosted options are available."
             },
             {
                 "Question": "Does the Outlook AI assistant require a separate login or data sync?",

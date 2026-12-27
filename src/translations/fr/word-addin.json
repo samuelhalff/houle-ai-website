@@ -28,7 +28,7 @@
     "Title": "Pourquoi choisir notre Add-in Word",
     "Privacy": {
       "Title": "Architecture axée sur la confidentialité",
-      "Description": "Vos documents restent dans votre environnement Microsoft 365. Tout traitement IA respecte votre souveraineté des données. Options hébergées en Suisse disponibles."
+      "Description": "Le complément s’utilise dans Microsoft 365 ; le contexte nécessaire à la tâche est traité par le service d’IA configuré. Des options d’hébergement en Suisse sont disponibles."
     },
     "Integration": {
       "Title": "Intégration Microsoft transparente",
@@ -39,8 +39,8 @@
       "Description": "Console d'administration pour configurer les agents IA, gérer les prompts et contrôler les fonctionnalités par utilisateur ou équipe. Intégrez avec votre CRM et systèmes internes."
     },
     "Compliance": {
-      "Title": "Conformité de Niveau Entreprise",
-      "Description": "Conçu pour les industries réglementées. Journalisation des activités, pistes d'audit et contrôles administratifs. Conforme aux normes suisses et européennes de protection des données."
+      "Title": "Contrôles pour les usages professionnels",
+      "Description": "Les journaux, pistes d’audit et contrôles administratifs sont à configurer selon le périmètre retenu. L’hébergement et ces contrôles ne garantissent pas à eux seuls la conformité : validez les exigences de votre organisation avant activation."
     }
   },
   "UseCases": {
@@ -70,10 +70,10 @@
     "Contact": "Commencer"
   },
   "Demo": {
-    "Label": "Illustration : dans un document Word, le complément simplifie une clause ; la proposition est appliquée et remplace le texte.",
+    "Label": "Exemple fictif : le complément propose une formulation plus directe, que l’utilisateur vérifie avant de remplacer le texte dans Word.",
     "DocTitle": "Contrat de fourniture",
     "Clause": "La partie de première part notifiera sans délai à la partie de seconde part tout retard éventuel.",
-    "Rewrite": "Chaque partie informe rapidement l'autre de tout retard.",
+    "Rewrite": "La première partie informe sans délai la seconde de tout retard éventuel.",
     "PaneTitle": "Assistant",
     "Action": "Simplifier la formulation",
     "Hint": "Reformulation proposée",
@@ -87,7 +87,7 @@
     "Items": [
       {
         "Question": "Comment l'assistant IA pour Word protège-t-il la confidentialité des documents ?",
-        "Answer": "Vos documents restent dans votre environnement Microsoft 365 et tout traitement IA respecte votre souveraineté des données. Des options hébergées en Suisse sont disponibles."
+        "Answer": "Le complément s’utilise dans Microsoft 365 et communique avec le service d’IA configuré. Avant le déploiement, définissez les informations transmises, le lieu de traitement, les accès, la journalisation et les durées de conservation. Des options d’hébergement en Suisse sont disponibles."
       },
       {
         "Question": "L'add-in Word fonctionne-t-il avec mes systèmes Microsoft 365 existants ?",

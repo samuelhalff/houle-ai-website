@@ -28,7 +28,7 @@
     "Title": "Por qué elegir nuestro Complemento de Word",
     "Privacy": {
       "Title": "Arquitectura centrada en privacidad",
-      "Description": "Tus documentos permanecen en tu entorno Microsoft 365. Todo procesamiento de IA respeta tu soberanía de datos. Opciones alojadas en Suiza disponibles."
+      "Description": "El complemento se utiliza en Microsoft 365; el contexto necesario para la tarea se procesa mediante el servicio de IA configurado. Hay opciones de alojamiento en Suiza."
     },
     "Integration": {
       "Title": "Integración Microsoft Perfecta",
@@ -39,8 +39,8 @@
       "Description": "Consola de administración para configurar agentes IA, gestionar prompts y controlar características por usuario o equipo. Integra con tu CRM y sistemas internos."
     },
     "Compliance": {
-      "Title": "Cumplimiento de Nivel Empresarial",
-      "Description": "Diseñado para industrias reguladas. Registro de actividades, pistas de auditoría y controles administrativos. Cumple con estándares suizos y de la UE de protección de datos."
+      "Title": "Controles para el uso profesional",
+      "Description": "Configure el registro, las pistas de auditoría y los controles administrativos según el despliegue acordado. El alojamiento y estos controles no garantizan por sí solos el cumplimiento normativo; valide los requisitos de su organización antes de la activación."
     }
   },
   "UseCases": {
@@ -70,10 +70,10 @@
     "Contact": "Empezar"
   },
   "Demo": {
-    "Label": "Ilustración: en un documento de Word, el complemento simplifica una cláusula; la propuesta se aplica y sustituye el texto.",
+    "Label": "Ejemplo ficticio: el complemento propone una redacción más directa, que el usuario revisa antes de sustituir el texto en Word.",
     "DocTitle": "Contrato de suministro",
     "Clause": "La parte primera notificará sin dilación a la parte segunda cualquier retraso que se produzca.",
-    "Rewrite": "Cada parte avisará pronto a la otra de cualquier retraso.",
+    "Rewrite": "La primera parte notificará sin demora a la segunda cualquier retraso.",
     "PaneTitle": "Asistente",
     "Action": "Simplificar la redacción",
     "Hint": "Redacción propuesta",
@@ -87,7 +87,7 @@
     "Items": [
       {
         "Question": "¿Cómo protege el asistente IA para Word la confidencialidad de los documentos?",
-        "Answer": "Sus documentos permanecen en su entorno de Microsoft 365 y todo el procesamiento IA respeta su soberanía de datos. Hay opciones alojadas en Suiza disponibles."
+        "Answer": "El complemento funciona en Microsoft 365 y se comunica con el servicio de IA configurado. Antes del despliegue, defina qué información se envía, dónde se procesa, quién tiene acceso, el registro y los plazos de conservación. Hay opciones de alojamiento en Suiza."
       },
       {
         "Question": "¿Funciona el complemento de Word con mis sistemas Microsoft 365 existentes?",

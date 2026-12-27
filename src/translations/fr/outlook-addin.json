@@ -9,7 +9,7 @@
         "Description": "Tout ce dont vous avez besoin pour communiquer mieux et gérer les emails efficacement.",
         "Chat": {
             "Title": "Assistant de rédaction d'emails",
-            "Description": "Générez des brouillons d'emails professionnels avec l'IA. Obtenez des suggestions de ton, améliorez la clarité et rédigez des réponses parfaites en secondes basées sur le contexte de la conversation."
+            "Description": "Générez un brouillon à partir du contexte de la conversation, ajustez le ton et clarifiez la réponse. Vérifiez les faits et les pièces jointes avant l’envoi."
         },
         "Templates": {
             "Title": "Modèles d'emails intelligents",
@@ -28,7 +28,7 @@
         "Title": "Pourquoi choisir notre Add-in Outlook",
         "Privacy": {
             "Title": "Confidentialité des Emails Protégée",
-            "Description": "Vos emails et contacts restent dans votre environnement Microsoft 365. Le traitement IA respecte votre souveraineté des données. Options hébergées en Suisse pour une confidentialité maximale."
+            "Description": "Le complément s’utilise dans Microsoft 365 ; le contexte nécessaire à la tâche est traité par le service d’IA configuré. Des options d’hébergement en Suisse sont disponibles."
         },
         "Integration": {
             "Title": "Intégration native Outlook",
@@ -39,8 +39,8 @@
             "Description": "Configurez des agents IA pour différents scénarios d'email. Créez des modèles d'équipe, gérez les prompts de manière centralisée et intégrez avec votre CRM pour une personnalisation automatisée."
         },
         "Compliance": {
-            "Title": "Conformité Email Entreprise",
-            "Description": "Conçu pour les communications réglementées. Pistes d'audit complètes, journalisation des emails et contrôles administratifs. Conforme aux normes suisses et européennes de gestion des emails professionnels."
+            "Title": "Contrôles pour les usages professionnels",
+            "Description": "Les journaux, pistes d’audit et contrôles administratifs sont à configurer selon le périmètre retenu. L’hébergement et ces contrôles ne garantissent pas à eux seuls la conformité : validez les exigences de votre organisation avant activation."
         }
     },
     "UseCases": {
@@ -91,7 +91,7 @@
         "Items": [
             {
                 "Question": "Comment l'add-in Outlook protège-t-il la confidentialité des e-mails ?",
-                "Answer": "Vos e-mails et contacts restent dans votre environnement Microsoft 365. Des options hébergées en Suisse sont disponibles pour une confidentialité maximale."
+                "Answer": "Le complément s’utilise dans Microsoft 365 et communique avec le service d’IA configuré. Avant le déploiement, définissez les informations transmises, le lieu de traitement, les accès, la journalisation et les durées de conservation. Des options d’hébergement en Suisse sont disponibles."
             },
             {
                 "Question": "L'assistant IA Outlook nécessite-t-il une connexion ou synchronisation séparée ?",
