@@ -156,6 +156,13 @@ export default async function ProductsPage(props: { params: Promise<{ locale: st
     pt: { task: "A sua necessidade", product: "Produto", price: "Preços", action: "Descobrir", quote: "Sob orçamento", unsure: "Precisa de ajuda para escolher uma solução?", consult: "Descobrir a consultoria IA", taskById: { "ai-agents": "Automatizar um processo", "word-addin": "Preparar documentos", "outlook-addin": "Tratar e-mails", "swiss-gpt": "Consultar informação interna", "chat-website": "Atualizar um site" } },
   } as const;
   const labels = comparison[l] ?? comparison.en;
+  const quoteExplanation = {
+    fr: "Pour les produits indiqués sur devis, nous fixons avec vous le périmètre et le prix avant tout engagement. Le tarif publié du site web géré par chat est détaillé ci-dessus.",
+    en: "For products marked by quotation, we agree the scope and price with you before any commitment. The published chat-managed website price is shown above.",
+    de: "Für Produkte auf Anfrage vereinbaren wir Leistungsumfang und Preis vor jeder Verpflichtung. Der veröffentlichte Preis der Website mit Chat-Pflege steht oben.",
+    es: "Para los productos bajo presupuesto, acordamos el alcance y el precio antes de cualquier compromiso. El precio publicado del sitio gestionado por chat figura arriba.",
+    pt: "Para os produtos sob orçamento, acordamos o âmbito e o preço antes de qualquer compromisso. O preço publicado do site gerido por chat aparece acima.",
+  } as const;
   const tasks: Readonly<Record<string, string>> = labels.taskById;
   const products = PRODUCTS.map((entry) => {
     const href = `${localePrefix}${entry.path}`;
@@ -230,7 +237,7 @@ export default async function ProductsPage(props: { params: Promise<{ locale: st
             </ul>
           </div>
           <p className="mt-4 max-w-[75ch] text-sm leading-6 text-muted-foreground">
-            {commercialT("Offer.QuoteBasis") as string}
+            {quoteExplanation[l] ?? quoteExplanation.en}
           </p>
           <div className="mt-10 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-brand/15 bg-brand-soft px-5 py-5 sm:px-6">
             <p className="font-semibold text-foreground">{labels.unsure}</p>
