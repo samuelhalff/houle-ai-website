@@ -212,7 +212,7 @@ async function main() {
         problem(url, `products hub (main content) misses ${m.path}`);
       }
       const main = pageRegions(html).main.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "");
-      const prices = [...main.matchAll(/<p\b[^>]*\bdata-product-price(?:=""|(?=\s|>))[^>]*>([\s\S]*?)<\/p>/gi)].map(m => m[1]);
+      const prices = [...main.matchAll(/<p\b[^>]*\bdata-product-price(?:="[^"]*"|(?=\s|>))[^>]*>([\s\S]*?)<\/p>/gi)].map(m => m[1]);
       if (prices.length !== PRODUCTS.length) problem(url, "products comparison must have one visible offer basis per product");
       const essential = CHAT_WEBSITE.tiers[0];
       if (!prices.some(price => [essential.setupChf, essential.monthlyChf, essential.alternative.monthlyChf].every(amount => price.includes(formatChf(amount))))) {
