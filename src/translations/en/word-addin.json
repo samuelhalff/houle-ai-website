@@ -28,7 +28,7 @@
         "Title": "Why Choose Our Word Add-in",
         "Privacy": {
             "Title": "Privacy-First Architecture",
-            "Description": "Your documents stay in your Microsoft 365 environment. All AI processing respects your data sovereignty. Swiss-hosted options available."
+            "Description": "Use the add-in inside Microsoft 365; the context needed for the task is processed by the configured AI service. Swiss-hosted options are available."
         },
         "Integration": {
             "Title": "Seamless Microsoft Integration",
@@ -39,8 +39,8 @@
             "Description": "Admin console to configure AI agents, manage prompts, and control features per user or team. Integrate with your CRM and internal systems."
         },
         "Compliance": {
-            "Title": "Enterprise-Grade Compliance",
-            "Description": "Built for regulated industries. Activity logging, audit trails, and admin controls. Compliant with Swiss and EU data protection standards."
+            "Title": "Controls for professional use",
+            "Description": "Configure logging, audit trails and administrative controls for the agreed deployment. Hosting and these controls do not by themselves guarantee compliance; validate your organisation’s requirements before activation."
         }
     },
     "UseCases": {
@@ -70,10 +70,10 @@
         "Contact": "Get Started"
     },
     "Demo": {
-        "Label": "Illustration: in a Word document, the add-in simplifies a clause; the suggestion is applied and replaces the text.",
+        "Label": "Fictitious example: the add-in proposes more direct wording, which the user reviews before replacing text in Word.",
         "DocTitle": "Supply agreement",
         "Clause": "The party of the first part shall forthwith notify the party of the second part of any delay.",
-        "Rewrite": "Each party must tell the other promptly about any delay.",
+        "Rewrite": "The first party must immediately notify the second of any delay.",
         "PaneTitle": "Assistant",
         "Action": "Simplify wording",
         "Hint": "Suggested rewording",
@@ -87,7 +87,7 @@
         "Items": [
             {
                 "Question": "How does the AI assistant for Word protect document confidentiality?",
-                "Answer": "Your documents stay within your Microsoft 365 environment and all AI processing respects your data sovereignty. Swiss-hosted options are available."
+                "Answer": "The add-in works inside Microsoft 365 and communicates with the configured AI service. Before deployment, define what information is sent, where it is processed, who can access it, logging and retention periods. Swiss-hosted options are available."
             },
             {
                 "Question": "Does the Word add-in work with my existing Microsoft 365 systems?",
