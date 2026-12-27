@@ -165,7 +165,7 @@ const MobileMenu = ({
         type="button"
         variant="ghost"
         className={cn(
-          "p-2 text-foreground transition-colors",
+          "min-h-11 min-w-11 p-2 text-foreground transition-colors",
           open ? "text-primary" : "hover:text-primary"
         )}
         onClick={() => {
@@ -193,7 +193,7 @@ const MobileMenu = ({
           <Button
             type="button"
             variant="ghost"
-            className="ml-2 p-2 text-primary transition-colors hover:text-foreground"
+            className="ml-2 min-h-11 min-w-11 p-2 text-primary transition-colors hover:text-foreground"
             onClick={handleLinkClick}
             aria-label={ui.closeMenu}
           >
