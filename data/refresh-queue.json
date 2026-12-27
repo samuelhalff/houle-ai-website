@@ -1,7 +1,5 @@
 {
-  "queue": [
-    "cout-agent-ia-pme-suisse"
-  ],
+  "queue": [],
   "done": [
     {
       "slug": "modeles-open-source-heberges-en-suisse-guide-decision",
@@ -23,9 +21,11 @@
       "slug": "quest-ce-quun-agent-ia-fonctionnement",
       "date": "2026-12-12",
       "reason": "refresh: [refresh] quest-ce-quun-agent-ia-fonctionnement: draft"
+    },
+    {
+      "slug": "cout-agent-ia-pme-suisse",
+      "date": "2026-12-27",
+      "reason": "refresh: [refresh] cout-agent-ia-pme-suisse: draft"
     }
-  ],
-  "attempts": {
-    "cout-agent-ia-pme-suisse": 1
-  }
+  ]
 }
