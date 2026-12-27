@@ -60,7 +60,7 @@ export function QuoteCaseLink({ locale }: { locale: Locale }) {
     pt: "Caso de contabilidade · do primeiro contacto ao orçamento",
   };
   return (
-    <a href={`/${locale}/ressources/articles/${QUOTE_CASE_SLUG}/`} className="inline-block py-2 font-medium text-brand-hover underline underline-offset-4 dark:text-brand">
+    <a href={`/${locale}/ressources/articles/${QUOTE_CASE_SLUG}/`} className="inline-block min-h-11 py-2.5 font-medium text-brand-hover underline underline-offset-4 dark:text-brand">
       {label[locale]} <span aria-hidden="true">→</span>
     </a>
   );
@@ -69,20 +69,34 @@ export function QuoteCaseLink({ locale }: { locale: Locale }) {
 export default function QuoteWorkflow({ locale, showLink = true }: { locale: Locale; showLink?: boolean }) {
   const copy = workflow[locale];
   return (
-    <section id="quote-workflow" className="border-l-2 border-brand py-2 pl-5 sm:pl-8">
+    <section id="quote-workflow" className="min-w-0 border-t-2 border-brand bg-surface-tint px-5 py-6 sm:p-8">
       <h2 className="max-w-[28ch] text-balance text-2xl font-semibold tracking-tight sm:text-3xl">{copy.title}</h2>
-      <ol className="mt-5 space-y-4 text-sm leading-6 text-foreground-secondary sm:text-base">
+      <ol className="mt-6 text-base leading-6 text-foreground">
         {copy.steps.map((step, index) => (
-          <li key={step} className="flex items-baseline gap-4">
-            <span aria-hidden="true" className="font-mono text-sm text-brand-hover dark:text-brand">0{index + 1}</span>
-            {step}
+          <li key={step} className="relative grid grid-cols-[2rem_minmax(0,1fr)] items-start gap-4 pb-5 last:pb-0">
+            {index < copy.steps.length - 1 && (
+              <span aria-hidden="true" className="absolute bottom-0 left-4 top-8 border-l border-brand/60" />
+            )}
+            <span
+              aria-hidden="true"
+              className={index === copy.steps.length - 1
+                ? "grid size-8 place-items-center rounded-full bg-foreground text-background"
+                : "grid size-8 place-items-center rounded-full border border-brand font-mono text-sm text-brand-hover dark:text-brand"}
+            >
+              {index === copy.steps.length - 1 ? (
+                <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2">
+                  <path d="m3 10 5 5 9-10" />
+                </svg>
+              ) : index + 1}
+            </span>
+            <span className={index === copy.steps.length - 1 ? "pt-1 font-medium" : "pt-1"}>{step}</span>
           </li>
         ))}
       </ol>
-      <div className="mt-4 flex flex-wrap items-center gap-x-6">
+      <div className="mt-6 flex flex-wrap items-center gap-x-6 border-t border-foreground/20 pt-3">
         <QuoteCaseLink locale={locale} />
         {showLink && (
-          <Link href={`/${locale}/products/ai-agents/`} prefetch={false} className="py-2 text-sm underline underline-offset-4">
+          <Link href={`/${locale}/products/ai-agents/`} prefetch={false} className="inline-flex min-h-11 items-center py-2 text-sm underline underline-offset-4">
             {copy.link}
           </Link>
         )}

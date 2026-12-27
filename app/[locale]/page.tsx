@@ -447,8 +447,8 @@ export default async function HomePage(
   return (
     <div className="w-full">
       {/* ── Hero ─────────────────────────────────────────────────────── */}
-      <section className="abstract-background relative w-full bg-background px-5 pb-16 pt-6 sm:px-8 sm:pb-20 sm:pt-18 lg:pt-24">
-        <div className="mx-auto w-full max-w-[1200px] grid items-center gap-10 lg:grid-cols-[1.4fr_1fr] lg:gap-14">
+      <section className="abstract-background relative w-full bg-background px-5 pb-16 pt-6 sm:px-8 sm:pb-20 sm:pt-14 lg:pt-16">
+        <div className="mx-auto w-full max-w-[1200px] grid items-center gap-10 lg:grid-cols-[1.25fr_1fr] lg:gap-12">
           <div className="min-w-0">
             <p className="text-[0.68rem] font-semibold uppercase tracking-[0.26em] text-brand-hover dark:text-brand">
               {t.eyebrow}
@@ -459,7 +459,7 @@ export default async function HomePage(
             <p className="site-hero-description mt-3 max-w-[52ch] text-base leading-7 text-muted-foreground sm:mt-8 sm:text-xl sm:leading-8">
               {heroIntro}
             </p>
-            <div className="mt-4 flex sm:mt-10 w-full flex-col items-stretch gap-3 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center">
+            <div className="mt-4 flex sm:mt-7 w-full flex-col items-stretch gap-3 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center">
               <ContactCta locale={locale} id="home-hero-cta" cta="home_hero_contact" variant="brand" className="w-full px-6 sm:w-auto">
                 {t.ctaPrimary}
               </ContactCta>
@@ -470,7 +470,7 @@ export default async function HomePage(
               </Button>
             </div>
             {heroRest && (
-              <p className="mt-8 max-w-[52ch] text-base leading-7 text-muted-foreground sm:text-lg">
+              <p className="mt-5 max-w-[52ch] text-base leading-7 text-muted-foreground sm:text-lg">
                 {heroRest}
               </p>
             )}
