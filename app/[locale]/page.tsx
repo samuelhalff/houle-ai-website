@@ -13,7 +13,6 @@ import { Metadata } from "next";
 import { getCspNonce } from "@/src/lib/csp";
 import { Button } from "@/src/components/ui/button";
 import SectionHeading from "@/src/components/site/section-heading";
-import Reveal from "@/src/components/motion/reveal";
 
 export async function generateMetadata(
   props: { params: Promise<{ locale: "en" | "fr" | "de" | "es" | "pt" }> }
@@ -520,7 +519,7 @@ export default async function HomePage(
       {/* ── Products ─────────────────────────────────────────────────── */}
       <section className="px-5 py-16 sm:px-8 sm:py-20">
         <div className="mx-auto w-full max-w-[1200px] space-y-12">
-          <Reveal>
+          <div>
             <SectionHeading
               eyebrow={t.productsEyebrow}
               title={t.productsTitle}
@@ -528,7 +527,7 @@ export default async function HomePage(
               align="center"
               titleClassName="max-w-[26ch]"
             />
-          </Reveal>
+          </div>
 
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {[
@@ -550,8 +549,8 @@ export default async function HomePage(
                 body: t.card3Body,
                 href: `${localePrefix}/products/swiss-gpt/`,
               },
-            ].map((card, i) => (
-              <Reveal key={card.href} delay={i * 0.08}>
+            ].map((card) => (
+              <div key={card.href}>
                 <Link
                   href={card.href}
                   prefetch={false}
@@ -573,7 +572,7 @@ export default async function HomePage(
                     </svg>
                   </span>
                 </Link>
-              </Reveal>
+              </div>
             ))}
           </div>
         </div>
@@ -582,7 +581,7 @@ export default async function HomePage(
       {/* ── Services ─────────────────────────────────────────────────── */}
       <section className="bg-surface-tint/40 px-5 py-16 sm:px-8 sm:py-20">
         <div className="mx-auto w-full max-w-[1200px] space-y-12">
-          <Reveal>
+          <div>
             <SectionHeading
               eyebrow={t.servicesEyebrow}
               title={t.servicesTitle}
@@ -590,7 +589,7 @@ export default async function HomePage(
               align="center"
               titleClassName="max-w-[30ch]"
             />
-          </Reveal>
+          </div>
 
           <div className="grid gap-5 sm:grid-cols-2">
             {[
@@ -606,8 +605,8 @@ export default async function HomePage(
                 body: t.s2Body,
                 href: `${localePrefix}/services/microsoft-consulting/`,
               },
-            ].map((card, i) => (
-              <Reveal key={card.href} delay={i * 0.1}>
+            ].map((card) => (
+              <div key={card.href}>
                 <Link
                   href={card.href}
                   prefetch={false}
@@ -629,7 +628,7 @@ export default async function HomePage(
                     </svg>
                   </span>
                 </Link>
-              </Reveal>
+              </div>
             ))}
           </div>
         </div>
@@ -638,7 +637,7 @@ export default async function HomePage(
       {/* ── Why houle / SEO depth ─────────────────────────────────────── */}
       <section className="px-5 py-16 sm:px-8 sm:py-20">
         <div className="mx-auto w-full max-w-[1200px]">
-          <Reveal>
+          <div>
             <div className="grid gap-x-14 gap-y-8 lg:grid-cols-[1fr_1.6fr]">
               <div>
                 <SectionHeading
@@ -654,14 +653,14 @@ export default async function HomePage(
                 <p className="text-sm leading-7 text-foreground-secondary">{t.whyP3}</p>
               </div>
             </div>
-          </Reveal>
+          </div>
         </div>
       </section>
 
       {/* ── CTA banner ───────────────────────────────────────────────── */}
       <section className="px-5 pb-16 sm:px-8 sm:pb-20">
         <div className="mx-auto w-full max-w-[1200px]">
-          <Reveal>
+          <div>
             <div className="rounded-2xl border border-brand/15 bg-brand-soft px-8 py-12 text-center sm:px-12">
               <h2 className="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
                 {t.ctaTitle}
@@ -675,7 +674,7 @@ export default async function HomePage(
                 </ContactCta>
               </div>
             </div>
-          </Reveal>
+          </div>
         </div>
       </section>
 
