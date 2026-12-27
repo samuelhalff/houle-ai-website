@@ -218,14 +218,14 @@ export default function CookieConsent({ locale = "fr", labels }: Props) {
           <div
             ref={dialogRef}
             tabIndex={-1}
-            className="mx-2 mb-2 max-w-4xl rounded-lg border border-border bg-card p-3 text-card-foreground shadow-lg outline-none sm:mx-auto sm:mb-4 sm:p-4"
+            className="border-t border-border bg-card px-3 pt-2 pb-[calc(0.5rem+env(safe-area-inset-bottom,0px))] text-card-foreground shadow-lg outline-none sm:px-6"
           >
-            <div className="flex flex-col gap-2 sm:gap-3 md:flex-row md:items-center md:justify-between">
-              <div className="text-xs leading-snug sm:text-sm sm:leading-relaxed">
-                <p id="cookie-consent-title" className="mb-0.5 font-medium sm:mb-1">
+            <div className="mx-auto flex max-w-[1200px] flex-col gap-1.5 md:flex-row md:items-center md:justify-between md:gap-4">
+              <div className="text-xs leading-[1.35] md:leading-snug">
+                <p id="cookie-consent-title" className="mr-1.5 inline font-semibold">
                   {labels.Title}
                 </p>
-                <p>
+                <p className="inline">
                   {labels.Text}{" "}
                   <Link
                     href={legalCookiesHref}
@@ -242,14 +242,14 @@ export default function CookieConsent({ locale = "fr", labels }: Props) {
                 <button
                   type="button"
                   onClick={enableMinimal}
-                  className="inline-flex flex-1 items-center justify-center rounded-md border border-input bg-transparent px-3 py-1.5 text-sm hover:bg-muted sm:flex-none sm:py-2"
+                  className="inline-flex flex-1 items-center justify-center rounded-md border border-input bg-transparent min-h-11 px-4 text-sm hover:bg-muted md:min-h-9 md:flex-none"
                 >
                   {minimalLabel}
                 </button>
                 <button
                   type="button"
                   onClick={accept}
-                  className="inline-flex flex-1 items-center justify-center rounded-md bg-primary px-3 py-1.5 text-sm text-primary-foreground hover:bg-primary/90 sm:flex-none sm:py-2"
+                  className="inline-flex flex-1 items-center justify-center rounded-md bg-primary min-h-11 px-4 text-sm text-primary-foreground hover:bg-primary/90 md:min-h-9 md:flex-none"
                 >
                   {fullLabel}
                 </button>

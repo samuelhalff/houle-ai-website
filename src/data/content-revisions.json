@@ -48,11 +48,11 @@
       "hash": "b0a1ce20e46d6a63"
     },
     "ns:faq": {
-      "date": "2026-12-25",
+      "date": "2026-12-27",
       "namespaces": [
         "faq"
       ],
-      "hash": "f150396d37774d75"
+      "hash": "983b1bdf11df3378"
     },
     "ns:ai-consulting": {
       "date": "2026-12-25",
@@ -104,11 +104,11 @@
       "hash": "1a52cf93ee7d4641"
     },
     "ns:commercial": {
-      "date": "2026-12-25",
+      "date": "2026-12-27",
       "namespaces": [
         "commercial"
       ],
-      "hash": "94fa910af8e1f208"
+      "hash": "e3d726fa576dd864"
     },
     "ns:solutions": {
       "date": "2026-12-25",

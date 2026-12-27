@@ -1,3 +1,4 @@
+import { PRODUCTS } from "@/src/lib/catalogue";
 import { Metadata } from "next";
 import Link from "next/link";
 import { getTranslationsRecord, type Locale } from "@/src/lib/i18n";
@@ -68,7 +69,7 @@ const SolutionsIndexPage = async (props: { params: Promise<{ locale: string }> }
             <section key={product} className="mb-16 last:mb-0">
               <Reveal>
                 <SectionHeading
-                  title={labels.products[product]}
+                  title={PRODUCTS.find((p) => p.id === product)?.title[activeLocale]}
                   align="left"
                   className="mb-8"
                 />
@@ -106,12 +107,6 @@ function uiLabels(locale: Locale) {
         title: "Solutions IA par cas d'usage",
         description:
           "Des agents IA hébergés en Suisse et des add-ins Microsoft 365 conçus pour des processus métier concrets. Explorez les solutions par produit.",
-        products: {
-          "ai-agents": "Agents IA",
-          "word-addin": "Add-in Word",
-          "outlook-addin": "Add-in Outlook",
-          "swiss-gpt": "Swiss GPT",
-        } as Record<Product, string>,
       };
     case "de":
       return {
@@ -119,12 +114,6 @@ function uiLabels(locale: Locale) {
         title: "KI-Lösungen nach Anwendungsfall",
         description:
           "In der Schweiz gehostete KI-Agenten und Microsoft-365-Add-ins für konkrete Geschäftsprozesse. Entdecken Sie die Lösungen nach Produkt.",
-        products: {
-          "ai-agents": "KI-Agenten",
-          "word-addin": "Word-Add-in",
-          "outlook-addin": "Outlook-Add-in",
-          "swiss-gpt": "Swiss GPT",
-        } as Record<Product, string>,
       };
     case "es":
       return {
@@ -132,12 +121,6 @@ function uiLabels(locale: Locale) {
         title: "Soluciones de IA por caso de uso",
         description:
           "Agentes de IA alojados en Suiza y add-ins de Microsoft 365 diseñados para procesos de negocio concretos. Explore las soluciones por producto.",
-        products: {
-          "ai-agents": "Agentes de IA",
-          "word-addin": "Add-in para Word",
-          "outlook-addin": "Add-in para Outlook",
-          "swiss-gpt": "Swiss GPT",
-        } as Record<Product, string>,
       };
     case "pt":
       return {
@@ -145,12 +128,6 @@ function uiLabels(locale: Locale) {
         title: "Soluções de IA por caso de uso",
         description:
           "Agentes de IA hospedados na Suíça e add-ins do Microsoft 365 projetados para processos de negócio concretos. Explore as soluções por produto.",
-        products: {
-          "ai-agents": "Agentes de IA",
-          "word-addin": "Add-in para Word",
-          "outlook-addin": "Add-in para Outlook",
-          "swiss-gpt": "Swiss GPT",
-        } as Record<Product, string>,
       };
     default:
       return {
@@ -158,12 +135,6 @@ function uiLabels(locale: Locale) {
         title: "AI Solutions by Use Case",
         description:
           "Swiss-hosted AI agents and Microsoft 365 add-ins built for concrete business processes. Explore solutions grouped by product.",
-        products: {
-          "ai-agents": "AI Agents",
-          "word-addin": "Word Add-in",
-          "outlook-addin": "Outlook Add-in",
-          "swiss-gpt": "Swiss GPT",
-        } as Record<Product, string>,
       };
   }
 }

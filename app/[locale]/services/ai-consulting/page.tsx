@@ -231,6 +231,7 @@ const AIConsultingPage = async (props: { params: Promise<{ locale: string }> }) 
                 width={1600}
                 height={700}
                 className="object-cover w-full h-full"
+                loading="eager"
                 sizes="(max-width: 768px) 100vw, 800px"
               />
             </div>
@@ -246,8 +247,8 @@ const AIConsultingPage = async (props: { params: Promise<{ locale: string }> }) 
             <div className="mb-6 grid gap-x-6 sm:grid-cols-2">{cases.slice(3).map(renderCase)}</div>
             <ServiceTypicalSituations locale={locale} ns="ai-consulting" />
           </details>
+          <ServicePillarCard locale={locale} servicePath="/services/ai-consulting" ns="ai-consulting" className="mt-6" />
         </section>
-        <ServicePillarCard locale={locale} servicePath="/services/ai-consulting" ns="ai-consulting" />
 
         {/* CTA */}
         <Reveal>

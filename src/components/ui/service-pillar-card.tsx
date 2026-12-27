@@ -14,10 +14,12 @@ const ServicePillarCard = async ({
   locale,
   servicePath,
   ns,
+  className = "mb-8 max-w-3xl",
 }: {
   locale: string;
   servicePath: string;
   ns: string;
+  className?: string;
 }) => {
   const activeLocale = (locale as Locale) || ("fr" as Locale);
   const slug = servicePillarArticle[servicePath];
@@ -32,7 +34,7 @@ const ServicePillarCard = async ({
   const label = typeof raw === "string" && raw && raw !== labelKey ? raw : "";
 
   return (
-    <div className="mb-8 max-w-3xl space-y-2 rounded-2xl border border-brand/15 bg-brand-soft px-6 py-5">
+    <div className={`${className} space-y-2 rounded-2xl border border-brand/15 bg-brand-soft px-6 py-5`}>
       {label ? (
         <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
           {label}
