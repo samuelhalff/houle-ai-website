@@ -9,7 +9,7 @@
         "Description": "Alles, was Sie brauchen, um besser zu kommunizieren und E-Mails effizient zu bearbeiten.",
         "Chat": {
             "Title": "Assistent für E-Mail-Entwürfe",
-            "Description": "Erstellen Sie professionelle E-Mail-Entwürfe mit KI. Erhalten Sie Vorschläge zum Ton, verbessern Sie die Klarheit und formulieren Sie passende Antworten in Sekunden, auf Basis des Gesprächsverlaufs."
+            "Description": "Erstellen Sie einen Entwurf aus dem Gesprächskontext, passen Sie den Ton an und verbessern Sie die Klarheit. Prüfen Sie Fakten und Anhänge vor dem Versand."
         },
         "Templates": {
             "Title": "Intelligente E-Mail-Vorlagen",
@@ -28,7 +28,7 @@
         "Title": "Warum unser Outlook-Add-in",
         "Privacy": {
             "Title": "Geschützte E-Mail-Vertraulichkeit",
-            "Description": "Ihre E-Mails und Kontakte bleiben in Ihrer Microsoft-365-Umgebung. Die KI-Verarbeitung respektiert Ihre Datenhoheit. Optionen mit Hosting in der Schweiz für maximalen Datenschutz."
+            "Description": "Das Add-in wird in Microsoft 365 genutzt; der für die Aufgabe benötigte Kontext wird vom konfigurierten KI-Dienst verarbeitet. Hosting in der Schweiz ist möglich."
         },
         "Integration": {
             "Title": "Native Outlook-Integration",
@@ -39,8 +39,8 @@
             "Description": "Konfigurieren Sie KI-Agenten für verschiedene E-Mail-Szenarien. Erstellen Sie Teamvorlagen, verwalten Sie Prompts zentral und binden Sie Ihr CRM für automatische Personalisierung an."
         },
         "Compliance": {
-            "Title": "E-Mail-Compliance für Unternehmen",
-            "Description": "Für regulierte Kommunikation gebaut. Vollständige Audit-Trails, E-Mail-Protokollierung und Admin-Kontrollen. Erfüllt Schweizer und EU-Standards für geschäftliche E-Mail-Verwaltung."
+            "Title": "Kontrollen für den professionellen Einsatz",
+            "Description": "Protokollierung, Audit-Trails und administrative Kontrollen sind für den vereinbarten Einsatz zu konfigurieren. Hosting und diese Kontrollen allein garantieren keine Konformität; prüfen Sie Ihre organisatorischen Anforderungen vor der Aktivierung."
         }
     },
     "UseCases": {
@@ -91,7 +91,7 @@
         "Items": [
             {
                 "Question": "Wie schützt das Outlook-Add-in die Vertraulichkeit von E-Mails?",
-                "Answer": "Ihre E-Mails und Kontakte verbleiben in Ihrer Microsoft 365-Umgebung. In der Schweiz gehostete Optionen sind für maximale Vertraulichkeit verfügbar."
+                "Answer": "Das Add-in arbeitet in Microsoft 365 und kommuniziert mit dem konfigurierten KI-Dienst. Legen Sie vor dem Einsatz fest, welche Informationen übermittelt werden, wo sie verarbeitet werden, wer Zugriff hat sowie Protokollierung und Aufbewahrungsfristen. Hosting in der Schweiz ist möglich."
             },
             {
                 "Question": "Erfordert der KI-Assistent für Outlook eine separate Anmeldung oder Datensynchronisierung?",
