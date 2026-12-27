@@ -212,7 +212,7 @@ export default async function ArticlePage(props: Params) {
             )}
           </div>
           <details>
-            <summary className="cursor-pointer py-2 font-medium">{labels.contents}</summary>
+            <summary className="disclosure py-2 font-medium">{labels.contents}</summary>
             <ol className="list-decimal space-y-2 pl-5">
               {guide.headings.map(({ id, title }) => (
                 <li key={id}><a className="underline underline-offset-4" href={`#${id}`}>{title}</a></li>

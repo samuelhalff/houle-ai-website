@@ -141,7 +141,7 @@ const AIConsultingPage = async (props: { params: Promise<{ locale: string }> }) 
             <h2 className="border-t pt-4 font-semibold">{tService("Presentation.Why.Title")}</h2>
             <p className="mb-4 mt-2 text-sm leading-6">{tService("Presentation.Why.Text")}</p>
             <details className="border-y py-3">
-              <summary className="cursor-pointer font-semibold">{tService("Presentation.Services.Title")}</summary>
+              <summary className="disclosure font-semibold">{tService("Presentation.Services.Title")}</summary>
               {["Automation", "Analytics", "Chatbots", "Custom"].map((key) => (
                 <div key={key} className="mt-4 text-sm leading-6">
                   <h3 className="font-semibold">{tService(`Presentation.Services.${key}.Title`)}</h3>
@@ -210,12 +210,12 @@ const AIConsultingPage = async (props: { params: Promise<{ locale: string }> }) 
             <p className="my-4 text-sm leading-6">{tService("Presentation.ModelsHosting.Choice.Text")}</p>
             {["OpenSource", "Proprietary"].map((key) => (
               <details key={key} className="border-t py-3">
-                <summary className="cursor-pointer font-medium">{tService(`Presentation.ModelsHosting.${key}.Title`)}</summary>
+                <summary className="disclosure font-medium">{tService(`Presentation.ModelsHosting.${key}.Title`)}</summary>
                 <p className="mt-2 text-sm leading-6">{tService(`Presentation.ModelsHosting.${key}.Text`)}</p>
               </details>
             ))}
             <details className="border-y py-3">
-              <summary className="cursor-pointer font-medium">{tService("Presentation.Technologies.Title")}</summary>
+              <summary className="disclosure font-medium">{tService("Presentation.Technologies.Title")}</summary>
               <p className="mt-2 text-sm leading-6">{tService("Presentation.Technologies.Text")}</p>
             </details>
           </div>
@@ -234,7 +234,7 @@ const AIConsultingPage = async (props: { params: Promise<{ locale: string }> }) 
           <p className="my-4 text-sm leading-6">{tService("Presentation.UseCases.Intro")}</p>
           <div className="grid gap-x-6 lg:grid-cols-3">{cases.slice(0, 3).map(renderCase)}</div>
           <details className="border-y">
-            <summary className="cursor-pointer py-4 font-semibold">{links[4]}</summary>
+            <summary className="disclosure py-4 font-semibold">{links[4]}</summary>
             <div className="mb-6 grid gap-x-6 sm:grid-cols-2">{cases.slice(3).map(renderCase)}</div>
           </details>
           <div className="mt-10">

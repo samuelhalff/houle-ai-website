@@ -375,7 +375,7 @@ const ContactForm: FC<ContactFormProps> = ({
           )}
         />
         <details className="border-y border-border">
-          <summary className="cursor-pointer py-3 text-sm font-medium">{strings.labels.optionalContact}</summary>
+          <summary className="disclosure py-3 text-sm font-medium">{strings.labels.optionalContact}</summary>
           <div className="grid gap-4 pb-4 sm:grid-cols-2">
             <FormField
               control={form.control}
@@ -418,7 +418,7 @@ const ContactForm: FC<ContactFormProps> = ({
         </details>
         {strings.foundVia ? (
           <details className="text-sm">
-            <summary className="cursor-pointer py-3 text-muted-foreground">{strings.foundVia.label}</summary>
+            <summary className="disclosure py-3 text-muted-foreground">{strings.foundVia.label}</summary>
             <FormField
               control={form.control}
               name="foundVia"

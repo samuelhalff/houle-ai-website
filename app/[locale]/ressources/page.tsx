@@ -236,9 +236,11 @@ export default async function RessourcesPage(
           <div className="divide-y border-y">
             {articleGroups.map((group) => (
               <details key={group.id} className="group" id={`resource-category-${group.id}`}>
-                <summary className="cursor-pointer py-4 text-lg font-semibold hover:text-brand-hover">
-                  {getResourceCategoryLabel(group.id, locale)}
-                  <span className="ml-2 text-sm font-normal text-muted-foreground">({group.articles.length})</span>
+                <summary className="disclosure py-4 text-lg font-semibold hover:text-brand-hover">
+                  <span>
+                    {getResourceCategoryLabel(group.id, locale)}
+                    <span className="ml-2 text-sm font-normal tabular-nums text-muted-foreground">{group.articles.length}</span>
+                  </span>
                 </summary>
                 <ul className="grid gap-x-8 pb-5 sm:grid-cols-2">
                   {group.articles.map((article) => (
