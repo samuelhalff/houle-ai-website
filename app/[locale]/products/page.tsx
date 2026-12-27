@@ -7,7 +7,7 @@ import { generateMetadataForPage } from "@/src/lib/metadata";
 import StructuredData from "@/src/components/seo/StructuredData";
 import { buildBreadcrumbList } from "@/src/lib/structuredData";
 import PageHero from "@/src/components/site/page-hero";
-import Reveal from "@/src/components/motion/reveal";
+import { fillCommercial, withChatConditions } from "@/src/data/commercial-facts";
 import { PRODUCTS } from "@/src/lib/catalogue";
 
 export const revalidate = false;
@@ -50,13 +50,6 @@ export default async function ProductsPage(props: { params: Promise<{ locale: st
     : locale === "pt"
       ? "Produtos de IA prontos a usar: complementos para Microsoft 365, modelos de IA em fornecedores de cloud suíços para que os seus dados fiquem na Suíça e sites que altera por chat. Projeto em curso para um hospital suíço."
     : "Ready-to-use AI products: add-ins for Microsoft 365, AI models run on Swiss cloud providers so your data stays in Switzerland, and websites you update yourself by chat. Ongoing engagement for a Swiss hospital.";
-
-  const learnMore =
-    locale === "fr" ? "En savoir plus"
-    : locale === "de" ? "Mehr erfahren"
-    : locale === "es" ? "Saber más"
-    : locale === "pt" ? "Saiba mais"
-    : "Learn more";
 
   // Card copy for the products that have one; the list itself, its order and
   // the names come from the catalogue (src/lib/catalogue.ts).
@@ -153,14 +146,26 @@ export default async function ProductsPage(props: { params: Promise<{ locale: st
   ];
 
   const l = locale as Locale;
+  const commercialT = await getTranslations(l, "commercial");
+  const websiteT = await getTranslations(l, "chat-website");
+  const comparison = {
+    fr: { task: "Votre besoin", product: "Produit", price: "Tarifs", action: "Découvrir", quote: "Sur devis", unsure: "Vous hésitez entre plusieurs solutions ?", consult: "Découvrir le conseil IA", taskById: { "ai-agents": "Automatiser un processus", "word-addin": "Préparer des documents", "outlook-addin": "Traiter les e-mails", "swiss-gpt": "Consulter les connaissances internes", "chat-website": "Mettre à jour un site web" } },
+    en: { task: "Your task", product: "Product", price: "Pricing", action: "Explore", quote: "By quotation", unsure: "Need help choosing a solution?", consult: "Explore AI consulting", taskById: { "ai-agents": "Automate a workflow", "word-addin": "Prepare documents", "outlook-addin": "Handle email", "swiss-gpt": "Find internal knowledge", "chat-website": "Update a website" } },
+    de: { task: "Ihre Aufgabe", product: "Produkt", price: "Preise", action: "Entdecken", quote: "Auf Anfrage", unsure: "Sind Sie bei der Wahl einer Lösung unsicher?", consult: "KI-Beratung entdecken", taskById: { "ai-agents": "Einen Prozess automatisieren", "word-addin": "Dokumente vorbereiten", "outlook-addin": "E-Mails bearbeiten", "swiss-gpt": "Internes Wissen finden", "chat-website": "Eine Website aktualisieren" } },
+    es: { task: "Su necesidad", product: "Producto", price: "Precios", action: "Descubrir", quote: "Bajo presupuesto", unsure: "¿Necesita ayuda para elegir una solución?", consult: "Descubrir la consultoría IA", taskById: { "ai-agents": "Automatizar un proceso", "word-addin": "Preparar documentos", "outlook-addin": "Gestionar correos electrónicos", "swiss-gpt": "Consultar información interna", "chat-website": "Actualizar un sitio web" } },
+    pt: { task: "A sua necessidade", product: "Produto", price: "Preços", action: "Descobrir", quote: "Sob orçamento", unsure: "Precisa de ajuda para escolher uma solução?", consult: "Descobrir a consultoria IA", taskById: { "ai-agents": "Automatizar um processo", "word-addin": "Preparar documentos", "outlook-addin": "Tratar e-mails", "swiss-gpt": "Consultar informação interna", "chat-website": "Atualizar um site" } },
+  } as const;
+  const labels = comparison[l] ?? comparison.en;
+  const tasks: Readonly<Record<string, string>> = labels.taskById;
   const products = PRODUCTS.map((entry) => {
     const href = `${localePrefix}${entry.path}`;
     const card = cards.find((c) => c.href === href);
     return {
       href,
-      eyebrow: card?.eyebrow ?? entry.title[l],
+      task: tasks[entry.id] ?? entry.title[l],
       title: entry.title[l],
       description: card?.description ?? entry.description[l],
+      price: entry.id === "chat-website" ? withChatConditions(fillCommercial(commercialT("Offer.ChatPrice") as string), fillCommercial(websiteT("Pricing.Subscription") as string)) : labels.quote,
     };
   });
 
@@ -183,34 +188,57 @@ export default async function ProductsPage(props: { params: Promise<{ locale: st
       </div>
 
       <div className="mx-auto max-w-[1200px] px-5 sm:px-8">
-        <Reveal>
-          <div className="grid gap-5 pb-20 sm:grid-cols-2">
-            {products.map((product, i) => (
-              <Link
-                key={product.href}
-                href={product.href}
-                prefetch={false}
-                className="group flex flex-col rounded-2xl border bg-card p-8 shadow-sm transition-all duration-300 hover:border-brand/30 hover:shadow-md"
-              >
-                <p className="text-[0.68rem] font-semibold uppercase tracking-[0.2em] text-brand-hover dark:text-brand">
-                  {product.eyebrow}
-                </p>
-                <h2 className="mt-2 text-2xl font-semibold tracking-tight text-foreground">
-                  {product.title}
-                </h2>
-                <p className="mt-3 flex-1 text-sm leading-7 text-muted-foreground">
-                  {product.description}
-                </p>
-                <span className="mt-6 inline-flex items-center gap-1.5 text-sm font-medium text-brand transition-[gap] duration-200 group-hover:gap-2.5">
-                  {learnMore}
-                  <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-                    <path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
-                </span>
-              </Link>
-            ))}
+        <div className="pb-16 sm:pb-20">
+          <div className="overflow-hidden rounded-2xl border border-border">
+            <div aria-hidden="true" className="hidden gap-5 border-b border-border bg-surface-tint/50 px-6 py-3 text-xs font-semibold text-muted-foreground lg:grid lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1.65fr)_minmax(0,1.15fr)]">
+              <span>{labels.task}</span>
+              <span>{labels.product}</span>
+              <span>{labels.price}</span>
+            </div>
+            <ul data-products-comparison className="divide-y divide-border">
+              {products.map((product) => (
+                <li key={product.href}>
+                  <Link
+                    href={product.href}
+                    prefetch={false}
+                    className="group grid min-w-0 gap-4 bg-background px-5 py-5 transition-colors hover:bg-surface-tint/40 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand sm:px-6 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1.65fr)_minmax(0,1.15fr)] lg:items-start lg:gap-5 lg:py-6"
+                  >
+                    <p className="text-sm font-semibold leading-6 text-brand-hover dark:text-brand lg:text-base">
+                      {product.task}
+                    </p>
+                    <div className="min-w-0">
+                      <h2 className="text-xl font-semibold tracking-tight text-foreground sm:text-2xl">
+                        {product.title}
+                      </h2>
+                      <p className="mt-2 text-sm leading-6 text-muted-foreground">
+                        {product.description}
+                      </p>
+                    </div>
+                    <div className="min-w-0">
+                      <p className="text-xs font-medium text-muted-foreground lg:sr-only">{labels.price}</p>
+                      <p data-product-price className="mt-1 text-sm font-medium leading-6 text-foreground lg:mt-0">
+                        {product.price}
+                      </p>
+                      <span className="mt-3 inline-flex items-center gap-2 text-sm font-medium text-brand-hover underline underline-offset-4 dark:text-brand">
+                        {labels.action} <span aria-hidden="true">→</span>
+                        <span className="sr-only"> {product.title}</span>
+                      </span>
+                    </div>
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
-        </Reveal>
+          <p className="mt-4 max-w-[75ch] text-sm leading-6 text-muted-foreground">
+            {commercialT("Offer.QuoteBasis") as string}
+          </p>
+          <div className="mt-10 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-brand/15 bg-brand-soft px-5 py-5 sm:px-6">
+            <p className="font-semibold text-foreground">{labels.unsure}</p>
+            <Link href={`${localePrefix}/services/ai-consulting/`} prefetch={false} className="inline-flex min-h-11 items-center gap-2 rounded-full border border-brand/30 px-5 text-sm font-medium text-brand-hover underline underline-offset-4 dark:text-brand">
+              {labels.consult} <span aria-hidden="true">→</span>
+            </Link>
+          </div>
+        </div>
       </div>
     </div>
   );
