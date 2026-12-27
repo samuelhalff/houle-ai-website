@@ -9,7 +9,7 @@
         "Description": "Tudo o que você precisa para se comunicar melhor e gerenciar seus e-mails com eficiência.",
         "Chat": {
             "Title": "Assistente de redação de e-mails",
-            "Description": "Gere rascunhos de e-mail profissionais com IA. Receba sugestões de tom, melhore a clareza e redija respostas precisas em segundos com base no contexto da conversa."
+            "Description": "Gere um rascunho a partir do contexto da conversa, ajuste o tom e melhore a clareza. Verifique os factos e os anexos antes do envio."
         },
         "Templates": {
             "Title": "Modelos de e-mail inteligentes",
@@ -28,7 +28,7 @@
         "Title": "Por que escolher nosso suplemento para Outlook",
         "Privacy": {
             "Title": "Privacidade dos e-mails protegida",
-            "Description": "Seus e-mails e contatos permanecem no seu ambiente Microsoft 365. O processamento de IA respeita a soberania dos seus dados. Opções hospedadas na Suíça para máxima privacidade."
+            "Description": "O suplemento é utilizado no Microsoft 365; o contexto necessário à tarefa é processado pelo serviço de IA configurado. Estão disponíveis opções de alojamento na Suíça."
         },
         "Integration": {
             "Title": "Integração nativa ao Outlook",
@@ -39,8 +39,8 @@
             "Description": "Configure agentes de IA para diferentes cenários de e-mail. Crie modelos de equipe, gerencie as instruções de forma centralizada e integre ao seu CRM para personalização automática."
         },
         "Compliance": {
-            "Title": "Conformidade do e-mail corporativo",
-            "Description": "Projetado para comunicações regulamentadas. Trilha de auditoria completa, arquivamento de e-mails e controles administrativos. Atende às normas suíças e europeias de gestão de e-mail corporativo."
+            "Title": "Controlos para utilização profissional",
+            "Description": "Configure os registos, os trilhos de auditoria e os controlos administrativos de acordo com a implementação acordada. O alojamento e estes controlos não garantem, por si só, a conformidade; valide os requisitos da sua organização antes da ativação."
         }
     },
     "UseCases": {
@@ -91,7 +91,7 @@
         "Items": [
             {
                 "Question": "Como é que o add-in do Outlook protege a confidencialidade dos e-mails?",
-                "Answer": "Os seus e-mails e contactos permanecem no seu ambiente Microsoft 365. Estão disponíveis opções alojadas na Suíça para confidencialidade máxima."
+                "Answer": "O suplemento funciona no Microsoft 365 e comunica com o serviço de IA configurado. Antes da implementação, defina que informações são enviadas, onde são tratadas, quem tem acesso, os registos e os prazos de conservação. Estão disponíveis opções de alojamento na Suíça."
             },
             {
                 "Question": "O assistente IA do Outlook requer um início de sessão ou sincronização de dados separados?",
