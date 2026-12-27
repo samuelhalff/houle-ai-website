@@ -88,12 +88,8 @@
         },
         "UseCases": {
             "Title": "Cas concrets et guide de décision",
-            "Intro": "Nous ne publions pas de résultats pour le mandat hospitalier. Les scénarios illustrent notre démarche et le guide vous aide à choisir un modèle.",
+            "Intro": "Un mandat est en cours pour un établissement hospitalier suisse ; nous n’en publions pas de résultats. Les scénarios illustrent notre démarche et le guide vous aide à choisir un modèle.",
             "Cases": [
-                {
-                    "Title": "Santé",
-                    "Summary": "Projet client. Mandat en cours pour un établissement hospitalier suisse."
-                },
                 {
                     "Title": "École internationale : revue de sécurité d'une plateforme IA",
                     "Summary": "Scénario type. Pour une école internationale en Suisse, revue du code, de l'architecture Azure, des intégrations et de la couche IA d'une plateforme développée en interne qui contient des données d'élèves : analyse automatisée, revue manuelle des zones sensibles (authentification, autorisations, secrets, IA), puis rapport et atelier avec la direction."

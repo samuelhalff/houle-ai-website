@@ -88,12 +88,8 @@
         },
         "UseCases": {
             "Title": "Ejemplos y guía de decisión",
-            "Intro": "No publicamos resultados del proyecto hospitalario. Los escenarios ilustran nuestro método y la guía le ayuda a elegir un modelo.",
+            "Intro": "Tenemos un proyecto en curso para un hospital suizo, del que no publicamos resultados. Los escenarios ilustran nuestro método y la guía le ayuda a elegir un modelo.",
             "Cases": [
-                {
-                    "Title": "Salud",
-                    "Summary": "Proyecto de cliente. Proyecto en curso para un hospital suizo."
-                },
                 {
                     "Title": "Escuela internacional: revisión de seguridad de una plataforma de IA",
                     "Summary": "Escenario tipo. Para una escuela internacional en Suiza, revisión del código, la arquitectura Azure, las integraciones y la capa de IA de una plataforma desarrollada internamente que contiene datos de alumnos: análisis automatizado, revisión manual de las zonas sensibles (autenticación, autorizaciones, secretos, IA) y, después, informe y taller con la dirección."

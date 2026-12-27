@@ -26,7 +26,7 @@
         },
         "/products": {
             "title": "KI-Produkte: Microsoft 365, KI in der Schweiz",
-            "description": "Word- und Outlook-Add-ins, KI in der Schweizer Cloud und Websites mit Chat. Laufender Auftrag für ein Schweizer Spital.",
+            "description": "Word- und Outlook-Add-ins, KI in der Schweizer Cloud und Websites mit Chat.",
             "keywords": "word ki add-in, outlook ki assistent, swiss gpt, microsoft 365 ki produkte, office add-ins schweiz"
         },
         "/products/ai-agents": {
@@ -65,7 +65,7 @@
             "keywords": "ki-beratung genf, ki-beratung lausanne, unabhängige ki-beratung, open-source-modelle schweiz, microsoft 365 beratung schweiz, power automate schweiz"
         },
         "/services/ai-consulting": {
-            "title": "KI-Beratung Genf | Unabhängig, Open Source in der Schweiz",
+            "title": "KI-Beratung Genf | Unabhängig, Open Source",
             "description": "KI-Beratung für Schweizer Unternehmen: Workshop, Wahl von Anwendungsfällen und Modell, Pilot, Produktivbetrieb. Bei Bedarf Open Source in der Schweiz gehostet.",
             "keywords": "ki-beratung genf, ki-beratung lausanne, ki-berater schweiz, open-source-modell in der schweiz gehostet, selbst gehostetes llm, ki-triage von dossiers, ki berufsgeheimnis, ki-pilot"
         },

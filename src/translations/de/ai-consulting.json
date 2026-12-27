@@ -88,12 +88,8 @@
         },
         "UseCases": {
             "Title": "Beispiele und Entscheidungshilfe",
-            "Intro": "Zum Spitalmandat veröffentlichen wir keine Ergebnisse. Die Szenarien zeigen unser Vorgehen. Der Leitfaden hilft Ihnen bei der Modellwahl.",
+            "Intro": "Wir haben einen laufenden Auftrag für ein Schweizer Spital und veröffentlichen dazu keine Ergebnisse. Die Szenarien zeigen unser Vorgehen. Der Leitfaden hilft Ihnen bei der Modellwahl.",
             "Cases": [
-                {
-                    "Title": "Gesundheitswesen",
-                    "Summary": "Kundenprojekt. Laufender Auftrag für ein Schweizer Spital."
-                },
                 {
                     "Title": "Internationale Schule: Sicherheitsreview einer KI-Plattform",
                     "Summary": "Typisches Szenario. Für eine internationale Schule in der Schweiz: Review von Code, Azure-Architektur, Integrationen und KI-Schicht einer intern entwickelten Plattform mit Schülerdaten – automatisierte Analyse, manuelle Prüfung sensibler Bereiche (Authentifizierung, Berechtigungen, Secrets, KI), danach Bericht und Workshop mit der Leitung."

@@ -213,7 +213,8 @@ async function main() {
       }
       const main = pageRegions(html).main.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "");
       const prices = [...main.matchAll(/<p\b[^>]*\bdata-product-price(?:="[^"]*"|(?=\s|>))[^>]*>([\s\S]*?)<\/p>/gi)].map(m => m[1]);
-      if (prices.length !== PRODUCTS.length) problem(url, "products comparison must have one visible offer basis per product");
+      // Only the published website price is shown per card; the quote basis is stated once above the list.
+      if (prices.length !== 1) problem(url, "products comparison must show exactly one published price");
       const essential = CHAT_WEBSITE.tiers[0];
       if (!prices.some(price => [essential.setupChf, essential.monthlyChf, essential.alternative.monthlyChf].every(amount => price.includes(formatChf(amount))))) {
         problem(url, "products comparison missing the current Essential price alternatives");

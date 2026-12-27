@@ -26,7 +26,7 @@
         },
         "/products": {
             "title": "Produtos de IA: Microsoft 365 e IA alojada na Suíça",
-            "description": "Suplementos de Word e Outlook, IA na cloud suíça e sites editáveis por chat. Projeto em curso para um hospital suíço.",
+            "description": "Suplementos de Word e Outlook, IA na cloud suíça e sites editáveis por chat.",
             "keywords": "complemento ia word, assistente ia outlook, gpt suíço, produtos ia microsoft 365, complementos office suíça"
         },
         "/products/ai-agents": {
@@ -65,7 +65,7 @@
             "keywords": "consultoria de ia genebra, consultoria de ia lausanne, consultoria de ia independente, modelos de código aberto suíça, consultoria microsoft 365 suíça, power automate suíça"
         },
         "/services/ai-consulting": {
-            "title": "Consultoria de IA Genebra | Independente, código aberto na Suíça",
+            "title": "Consultoria de IA em Genebra | Independente",
             "description": "Consultoria de IA para empresas suíças: workshop, escolha dos casos de uso e do modelo, piloto, produção. Código aberto hospedado na Suíça se necessário.",
             "keywords": "consultoria de ia genebra, consultoria de ia lausanne, consultor de ia suíça, modelo de código aberto hospedado na suíça, llm auto-hospedado, triagem de processos ia, ia sigilo profissional, piloto de ia"
         },

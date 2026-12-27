@@ -26,7 +26,7 @@
         },
         "/products": {
             "title": "Produits IA : Microsoft 365, IA hébergée en Suisse",
-            "description": "Add-ins Word et Outlook, IA sur cloud suisse et sites modifiables par chat. Mandat en cours pour un établissement hospitalier suisse.",
+            "description": "Add-ins Word et Outlook, IA sur cloud suisse et sites modifiables par chat.",
             "keywords": "add-in ia word, assistant ia outlook, gpt suisse, produits ia microsoft 365, add-ins office suisse"
         },
         "/products/ai-agents": {
@@ -65,7 +65,7 @@
             "keywords": "conseil ia genève, conseil ia lausanne, conseil ia indépendant, modèles open source suisse, conseil microsoft 365 suisse, power automate suisse"
         },
         "/services/ai-consulting": {
-            "title": "Conseil IA Genève | Indépendant, open source hébergé en Suisse",
+            "title": "Conseil IA Genève | Indépendant et open source",
             "description": "Conseil IA pour entreprises suisses : atelier, choix des cas d'usage et du modèle, pilote, production. Open source hébergé en Suisse si nécessaire.",
             "keywords": "conseil ia genève, conseil ia lausanne, consultant ia suisse, modèle open source hébergé en suisse, llm auto-hébergé, tri de dossiers ia, ia secret professionnel, pilote ia"
         },
