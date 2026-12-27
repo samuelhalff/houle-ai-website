@@ -52,7 +52,7 @@ const ServiceTypicalSituations = async ({
             {disclaimer}
           </p>
         ) : null}
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {cases.map((item, index) => (
             <div
               key={index}

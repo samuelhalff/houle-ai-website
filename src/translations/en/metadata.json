@@ -26,7 +26,7 @@
         },
         "/products": {
             "title": "AI products: M365 add-ins, Swiss-hosted AI, websites",
-            "description": "Word and Outlook add-ins, Swiss cloud AI and websites you edit by chat. Ongoing engagement for a Swiss hospital.",
+            "description": "Word and Outlook add-ins, Swiss cloud AI and websites you edit by chat.",
             "keywords": "word ai add-in, outlook ai assistant, swiss gpt, microsoft 365 ai products, office add-ins switzerland"
         },
         "/products/ai-agents": {
@@ -65,7 +65,7 @@
             "keywords": "ai consulting geneva, ai consulting lausanne, independent ai consulting, open-source models switzerland, microsoft 365 consulting switzerland, power automate switzerland"
         },
         "/services/ai-consulting": {
-            "title": "AI consultants Geneva & Switzerland | Independent advice",
+            "title": "AI consulting in Geneva | Independent advice",
             "description": "AI consultants in Geneva for Swiss companies: workshop, choice of use cases and model, pilot, production. Open-source models hosted in Switzerland if needed.",
             "keywords": "ai consultants geneva, ai consultancy switzerland, ai consulting geneva, ai consulting lausanne, ai consultant switzerland, open-source model hosted in switzerland, self-hosted llm, ai file sorting, ai professional secrecy, ai pilot"
         },

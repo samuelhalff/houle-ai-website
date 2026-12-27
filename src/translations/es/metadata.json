@@ -26,7 +26,7 @@
         },
         "/products": {
             "title": "Productos de IA: Microsoft 365 e IA alojada en Suiza",
-            "description": "Complementos de Word y Outlook, IA en la nube suiza y webs editables por chat. Proyecto en curso para un hospital suizo.",
+            "description": "Complementos de Word y Outlook, IA en la nube suiza y webs editables por chat.",
             "keywords": "complemento ia word, asistente ia outlook, gpt suizo, productos ia microsoft 365, complementos office suiza"
         },
         "/products/ai-agents": {
@@ -65,7 +65,7 @@
             "keywords": "consultoría ia ginebra, consultoría ia lausana, consultoría ia independiente, modelos de código abierto suiza, consultoría microsoft 365 suiza, power automate suiza"
         },
         "/services/ai-consulting": {
-            "title": "Consultoría IA Ginebra | Independiente, código abierto en Suiza",
+            "title": "Consultoría IA Ginebra | Independiente",
             "description": "Consultoría de IA para empresas suizas: taller, elección de casos de uso y modelo, piloto, producción. Código abierto alojado en Suiza si hace falta.",
             "keywords": "consultoría ia ginebra, consultoría ia lausana, consultor ia suiza, modelo de código abierto alojado en suiza, llm autoalojado, clasificación de expedientes ia, ia secreto profesional, piloto ia"
         },

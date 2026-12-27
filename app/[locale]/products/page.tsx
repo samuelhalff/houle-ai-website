@@ -42,14 +42,14 @@ export default async function ProductsPage(props: { params: Promise<{ locale: st
 
   const pageIntro =
     locale === "fr"
-      ? "Des produits IA prêts à l'emploi : add-ins pour Microsoft 365, modèles d'IA exécutés chez des fournisseurs de cloud suisses pour que vos données restent en Suisse, et sites web que vous modifiez vous-même par chat. Mandat en cours pour un établissement hospitalier suisse."
+      ? "Des produits IA prêts à l'emploi : add-ins pour Microsoft 365, modèles d'IA exécutés chez des fournisseurs de cloud suisses pour que vos données restent en Suisse, et sites web que vous modifiez vous-même par chat."
     : locale === "de"
-      ? "Einsatzbereite KI-Produkte: Add-Ins für Microsoft 365, KI-Modelle bei Schweizer Cloud-Anbietern, damit Ihre Daten in der Schweiz bleiben, und Websites, die Sie selbst per Chat ändern. Laufender Auftrag für ein Schweizer Spital."
+      ? "Einsatzbereite KI-Produkte: Add-Ins für Microsoft 365, KI-Modelle bei Schweizer Cloud-Anbietern, damit Ihre Daten in der Schweiz bleiben, und Websites, die Sie selbst per Chat ändern."
     : locale === "es"
-      ? "Productos de IA listos para usar: complementos para Microsoft 365, modelos de IA en proveedores de nube suizos para que sus datos se queden en Suiza y sitios web que usted mismo edita por chat. Proyecto en curso para un hospital suizo."
+      ? "Productos de IA listos para usar: complementos para Microsoft 365, modelos de IA en proveedores de nube suizos para que sus datos se queden en Suiza y sitios web que usted mismo edita por chat."
     : locale === "pt"
-      ? "Produtos de IA prontos a usar: complementos para Microsoft 365, modelos de IA em fornecedores de cloud suíços para que os seus dados fiquem na Suíça e sites que altera por chat. Projeto em curso para um hospital suíço."
-    : "Ready-to-use AI products: add-ins for Microsoft 365, AI models run on Swiss cloud providers so your data stays in Switzerland, and websites you update yourself by chat. Ongoing engagement for a Swiss hospital.";
+      ? "Produtos de IA prontos a usar: complementos para Microsoft 365, modelos de IA em fornecedores de cloud suíços para que os seus dados fiquem na Suíça e sites que altera por chat."
+    : "Ready-to-use AI products: add-ins for Microsoft 365, AI models run on Swiss cloud providers so your data stays in Switzerland, and websites you update yourself by chat.";
 
   // Card copy for the products that have one; the list itself, its order and
   // the names come from the catalogue (src/lib/catalogue.ts).
@@ -125,19 +125,19 @@ export default async function ProductsPage(props: { params: Promise<{ locale: st
   const commercialT = await getTranslations(l, "commercial");
   const websiteT = await getTranslations(l, "chat-website");
   const comparison = {
-    fr: { task: "Votre besoin", product: "Produit", price: "Tarifs", action: "Découvrir", quote: "Sur devis", unsure: "Vous hésitez entre plusieurs solutions ?", consult: "Découvrir le conseil IA", taskById: { "ai-agents": "Automatiser un processus", "word-addin": "Préparer des documents", "outlook-addin": "Traiter les e-mails", "swiss-gpt": "Consulter les connaissances internes", "chat-website": "Mettre à jour un site web" } },
-    en: { task: "Your task", product: "Product", price: "Pricing", action: "Explore", quote: "By quotation", unsure: "Need help choosing a solution?", consult: "Explore AI consulting", taskById: { "ai-agents": "Automate a workflow", "word-addin": "Prepare documents", "outlook-addin": "Handle email", "swiss-gpt": "Find internal knowledge", "chat-website": "Update a website" } },
-    de: { task: "Ihre Aufgabe", product: "Produkt", price: "Preise", action: "Entdecken", quote: "Auf Anfrage", unsure: "Sind Sie bei der Wahl einer Lösung unsicher?", consult: "KI-Beratung entdecken", taskById: { "ai-agents": "Einen Prozess automatisieren", "word-addin": "Dokumente vorbereiten", "outlook-addin": "E-Mails bearbeiten", "swiss-gpt": "Internes Wissen finden", "chat-website": "Eine Website aktualisieren" } },
-    es: { task: "Su necesidad", product: "Producto", price: "Precios", action: "Descubrir", quote: "Bajo presupuesto", unsure: "¿Necesita ayuda para elegir una solución?", consult: "Descubrir la consultoría IA", taskById: { "ai-agents": "Automatizar un proceso", "word-addin": "Preparar documentos", "outlook-addin": "Gestionar correos electrónicos", "swiss-gpt": "Consultar información interna", "chat-website": "Actualizar un sitio web" } },
-    pt: { task: "A sua necessidade", product: "Produto", price: "Preços", action: "Descobrir", quote: "Sob orçamento", unsure: "Precisa de ajuda para escolher uma solução?", consult: "Descobrir a consultoria IA", taskById: { "ai-agents": "Automatizar um processo", "word-addin": "Preparar documentos", "outlook-addin": "Tratar e-mails", "swiss-gpt": "Consultar informação interna", "chat-website": "Atualizar um site" } },
+    fr: { task: "Votre besoin", product: "Produit", price: "Tarifs", action: "Découvrir", unsure: "Vous hésitez entre plusieurs solutions ?", consult: "Découvrir le conseil IA", taskById: { "ai-agents": "Automatiser un processus", "word-addin": "Préparer des documents", "outlook-addin": "Traiter les e-mails", "swiss-gpt": "Consulter les connaissances internes", "chat-website": "Mettre à jour un site web" } },
+    en: { task: "Your task", product: "Product", price: "Pricing", action: "Explore", unsure: "Need help choosing a solution?", consult: "Explore AI consulting", taskById: { "ai-agents": "Automate a workflow", "word-addin": "Prepare documents", "outlook-addin": "Handle email", "swiss-gpt": "Find internal knowledge", "chat-website": "Update a website" } },
+    de: { task: "Ihre Aufgabe", product: "Produkt", price: "Preise", action: "Entdecken", unsure: "Sind Sie bei der Wahl einer Lösung unsicher?", consult: "KI-Beratung entdecken", taskById: { "ai-agents": "Einen Prozess automatisieren", "word-addin": "Dokumente vorbereiten", "outlook-addin": "E-Mails bearbeiten", "swiss-gpt": "Internes Wissen finden", "chat-website": "Eine Website aktualisieren" } },
+    es: { task: "Su necesidad", product: "Producto", price: "Precios", action: "Descubrir", unsure: "¿Necesita ayuda para elegir una solución?", consult: "Descubrir la consultoría IA", taskById: { "ai-agents": "Automatizar un proceso", "word-addin": "Preparar documentos", "outlook-addin": "Gestionar correos electrónicos", "swiss-gpt": "Consultar información interna", "chat-website": "Actualizar un sitio web" } },
+    pt: { task: "A sua necessidade", product: "Produto", price: "Preços", action: "Descobrir", unsure: "Precisa de ajuda para escolher uma solução?", consult: "Descobrir a consultoria IA", taskById: { "ai-agents": "Automatizar um processo", "word-addin": "Preparar documentos", "outlook-addin": "Tratar e-mails", "swiss-gpt": "Consultar informação interna", "chat-website": "Atualizar um site" } },
   } as const;
   const labels = comparison[l] ?? comparison.en;
   const quoteExplanation = {
-    fr: "Pour les produits indiqués sur devis, nous fixons avec vous le périmètre et le prix avant tout engagement. Le tarif publié du site web géré par chat est détaillé ci-dessus.",
-    en: "For products marked by quotation, we agree the scope and price with you before any commitment. The published chat-managed website price is shown above.",
-    de: "Für Produkte auf Anfrage vereinbaren wir Leistungsumfang und Preis vor jeder Verpflichtung. Der veröffentlichte Preis der Website mit Chat-Pflege steht oben.",
-    es: "Para los productos bajo presupuesto, acordamos el alcance y el precio antes de cualquier compromiso. El precio publicado del sitio gestionado por chat figura arriba.",
-    pt: "Para os produtos sob orçamento, acordamos o âmbito e o preço antes de qualquer compromisso. O preço publicado do site gerido por chat aparece acima.",
+    fr: "Sauf pour le site web géré par chat, dont le tarif est publié ci-dessous, nous fixons avec vous le périmètre et le prix avant tout engagement.",
+    en: "Except for the chat-managed website, whose price is published below, we agree the scope and price with you before any commitment.",
+    de: "Ausser bei der Website mit Chat-Pflege, deren Preis unten veröffentlicht ist, vereinbaren wir Leistungsumfang und Preis vor jeder Verpflichtung.",
+    es: "Salvo el sitio web gestionado por chat, cuyo precio publicado figura más abajo, acordamos el alcance y el precio antes de cualquier compromiso.",
+    pt: "Exceto no site gerido por chat, cujo preço publicado aparece abaixo, acordamos o âmbito e o preço antes de qualquer compromisso.",
   } as const;
   const tasks: Readonly<Record<string, string>> = labels.taskById;
   const products = PRODUCTS.map((entry) => {
@@ -148,7 +148,7 @@ export default async function ProductsPage(props: { params: Promise<{ locale: st
       task: tasks[entry.id] ?? entry.title[l],
       title: entry.title[l],
       description: card?.description ?? entry.description[l],
-      price: entry.id === "chat-website" ? withChatConditions(fillCommercial(commercialT("Offer.ChatPrice") as string), fillCommercial(websiteT("Pricing.Subscription") as string)) : labels.quote,
+      price: entry.id === "chat-website" ? withChatConditions(fillCommercial(commercialT("Offer.ChatPrice") as string), fillCommercial(websiteT("Pricing.Subscription") as string)) : null,
     };
   });
 
@@ -173,11 +173,14 @@ export default async function ProductsPage(props: { params: Promise<{ locale: st
 
       <div className="mx-auto max-w-[1200px] px-5 sm:px-8">
         <div className="pb-16 sm:pb-20">
+          <p className="mb-5 max-w-[75ch] text-sm leading-6 text-muted-foreground">
+            {quoteExplanation[l] ?? quoteExplanation.en}
+          </p>
           <div className="overflow-hidden rounded-2xl border border-border">
             <div aria-hidden="true" className="hidden gap-5 border-b border-border bg-surface-tint/50 px-6 py-3 text-xs font-semibold text-muted-foreground lg:grid lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1.65fr)_minmax(0,1.15fr)]">
               <span>{labels.task}</span>
               <span>{labels.product}</span>
-              <span>{labels.price}</span>
+              <span />
             </div>
             <ul data-products-comparison className="divide-y divide-border">
               {products.map((product) => (
@@ -199,11 +202,15 @@ export default async function ProductsPage(props: { params: Promise<{ locale: st
                       </p>
                     </div>
                     <div className="min-w-0">
-                      <p className="text-xs font-medium text-muted-foreground lg:sr-only">{labels.price}</p>
-                      <p data-product-price className="mt-1 text-sm font-medium leading-6 text-foreground lg:mt-0">
-                        {product.price}
-                      </p>
-                      <span className="mt-3 inline-flex items-center gap-2 text-sm font-medium text-brand-hover underline underline-offset-4 dark:text-brand">
+                      {product.price && (
+                        <>
+                          <p className="text-xs font-medium text-muted-foreground">{labels.price}</p>
+                          <p data-product-price className="mt-1 text-sm font-medium leading-6 text-foreground">
+                            {product.price}
+                          </p>
+                        </>
+                      )}
+                      <span className={`${product.price ? "mt-3 " : ""}inline-flex items-center gap-2 text-sm font-medium text-brand-hover underline underline-offset-4 dark:text-brand`}>
                         {labels.action} <span aria-hidden="true">→</span>
                         <span className="sr-only"> {product.title}</span>
                       </span>
@@ -213,9 +220,6 @@ export default async function ProductsPage(props: { params: Promise<{ locale: st
               ))}
             </ul>
           </div>
-          <p className="mt-4 max-w-[75ch] text-sm leading-6 text-muted-foreground">
-            {quoteExplanation[l] ?? quoteExplanation.en}
-          </p>
           <div className="mt-10 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-brand/15 bg-brand-soft px-5 py-5 sm:px-6">
             <p className="font-semibold text-foreground">{labels.unsure}</p>
             <Link href={`${localePrefix}/services/ai-consulting/`} prefetch={false} className="inline-flex min-h-11 items-center gap-2 rounded-full border border-brand/30 px-5 text-sm font-medium text-brand-hover underline underline-offset-4 dark:text-brand">

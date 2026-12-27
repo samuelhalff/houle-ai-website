@@ -17,6 +17,7 @@ const HOSPITAL = {
   "es": "Proyecto en curso para un hospital suizo.",
   "pt": "Projeto em curso para um hospital suíço."
 };
+const HOSPITAL_MENTION = /établissement hospitalier suisse|Swiss hospital|Schweizer Spital|hospital suizo|hospital suíço/i;
 const SCHOOL = /école internationale|international school|internationale Schule|escuela internacional|escola internacional/i;
 const FORBIDDEN = [
   [/in full compliance|en toute conformité|in voller Compliance|en total conformidad|em total conformidade/i, "compliance promise"],
@@ -76,7 +77,7 @@ describe("unsupported claims", () => {
       const dir = path.join(ROOT, "src/translations", locale);
       for (const f of fs.readdirSync(dir)) {
         for (const [at, text] of strings(readJson(`src/translations/${locale}/${f}`))) {
-          const schoolScenario = f === "ai-consulting.json" && /^\.Presentation\.UseCases\.Cases\[1\]\.(Title|Summary)$/.test(at);
+          const schoolScenario = f === "ai-consulting.json" && /^\.Presentation\.UseCases\.Cases\[0\]\.(Title|Summary)$/.test(at);
           check(`${locale}/${f}${at}`, text, f === "ressources.json", schoolScenario);
         }
       }
@@ -96,25 +97,26 @@ describe("unsupported claims", () => {
     it(`${locale}: AI consulting cases are classified, client projects need evidence`, () => {
       const cases = readJson(`src/translations/${locale}/ai-consulting.json`).Presentation.UseCases.Cases;
       const labels = evidence.CASE_LABELS;
-      assert.ok(cases[0].Summary.startsWith(labels.client[locale]));
       // The owner cleared sector and status only. Even an article slug can disclose the work.
       const hospital = evidence.VERIFIED_PROJECTS.find((p) => p.id === "swiss-hospital");
       assert.equal(hospital.scope + ".", HOSPITAL.en);
       assert.equal(hospital.articleSlugs.length, 0);
-      assert.equal(cases[0].Summary, labels.client[locale] + " " + HOSPITAL[locale]);
-      assert.equal(cases[0].Title, { fr: "Santé", en: "Healthcare", de: "Gesundheitswesen", es: "Salud", pt: "Saúde" }[locale]);
-      assert.ok(!cases[0].Slug);
+      // The engagement is one sentence in the section intro, not a case card of its own.
+      const { Intro } = readJson(`src/translations/${locale}/ai-consulting.json`).Presentation.UseCases;
+      assert.match(Intro, HOSPITAL_MENTION);
+      assert.ok(cases.every((c) => !HOSPITAL_MENTION.test(c.Title + " " + c.Summary)));
+      // It says nothing about the product line-up.
       const meta = readJson(`src/translations/${locale}/metadata.json`).pages["/products"];
-      assert.ok(meta.description.endsWith(HOSPITAL[locale]));
-      assert.ok(fs.readFileSync(path.join(ROOT, "app/[locale]/products/page.tsx"), "utf8").includes(HOSPITAL[locale]));
-      assert.match(cases[1].Title, SCHOOL);
-      assert.ok(cases[1].Summary.startsWith(labels.scenario[locale]));
-      assert.ok(!cases[1].Slug);
+      assert.doesNotMatch(meta.description, HOSPITAL_MENTION);
+      assert.doesNotMatch(fs.readFileSync(path.join(ROOT, "app/[locale]/products/page.tsx"), "utf8"), HOSPITAL_MENTION);
+      assert.match(cases[0].Title, SCHOOL);
+      assert.ok(cases[0].Summary.startsWith(labels.scenario[locale]));
+      assert.ok(!cases[0].Slug);
       const verifiedSlugs = new Set(evidence.VERIFIED_PROJECTS.flatMap((p) => p.articleSlugs));
       for (const c of cases) {
         const kind = Object.keys(labels).find((k) => c.Summary.startsWith(labels[k][locale]));
         assert.ok(kind, `${locale}: unclassified case "${c.Title}"`);
-        if (kind === "client" && c !== cases[0]) assert.ok(c.Slug && verifiedSlugs.has(c.Slug), `${locale}: "${c.Title}" is called a client project without evidence`);
+        if (kind === "client") assert.ok(c.Slug && verifiedSlugs.has(c.Slug), `${locale}: "${c.Title}" is called a client project without evidence`);
       }
     });
   }
@@ -131,11 +133,10 @@ describe("unsupported claims", () => {
     // Only omit the school scenario checked above. All generated articles are checked at source.
     let full = await llmsFullTxt();
     for (const locale of ["fr", "en"]) {
-      const school = readJson(`src/translations/${locale}/ai-consulting.json`).Presentation.UseCases.Cases[1];
+      const school = readJson(`src/translations/${locale}/ai-consulting.json`).Presentation.UseCases.Cases[0];
       const home = readJson(`src/translations/${locale}/metadata.json`).pages["/"];
-      const hospital = readJson(`src/translations/${locale}/ai-consulting.json`).Presentation.UseCases.Cases[0];
       assert.ok(full.includes(home.description), locale);
-      assert.ok(full.includes(hospital.Summary), locale);
+      assert.ok(full.includes(readJson(`src/translations/${locale}/ai-consulting.json`).Presentation.UseCases.Intro), locale);
       full = full.replaceAll(school.Title, "").replaceAll(school.Summary, "");
     }
     check("llms-full.txt", full);

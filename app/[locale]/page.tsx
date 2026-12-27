@@ -73,7 +73,7 @@ export default async function HomePage(
       productsTitle:
         "Three examples for your team",
       productsDesc:
-        "Start with a fictional example and decide who checks the result before it leaves the team.",
+        "Three fictional examples in Outlook, Word and Swiss GPT. In each one, a person checks the result before using it.",
       card1Title:
         "Request missing documents",
       card1Body:
@@ -89,7 +89,7 @@ export default async function HomePage(
       servicesEyebrow:
         "Consulting",
       servicesTitle:
-        "Expert guidance from strategy to production",
+        "AI and Microsoft 365 consulting",
       servicesDesc:
         "From the discovery workshop to production: choosing the use cases, choosing the model, pilot, integration and governance.",
       s1Label:
@@ -145,7 +145,7 @@ export default async function HomePage(
       productsTitle:
         "Trois exemples pour vos équipes",
       productsDesc:
-        "Partez d’un exemple fictif et désignez la personne qui vérifiera le résultat avant de le partager.",
+        "Trois exemples fictifs dans Outlook, Word et Swiss GPT. Dans chacun, une personne vérifie le résultat avant de s’en servir.",
       card1Title:
         "Demander les pièces manquantes",
       card1Body:
@@ -161,7 +161,7 @@ export default async function HomePage(
       servicesEyebrow:
         "Conseil",
       servicesTitle:
-        "Un accompagnement expert de la stratégie à la production",
+        "Conseil en IA et sur Microsoft\u00a0365",
       servicesDesc:
         "De l'atelier de découverte à la mise en production : choix des cas d'usage, choix du modèle, pilote, intégration et gouvernance.",
       s1Label:
@@ -217,7 +217,7 @@ export default async function HomePage(
       productsTitle:
         "Drei Beispiele aus dem Arbeitsalltag",
       productsDesc:
-        "Testen Sie mit einem fiktiven Beispiel und legen Sie fest, wer das Ergebnis vor der Weitergabe prüft.",
+        "Drei fiktive Beispiele in Outlook, Word und Swiss GPT. In jedem prüft eine Person das Ergebnis, bevor es verwendet wird.",
       card1Title:
         "Fehlende Belege anfordern",
       card1Body:
@@ -233,7 +233,7 @@ export default async function HomePage(
       servicesEyebrow:
         "Beratung",
       servicesTitle:
-        "Expertenbegleitung von der Strategie bis zur Produktion",
+        "Beratung zu KI und Microsoft\u00a0365",
       servicesDesc:
         "Vom Discovery-Workshop bis zum produktiven Betrieb: Auswahl der Anwendungsfälle, Modellwahl, Pilot, Integration und Governance.",
       s1Label:
@@ -289,7 +289,7 @@ export default async function HomePage(
       productsTitle:
         "Tres ejemplos para su equipo",
       productsDesc:
-        "Pruebe con un ejemplo ficticio y decida quién revisará el resultado antes de compartirlo.",
+        "Tres ejemplos ficticios en Outlook, Word y Swiss GPT. En cada uno, una persona revisa el resultado antes de utilizarlo.",
       card1Title:
         "Pedir documentos pendientes",
       card1Body:
@@ -305,7 +305,7 @@ export default async function HomePage(
       servicesEyebrow:
         "Consultoría",
       servicesTitle:
-        "Acompañamiento experto de la estrategia a la producción",
+        "Consultoría en IA y Microsoft\u00a0365",
       servicesDesc:
         "Del taller de descubrimiento a la producción: elección de los casos de uso, elección del modelo, piloto, integración y gobernanza.",
       s1Label:
@@ -361,7 +361,7 @@ export default async function HomePage(
       productsTitle:
         "Três exemplos para a sua equipa",
       productsDesc:
-        "Comece com um exemplo fictício e defina quem vai rever o resultado antes de o partilhar.",
+        "Três exemplos fictícios no Outlook, no Word e no Swiss GPT. Em cada um, uma pessoa verifica o resultado antes de o utilizar.",
       card1Title:
         "Pedir documentos em falta",
       card1Body:
@@ -377,7 +377,7 @@ export default async function HomePage(
       servicesEyebrow:
         "Consultoria",
       servicesTitle:
-        "Acompanhamento especializado da estratégia à produção",
+        "Consultoria em IA e Microsoft\u00a0365",
       servicesDesc:
         "Do workshop de descoberta à produção: escolha dos casos de uso, escolha do modelo, piloto, integração e governança.",
       s1Label:
@@ -491,18 +491,18 @@ export default async function HomePage(
 
       {/* ── Products ─────────────────────────────────────────────────── */}
       <section className="px-5 py-16 sm:px-8 sm:py-20">
-        <div className="mx-auto w-full max-w-[1200px] space-y-12">
+        <div className="mx-auto grid w-full max-w-[1200px] gap-y-10 lg:grid-cols-[1fr_1.6fr] lg:grid-rows-[auto_1fr] lg:gap-x-14 lg:gap-y-8">
           <div>
             <SectionHeading
               eyebrow={t.productsEyebrow}
               title={t.productsTitle}
               description={t.productsDesc}
-              align="center"
-              titleClassName="max-w-[26ch]"
+              align="left"
+              titleClassName="text-3xl sm:text-4xl"
             />
           </div>
 
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-4 lg:col-start-2 lg:row-span-2 lg:row-start-1">
             {[
               {
                 label: productName("outlook-addin"),
@@ -526,7 +526,7 @@ export default async function HomePage(
               <LinkCard key={card.href} {...card} more={t.learnMore} className="bg-card" />
             ))}
           </div>
-          <div className="flex justify-center">
+          <div className="flex justify-center lg:col-start-1 lg:row-start-2 lg:items-start lg:justify-start">
             <Link href={`${localePrefix}/products/`} prefetch={false} className="inline-flex min-h-11 items-center gap-2 rounded-full border border-brand/30 px-5 py-2 text-sm font-medium text-brand-hover underline underline-offset-4 dark:text-brand">
               {getNavData(locale as Locale).labels.allProducts}
               <span aria-hidden="true">→</span>

@@ -16,7 +16,6 @@ import {
   areaServedNames,
 } from "@/src/lib/structuredData";
 import { localizePath } from "@/src/lib/paths";
-import ResponsiveImage from "@/src/components/media/ResponsiveImage";
 import HeroWithDemo from "@/src/components/demo/HeroWithDemo";
 import { ConsultingDemo } from "@/src/components/demo/scenes";
 import { DEMO_KEYS, demoLabels } from "@/src/components/demo/keys";
@@ -139,11 +138,9 @@ const AIConsultingPage = async (props: { params: Promise<{ locale: string }> }) 
           <QuoteWorkflow locale={locale} />
           <div>
             <p className="mb-5 leading-7 text-foreground-secondary">{tService("Presentation.Intro")}</p>
+            <h2 className="border-t pt-4 font-semibold">{tService("Presentation.Why.Title")}</h2>
+            <p className="mb-4 mt-2 text-sm leading-6">{tService("Presentation.Why.Text")}</p>
             <details className="border-y py-3">
-              <summary className="cursor-pointer font-semibold">{tService("Presentation.Why.Title")}</summary>
-              <p className="mt-3 text-sm leading-6">{tService("Presentation.Why.Text")}</p>
-            </details>
-            <details className="border-b py-3">
               <summary className="cursor-pointer font-semibold">{tService("Presentation.Services.Title")}</summary>
               {["Automation", "Analytics", "Chatbots", "Custom"].map((key) => (
                 <div key={key} className="mt-4 text-sm leading-6">
@@ -211,7 +208,7 @@ const AIConsultingPage = async (props: { params: Promise<{ locale: string }> }) 
           <div>
             <h2 className="text-2xl font-semibold tracking-tight">{tService("Presentation.ModelsHosting.Title")}</h2>
             <p className="my-4 text-sm leading-6">{tService("Presentation.ModelsHosting.Choice.Text")}</p>
-            {["Swiss", "OpenSource", "Proprietary", "Limits"].map((key) => (
+            {["OpenSource", "Proprietary"].map((key) => (
               <details key={key} className="border-t py-3">
                 <summary className="cursor-pointer font-medium">{tService(`Presentation.ModelsHosting.${key}.Title`)}</summary>
                 <p className="mt-2 text-sm leading-6">{tService(`Presentation.ModelsHosting.${key}.Text`)}</p>
@@ -222,19 +219,13 @@ const AIConsultingPage = async (props: { params: Promise<{ locale: string }> }) 
               <p className="mt-2 text-sm leading-6">{tService("Presentation.Technologies.Text")}</p>
             </details>
           </div>
-          <div>
-            <div className="relative aspect-[16/7] max-w-4xl overflow-hidden rounded-2xl shadow-xl">
-              <ResponsiveImage
-                mobileSrc="/assets/hero/services/ai-consulting-hero-mobile.avif"
-                desktopSrc="/assets/hero/services/ai-consulting-hero.avif"
-                alt=""
-                width={1600}
-                height={700}
-                className="object-cover w-full h-full"
-                loading="eager"
-                sizes="(max-width: 768px) 100vw, 800px"
-              />
-            </div>
+          <div className="divide-y border-y">
+            {["Swiss", "Limits"].map((key) => (
+              <div key={key} className="py-4">
+                <h3 className="font-semibold">{tService(`Presentation.ModelsHosting.${key}.Title`)}</h3>
+                <p className="mt-2 text-sm leading-6">{tService(`Presentation.ModelsHosting.${key}.Text`)}</p>
+              </div>
+            ))}
           </div>
         </section>
 
@@ -245,8 +236,10 @@ const AIConsultingPage = async (props: { params: Promise<{ locale: string }> }) 
           <details className="border-y">
             <summary className="cursor-pointer py-4 font-semibold">{links[4]}</summary>
             <div className="mb-6 grid gap-x-6 sm:grid-cols-2">{cases.slice(3).map(renderCase)}</div>
-            <ServiceTypicalSituations locale={locale} ns="ai-consulting" />
           </details>
+          <div className="mt-10">
+            <ServiceTypicalSituations locale={locale} ns="ai-consulting" />
+          </div>
           <ServicePillarCard locale={locale} servicePath="/services/ai-consulting" ns="ai-consulting" className="mt-6" />
         </section>
 

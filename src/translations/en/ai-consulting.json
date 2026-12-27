@@ -88,12 +88,8 @@
         },
         "UseCases": {
             "Title": "Examples and decision guide",
-            "Intro": "We have no public results to share for the hospital engagement. The scenarios illustrate our approach and the guide helps you choose a model.",
+            "Intro": "We have an ongoing engagement for a Swiss hospital and no public results to share from it. The scenarios illustrate our approach and the guide helps you choose a model.",
             "Cases": [
-                {
-                    "Title": "Healthcare",
-                    "Summary": "Client project. Ongoing engagement for a Swiss hospital."
-                },
                 {
                     "Title": "International school: security review of an AI platform",
                     "Summary": "Illustrative scenario. For an international school in Switzerland, a review of the code, Azure architecture, integrations and AI layer of an in-house platform holding student data: automated analysis, manual review of sensitive areas (authentication, authorisation, secrets, AI), then a report and a workshop with leadership."
