@@ -63,7 +63,14 @@ const WordAddinPage = async (props: { params: Promise<{ locale: string }> }) => 
             eyebrow={productsLabel}
             title={(t("Hero.Title") as string) || "AI Assistant for Word"}
             description={(t("Hero.Description") as string) || ""}
-          />
+          >
+            <div className="flex flex-col items-start gap-4">
+              <ContactCta locale={params.locale} cta="product_hero_contact_word_addin" intent="word-addin">
+                {tc("Offer.Button") as string}
+              </ContactCta>
+              <OfferNote basis={tc("Offer.QuoteBasis") as string} next={tc("Offer.NextStep") as string} />
+            </div>
+          </PageHero>
           }
           demo={<WordDemo labels={demoLabels((k) => (t(k) as string) || "", DEMO_KEYS.word)} />}
         />
