@@ -28,7 +28,7 @@
         "Title": "Warum Unser Word Add-in Wählen",
         "Privacy": {
             "Title": "Datenschutzorientierte Architektur",
-            "Description": "Ihre Dokumente bleiben in Ihrer Microsoft 365-Umgebung. Alle KI-Verarbeitungen respektieren Ihre Datensouveränität. Schweizer Hosting-Optionen verfügbar."
+            "Description": "Das Add-in wird in Microsoft 365 genutzt; der für die Aufgabe benötigte Kontext wird vom konfigurierten KI-Dienst verarbeitet. Hosting in der Schweiz ist möglich."
         },
         "Integration": {
             "Title": "Nahtlose Microsoft-Integration",
@@ -39,8 +39,8 @@
             "Description": "Admin-Konsole zum Konfigurieren von KI-Agenten, Verwalten von Prompts und Steuern von Funktionen pro Benutzer oder Team. Integration mit Ihrem CRM und internen Systemen."
         },
         "Compliance": {
-            "Title": "Unternehmensweite Compliance",
-            "Description": "Entwickelt für regulierte Branchen. Aktivitätsprotokollierung, Audit-Trails und Admin-Kontrollen. Konform mit Schweizer und EU-Datenschutzstandards."
+            "Title": "Kontrollen für den professionellen Einsatz",
+            "Description": "Protokollierung, Audit-Trails und administrative Kontrollen sind für den vereinbarten Einsatz zu konfigurieren. Hosting und diese Kontrollen allein garantieren keine Konformität; prüfen Sie Ihre organisatorischen Anforderungen vor der Aktivierung."
         }
     },
     "UseCases": {
@@ -70,10 +70,10 @@
         "Contact": "Loslegen"
     },
     "Demo": {
-        "Label": "Illustration: In einem Word-Dokument vereinfacht das Add-in eine Klausel; der Vorschlag wird übernommen und ersetzt den Text.",
+        "Label": "Fiktives Beispiel: Das Add-in schlägt eine direktere Formulierung vor, die der Nutzer prüft, bevor er den Text in Word ersetzt.",
         "DocTitle": "Liefervertrag",
         "Clause": "Die erstgenannte Partei hat die zweitgenannte Partei unverzüglich von jeglicher Verzögerung in Kenntnis zu setzen.",
-        "Rewrite": "Jede Partei informiert die andere umgehend über Verzögerungen.",
+        "Rewrite": "Die erste Partei informiert die zweite unverzüglich über jede Verzögerung.",
         "PaneTitle": "Assistent",
         "Action": "Formulierung vereinfachen",
         "Hint": "Vorgeschlagene Formulierung",
@@ -87,7 +87,7 @@
         "Items": [
             {
                 "Question": "Wie schützt der KI-Assistent für Word die Vertraulichkeit von Dokumenten?",
-                "Answer": "Ihre Dokumente verbleiben in Ihrer Microsoft 365-Umgebung und die gesamte KI-Verarbeitung respektiert Ihre Datensouveränität. In der Schweiz gehostete Optionen sind verfügbar."
+                "Answer": "Das Add-in arbeitet in Microsoft 365 und kommuniziert mit dem konfigurierten KI-Dienst. Legen Sie vor dem Einsatz fest, welche Informationen übermittelt werden, wo sie verarbeitet werden, wer Zugriff hat sowie Protokollierung und Aufbewahrungsfristen. Hosting in der Schweiz ist möglich."
             },
             {
                 "Question": "Funktioniert das Word-Add-in mit meinen bestehenden Microsoft 365-Systemen?",
