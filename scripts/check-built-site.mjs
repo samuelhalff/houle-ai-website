@@ -25,8 +25,9 @@ import { spawn } from "node:child_process";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { extractJsonLd, faqProblems } from "./lib/faq-html.mjs";
-import { missingCatalogueLinks } from "./lib/catalogue-links.mjs";
+import { missingCatalogueLinks, pageRegions } from "./lib/catalogue-links.mjs";
 import { CATALOGUE, PRODUCTS } from "../src/lib/catalogue.ts";
+import { CHAT_WEBSITE, formatChf } from "../src/data/commercial-facts.ts";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const PUBLIC_ORIGIN = "https://houle.ai";
@@ -209,6 +210,16 @@ async function main() {
     if (pageLocale && own === `/${pageLocale}/products/`) {
       for (const m of missingCatalogueLinks(html, pageLocale, PRODUCTS, ["main"])) {
         problem(url, `products hub (main content) misses ${m.path}`);
+      }
+      const main = pageRegions(html).main.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "");
+      const prices = [...main.matchAll(/<p\b[^>]*\bdata-product-price(?:=""|(?=\s|>))[^>]*>([\s\S]*?)<\/p>/gi)].map(m => m[1]);
+      if (prices.length !== PRODUCTS.length) problem(url, "products comparison must have one visible offer basis per product");
+      const essential = CHAT_WEBSITE.tiers[0];
+      if (!prices.some(price => [essential.setupChf, essential.monthlyChf, essential.alternative.monthlyChf].every(amount => price.includes(formatChf(amount))))) {
+        problem(url, "products comparison missing the current Essential price alternatives");
+      }
+      if (prices.some(price => !price.trim() || price.includes("Offer.ChatPrice") || price.includes("{chat."))) {
+        problem(url, "products comparison has empty or untranslated price");
       }
     }
     if (pageLocale && own === `/${pageLocale}/`) {
