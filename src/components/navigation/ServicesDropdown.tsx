@@ -65,7 +65,7 @@ export default function ServicesDropdown({
         </svg>
       </Link>
       <div
-        className={`absolute left-0 top-full pt-2 w-[min(92vw,480px)] bg-background border rounded-md shadow-xl z-50 transition-opacity duration-150 ${
+        className={`absolute left-0 max-xl:left-auto max-xl:right-0 top-full pt-2 w-[min(92vw,480px)] bg-background border rounded-md shadow-xl z-50 transition-opacity duration-150 ${
           open ? "opacity-100 visible" : "opacity-0 invisible"
         }`}
       >
