@@ -62,6 +62,20 @@ export default async function ProductsPage(props: { params: Promise<{ locale: st
   // the names come from the catalogue (src/lib/catalogue.ts).
   const cards = [
     {
+      href: `${localePrefix}/products/ai-agents/`,
+      eyebrow: locale === "de" ? "KI" : locale === "en" ? "AI" : "IA",
+      description:
+        locale === "fr"
+          ? "Automatisez un processus défini, comme qualifier une demande et préparer une fiche Odoo pour validation humaine."
+        : locale === "de"
+          ? "Automatisieren Sie einen definierten Ablauf: etwa eine Anfrage qualifizieren und einen Odoo-Datensatz zur menschlichen Prüfung vorbereiten."
+        : locale === "es"
+          ? "Automatice un proceso definido, como clasificar una solicitud y preparar una ficha en Odoo para su revisión humana."
+        : locale === "pt"
+          ? "Automatize um processo definido, como qualificar um pedido e preparar uma ficha no Odoo para validação humana."
+        : "Automate a defined workflow, such as qualifying a request and preparing an Odoo record for human review.",
+    },
+    {
       href: `${localePrefix}/products/word-addin/`,
       eyebrow: "Word",
       title:
@@ -72,14 +86,14 @@ export default async function ProductsPage(props: { params: Promise<{ locale: st
         : "Word Add-in",
       description:
         locale === "fr"
-          ? "Assistant IA pour Word qui améliore votre rédaction, génère du contenu et automatise vos tâches de traitement de texte."
+          ? "Préparez ou reformulez une clause dans Word, puis comparez le résultat avec le document d’origine avant de le valider."
         : locale === "de"
-          ? "KI-Assistent für Word, der Ihr Schreiben verbessert, Inhalte generiert und Textverarbeitungsaufgaben automatisiert."
+          ? "Erstellen oder überarbeiten Sie eine Klausel in Word und gleichen Sie das Ergebnis vor der Freigabe mit dem Original ab."
         : locale === "es"
-          ? "Asistente de IA para Word que mejora su escritura, genera contenido y automatiza sus tareas de procesamiento de textos."
+          ? "Redacte o reformule una cláusula en Word y compare el resultado con el documento original antes de aprobarlo."
         : locale === "pt"
-          ? "Assistente de IA para Word que melhora sua escrita, gera conteúdo e automatiza suas tarefas de processamento de texto."
-        : "Intelligent AI assistant for Word that enhances your writing, generates content, and automates your word processing tasks.",
+          ? "Redija ou reformule uma cláusula no Word e compare o resultado com o documento original antes de o aprovar."
+        : "Draft or revise a clause in Word, then compare the result with the original document before approving it.",
     },
     {
       href: `${localePrefix}/products/outlook-addin/`,
@@ -92,14 +106,14 @@ export default async function ProductsPage(props: { params: Promise<{ locale: st
         : "Outlook Add-in",
       description:
         locale === "fr"
-          ? "Boostez votre productivité email : réponses automatiques, résumés de messages et gestion intelligente de votre boîte de réception."
+          ? "Résumez un échange, repérez les pièces manquantes et préparez une relance dans Outlook. Vous relisez le message avant de l’envoyer."
         : locale === "de"
-          ? "Steigern Sie Ihre E-Mail-Produktivität: automatische Antworten, Nachrichtenzusammenfassungen und intelligente Verwaltung Ihres Posteingangs."
+          ? "Fassen Sie einen Mailverlauf zusammen, erkennen Sie fehlende Belege und entwerfen Sie eine Nachfrage in Outlook. Sie prüfen die Nachricht vor dem Versand."
         : locale === "es"
-          ? "Aumente su productividad de correo: respuestas automáticas, resúmenes de mensajes y gestión inteligente de su bandeja de entrada."
+          ? "Resuma una conversación, detecte documentos pendientes y prepare un recordatorio en Outlook. Revise el mensaje antes de enviarlo."
         : locale === "pt"
-          ? "Aumente sua produtividade de e-mail: respostas automáticas, resumos de mensagens e gerenciamento inteligente da sua caixa de entrada."
-        : "Boost your email productivity with AI: automatic replies, message summaries, and intelligent inbox management.",
+          ? "Resuma uma conversa, identifique documentos em falta e prepare um lembrete no Outlook. Reveja a mensagem antes de a enviar."
+        : "Summarise an email thread, identify missing documents and draft a follow-up in Outlook. You review the message before sending it.",
     },
     {
       href: `${localePrefix}/products/swiss-gpt/`,
@@ -107,14 +121,14 @@ export default async function ProductsPage(props: { params: Promise<{ locale: st
       title: "Swiss GPT",
       description:
         locale === "fr"
-          ? "Plateforme GPT d'entreprise hébergée en Suisse avec souveraineté complète des données. Accédez aux derniers modèles IA. La conformité dépend de votre déploiement."
+          ? "Posez des questions à partir de documents internes dans un chat GPT hébergé en Suisse. Les accès, les données et le modèle dépendent de votre configuration."
         : locale === "de"
-          ? "In der Schweiz gehostete Unternehmens-GPT-Plattform mit vollständiger Datensouveränität. Nutzen Sie die neuesten KI-Modelle. Die Einhaltung der Vorschriften hängt von der konkreten Umsetzung ab."
+          ? "Stellen Sie Fragen zu internen Dokumenten in einem in der Schweiz gehosteten GPT-Chat. Zugriffe, Daten und Modell hängen von Ihrer Konfiguration ab."
         : locale === "es"
-          ? "Plataforma GPT empresarial alojada en Suiza con soberanía completa de datos. Acceda a los últimos modelos de IA. El cumplimiento normativo depende de su implementación."
+          ? "Haga preguntas sobre documentos internos en un chat GPT alojado en Suiza. Los accesos, los datos y el modelo dependen de su configuración."
         : locale === "pt"
-          ? "Plataforma GPT empresarial hospedada na Suíça com soberania completa de dados. Acesse os modelos de IA mais recentes. A conformidade depende da sua implementação."
-        : "Enterprise GPT platform hosted in Switzerland with complete data sovereignty. Access the latest AI models. Compliance depends on your deployment.",
+          ? "Faça perguntas sobre documentos internos num chat GPT alojado na Suíça. Os acessos, os dados e o modelo dependem da sua configuração."
+        : "Ask questions about internal documents in a Swiss-hosted GPT chat. Access, data handling and the model depend on your configuration.",
     },
     {
       href: `${localePrefix}/products/chat-website/`,
