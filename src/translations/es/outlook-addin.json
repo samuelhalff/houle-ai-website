@@ -9,7 +9,7 @@
     "Description": "Todo lo que necesitas para comunicar mejor y gestionar tus correos con eficacia.",
     "Chat": {
       "Title": "Asistente de redacción de correos",
-      "Description": "Genera borradores de correo profesionales con IA. Recibe sugerencias de tono, mejora la claridad y redacta respuestas precisas en segundos según el contexto de la conversación."
+      "Description": "Genere un borrador a partir del contexto de la conversación, ajuste el tono y mejore la claridad. Revise los hechos y los archivos adjuntos antes de enviar."
     },
     "Templates": {
       "Title": "Plantillas de correo inteligentes",
@@ -28,7 +28,7 @@
     "Title": "Por qué elegir nuestro complemento de Outlook",
     "Privacy": {
       "Title": "Privacidad del correo protegida",
-      "Description": "Tus correos y contactos permanecen en tu entorno Microsoft 365. El procesamiento de IA respeta la soberanía de tus datos. Opciones alojadas en Suiza para la máxima privacidad."
+      "Description": "El complemento se utiliza en Microsoft 365; el contexto necesario para la tarea se procesa mediante el servicio de IA configurado. Hay opciones de alojamiento en Suiza."
     },
     "Integration": {
       "Title": "Integración nativa en Outlook",
@@ -39,8 +39,8 @@
       "Description": "Configura agentes de IA para distintos escenarios de correo. Crea plantillas de equipo, gestiona las instrucciones de forma centralizada e intégralo con tu CRM para personalizar automáticamente."
     },
     "Compliance": {
-      "Title": "Cumplimiento normativo del correo empresarial",
-      "Description": "Diseñado para comunicaciones reguladas. Registro de auditoría completo, archivo de correos y controles de administración. Cumple las normas suizas y europeas de gestión del correo empresarial."
+      "Title": "Controles para el uso profesional",
+      "Description": "Configure el registro, las pistas de auditoría y los controles administrativos según el despliegue acordado. El alojamiento y estos controles no garantizan por sí solos el cumplimiento normativo; valide los requisitos de su organización antes de la activación."
     }
   },
   "UseCases": {
@@ -91,7 +91,7 @@
     "Items": [
       {
         "Question": "¿Cómo protege el complemento de Outlook la confidencialidad de los correos?",
-        "Answer": "Sus correos y contactos permanecen en su entorno de Microsoft 365. Hay opciones alojadas en Suiza disponibles para una confidencialidad máxima."
+        "Answer": "El complemento funciona en Microsoft 365 y se comunica con el servicio de IA configurado. Antes del despliegue, defina qué información se envía, dónde se procesa, quién tiene acceso, el registro y los plazos de conservación. Hay opciones de alojamiento en Suiza."
       },
       {
         "Question": "¿El asistente IA de Outlook requiere un inicio de sesión o sincronización de datos separados?",
