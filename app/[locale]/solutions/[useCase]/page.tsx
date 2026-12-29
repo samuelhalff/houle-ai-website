@@ -163,10 +163,7 @@ const SolutionPage = async (props: {
             />
             <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {solution.how.map((step, index) => (
-                <div key={index} className="rounded-2xl border bg-background p-6 shadow-sm">
-                  <div className="mb-3 inline-flex h-8 w-8 items-center justify-center rounded-full bg-brand-soft text-sm font-semibold text-brand-hover dark:text-brand">
-                    {index + 1}
-                  </div>
+                <div key={index} className="border-t border-border pt-5">
                   <h3 className="font-semibold text-foreground">{step.title}</h3>
                   <p className="mt-2 text-sm leading-7 text-muted-foreground">
                     {step.description}
