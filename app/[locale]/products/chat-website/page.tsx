@@ -185,11 +185,8 @@ const ChatWebsitePage = async (props: { params: Promise<{ locale: string }> }) =
               className="mb-12"
             />
             <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-              {HOW_STEPS.map((key, index) => (
-                <div key={key} className="rounded-2xl border bg-background p-6 shadow-sm">
-                  <div className="mb-3 inline-flex h-8 w-8 items-center justify-center rounded-full bg-brand-soft text-sm font-semibold text-brand-hover dark:text-brand">
-                    {index + 1}
-                  </div>
+              {HOW_STEPS.map((key) => (
+                <div key={key} className="border-t border-border pt-5">
                   <h3 className="font-semibold text-foreground">{s(`How.${key}.Title`)}</h3>
                   <p className="mt-2 text-sm leading-7 text-muted-foreground">{s(`How.${key}.Description`)}</p>
                 </div>
