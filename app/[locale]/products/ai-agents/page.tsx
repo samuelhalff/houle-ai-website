@@ -151,12 +151,11 @@ const AIAgentsPage = async (props: { params: Promise<{ locale: string }> }) => {
               align="center"
               className="mb-12"
             />
-            <ol className="mx-auto max-w-4xl divide-y border-y">
-              {["Perceive", "Reason", "Act", "Review"].map((key, index) => (
-                <li key={key} className="grid grid-cols-[2rem_1fr] gap-x-3 gap-y-1 py-5 md:grid-cols-[2rem_12rem_1fr]">
-                  <span aria-hidden="true" className="font-mono text-brand-hover dark:text-brand">0{index + 1}</span>
+            <ol className="mx-auto max-w-4xl list-none divide-y border-y">
+              {["Perceive", "Reason", "Act", "Review"].map((key) => (
+                <li key={key} className="grid gap-x-4 gap-y-1 py-5 md:grid-cols-[12rem_minmax(0,1fr)]">
                   <h3 className="font-semibold">{t(`How.${key}.Title`) as string}</h3>
-                  <p className="col-start-2 text-sm leading-6 text-foreground-secondary md:col-start-3">
+                  <p className="text-sm leading-6 text-foreground-secondary">
                     {t(`How.${key}.Description`) as string}
                   </p>
                 </li>
