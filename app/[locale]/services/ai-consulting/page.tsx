@@ -165,11 +165,11 @@ const AIConsultingPage = async (props: { params: Promise<{ locale: string }> }) 
               const steps = tService("Presentation.Approach.Steps");
               if (!Array.isArray(steps) || steps.length === 0) return null;
               return (
-                <ol className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                <ol className="mt-6 grid list-none gap-5 sm:grid-cols-2 lg:grid-cols-3">
                   {steps.map((step: any, index: number) => (
-                    <li key={index} className="border-l-2 border-brand/30 pl-5">
+                    <li key={index} className="border-t border-border pt-4">
                       <h3 className="font-semibold text-foreground">
-                        {index + 1}. {step.Title}
+                        {step.Title}
                       </h3>
                       <p className="mt-1 text-sm leading-6 text-muted-foreground">{step.Text}</p>
                     </li>

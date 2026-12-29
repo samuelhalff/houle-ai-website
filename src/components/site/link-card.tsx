@@ -20,11 +20,8 @@ export default function LinkCard({ href, label, title, body, more, className }: 
         <p className="mt-3 flex-1 text-sm leading-7 text-muted-foreground">
           {body}
         </p>
-        <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-brand transition-[gap] duration-200 group-hover:gap-2.5">
+        <span className="mt-5 text-sm font-medium text-brand underline underline-offset-4">
           {more}
-          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-            <path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-          </svg>
         </span>
       </Link>
     </div>
