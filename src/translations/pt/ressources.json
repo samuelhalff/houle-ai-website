@@ -1424,12 +1424,7 @@
       "content": "A revisão do [IVA](/services/taxes) em vigor a partir de 1 de janeiro de 2025 transforma o cenário fiscal suíço. Novas obrigações de apuramento online, generalização do portal da AFC, alterações de taxas (notadamente para certos bens como produtos de higiene), sujeição ampliada das plataformas digitais e clarificação do tratamento das subvenções são realidades que toda empresa de Genebra, PME ou independente deve já preparar para garantir conformidade em 2025 e 2026.\n\n## 1. Obrigatoriedade do apuramento online\nDesde 01.01.2025, os sujeitos passivos não podem mais recorrer ao apuramento em papel. A AFC impõe o uso do portal web (Swiss Tax Portal), com poucas exceções (grupos de [IVA](/services/taxes), taxas especiais, etc.). Assim, é fundamental antecipar a digitalização do seu processo administrativo: auditoria das ferramentas internas, formação dos funcionários, escolha da interface «IVA pro» ou «easy», controles de acesso, possível gestão por mandatários externos…\n\n## 2. Novos limites e modalidades de apuramento\nO apuramento anual está disponível, em certos casos, para empresas com volume de negócios que não supere CHF 5'005'000. Em Genebra, onde há um tecido denso de PME e independentes, isto significa um processo mais simples… se a organização e sistemas estiverem adequados. As fiduciárias podem apoiar nesta escolha estratégica e configuração nos sistemas (Odoo, Winbiz, etc.).\n\n## 3. Taxas específicas e setores afetados\nDesde 2025, determinados bens passaram a estar sujeitos a taxas reduzidas: por exemplo, produtos de higiene menstrual (de 8,1% para 2,6%). Conhecer a evolução setorial do IVA é indispensável para evitar litígios em inspeções e antecipar ajustes nos softwares.\n\n## 4. Plataformas e comércio digital transfronteiriço\nA obrigação de declaração para plataformas digitais (inclusive para vendedores estrangeiros direcionados à Suíça) obriga a rever a estrutura logística, comercial e contabilística, evitando omissões fiscais. Em Genebra, polo de importação e exportação digital, recomenda-se atenção redobrada. Nossos especialistas podem realizar um diagnóstico para garantir a correta referência do IVA nas suas plataformas de e-commerce, seja Odoo ou outro ERP.\n\n## 5. Subvenções e contratos públicos\nA alteração no tratamento do IVA relativo a subvenções traz alívio a muitas entidades genevevas ativas nos setores público, de saúde, social ou mobilidade. Os fluxos devem ser precisamente reclassificados; recomenda-se fortemente uma auditoria especializada para otimizar a situação fiscal da sua estrutura.\n\n### Related Services\n\n- [Tax Services](/services/taxes)\n- [Contact Us](/pt/contact/)",
       "author": "houle.ai",
       "date": "2025-10-01",
-      "references": [
-        {
-          "labelKey": "AI Act - Cadre réglementaire de l'UE sur l'IA - Commission européenne",
-          "url": "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai"
-        }
-      ],
+      "references": [],
       "category": "business-operations",
       "tags": [
         "pme",
@@ -2555,22 +2550,6 @@
         {
           "labelKey": "Governança e riscos ligados à IA (finma.ch)",
           "url": "https://www.finma.ch/en/~/media/finma/dokumente/dokumentencenter/myfinma/4dokumentation/finma-aufsichtsmitteilungen/20241218-finma-aufsichtsmitteilung-08-2024.pdf?sc_lang=en&hash=13E1E8A0EBF3AE250A1EB6E26BD3428D"
-        },
-        {
-          "labelKey": "AI regulation: Federal Council to ratify Council of Europe Convention (admin.ch, 12.02.2025, em inglês)",
-          "url": "https://www.admin.ch/gov/en/start/documentation/media-releases.msg-id-104110.html"
-        },
-        {
-          "labelKey": "AI and data protection (FDPIC, em inglês)",
-          "url": "https://www.edoeb.admin.ch/en/ai-and-data-protection"
-        },
-        {
-          "labelKey": "Regulamento da IA: calendário de aplicação (Comissão Europeia, em inglês)",
-          "url": "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai"
-        },
-        {
-          "labelKey": "AI Omnibus enters into force (Comissão Europeia, em inglês)",
-          "url": "https://digital-strategy.ec.europa.eu/en/news/ai-omnibus-enters-force"
         }
       ],
       "category": "security-compliance",
