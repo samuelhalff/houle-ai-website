@@ -17,7 +17,7 @@
  */
 const fs = require('fs');
 const path = require('path');
-const { validateUrl, deduplicateByDomain, getFallbackReferences } = require('./lib/referenceValidator');
+const { validateUrl, getFallbackReferences } = require('./lib/referenceValidator');
 const { listLocales } = require('./lib/ressources');
 
 const ROOT = process.cwd();
@@ -55,8 +55,8 @@ function detectTopic(article) {
   return 'general';
 }
 
-async function repairLocale(locale) {
-  const filePath = path.join(TRANSLATIONS_DIR, locale, 'ressources.json');
+async function repairLocale(locale, translationsDir = TRANSLATIONS_DIR) {
+  const filePath = path.join(translationsDir, locale, 'ressources.json');
   if (!fs.existsSync(filePath)) {
     console.log(`⚠️  No ressources.json for locale: ${locale}`);
     return { locale, skipped: true };
@@ -81,15 +81,9 @@ async function repairLocale(locale) {
   for (const article of articles) {
     if (!Array.isArray(article.references)) continue;
 
-    // Deduplicate by domain first
-    const beforeDedup = article.references.length;
-    article.references = deduplicateByDomain(article.references);
-    const deduped = beforeDedup - article.references.length;
-    if (deduped > 0) {
-      console.log(`  🔄 [${article.slug}] Removed ${deduped} duplicate domain reference(s)`);
-      totalDeduplicated += deduped;
-    }
-
+    // A publisher may host distinct sources for separate claims. Deduplicate
+    // exact URLs only, keeping the first label and the original source order.
+    const seenUrls = new Set();
     const repairedRefs = [];
 
     for (const ref of article.references) {
@@ -98,6 +92,12 @@ async function repairLocale(locale) {
         totalRemoved++;
         continue;
       }
+
+      if (seenUrls.has(ref.url)) {
+        totalDeduplicated++;
+        continue;
+      }
+      seenUrls.add(ref.url);
 
       const result = await validateUrl(ref.url, { timeout: TIMEOUT_MS, minBytes: MIN_BYTES, checkContent: true });
 
@@ -191,7 +191,10 @@ async function main() {
   }
 }
 
-main().catch((err) => {
-  console.error('❌ Fatal error:', err);
-  process.exit(1);
-});
+if (require.main === module) {
+  main().catch((err) => {
+    console.error('❌ Fatal error:', err);
+    process.exit(1);
+  });
+}
+module.exports = { repairLocale };

@@ -311,7 +311,8 @@ describe("article sources", () => {
       const urls = a.references.map((r) => r.url);
       assert.ok(urls.some((u) => /^https:\/\/www\.admin\.ch\/(?:fr|en|de)\/nsb\?id=104110$/.test(u)), "Federal Council release of 12.02.2025");
       assert.ok(urls.some((u) => /^https:\/\/www\.edoeb\.admin\.ch\//.test(u)), "FDPIC page");
-      assert.ok(urls.some((u) => u.startsWith("https://digital-strategy.ec.europa.eu/")), "European Commission AI Act page");
+      assert.ok(urls.some((u) => /^https:\/\/digital-strategy\.ec\.europa\.eu\/[a-z]{2}\/policies\/regulatory-framework-ai$/.test(u)), "European Commission AI Act page");
+      assert.ok(urls.some((u) => /^https:\/\/digital-strategy\.ec\.europa\.eu\/[a-z]{2}\/news\/ai-omnibus-enters-force$/.test(u)), "European Commission AI Omnibus release");
       assert.match(a.content, /\]\(https:\/\/digital-strategy\.ec\.europa\.eu\/[a-z]{2}\/policies\/regulatory-framework-ai\)/, "Commission linked where it is cited");
     });
   }
