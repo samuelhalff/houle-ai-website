@@ -33,3 +33,26 @@ test("remote failures retain the original citations; malformed entries are remov
   assert.equal(result.removed, 1);
   assert.deepEqual(JSON.parse(fs.readFileSync(file, "utf8")).Articles[0].references, refs);
 });
+
+test("periodic repair keeps separate Commission sources, removing only the repeated URL", async (t) => {
+  const { repairLocale } = require("./repair-article-refs");
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "repair-refs-test-"));
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  fs.mkdirSync(path.join(dir, "en"));
+  const file = path.join(dir, "en", "ressources.json");
+  const refs = [
+    { labelKey: "AI Act", url: "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai" },
+    { labelKey: "AI Omnibus", url: "https://digital-strategy.ec.europa.eu/en/news/ai-omnibus-enters-force" },
+    { labelKey: "Federal Council", url: "https://www.admin.ch/en/nsb?id=104110" },
+  ];
+  const repeated = { ...refs[0], labelKey: "Same URL, different label" };
+  fs.writeFileSync(file, JSON.stringify({ Articles: [{ slug: "policy", references: [...refs, repeated] }] }));
+  t.mock.method(globalThis, "fetch", async (_url, { method }) =>
+    new Response(method === "HEAD" ? null : "Article content. ".repeat(100), {
+      status: 200,
+      headers: { "content-type": "text/html" },
+    }));
+  const result = await repairLocale("en", dir);
+  assert.equal(result.deduplicated, 1);
+  assert.deepEqual(JSON.parse(fs.readFileSync(file, "utf8")).Articles[0].references, refs);
+});
