@@ -22,7 +22,7 @@
     "test:ui-guards": "node --test scripts/ui-guards.test.js scripts/a11y-guards.test.js scripts/ci-gates.test.js",
     "test:structured-data": "node --test scripts/structured-data.test.js",
     "test:commercial": "node --test scripts/commercial-facts.test.js",
-    "test:claims": "node --test scripts/unsupported-claims.test.js",
+    "test:claims": "node --test scripts/unsupported-claims.test.js scripts/clean-bad-article-refs.test.js",
     "test:journey": "node --test scripts/commercial-journey.test.js",
     "test:revisions": "node --test scripts/content-revisions.test.js",
     "test:article-rotation": "node --test scripts/lib/articleBacklog.test.js scripts/lib/topicScope.test.js",
