@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
- * Clean bad article references (404/410/unreachable URLs) from ressources.json files.
- * This script removes references that return errors or missing content.
+ * Remove malformed article reference URLs from ressources.json files.
+ * Report remote failures for review without deleting validly formatted citations.
  *
  * Usage:
  *   node scripts/clean-bad-article-refs.js [--locale fr] [--all-locales] [--dry-run]
@@ -24,17 +24,6 @@ const oneLocale = value("--locale", "fr");
 const allLocales = flag("--all-locales");
 const dryRun = flag("--dry-run");
 const timeoutMs = parseInt(value("--timeout-ms", "8000"), 10);
-const minBytes = parseInt(value("--min-bytes", "600"), 10);
-
-// Reasons that do not prove a link is dead: flaky networks, slow servers and
-// bot-blocking WAFs (403/5xx to non-browser clients while serving fine in
-// browsers). Never delete references for these.
-const TRANSIENT_KEEP_REASONS = new Set([
-  "timeout",
-  "network-error",
-  "server-error",
-  "http-error",
-]);
 
 if (typeof fetch !== "function") {
   console.error("❌ This script requires Node 18+ (global fetch)");
@@ -78,34 +67,16 @@ async function checkUrl(url) {
       return { ok: false, status, reason: "not-ok" };
     }
 
-    // Check body size for soft 404s
-    const ct = String(res.headers.get("content-type") || "").toLowerCase();
-    const isTextual = /(text|html|json|xml)/.test(ct);
-    let bodySize = 0;
-
-    if (isTextual) {
-      const buf = Buffer.from(await res.arrayBuffer());
-      bodySize = buf.byteLength;
-    } else {
-      bodySize = Number(res.headers.get("content-length") || 0);
-      if (!bodySize) {
-        const buf = Buffer.from(await res.arrayBuffer());
-        bodySize = buf.byteLength;
-      }
-    }
-
-    if (bodySize < minBytes) {
-      return { ok: false, status, bodySize, reason: "too-small" };
-    }
-
-    return { ok: true, status, bodySize };
+    // A HEAD response has no body by definition. Never infer a soft 404
+    // from it; the separate link validator reports reachability/content.
+    return { ok: true, status };
   } catch (e) {
     return { ok: false, error: e.message, reason: "network-error" };
   }
 }
 
-async function cleanLocale(locale) {
-  const filePath = path.join(TRANSLATIONS_DIR, locale, "ressources.json");
+async function cleanLocale(locale, translationsDir = TRANSLATIONS_DIR) {
+  const filePath = path.join(translationsDir, locale, "ressources.json");
 
   if (!fs.existsSync(filePath)) {
     console.log(`⚠️  No ressources.json found for locale: ${locale}`);
@@ -151,26 +122,14 @@ async function cleanLocale(locale) {
       totalChecked++;
       const result = await checkUrl(ref.url);
 
-      if (result.ok) {
-        cleanRefs.push(ref);
-      } else if (TRANSIENT_KEEP_REASONS.has(result.reason)) {
-        // A flaky timeout or a bot-blocking WAF is not proof the link is
-        // dead — keep the reference instead of churning the corpus.
+      // A remote probe is evidence for review, not authority to delete
+      // citations. Keep even 404/410 for editorial verification.
+      if (!result.ok) {
         console.log(
-          `  \u23f3 [${article.slug}] Keeping reference despite transient error (${result.reason}): ${ref.url}`
+          `  [${article.slug}] Keeping reference for review (${result.reason}): ${ref.url}`
         );
-        cleanRefs.push(ref);
-      } else {
-        console.log(
-          `  🗑️  [${article.slug}] Removing bad reference: ${ref.url}`
-        );
-        console.log(
-          `      Reason: ${result.reason}, Status: ${
-            result.status || "N/A"
-          }, Error: ${result.error || "N/A"}`
-        );
-        totalRemoved++;
       }
+      cleanRefs.push(ref);
     }
 
     article.references = cleanRefs;
@@ -230,7 +189,10 @@ async function main() {
   }
 }
 
-main().catch((err) => {
-  console.error("❌ Fatal error:", err);
-  process.exit(1);
-});
+if (require.main === module) {
+  main().catch((err) => {
+    console.error("❌ Fatal error:", err);
+    process.exit(1);
+  });
+}
+module.exports = { checkUrl, cleanLocale };

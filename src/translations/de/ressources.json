@@ -2557,6 +2557,22 @@
         {
           "labelKey": "Governance und Risiken im Zusammenhang mit KI (finma.ch)",
           "url": "https://www.finma.ch/de/~/media/finma/dokumente/dokumentencenter/myfinma/4dokumentation/finma-aufsichtsmitteilungen/20241218-finma-aufsichtsmitteilung-08-2024.pdf?sc_lang=de&hash=13E1E8A0EBF3AE250A1EB6E26BD3428D"
+        },
+        {
+          "labelKey": "KI-Regulierung: Bundesrat will Konvention des Europarats ratifizieren (admin.ch, 12.02.2025)",
+          "url": "https://www.admin.ch/de/nsb?id=104110"
+        },
+        {
+          "labelKey": "KI und Datenschutz (EDÖB)",
+          "url": "https://www.edoeb.admin.ch/de/ki-und-datenschutz"
+        },
+        {
+          "labelKey": "KI-Verordnung: Zeitplan der Anwendung (Europäische Kommission, auf Englisch)",
+          "url": "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai"
+        },
+        {
+          "labelKey": "AI Omnibus enters into force (Europäische Kommission, auf Englisch)",
+          "url": "https://digital-strategy.ec.europa.eu/en/news/ai-omnibus-enters-force"
         }
       ],
       "category": "security-compliance",

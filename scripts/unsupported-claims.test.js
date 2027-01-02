@@ -309,7 +309,7 @@ describe("article sources", () => {
     it(`${locale}: the AI policy article links the Federal Council release, the FDPIC and the Commission`, () => {
       const a = readJson(`src/translations/${locale}/ressources.json`).Articles.find((x) => x.slug === "politique-usage-ia-clauses-gouvernance");
       const urls = a.references.map((r) => r.url);
-      assert.ok(urls.some((u) => /^https:\/\/www\.admin\.ch\/gov\/[a-z]{2}\/.*msg-id-104110\.html$/.test(u)), "Federal Council release of 12.02.2025");
+      assert.ok(urls.some((u) => /^https:\/\/www\.admin\.ch\/(?:fr|en|de)\/nsb\?id=104110$/.test(u)), "Federal Council release of 12.02.2025");
       assert.ok(urls.some((u) => /^https:\/\/www\.edoeb\.admin\.ch\//.test(u)), "FDPIC page");
       assert.ok(urls.some((u) => u.startsWith("https://digital-strategy.ec.europa.eu/")), "European Commission AI Act page");
       assert.match(a.content, /\]\(https:\/\/digital-strategy\.ec\.europa\.eu\/[a-z]{2}\/policies\/regulatory-framework-ai\)/, "Commission linked where it is cited");

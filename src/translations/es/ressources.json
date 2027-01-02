@@ -2527,6 +2527,22 @@
         {
           "labelKey": "Gobernanza y riesgos vinculados a la IA (finma.ch)",
           "url": "https://www.finma.ch/en/~/media/finma/dokumente/dokumentencenter/myfinma/4dokumentation/finma-aufsichtsmitteilungen/20241218-finma-aufsichtsmitteilung-08-2024.pdf?sc_lang=en&hash=13E1E8A0EBF3AE250A1EB6E26BD3428D"
+        },
+        {
+          "labelKey": "AI regulation: Federal Council to ratify Council of Europe Convention (admin.ch, 12.02.2025, en inglés)",
+          "url": "https://www.admin.ch/en/nsb?id=104110"
+        },
+        {
+          "labelKey": "AI and data protection (FDPIC, en inglés)",
+          "url": "https://www.edoeb.admin.ch/en/ai-and-data-protection"
+        },
+        {
+          "labelKey": "Reglamento de IA: calendario de aplicación (Comisión Europea, en inglés)",
+          "url": "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai"
+        },
+        {
+          "labelKey": "AI Omnibus enters into force (Comisión Europea, en inglés)",
+          "url": "https://digital-strategy.ec.europa.eu/en/news/ai-omnibus-enters-force"
         }
       ],
       "category": "security-compliance",
